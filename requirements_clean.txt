@@ -1,0 +1,11 @@
+﻿numpy
+pandas
+xarray
+netCDF4
+matplotlib
+scipy
+cdsapi
+attrs
+requests
+cfgrib
+eccodes

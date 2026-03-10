@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dfa899c0bdfd748f5a3b81fc6c23641c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                top: 10px; left: 50px; width: 420px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:13px; padding: 15px; box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+                border-radius: 5px;">
+    <h3 style="margin:0 0 10px 0; color:#2c3e50;">🌤️ Malaysia Weather Forecast</h3>
+    <p style="margin:3px 0;"><b>📍 Base Location:</b> Ampang, Selangor</p>
+    <p style="margin:3px 0;"><b>📅 Forecast Date:</b> 2026-03-11</p>
+    <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 24.9°C - 34.8°C (avg 29.8°C)</p>
+    <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm (0% probability)</p>
+    <p style="margin:3px 0;"><b>📊 Confidence:</b> 60%</p>
+    <p style="margin:8px 0 0 0; font-size:11px; color:#7f8c8d;">
+        <i>Updated: 10 Mar 2026, 15:39 MYT</i>
+    </p>
+    </div>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; right: 50px; width: 180px; 
+                background-color: white; border:2px solid grey; z-index:9999; 
+                font-size:12px; padding: 12px; border-radius: 5px;">
+    <p style="margin:0 0 8px 0; font-weight:bold;">🌡️ Temperature (°C)</p>
+    <p style="margin:3px 0;"><span style="color:#3498db; font-size:16px;">●</span> < 24 (Cool)</p>
+    <p style="margin:3px 0;"><span style="color:#2ecc71; font-size:16px;">●</span> 24-28 (Comfortable)</p>
+    <p style="margin:3px 0;"><span style="color:#f39c12; font-size:16px;">●</span> 28-32 (Warm)</p>
+    <p style="margin:3px 0;"><span style="color:#e74c3c; font-size:16px;">●</span> > 32 (Hot)</p>
+    
+    <hr style="margin: 10px 0;">
+    
+    <p style="margin:0 0 8px 0; font-weight:bold;">🌧️ Rainfall (mm)</p>
+    <p style="margin:3px 0;"><span style="color:#ecf0f1; font-size:16px;">●</span> < 1 (Dry)</p>
+    <p style="margin:3px 0;"><span style="color:#3498db; font-size:16px;">●</span> 1-5 (Light)</p>
+    <p style="margin:3px 0;"><span style="color:#2980b9; font-size:16px;">●</span> 5-20 (Moderate)</p>
+    <p style="margin:3px 0;"><span style="color:#f39c12; font-size:16px;">●</span> 20-50 (Heavy)</p>
+    <p style="margin:3px 0;"><span style="color:#e74c3c; font-size:16px;">●</span> > 50 (Very Heavy)</p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_dfa899c0bdfd748f5a3b81fc6c23641c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_dfa899c0bdfd748f5a3b81fc6c23641c = L.map(
+                "map_dfa899c0bdfd748f5a3b81fc6c23641c",
+                {
+                    center: [4.2105, 101.9758],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "maxBounds": [
+[
+-90,
+-180,
+],
+[
+90,
+180,
+],
+],
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_63867c6bf5bc07290357b7a2a14c1d95 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 5,
+  "maxZoom": 10,
+  "maxNativeZoom": 10,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_63867c6bf5bc07290357b7a2a14c1d95.addTo(map_dfa899c0bdfd748f5a3b81fc6c23641c);
+        
+    
+            var feature_group_cabb91889d3cd4ce4296fc2c73b0fe30 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_9b339099700f496115ba47ac362f1d42 = L.circleMarker(
+                [3.139, 101.6869],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_30d64669e139153e866b04b36720899f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_80d06b77e5e538b20452f96d58b03632 = $(`<div id="html_80d06b77e5e538b20452f96d58b03632" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kuala Lumpur</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_30d64669e139153e866b04b36720899f.setContent(html_80d06b77e5e538b20452f96d58b03632);
+            
+        
+
+        circle_marker_9b339099700f496115ba47ac362f1d42.bindPopup(popup_30d64669e139153e866b04b36720899f)
+        ;
+
+        
+    
+    
+            var marker_419b0a8e27bcfc0ccccf0a44a70d81a7 = L.marker(
+                [3.139, 101.6869],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_6678400dcaf8676a3d6a47c030d12ddb = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_419b0a8e27bcfc0ccccf0a44a70d81a7.setIcon(div_icon_6678400dcaf8676a3d6a47c030d12ddb);
+            
+    
+            var circle_marker_5b775f394a899eae6459a954b3b45e73 = L.circleMarker(
+                [5.4164, 100.3327],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_4a036ebda3ffef9403487ca84ad764dd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6e585174eef4845f0568fafe21e440af = $(`<div id="html_6e585174eef4845f0568fafe21e440af" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Penang</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_4a036ebda3ffef9403487ca84ad764dd.setContent(html_6e585174eef4845f0568fafe21e440af);
+            
+        
+
+        circle_marker_5b775f394a899eae6459a954b3b45e73.bindPopup(popup_4a036ebda3ffef9403487ca84ad764dd)
+        ;
+
+        
+    
+    
+            var marker_85e34db27be8cff6fbafe79497520e9f = L.marker(
+                [5.4164, 100.3327],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_61ece756c902951335c3e4add61c1ee4 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_85e34db27be8cff6fbafe79497520e9f.setIcon(div_icon_61ece756c902951335c3e4add61c1ee4);
+            
+    
+            var circle_marker_56ee6696580588a78bdb5e05ea28adfd = L.circleMarker(
+                [1.4927, 103.7414],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_c133a6ed01500902a3f4731dc5b14634 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_05160bfed8733f270abce61206003521 = $(`<div id="html_05160bfed8733f270abce61206003521" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Johor Bahru</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_c133a6ed01500902a3f4731dc5b14634.setContent(html_05160bfed8733f270abce61206003521);
+            
+        
+
+        circle_marker_56ee6696580588a78bdb5e05ea28adfd.bindPopup(popup_c133a6ed01500902a3f4731dc5b14634)
+        ;
+
+        
+    
+    
+            var marker_1c2c78fa7d2906ed34a5aea4eea829c0 = L.marker(
+                [1.4927, 103.7414],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_5c9c533f754115d8d82a956b79919dfc = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_1c2c78fa7d2906ed34a5aea4eea829c0.setIcon(div_icon_5c9c533f754115d8d82a956b79919dfc);
+            
+    
+            var circle_marker_6e4e37269943a83e0fae77f08f5bc600 = L.circleMarker(
+                [5.9804, 116.0735],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_82a40f7dcba61b2387b775b57c2623ad = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_50b7adb5ffe7430078f7dcecdbf23c60 = $(`<div id="html_50b7adb5ffe7430078f7dcecdbf23c60" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kota Kinabalu</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_82a40f7dcba61b2387b775b57c2623ad.setContent(html_50b7adb5ffe7430078f7dcecdbf23c60);
+            
+        
+
+        circle_marker_6e4e37269943a83e0fae77f08f5bc600.bindPopup(popup_82a40f7dcba61b2387b775b57c2623ad)
+        ;
+
+        
+    
+    
+            var marker_07a5fd5e67bb3d1aec59d4cd0a3183c6 = L.marker(
+                [5.9804, 116.0735],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_04dd0f3e26f0ba70afce442c14a8750b = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_07a5fd5e67bb3d1aec59d4cd0a3183c6.setIcon(div_icon_04dd0f3e26f0ba70afce442c14a8750b);
+            
+    
+            var circle_marker_4be32eccec422e676d165dc0c952886f = L.circleMarker(
+                [1.5535, 110.3593],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_b9c9df45119e808d2bd1b6c40ace637f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c8d6f12a2b51a96cad437f202f5344b9 = $(`<div id="html_c8d6f12a2b51a96cad437f202f5344b9" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kuching</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_b9c9df45119e808d2bd1b6c40ace637f.setContent(html_c8d6f12a2b51a96cad437f202f5344b9);
+            
+        
+
+        circle_marker_4be32eccec422e676d165dc0c952886f.bindPopup(popup_b9c9df45119e808d2bd1b6c40ace637f)
+        ;
+
+        
+    
+    
+            var marker_e78def2c6799762002c0bf6ee73030bf = L.marker(
+                [1.5535, 110.3593],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_f0c4caf9a6dcc70278410e4e19070b99 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_e78def2c6799762002c0bf6ee73030bf.setIcon(div_icon_f0c4caf9a6dcc70278410e4e19070b99);
+            
+    
+            var circle_marker_f443532265f20048b348d88285737c1f = L.circleMarker(
+                [4.5975, 101.0901],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_54920bfaa9b63737c5d9c9fa1e8124f1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bf1c2df8b22c5216fe6427b0bd5eba90 = $(`<div id="html_bf1c2df8b22c5216fe6427b0bd5eba90" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Ipoh</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_54920bfaa9b63737c5d9c9fa1e8124f1.setContent(html_bf1c2df8b22c5216fe6427b0bd5eba90);
+            
+        
+
+        circle_marker_f443532265f20048b348d88285737c1f.bindPopup(popup_54920bfaa9b63737c5d9c9fa1e8124f1)
+        ;
+
+        
+    
+    
+            var marker_c36c29c73751d47b6f035f7460445628 = L.marker(
+                [4.5975, 101.0901],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_1848ee2c59b6d4080b7a744c8f9fd287 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_c36c29c73751d47b6f035f7460445628.setIcon(div_icon_1848ee2c59b6d4080b7a744c8f9fd287);
+            
+    
+            var circle_marker_f808f9c8160a8a5c6486268a6d67bed6 = L.circleMarker(
+                [2.1896, 102.2501],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_bd8ea10ba90a04e869b6bc60050bb7d6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1f8ef231b30506b5bd0e2377680cd50b = $(`<div id="html_1f8ef231b30506b5bd0e2377680cd50b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Melaka</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_bd8ea10ba90a04e869b6bc60050bb7d6.setContent(html_1f8ef231b30506b5bd0e2377680cd50b);
+            
+        
+
+        circle_marker_f808f9c8160a8a5c6486268a6d67bed6.bindPopup(popup_bd8ea10ba90a04e869b6bc60050bb7d6)
+        ;
+
+        
+    
+    
+            var marker_9369e0c9c1e9ac407f8fb47403259280 = L.marker(
+                [2.1896, 102.2501],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_c5990974523cd0882a21456b3dcd13a7 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_9369e0c9c1e9ac407f8fb47403259280.setIcon(div_icon_c5990974523cd0882a21456b3dcd13a7);
+            
+    
+            var circle_marker_0cb55baef4f8d1607e9ccf720679e432 = L.circleMarker(
+                [6.1256, 102.2381],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_bb87c607268691551fa9840e357539a3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fb82e348c1d9a81ffb0b34443f41b071 = $(`<div id="html_fb82e348c1d9a81ffb0b34443f41b071" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kota Bharu</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_bb87c607268691551fa9840e357539a3.setContent(html_fb82e348c1d9a81ffb0b34443f41b071);
+            
+        
+
+        circle_marker_0cb55baef4f8d1607e9ccf720679e432.bindPopup(popup_bb87c607268691551fa9840e357539a3)
+        ;
+
+        
+    
+    
+            var marker_d52cd6a3dae7631a7af7cf2cfccbcbcb = L.marker(
+                [6.1256, 102.2381],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_9faccc29ad1ffab5e0894e9cfc84820c = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_d52cd6a3dae7631a7af7cf2cfccbcbcb.setIcon(div_icon_9faccc29ad1ffab5e0894e9cfc84820c);
+            
+    
+            var circle_marker_00e432ab2e2c95cad19f92e6edce041c = L.circleMarker(
+                [3.8077, 103.326],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_f6db1e0f69ba2a72813b3d4165b00151 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5e7128b5ed048cb84d3d3a69bd753916 = $(`<div id="html_5e7128b5ed048cb84d3d3a69bd753916" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kuantan</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_f6db1e0f69ba2a72813b3d4165b00151.setContent(html_5e7128b5ed048cb84d3d3a69bd753916);
+            
+        
+
+        circle_marker_00e432ab2e2c95cad19f92e6edce041c.bindPopup(popup_f6db1e0f69ba2a72813b3d4165b00151)
+        ;
+
+        
+    
+    
+            var marker_0220a450f4245cc146d77a3bd8ca47df = L.marker(
+                [3.8077, 103.326],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_97d7b5c8abfaca8c78f604b20c0c2285 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_0220a450f4245cc146d77a3bd8ca47df.setIcon(div_icon_97d7b5c8abfaca8c78f604b20c0c2285);
+            
+    
+            var circle_marker_3de67c4d2babb7d7ee7d4852938491bb = L.circleMarker(
+                [6.1248, 100.3678],
+                {"bubblingMouseEvents": true, "color": "#f39c12", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f39c12", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 2}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+        var popup_c8596f6ce44301a14e351d4ccd78d637 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_adeed51a9493c2f396b6e3684dae92a8 = $(`<div id="html_adeed51a9493c2f396b6e3684dae92a8" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Alor Setar</h4>             <p style="margin:3px 0;"><b>🌡️ Temperature:</b> 29.8°C</p>             <p style="margin:3px 0;"><b>📊 Range:</b> 24.9°C - 34.8°C</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_c8596f6ce44301a14e351d4ccd78d637.setContent(html_adeed51a9493c2f396b6e3684dae92a8);
+            
+        
+
+        circle_marker_3de67c4d2babb7d7ee7d4852938491bb.bindPopup(popup_c8596f6ce44301a14e351d4ccd78d637)
+        ;
+
+        
+    
+    
+            var marker_7e1d4a6942380e4efc344f361bc81dd3 = L.marker(
+                [6.1248, 100.3678],
+                {
+}
+            ).addTo(feature_group_cabb91889d3cd4ce4296fc2c73b0fe30);
+        
+    
+            var div_icon_5d11fa73e2f2a4c7b127a1a672b3acb0 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"font-size: 12px; font-weight: bold; \n                            color: white; background-color: rgba(0,0,0,0.7);\n                            padding: 3px 6px; border-radius: 3px; \n                            white-space: nowrap; text-align: center;\"\u003e\n                    30\u00b0C\n                \u003c/div\u003e\n            ",
+  "className": "empty",
+});
+        
+    
+                marker_7e1d4a6942380e4efc344f361bc81dd3.setIcon(div_icon_5d11fa73e2f2a4c7b127a1a672b3acb0);
+            
+    
+            feature_group_cabb91889d3cd4ce4296fc2c73b0fe30.addTo(map_dfa899c0bdfd748f5a3b81fc6c23641c);
+        
+    
+            var feature_group_e011374e192b8a5ccee7605005c02aa5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_22f76ac77e4b78157a7a0472b841b637 = L.circleMarker(
+                [3.139, 101.6869],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_a700a604634a8d0dae4ae67762404798 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c7e4d4d5a72bb38f30beb6143bf64d1e = $(`<div id="html_c7e4d4d5a72bb38f30beb6143bf64d1e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kuala Lumpur</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_a700a604634a8d0dae4ae67762404798.setContent(html_c7e4d4d5a72bb38f30beb6143bf64d1e);
+            
+        
+
+        circle_marker_22f76ac77e4b78157a7a0472b841b637.bindPopup(popup_a700a604634a8d0dae4ae67762404798)
+        ;
+
+        
+    
+    
+            var circle_marker_ee3900b4ad5fb93f083642f793ba946b = L.circleMarker(
+                [5.4164, 100.3327],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_0f578d695250f4191414f6a8180653ba = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_58626594274f14848c5fe0b2382a906b = $(`<div id="html_58626594274f14848c5fe0b2382a906b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Penang</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_0f578d695250f4191414f6a8180653ba.setContent(html_58626594274f14848c5fe0b2382a906b);
+            
+        
+
+        circle_marker_ee3900b4ad5fb93f083642f793ba946b.bindPopup(popup_0f578d695250f4191414f6a8180653ba)
+        ;
+
+        
+    
+    
+            var circle_marker_4dd85d2667ee4a53dfaccca87c94fee2 = L.circleMarker(
+                [1.4927, 103.7414],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_acc0469f82950d16dbecf8543215d304 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eccf5c8685d17fffe53bda43f0b9005e = $(`<div id="html_eccf5c8685d17fffe53bda43f0b9005e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Johor Bahru</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_acc0469f82950d16dbecf8543215d304.setContent(html_eccf5c8685d17fffe53bda43f0b9005e);
+            
+        
+
+        circle_marker_4dd85d2667ee4a53dfaccca87c94fee2.bindPopup(popup_acc0469f82950d16dbecf8543215d304)
+        ;
+
+        
+    
+    
+            var circle_marker_d69a1ced3c6f386634a13a7348830da3 = L.circleMarker(
+                [5.9804, 116.0735],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_d697ff4a68ba76f810babf6a3d3b7ae2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bdda82b0a3ddb93d3a038f28f10aa322 = $(`<div id="html_bdda82b0a3ddb93d3a038f28f10aa322" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kota Kinabalu</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_d697ff4a68ba76f810babf6a3d3b7ae2.setContent(html_bdda82b0a3ddb93d3a038f28f10aa322);
+            
+        
+
+        circle_marker_d69a1ced3c6f386634a13a7348830da3.bindPopup(popup_d697ff4a68ba76f810babf6a3d3b7ae2)
+        ;
+
+        
+    
+    
+            var circle_marker_b6d3f904894439f7972adeb2f31fc2f4 = L.circleMarker(
+                [1.5535, 110.3593],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_dd0f3cb1d567f6ccb765d05ec0e403ea = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f2742bab5c25b90a6e6fb900b2a8effd = $(`<div id="html_f2742bab5c25b90a6e6fb900b2a8effd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kuching</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_dd0f3cb1d567f6ccb765d05ec0e403ea.setContent(html_f2742bab5c25b90a6e6fb900b2a8effd);
+            
+        
+
+        circle_marker_b6d3f904894439f7972adeb2f31fc2f4.bindPopup(popup_dd0f3cb1d567f6ccb765d05ec0e403ea)
+        ;
+
+        
+    
+    
+            var circle_marker_0be24da7de3f11153baf143b62973d46 = L.circleMarker(
+                [4.5975, 101.0901],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_ab6d0f2d4a1cd200c6bb29c3571443c9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e81f31b407d94c379c4a3ecf5a7cf5de = $(`<div id="html_e81f31b407d94c379c4a3ecf5a7cf5de" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Ipoh</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_ab6d0f2d4a1cd200c6bb29c3571443c9.setContent(html_e81f31b407d94c379c4a3ecf5a7cf5de);
+            
+        
+
+        circle_marker_0be24da7de3f11153baf143b62973d46.bindPopup(popup_ab6d0f2d4a1cd200c6bb29c3571443c9)
+        ;
+
+        
+    
+    
+            var circle_marker_f2d130f61c72a4fe800a8f0de02123d8 = L.circleMarker(
+                [2.1896, 102.2501],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_5d3b3246e5e008ce8c1a81dd3b972a47 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_76e20b0426d86ea05c5dadfbe8682bb4 = $(`<div id="html_76e20b0426d86ea05c5dadfbe8682bb4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Melaka</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_5d3b3246e5e008ce8c1a81dd3b972a47.setContent(html_76e20b0426d86ea05c5dadfbe8682bb4);
+            
+        
+
+        circle_marker_f2d130f61c72a4fe800a8f0de02123d8.bindPopup(popup_5d3b3246e5e008ce8c1a81dd3b972a47)
+        ;
+
+        
+    
+    
+            var circle_marker_c3a8a9ecfd02c4cba3bd7c6f508a10a7 = L.circleMarker(
+                [6.1256, 102.2381],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_ecc8cf05c008d0bd3e95f5ca052e46e2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_13ab7f454b030c3b3ca5a62f9894c1e4 = $(`<div id="html_13ab7f454b030c3b3ca5a62f9894c1e4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kota Bharu</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_ecc8cf05c008d0bd3e95f5ca052e46e2.setContent(html_13ab7f454b030c3b3ca5a62f9894c1e4);
+            
+        
+
+        circle_marker_c3a8a9ecfd02c4cba3bd7c6f508a10a7.bindPopup(popup_ecc8cf05c008d0bd3e95f5ca052e46e2)
+        ;
+
+        
+    
+    
+            var circle_marker_f9b691fecb9e3aaffcfc220886fa3a41 = L.circleMarker(
+                [3.8077, 103.326],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_4783865e64b1678d50affe6b9b8b6953 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_403f7914d85c71beeb417bd9c0d61628 = $(`<div id="html_403f7914d85c71beeb417bd9c0d61628" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Kuantan</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_4783865e64b1678d50affe6b9b8b6953.setContent(html_403f7914d85c71beeb417bd9c0d61628);
+            
+        
+
+        circle_marker_f9b691fecb9e3aaffcfc220886fa3a41.bindPopup(popup_4783865e64b1678d50affe6b9b8b6953)
+        ;
+
+        
+    
+    
+            var circle_marker_97d79c37a8cae3ca4e9c6ceaa430b750 = L.circleMarker(
+                [6.1248, 100.3678],
+                {"bubblingMouseEvents": true, "color": "#ecf0f1", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ecf0f1", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e011374e192b8a5ccee7605005c02aa5);
+        
+    
+        var popup_791311d75aabf6e5a0668d3ad8231d03 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b553827eb58d0a05f54ee7d83cd16910 = $(`<div id="html_b553827eb58d0a05f54ee7d83cd16910" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin:0 0 10px 0; color:#2c3e50;">Alor Setar</h4>             <p style="margin:3px 0;"><b>🌧️ Rainfall:</b> 0.0 mm</p>             <p style="margin:3px 0;"><b>💧 Probability:</b> 0%</p>             <p style="margin:3px 0;"><b>📅 Date:</b> 2026-03-11</p>         </div>         </div>`)[0];
+                popup_791311d75aabf6e5a0668d3ad8231d03.setContent(html_b553827eb58d0a05f54ee7d83cd16910);
+            
+        
+
+        circle_marker_97d79c37a8cae3ca4e9c6ceaa430b750.bindPopup(popup_791311d75aabf6e5a0668d3ad8231d03)
+        ;
+
+        
+    
+    
+            var layer_control_3d0d47d201b70d5fe79d21724e0fffdb_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_63867c6bf5bc07290357b7a2a14c1d95,
+                },
+                overlays :  {
+                    "\ud83c\udf21\ufe0f Temperature" : feature_group_cabb91889d3cd4ce4296fc2c73b0fe30,
+                    "\ud83c\udf27\ufe0f Rainfall" : feature_group_e011374e192b8a5ccee7605005c02aa5,
+                },
+            };
+            let layer_control_3d0d47d201b70d5fe79d21724e0fffdb = L.control.layers(
+                layer_control_3d0d47d201b70d5fe79d21724e0fffdb_layers.base_layers,
+                layer_control_3d0d47d201b70d5fe79d21724e0fffdb_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_dfa899c0bdfd748f5a3b81fc6c23641c);
+
+        
+</script>
+</html>

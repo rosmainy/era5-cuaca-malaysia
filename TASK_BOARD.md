@@ -183,7 +183,7 @@
 - **Total Tasks (Phase 1):** 14
 - **Completed:** 0
 - **In Progress:** 0
-- **Backlog:** 13
+- **Backlog:** 11
 - **Review:** 2
 - **Blocked:** 0
 

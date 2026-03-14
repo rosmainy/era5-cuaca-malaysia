@@ -150,39 +150,31 @@ Junie (Editor)
 
 ## PIPELINE STRATEGY v2.0 — GABUNG AI + IDE
 
-### Sprint Execution Flow (FINAL)
+### Sprint Execution Flow v2.1 (Streamlined)
 ```
 Claude Web (arena.ai) = Brain
 │ Tuan paste 2 fail → terima arahan lengkap
 ▼
 Claude Code (Builder)
-│ Tuan paste SATU BLOK arahan dari Claude Web
-│ → Tulis lead_directives.md
+│ Tuan paste SATU BLOK arahan
 │ → Code MVP tasks
-│ → Tulis builder_output.md
-│ → Git commit
+│ → Git commit (but not push)
 ▼
 Gemini CLI (Reviewer)
-│ Tuan paste arahan review dari Claude Web
-│ → Baca source files + builder_output.md
-│ → Tulis reviewer_feedback.md
+│ Tuan paste arahan review
+│ → Review code + tulis feedback
 │ → Update TASK_BOARD.md
 ▼
-Junie (Editor + Tester)
-│ Tuan paste arahan fix dari Claude Web
-│ → Fix issues + tulis tests + RUN tests
-│ → Tulis editor_fixes.md
-│ (SKIP jika Gemini zero issues)
+Junie (Editor + Tester + Closer)
+│ Tuan paste arahan fix
+│ → Fix issues + tulis tests + run pytest
+│ → Git add, commit, push (FINAL)
+│ (SKIP jika Gemini zero issues — Claude Code push instead)
 ▼
-PyCharm IDE (Tuan = Final Inspector) 🏆
-│ Tuan buka PyCharm → guna Inspections
-│ → Tengok highlight merah/kuning?
-│ → Kalau ada: report ke Claude Web → arahan fix
-│ → Kalau tiada: proceed
-▼
-PowerShell (Executor)
-│ git add . → git commit → git push
-│ DONE ✅
+Tuan = Final Inspector 🏆
+│ PyCharm IDE Inspections
+│ → Highlight merah/kuning? Report ke Claude Web
+│ → Clean? DONE ✅
 ```
 
 ### Why This Works
@@ -194,13 +186,12 @@ PowerShell (Executor)
 ### Role Clarification
 | Who | Role | Superpower |
 |-----|------|------------|
-| Claude Web | Brain — plan & coordinate | Strategic thinking |
-| Claude Code | Builder — write code | Fast implementation |
+| Claude Web | Brain — plan & coordinate | Strategic thinking, blueprint |
+| Claude Code | Builder — write code + commit | Fast implementation |
 | Gemini CLI | Reviewer — find bugs | Image reading + web search |
-| Junie | Tester — fix + test + verify | 1M tokens + pytest + Brave |
-| PyCharm IDE | Inspector — catch type/import errors | Live inspections 🏆 |
-| Tuan Rosmainy | Dispatcher + Final Inspector | Human judgment + PyCharm |
-| PowerShell | Executor — git operations | System commands |
+| Junie | Tester + Closer — fix, test, push | 1M tokens + pytest + git push |
+| Tuan Rosmainy | Dispatcher + Final Inspector | Human judgment + PyCharm IDE |
+| PowerShell | Emergency only — start proxy | Start-Claudeproxy |
 
 ---
 
@@ -582,6 +573,7 @@ Start now.
 6. **Brave in Junie:** ctrl+b toggles Brave search ON/OFF in Junie terminal. Confirmed working.
 7. **PyCharm IDE = Final Quality Gate:** AI agents cannot access PyCharm's live inspections, refactoring tools, or visual debugger. Tuan uses PyCharm after Junie step as final inspector — catches type errors, import issues, unused variables that AI misses. This makes the human role essential, not just "paste machine".
 8. **PyCharm unexplored potential:** We only use PyCharm for hosting agents and terminal. Features like Code Inspections, Scientific Mode, HTTP Client, and Run Configurations are unexplored and could significantly optimize our workflow.
+9. **PowerShell removed from pipeline:** Claude Code and Junie both have terminal access. Git, pytest, pip all handled by agents. PowerShell only needed to start Claude Code proxy (Start-Claudeproxy). Pipeline simplified from 6 steps to 4 steps.
 
 ---
 

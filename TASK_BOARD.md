@@ -168,6 +168,7 @@
 | 15 Mac 2026 | Brave search in Junie | ctrl+b enables Brave search engine | Dual search: web_search + Brave |
 | 15 Mac 2026 | Pipeline v2.0: AI + IDE combined | PyCharm inspections catch what AI cannot | Tuan = final inspector, not just dispatcher |
 | 15 Mac 2026 | PyCharm has unexplored potential | Only using agent hosting + terminal | Scientific Mode, HTTP Client, Inspections to explore |
+| 15 Mac 2026 | Pipeline v2.1: Remove PowerShell step | Claude Code + Junie can do git/test/install | Pipeline 6 steps → 4 steps |
 
 ---
 

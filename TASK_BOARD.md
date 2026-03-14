@@ -10,7 +10,7 @@
 
 (Tasks sedang dikerjakan)
 
-*Kosong — semua tasks dalam REVIEW atau BACKLOG*
+(No active tasks)
 
 ---
 
@@ -22,7 +22,7 @@
 - **Assigned:** Builder
 - **Files:** src/config.py, src/utils/constants.py
 - **Status:** DONE
-- **Notes:** All fixes completed. State names now match GeoJSON exactly (W.P. Kuala Lumpur, W.P. Putrajaya, W.P. Labuan). Logging fixed (print→logger), COLOR_MAP added.
+- **Notes:** All fixes completed. State names now match GeoJSON exactly (W.P. Kuala Lumpur, W.P. Putrajaya, W.P. Labuan). Logging fixed (print→logger), COLOR_MAP added, BBOX format documented.
 
 ---
 
@@ -184,7 +184,7 @@
 - **Completed:** 0
 - **In Progress:** 0
 - **Backlog:** 13
-- **Review:** 1
+- **Review:** 2
 - **Blocked:** 0
 
 ---
@@ -205,6 +205,12 @@
 2. Siap code → move to REVIEW
 3. Reviewer approve → move to DONE
 4. Issues found → back to ACTIVE dengan notes
+
+### ✅ MVP-03 — Implement ERA5 data downloader
+- **Assigned:** Builder
+- **Files:** src/data_sources/era5_api.py
+- **Status:** REVIEW
+- **Notes:** ERA5Downloader class with retry logic (3 attempts, exponential backoff). Downloads total_precipitation for Malaysia BBOX. Saves to data/raw/era5_precip_YYYYMMDD.nc. Uses logging.
 
 ---
 

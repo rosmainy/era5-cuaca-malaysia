@@ -1,35 +1,49 @@
-## SESSION 2 SUMMARY — 14 Mac 2026
+## SESSION 3 SUMMARY — 15 Mac 2026
 
 **Status:** COMPLETE
 **Agent:** Builder (Claude Code)
-**Sprint:** Agent Teams v2.0 Setup + MVP-01
+**Sprint:** MVP-02 + MVP-03 — ERA5 Pipeline Foundation
 
 ### Completed Tasks:
-1. ✅ MVP-01: Setup project structure (config.py, constants.py)
-2. ✅ Fixed critical: State names match GeoJSON (W.P. prefix)
-3. ✅ Fixed minor: print→logger in config.py
-4. ✅ Added COLOR_MAP + BBOX format docs
-5. ✅ Agent Teams v2.0: Session protocols for all agents
-6. ✅ Created lead_directives.md template
-7. ✅ Created CLAUDE_WEB_LEAD.md brain backup
-8. ✅ Added ENVIRONMENT section to GEMINI.md
-9. ✅ Updated with Gemini extended capabilities discovery
+1. ✅ MVP-02: Configure ERA5 API credentials
+   - Added get_cds_client() function to src/config.py
+   - Reads API key from ~/.cdsapirc or CDS_API_KEY env var
+   - Direct CDS connection (no proxy)
+   - cdsapi already in requirements.txt
 
-### Key Discovery (14 Mac 2026):
-Gemini CLI has hidden capabilities:
-- Image reading (PNG, JPG, etc.)
-- Google web search + web fetch
-- Persistent memory (save_memory)
-- Codebase investigator (architecture mapping)
-- Token limited — use wisely
+2. ✅ MVP-03: Implement ERA5 data downloader
+   - Created src/data_sources/era5_api.py
+   - ERA5Downloader class with 3-retry exponential backoff
+   - Downloads total_precipitation for Malaysia BBOX [7.5, 99.5, 0.5, 119.5]
+   - Saves to data/raw/era5_precip_YYYYMMDD.nc
+   - Uses logging (no print statements)
 
-### Unexplored Agents in PyCharm:
-- Codex, Brave, Qwen Code, ACP Registry, Grok 4
+3. ✅ Corrected lead_directives.md
+   - Removed all references to proxy_v3.py for ERA5
+   - Updated architecture: direct cdsapi connection
+
+### Key Corrections (15 Mac 2026):
+- proxy_v3.py is for AI API proxy only (Claude Code → StepFun)
+- ERA5 uses cdsapi directly to Copernicus CDS servers
+- No proxy needed for ERA5 downloads
+
+### Technical Implementation:
+**config.py:**
+- Added try/except import for cdsapi
+- get_cds_client() returns configured cdsapi.Client()
+- Raises RuntimeError if cdsapi missing
+- Raises FileNotFoundError if no API key found
+
+**era5_api.py:**
+- ERA5Downloader class with __init__, download, download_range methods
+- _build_request() creates CDS API request dict with 24-hour timeseries
+- _execute_download() with 3 retries (2s, 4s, 8s delays)
+- _build_output_path() generates era5_precip_YYYYMMDD.nc filenames
+- Proper error handling and cleanup of partial downloads
 
 ### Next Session Tasks:
-- MVP-02: Configure ERA5 API credentials
-- MVP-03: Download ERA5 sample data
-- EXP-01 to EXP-05: Explore new agents
+- MVP-05 to MVP-07: GeoJSON handler, radar processor, map generator
+- Testing: Verify get_cds_client() works with actual credentials
 
 ### INCOMPLETE:
 - None — all tasks completed

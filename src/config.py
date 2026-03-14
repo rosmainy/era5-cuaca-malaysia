@@ -5,7 +5,15 @@ Centralized configuration and credentials for ERA5 Cuaca Malaysia.
 
 import logging
 import os
+from pathlib import Path
 from typing import Optional
+
+try:
+    import cdsapi
+    CDSAPI_AVAILABLE = True
+except ImportError:
+    cdsapi = None
+    CDSAPI_AVAILABLE = False
 
 # Import constants from utils package (relative import within src/)
 from .utils.constants import (
@@ -29,6 +37,45 @@ from .utils.constants import (
 
 CDS_API_URL = "https://cds.climate.copernicus.eu/api/v2"
 CDS_API_KEY: Optional[str] = os.getenv("CDS_API_KEY")
+
+def get_cds_client() -> 'cdsapi.Client':
+    """
+    Get configured CDS API client.
+
+    Reads API key from ~/.cdsapirc file first, then falls back to CDS_API_KEY
+    environment variable.
+
+    Returns:
+        Configured cdsapi.Client instance
+
+    Raises:
+        RuntimeError: If cdsapi is not installed or API key is missing
+        FileNotFoundError: If no API key is found in either location
+    """
+    if not CDSAPI_AVAILABLE:
+        raise RuntimeError(
+            "cdsapi library not installed. "
+            "Add 'cdsapi' to requirements.txt and run pip install."
+        )
+
+    # Check for API key in ~/.cdsapirc
+    cdsapirc_path = Path.home() / ".cdsapirc"
+    if cdsapirc_path.exists():
+        # cdsapi.Client() reads ~/.cdsapirc automatically
+        logger.info(f"Using CDS API key from {cdsapirc_path}")
+        return cdsapi.Client()
+
+    # Fallback to environment variable
+    if CDS_API_KEY:
+        logger.info("Using CDS API key from CDS_API_KEY environment variable")
+        return cdsapi.Client(url=CDS_API_URL, key=CDS_API_KEY)
+
+    # No key found
+    raise FileNotFoundError(
+        "CDS API key not found. "
+        "Create ~/.cdsapirc file or set CDS_API_KEY environment variable.\n"
+        "See: https://cds.climate.copernicus.eu/api-how-to"
+    )
 
 # ═══════════════════════════════════════════════════════════
 # LOGGING SETUP

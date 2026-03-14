@@ -162,3 +162,19 @@ See docs/SPECS.md for full technical specifications.
 
 Last Updated: 13 Mac 2026
 Version: 2.0 (Consolidated from SKILLS.md §2.1)
+
+---
+
+## SESSION START PROTOCOL
+When starting a new session, ALWAYS read these files IN ORDER:
+1. agent_comms/lead_directives.md (current sprint orders)
+2. TASK_BOARD.md (what's done, what's next)
+3. agent_comms/builder_output.md (your last output)
+4. agent_comms/reviewer_feedback.md (any pending fixes)
+
+## SESSION END PROTOCOL
+Before session ends, ALWAYS:
+1. Update TASK_BOARD.md with current status
+2. Update agent_comms/builder_output.md with what was done
+3. Ensure all code changes are saved
+4. Note any incomplete work in builder_output.md under "## INCOMPLETE"

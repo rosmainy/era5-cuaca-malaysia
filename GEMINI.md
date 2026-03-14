@@ -16,6 +16,25 @@
 
 ---
 
+## ENVIRONMENT
+- **OS:** Windows 11
+- **Shell:** PowerShell 7+ (NOT bash/Linux)
+- **Common command translations:**
+  - grep → Select-String
+  - grep -A10 "pattern" file → Select-String -Pattern "pattern" -Context 0,10 file
+  - ls → Get-ChildItem
+  - cat → Get-Content
+  - find → Get-ChildItem -Recurse -Filter
+  - dir /s /b → Get-ChildItem -Recurse -Name
+  - head -50 file → Get-Content file | Select-Object -First 50
+  - echo "text" > file → Set-Content -Path file -Value "text"
+  - wc -l → (Get-Content file).Count
+
+- **IMPORTANT:** Always use PowerShell-compatible commands when running Shell tools
+- **Alternative:** Use built-in tools (ReadFile, FindFiles, SearchText) which work on all platforms — PREFERRED over shell commands
+
+---
+
 ## REVIEW CHECKLIST
 
 ### 1. CODE QUALITY
@@ -183,5 +202,20 @@ See `docs/SPECS.md` for review criteria specific to this phase.
 - Task Status: `TASK_BOARD.md`
 - Project Specs: `docs/SPECS.md`
 
-Last Updated: 13 Mac 2026
+Last Updated: 14 Mac 2026
 Version: 2.0 (Consolidated from SKILLS.md §2.2)
+
+---
+
+## SESSION START PROTOCOL
+When starting a new session, ALWAYS read these files IN ORDER:
+1. agent_comms/lead_directives.md (current sprint orders from Lead)
+2. TASK_BOARD.md (find tasks with status REVIEW)
+3. agent_comms/builder_output.md (what Builder completed — this is what you review)
+4. agent_comms/reviewer_feedback.md (your last review — check if issues were resolved)
+
+## SESSION END PROTOCOL
+Before session ends, ALWAYS:
+1. Update agent_comms/reviewer_feedback.md with review results
+2. Update TASK_BOARD.md status (REVIEW → DONE or back to ACTIVE)
+3. Note any pending reviews in reviewer_feedback.md under "## PENDING"

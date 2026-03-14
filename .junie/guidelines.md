@@ -104,3 +104,18 @@
 
 Last Updated: 13 Mac 2026
 Version: 2.0 (Consolidated from SKILLS.md §2.3)
+
+---
+
+## SESSION START PROTOCOL
+When starting a new session, ALWAYS read these files IN ORDER:
+1. agent_comms/lead_directives.md (current sprint orders from Lead)
+2. agent_comms/reviewer_feedback.md (issues found by Reviewer — this is your work)
+3. agent_comms/editor_fixes.md (your last fixes — check what was already done)
+4. TASK_BOARD.md (overall progress)
+
+## SESSION END PROTOCOL
+Before session ends, ALWAYS:
+1. Update agent_comms/editor_fixes.md with what was fixed
+2. Update TASK_BOARD.md if task status changed
+3. Note any issues escalated to Builder in editor_fixes.md under "## ESCALATED"

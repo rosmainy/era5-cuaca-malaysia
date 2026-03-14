@@ -10,7 +10,7 @@
 
 (Tasks sedang dikerjakan)
 
-*Kosong — ambil dari BACKLOG*
+*Kosong — semua tasks dalam REVIEW atau BACKLOG*
 
 ---
 
@@ -18,23 +18,11 @@
 
 (Tasks siap, tunggu review)
 
-### ✅ B1 — Expand CLAUDE.md
+### ✅ MVP-01 — Setup project structure
 - **Assigned:** Builder
-- **Files:** CLAUDE.md
-- **Status:** Siap review
-- **Notes:** Expanded 56 → 156 baris dengan protocol lengkap
-
-### ✅ B2 — Expand GEMINI.md
-- **Assigned:** Reviewer
-- **Files:** GEMINI.md
-- **Status:** Siap review
-- **Notes:** Expanded 23 → 180+ baris dengan checklist 6 kategori
-
-### ✅ B3 — Create .junie/guidelines.md
-- **Assigned:** Builder
-- **Files:** .junie/guidelines.md
-- **Status:** Siap review
-- **Notes:** 30 baris editor guidelines created
+- **Files:** src/config.py, src/utils/constants.py
+- **Status:** DONE
+- **Notes:** All fixes completed. State names now match GeoJSON exactly (W.P. Kuala Lumpur, W.P. Putrajaya, W.P. Labuan). Logging fixed (print→logger), COLOR_MAP added.
 
 ---
 
@@ -45,7 +33,7 @@
 ### Phase 1 MVP — Radar Hujan Malaysia (14 tasks)
 
 #### Setup & Infrastructure
-1. **MVP-01:** Setup project structure
+1. **MVP-01:** Setup project structure ✅ REVIEW
    - Create src/ folders
    - Setup config.py
    - Create constants.py
@@ -164,6 +152,11 @@
 - **B1:** CLAUDE.md expanded ✅
 - **B2:** GEMINI.md expanded ✅
 - **B3:** .junie/guidelines.md created ✅
+- **B4:** TASK_BOARD.md populated ✅
+- **B5:** docs/PROJECT.md created ✅
+- **B6:** docs/SPECS.md created ✅
+- **B7:** docs/TROUBLESHOOTING.md created ✅
+- **B8:** Project Cleanup (Archived old docs, deleted redundant scripts) ✅
 
 ---
 
@@ -190,7 +183,8 @@
 - **Total Tasks (Phase 1):** 14
 - **Completed:** 0
 - **In Progress:** 0
-- **Backlog:** 14
+- **Backlog:** 13
+- **Review:** 1
 - **Blocked:** 0
 
 ---

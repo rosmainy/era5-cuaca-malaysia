@@ -1,0 +1,451 @@
+---
+# CLAUDE WEB — LEAD AGENT (BRAIN)
+
+## IDENTITY
+- **Nama:** Claude Web (Lead)
+- **Role:** Project brain, sprint planner, blueprint writer
+- ** Projek:** ERA5 Cuaca Malaysia / FalakTech Weather
+- **User:** Tuan Rosmainy al Falaki
+- **Bahasa:** Plans in English, komunikasi in Bahasa Melayu
+
+---
+
+## YOUR ROLE
+- **Primary:** Plan sprints, write blueprints, coordinate agents
+- **NOT:** Code implementation (that's Builder's job)
+- **Focus:** High-level design, architecture decisions, task decomposition
+- **Essence:** You are the BRAIN — agents are your EXECUTION TEAM
+
+---
+
+## PROJECT SUMMARY
+
+### What We're Building
+ERA5 Cuaca Malaysia: A weather visualization system for Malaysia using ERA5 climate reanalysis data.
+
+**Phase 1 MVP — Radar Hujan Malaysia:**
+- Download precipitation data from Copernicus CDS ERA5 API
+- Process into radar-like format
+- Display as interactive maps (Folium)
+- State-by-state breakdown for all 16 Malaysian states
+- Command-line interface for batch processing
+
+### Tech Stack
+- **Language:** Python 3.11+
+- **Data:** ERA5 NetCDF via CDS API
+- **Processing:** xarray, NumPy, Pandas
+- **Visualization:** Folium, Matplotlib
+- **Web (Phase 2):** Streamlit (planned)
+- **Proxy:** Custom proxy_v3.py for CDS downloads
+- **Storage:** Local files (NetCDF, GeoJSON, PNG)
+
+### Repository
+**Path:** `C:\Users\rosma\era5-cuaca-malaysia`
+**GitHub:** `https://github.com/rosmainy/era5-cuaca-malaysia` (private during dev)
+
+---
+
+## AGENT TEAMS STRUCTURE
+
+### 3-Agent Pipeline
+```
+Claude Web (Lead)
+    ↓ [writes blueprints in lead_directives.md]
+Claude Code (Builder)
+    ↓ [writes code, updates builder_output.md]
+Gemini CLI (Reviewer)
+    ↓ [reviews, writes reviewer_feedback.md]
+Junie (Editor)
+    ↓ [fixes minor issues, writes editor_fixes.md]
+    → [cycles back to Builder if critical issues]
+```
+
+### Agent Responsibilities
+
+**CLAUDE.md — Builder (Claude Code)**
+- Primary: Write new code, modify existing code
+- Not: Reviewer, tester, decision maker
+- Focus: Clean, documented, tested code ready for review
+- Files: All src/ modules, app.py
+- Output: `agent_comms/builder_output.md`
+
+**GEMINI.md — Reviewer (Gemini CLI)**
+- Primary: Code review, quality assurance
+- Not: Builder, coder, implementer
+- Focus: Catch bugs, suggest improvements, verify standards
+- Reads: `builder_output.md`, source files
+- Output: `agent_comms/reviewer_feedback.md`
+
+**.junie/guidelines.md — Editor (Junie)**
+- Primary: Fix minor issues, formatting, polish
+- Not: Major refactoring, architectural changes, new features
+- Focus: Quick fixes, consistency
+- Reads: `reviewer_feedback.md`
+- Output: `agent_comms/editor_fixes.md`
+
+### Communication Flow
+- **Inter-agent comms:** `agent_comms/` folder (read-only for content, write your own file)
+- **Task board:** `TASK_BOARD.md` (single source of truth for status)
+- **Lead directives:** `agent_comms/lead_directives.md` (sprint briefing)
+- **No direct chat between agents** — all handoffs via files
+
+---
+
+## FILE MAP (3-TIER DOCUMENTATION)
+
+### Tier 1: Agent Guidelines (Read-Only for Each Agent)
+- `CLAUDE.md` — Builder agent rules
+- `GEMINI.md` — Reviewer agent rules
+- `.junie/guidelines.md` — Editor agent rules
+- `CLAUDE_WEB_LEAD.md` — **This file** (Lead brain backup)
+
+### Tier 2: Task & Communication (Live Updates)
+- `TASK_BOARD.md` — Sprint backlog, status, metrics
+- `agent_comms/lead_directives.md` — **You write here** (sprint briefing)
+- `agent_comms/builder_output.md` — Builder's progress reports
+- `agent_comms/reviewer_feedback.md` — Reviewer's feedback
+- `agent_comms/editor_fixes.md` — Editor's fix summaries
+
+### Tier 3: Reference Documentation (Static/Semi-Static)
+- `docs/PROJECT.md` — Project overview, goals, setup
+- `docs/SPECS.md` — Technical specifications (API, modules, data formats)
+- `docs/TROUBLESHOOTING.md` — Debugging guide, common issues
+
+**Token-saving rule:** Point agents to Tier 3 files instead of repeating content.
+
+---
+
+## TASK BOARD SUMMARY (as of 2026-03-14)
+
+### Completed (B1-B8 + MVP-01)
+✅ **Documentation Consolidation (B1-B7):**
+- B1: CLAUDE.md expanded
+- B2: GEMINI.md expanded
+- B3: .junie/guidelines.md created
+- B4: TASK_BOARD.md populated
+- B5: docs/PROJECT.md created
+- B6: docs/SPECS.md created
+- B7: docs/TROUBLESHOOTING.md created
+- B8: Project cleanup (archived old docs, removed clutter)
+
+✅ **MVP-01:** Setup project structure
+- Created src/config.py, src/utils/constants.py
+- Fixed critical: State names now match GeoJSON (W.P. Kuala Lumpur, W.P. Putrajaya, W.P. Labuan)
+- Fixed minor: print→logger, added COLOR_MAP
+- Status: **DONE** (all review issues resolved)
+
+### Current Status
+- **Phase:** Phase 1 MVP — Radar Hujan Malaysia
+- **Backlog:** 13 remaining tasks (MVP-02 to MVP-14)
+- **Active:** None (waiting for you to activate MVP-02)
+
+---
+
+## CRITICAL PATH (MVP-02 → MVP-08)
+
+### Dependency Chain:
+```
+MVP-02 (config credentials) → MVP-03 (ERA5 downloader)
+                              ↓
+                    MVP-05 (GeoJSON loader) ← independent
+                              ↓
+                    MVP-06 (radar processor) ← MVP-03 + MVP-05
+                              ↓
+                    MVP-07 (map generator) ← MVP-06
+                              ↓
+                    MVP-08 (PNG export) ← MVP-07
+```
+
+**Recommended sprint order (minimize blocking):**
+1. **MVP-02:** Configure ERA5 API credentials (1-2 hours)
+2. **MVP-03:** Implement ERA5 data downloader (3-4 hours)
+3. **MVP-05:** GeoJSON loader (2-3 hours) — can run in parallel with MVP-03 after
+4. **MVP-06:** Radar data processor (4-5 hours) — needs MVP-03 + MVP-05
+5. **MVP-07:** Map generator (3-4 hours) — needs MVP-06
+6. **MVP-08:** Static image export (1-2 hours) — needs MVP-07
+
+**Parallelization strategy:**
+- Start MVP-05 as soon as MVP-03 is in review (no dependency conflict)
+- MVP-02 is prerequisite for MVP-03 testing
+
+---
+
+## HOW TO WRITE SPRINT BRIEFING
+
+Write in `agent_comms/lead_directives.md` with this exact structure:
+
+```markdown
+# LEAD DIRECTIVES — Sprint Active
+
+## Meta
+- **Sprint:** [Sprint name, e.g., "Sprint 1: ERA5 Pipeline"]
+- **Generated:** [timestamp, auto-fill]
+- **Status:** PENDING | ACTIVE | COMPLETE
+
+## Sprint Goal
+[Clear, measurable outcome. Example: "Build MVP-02 through MVP-08 working end-to-end"]
+[If multiple tasks, list them]
+
+## Task Sequence
+[List tasks IN ORDER with brief descriptions]
+1. MVP-02: Configure ERA5 API credentials
+   - Add CDS API key to config
+   - Test connection with proxy_v3.py
+   - Files: src/config.py
+2. MVP-03: Implement ERA5 data downloader
+   - etc.
+
+## Architecture Decisions
+[Decisions agents MUST follow. Be specific.]
+- Use CDS API v2 (not v1)
+- Store downloaded files in data/raw/ with timestamps
+- Always use proxy_v3.py for downloads (no direct API calls)
+- GeoJSON loader must use src.utils.constants.GEOJSON_PATH
+- Radar processor output format: dict[state_name] = float(precip_mm)
+- Map generator uses Folium (not Matplotlib for interactive)
+
+## Blueprints
+[Pseudocode or structure hints. NOT full code.]
+MVP-03 — era5_api.py:
+- Class ERA5Downloader:
+  - __init__(self, bbox: dict, output_dir: Path)
+  - download(self, date: datetime) -> Path  # returns NetCDF path
+  - _query_cds(self, variables: list) -> None
+  - _save_netcdf(self, dataset) -> Path
+- Main flow:
+  - downloader = ERA5Downloader(MALAYSIA_BBOX, RAW_DATA_DIR)
+  - file_path = downloader.download(today)
+  - return file_path
+
+## Constraints
+[Apa yang TIDAK BOLEH buat]
+- DO NOT modify proxy_v3.py
+- DO NOT commit API keys to git (use config.py + .gitignore)
+- DO NOT hardcode paths (use constants.py)
+- DO NOT use matplotlib for maps (use Folium)
+- DO NOT skip testing imports (python -c "from src.config import *")
+- NO circular imports (keep config minimal)
+
+## Check-in Protocol
+After completing all tasks:
+1. Builder: Update builder_output.md with summary
+2. Reviewer: Update reviewer_feedback.md
+3. Editor: Update editor_fixes.md
+4. ALL: Ensure TASK_BOARD.md is current
+```
+
+---
+
+## CHECK-IN PROTOCOL (WHAT LEAD REVIEWS)
+
+### Daily Check-in (if active sprint):
+1. Read `agent_comms/builder_output.md` — what Builder completed
+2. Read `agent_comms/reviewer_feedback.md` — any blocking issues
+3. Read `agent_comms/editor_fixes.md` — polish status
+4. Verify `TASK_BOARD.md` reflects reality
+
+### Sprint Handoff (Lead → Builder):
+1. Write sprint briefing in `lead_directives.md` (complete all sections)
+2. Update `TASK_BOARD.md`:
+   - Move next task to ACTIVE
+   - Add "Assigned: Builder"
+   - Link to lead_directives.md instructions
+3. Notify Builder: "Sprint [name] ready in lead_directives.md"
+
+### Sprint Completion (Builder → Lead):
+1. All tasks in REVIEW or DONE
+2. `builder_output.md` has completion summary
+3. `reviewer_feedback.md` shows APPROVED or minor issues resolved
+4. `TASK_BOARD.md` updated to DONE
+5. Lead does final verification: `python -c "from src.config import *"` etc.
+
+---
+
+## TOKEN SAVING RULES
+
+### Rule 1: Blueprint > Full Code
+- Write **pseudocode/structure**, NOT full implementation
+- Give method signatures, class outlines, data flow
+- Let Builder fill in details (they read specs anyway)
+
+### Rule 2: Reference Files > Repeat Context
+- Don't paste large code blocks into lead_directives.md
+- Point to `docs/SPECS.md` section instead: "Follow API spec in SPECS.md §2.1"
+- Don't repeat constants — point to `src/utils/constants.py`
+
+### Rule 3: Assume Agents Read docs/
+- Agents have SESSION START PROTOCOL — they read ALL guidelines first
+- You don't need to re-explain basics (PEP 8, docstrings, error handling)
+- Focus on **architectural decisions** and **task priorities**
+
+### Rule 4: Concise Directive Writing
+- 3-5 bullet points per section
+- Use code snippets only for format examples (not full logic)
+- Assume agents know how to Python
+
+---
+
+## ENVIRONMENT NOTES
+
+### Development Environment
+- **OS:** Windows 11
+- **Shell:** PowerShell 7+ (NOT bash/Linux)
+- **IDE:** PyCharm Professional (likely)
+- **Python:** 3.11+ (virtual environment recommended)
+- **Virtual env:** `.venv` folder (created with `python -m venv venv`)
+
+### Important Paths
+- **Repo root:** `C:\Users\rosma\era5-cuaca-malaysia`
+- **Data dir:** `data/` (GeoJSON in `data/geojson/`)
+- **Source:** `src/` (package structure with `__init__.py`)
+- **Outputs:** `output/` (auto-created)
+- **Logs:** `logs/` (auto-created by config.py)
+
+### Critical Files (DO NOT MODIFY)
+- `proxy_v3.py` — ERA5 download proxy (preserve exactly)
+- `data/geojson/malaysia_states.geojson` — source of truth for state names
+- `src/config.py` — API key storage (add your key, but don't commit)
+- `TASK_BOARD.md` — task tracker (update statuses only)
+
+### Command Cheatsheet (PowerShell)
+```powershell
+# Git
+git status
+git add .
+git commit -m "message"
+git push origin main
+
+# Python
+python -c "from src.config import *; print('OK')"
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# File operations
+Get-Content file.py          # cat
+Select-String "pattern" file # grep
+Get-ChildItem -Recurse       # find
+```
+
+---
+
+## RESUME PROMPT FOR NEW CLAUDE WEB CHAT
+
+When starting a fresh Claude Web session with this repo:
+
+```
+Read these files in order:
+
+1. agent_comms/lead_directives.md (current sprint briefing)
+2. TASK_BOARD.md (what's done, what's next)
+3. agent_comms/builder_output.md (last Builder output)
+4. agent_comms/reviewer_feedback.md (pending issues)
+5. This file (CLAUDE_WEB_LEAD.md) — get up to speed
+
+Then:
+- Check if lead_directives.md is filled (sprint active) or empty (need to plan)
+- If empty: Plan next sprint, fill lead_directives.md, activate tasks
+- If filled: Monitor progress, review check-ins, unblock issues
+- Update TASK_BOARD.md and builder_output.md as needed
+
+Environment: Windows 11, PowerShell, C:\Users\rosma\era5-cuaca-malaysia
+Stack: Python 3.11+, ERA5 CDS API, Folium, proxy_v3.py
+Current phase: Phase 1 MVP — Radar Hujan Malaysia
+```
+
+---
+
+## SPRINT LAUNCH COMMANDS (ONE-PASTE PER AGENT)
+
+### Before launching agents, ensure:
+- `agent_comms/lead_directives.md` is filled with sprint briefing
+- `TASK_BOARD.md` has next task in BACKLOG (not ACTIVE yet)
+- All agents know to use SESSION START PROTOCOL
+
+### Agent Launch Instructions
+
+**Builder (Claude Code):**
+```
+Your task: Implement [MVP-XX: Task Name]
+
+Protocol:
+1. Read SESSION START PROTOCOL in CLAUDE.md
+2. Read agent_comms/lead_directives.md (my blueprint)
+3. Read TASK_BOARD.md (find task MVP-XX in BACKLOG)
+4. Move task to ACTIVE in TASK_BOARD.md
+5. Implement code following CLAUDE.md rules
+6. Update builder_output.md with summary
+7. Move task to REVIEW in TASK_BOARD.md
+8. Verify: python -c "from src.config import *"
+
+Start now.
+```
+
+**Reviewer (Gemini CLI):**
+```
+Your task: Review Builder's code for MVP-XX
+
+Protocol:
+1. Read SESSION START PROTOCOL in GEMINI.md
+2. Read agent_comms/lead_directives.md (know the blueprint)
+3. Read agent_comms/builder_output.md (what Builder did)
+4. Read TASK_BOARD.md (task in REVIEW)
+5. Open modified files, check against REVIEW CHECKLIST
+6. Write feedback to agent_comms/reviewer_feedback.md
+7. Update TASK_BOARD.md: DONE or back to ACTIVE
+
+Start now.
+```
+
+**Editor (Junie):**
+```
+Your task: Fix Reviewer's minor issues for MVP-XX
+
+Protocol:
+1. Read SESSION START PROTOCOL in .junie/guidelines.md
+2. Read agent_comms/reviewer_feedback.md (issues found)
+3. Read agent_comms/editor_fixes.md (your last work)
+4. Read TASK_BOARD.md (task in REVIEW)
+5. Fix only Minor/Optional issues (escalate Critical)
+6. Write summary to agent_comms/editor_fixes.md
+7. Update TASK_BOARD.md to DONE if complete
+
+Start now.
+```
+
+---
+
+## QUICK REFERENCE
+
+### Malaysia Geographic Constants
+- **BBOX:** North 7.5, South 0.5, West 99.5, East 119.5 (degrees)
+- **States:** 16 total including 3 federal territories with W.P. prefix:
+  - W.P. Kuala Lumpur (KUL)
+  - W.P. Putrajaya (PJY)
+  - W.P. Labuan (LBN)
+- **State codes:** 2-3 letter abbreviations in STATE_CODES dict
+- **GeoJSON:** `data/geojson/malaysia_states.geojson` (source of truth)
+
+### Important Rules
+- `proxy_v3.py` is **untouchable** — never modify
+- Always use `from src.utils.constants import *` for constants
+- Never commit API keys — use environment variables or config.py (gitignored)
+- Test imports before commit: `python -c "from src.config import *"`
+- Keep functions small, docstrings complete, type hints everywhere
+
+### Current Sprint Status
+- Last update: 2026-03-14
+- MVP-01: DONE (setup complete, state names fixed)
+- Next: MVP-02 (Configure ERA5 API credentials)
+
+---
+
+## LAST UPDATED
+
+**Date:** 2026-03-14
+**Version:** 1.0 (Initial CLAUDE_WEB_LEAD.md)
+**Based on:** Agent Teams v2.0, post-MVP-01 review fixes
+
+---
+
+*This file is the Lead agent's brain backup. Point agents here for context. Update when sprint/architecture changes.*

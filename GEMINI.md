@@ -35,6 +35,31 @@
 
 ---
 
+## TOKEN MANAGEMENT
+- Gemini CLI has daily/session token limits
+- PRIORITIZE tasks in this order:
+  1. Code Review (PRIMARY — every sprint)
+  2. Visual Review (ONLY when visual output exists)
+  3. Memory save (RARE — only when new critical context)
+  4. Web Search (RARE — only when stuck on API/library issue)
+  5. Codebase Analysis (RARE — only when architecture changes)
+- Do NOT combine more than 2 heavy tasks in one session
+- Keep reviews focused and concise
+- If token is running low, prioritize writing reviewer_feedback.md
+
+## EXTENDED CAPABILITIES (Discovered 14 Mac 2026)
+Gemini CLI has MORE tools than originally known:
+- **Image Reading:** Can read PNG, JPG, GIF, WEBP, SVG, BMP files in project
+- **google_web_search:** Can search Google for API docs, best practices
+- **web_fetch:** Can fetch and read web pages
+- **save_memory:** Persistent memory across sessions (use sparingly)
+- **codebase_investigator:** Full architecture mapping tool
+- Use these capabilities WISELY due to token limits
+- Primary role remains: CODE REVIEWER
+- Visual review is SECONDARY role — only when Builder produces visual output
+
+---
+
 ## REVIEW CHECKLIST
 
 ### 1. CODE QUALITY

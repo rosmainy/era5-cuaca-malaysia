@@ -205,3 +205,33 @@
 2. Siap code → move to REVIEW
 3. Reviewer approve → move to DONE
 4. Issues found → back to ACTIVE dengan notes
+
+---
+
+## 🔍 EXPLORATION BACKLOG (Agent Discovery)
+
+### EXP-01: Explore ACP Registry
+- **Priority:** High
+- **Goal:** Check PyCharm's "Install From ACP Registry" for free AI agents
+- **Look for:** Vision-capable, multimodal, or specialized agents
+- **Status:** BACKLOG
+
+### EXP-02: Explore Codex in PyCharm
+- **Priority:** Medium
+- **Goal:** Test if OpenAI Codex is available and what it can do
+- **Status:** BACKLOG
+
+### EXP-03: Explore Brave in PyCharm
+- **Priority:** Medium
+- **Goal:** Test Brave AI capabilities in PyCharm
+- **Status:** BACKLOG
+
+### EXP-04: Explore Qwen Code in PyCharm
+- **Priority:** Medium
+- **Goal:** Test Qwen Code capabilities, especially vision
+- **Status:** BACKLOG
+
+### EXP-05: Test Grok 4 Access
+- **Priority:** Low (needs API key from xAI)
+- **Goal:** Multi-agent beta with image support
+- **Status:** BLOCKED (no API key)

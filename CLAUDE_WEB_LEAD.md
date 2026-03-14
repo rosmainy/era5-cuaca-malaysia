@@ -83,6 +83,53 @@ Junie (Editor)
 - Reads: `reviewer_feedback.md`
 - Output: `agent_comms/editor_fixes.md`
 
+### Agent Capabilities (Updated 14 Mac 2026):
+| Agent | Code | Review | Visual | Research | Memory | Test |
+|-------|------|--------|--------|----------|--------|------|
+| Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ |
+| Claude Code (terminal) | ✅ PRIMARY | ⚠️ Basic | ❌ | ❌ | ❌ | ✅ |
+| Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES! | ✅ Google | ✅ save_memory | ⚠️ |
+| Junie | ✅ Fixes | ❌ | ❌ | ❌ | ❌ | ✅ PRIMARY |
+
+### Gemini CLI Extended Tools:
+- read_file (including images: PNG, JPG, GIF, WEBP, SVG, BMP)
+- google_web_search + web_fetch (research capability)
+- save_memory (persistent across sessions)
+- codebase_investigator (architecture mapping)
+- WARNING: Token limited — max 2 heavy tasks per sprint
+
+### UNEXPLORED AGENTS (To investigate next session):
+- Grok 4 (xAI) — needs API key, multi-agent beta, image support
+- Codex (OpenAI) — available in PyCharm, not yet explored
+- Brave — available in PyCharm, not yet explored
+- Qwen Code — available in PyCharm, not yet explored
+- ACP Registry — PyCharm plugin marketplace for AI agents, not yet explored
+
+### PLATFORM LIMITATIONS (CONFIRMED 14 Mac 2026)
+
+#### Claude Web (arena.ai)
+- Text + PDF only
+- No image reading
+- No URL access
+- No memory persistence
+
+#### Gemini CLI
+- CONFIRMED can read images in project folder (PNG, JPG, etc.)
+- CONFIRMED has Google web search + web fetch
+- CONFIRMED has persistent memory (save_memory tool)
+- CONFIRMED has codebase_investigator for architecture mapping
+- Token limits: daily + session caps
+
+#### Claude Code (terminal)
+- PRIMARY: Code writing
+- Can test code locally ✅
+- No web search, no image reading, no memory persistence
+
+#### Junie
+- PRIMARY: Editor fixes
+- No web search, no image reading
+- Minimal capabilities (focused on quick fixes)
+
 ### Communication Flow
 - **Inter-agent comms:** `agent_comms/` folder (read-only for content, write your own file)
 - **Task board:** `TASK_BOARD.md` (single source of truth for status)

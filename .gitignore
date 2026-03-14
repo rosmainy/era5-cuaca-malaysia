@@ -6,10 +6,6 @@
 # Agency Swarm
 agency/.agency_swarm/
 
-# Agent communication (dev only - generated per session)
-agent_comms/
-
-
 # IDE settings
 .idea/
 .vscode/

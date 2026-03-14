@@ -148,6 +148,62 @@ Junie (Editor)
 
 ---
 
+## PIPELINE STRATEGY v2.0 — GABUNG AI + IDE
+
+### Sprint Execution Flow (FINAL)
+```
+Claude Web (arena.ai) = Brain
+│ Tuan paste 2 fail → terima arahan lengkap
+▼
+Claude Code (Builder)
+│ Tuan paste SATU BLOK arahan dari Claude Web
+│ → Tulis lead_directives.md
+│ → Code MVP tasks
+│ → Tulis builder_output.md
+│ → Git commit
+▼
+Gemini CLI (Reviewer)
+│ Tuan paste arahan review dari Claude Web
+│ → Baca source files + builder_output.md
+│ → Tulis reviewer_feedback.md
+│ → Update TASK_BOARD.md
+▼
+Junie (Editor + Tester)
+│ Tuan paste arahan fix dari Claude Web
+│ → Fix issues + tulis tests + RUN tests
+│ → Tulis editor_fixes.md
+│ (SKIP jika Gemini zero issues)
+▼
+PyCharm IDE (Tuan = Final Inspector) 🏆
+│ Tuan buka PyCharm → guna Inspections
+│ → Tengok highlight merah/kuning?
+│ → Kalau ada: report ke Claude Web → arahan fix
+│ → Kalau tiada: proceed
+▼
+PowerShell (Executor)
+│ git add . → git commit → git push
+│ DONE ✅
+```
+
+### Why This Works
+- AI agents write, review, fix, and test code
+- PyCharm IDE catches what AI CANNOT: live type errors, import issues, unused variables
+- Tuan is the FINAL QUALITY GATE using the world's best Python IDE
+- No one else in the pipeline can access PyCharm's inspection engine
+
+### Role Clarification
+| Who | Role | Superpower |
+|-----|------|------------|
+| Claude Web | Brain — plan & coordinate | Strategic thinking |
+| Claude Code | Builder — write code | Fast implementation |
+| Gemini CLI | Reviewer — find bugs | Image reading + web search |
+| Junie | Tester — fix + test + verify | 1M tokens + pytest + Brave |
+| PyCharm IDE | Inspector — catch type/import errors | Live inspections 🏆 |
+| Tuan Rosmainy | Dispatcher + Final Inspector | Human judgment + PyCharm |
+| PowerShell | Executor — git operations | System commands |
+
+---
+
 ## FILE MAP (3-TIER DOCUMENTATION)
 
 ### Tier 1: Agent Guidelines (Read-Only for Each Agent)
@@ -524,6 +580,8 @@ Start now.
 4. **__pycache__ in git:** Always verify .gitignore has __pycache__/ and *.pyc before first commit with compiled files.
 5. **Junie = Gemini 3 Flash Preview:** Junie is NOT a minimal editor. Powered by Gemini 3 Flash with 1M token context. Has web_search, Brave search (ctrl+b toggle), image reading, bash terminal (Linux/WSL), pytest execution, and can enable MCP servers (GitHub, Chrome DevTools). Full coding agent.
 6. **Brave in Junie:** ctrl+b toggles Brave search ON/OFF in Junie terminal. Confirmed working.
+7. **PyCharm IDE = Final Quality Gate:** AI agents cannot access PyCharm's live inspections, refactoring tools, or visual debugger. Tuan uses PyCharm after Junie step as final inspector — catches type errors, import issues, unused variables that AI misses. This makes the human role essential, not just "paste machine".
+8. **PyCharm unexplored potential:** We only use PyCharm for hosting agents and terminal. Features like Code Inspections, Scientific Mode, HTTP Client, and Run Configurations are unexplored and could significantly optimize our workflow.
 
 ---
 

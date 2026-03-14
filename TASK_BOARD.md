@@ -166,6 +166,8 @@
 | 15 Mac 2026 | Qwen Code = free backup agent | Self-contained with free tier, unlike Cline/Kilo/OpenCode | Team expanded to 5 |
 | 15 Mac 2026 | Junie = Gemini 3 Flash (1M tokens) | Full power agent, not just editor | Pipeline upgrade: Junie can write tests + run them |
 | 15 Mac 2026 | Brave search in Junie | ctrl+b enables Brave search engine | Dual search: web_search + Brave |
+| 15 Mac 2026 | Pipeline v2.0: AI + IDE combined | PyCharm inspections catch what AI cannot | Tuan = final inspector, not just dispatcher |
+| 15 Mac 2026 | PyCharm has unexplored potential | Only using agent hosting + terminal | Scientific Mode, HTTP Client, Inspections to explore |
 
 ---
 
@@ -235,5 +237,16 @@
 - **Capabilities confirmed:** bash terminal, web_search, Brave search (ctrl+b), image reading, pytest, file CRUD, enable_mcp (GitHub/Chrome DevTools)
 - **Environment:** Linux (WSL) at /mnt/c/Users/rosma/era5-cuaca-malaysia
 - **Brave:** ctrl+b toggle confirmed working (ON)
+
+### EXP-07: Explore PyCharm IDE Features for Project Optimization
+- **Priority:** Medium
+- **Goal:** Test PyCharm features beyond agent hosting
+- **Test items:**
+  - Code Inspections: auto-detect bugs in our src/ files
+  - Scientific Mode: view xarray/NetCDF data visually
+  - HTTP Client: test CDS API calls from IDE
+  - Run Configurations: preset pytest and app.py launch
+  - AI Assistant native: what can PyCharm AI do without agents?
+- **Status:** BACKLOG
 
 ---

@@ -10,7 +10,7 @@
 
 (Tasks sedang dikerjakan)
 
-(No active tasks)
+(Kosong — session ended, resume with Sprint 3)
 
 ---
 
@@ -18,7 +18,7 @@
 
 (Tasks siap, tunggu review)
 
-(No tasks in review)
+(Kosong — all reviewed items moved to DONE)
 
 ---
 
@@ -38,14 +38,14 @@
    - **Priority:** Low
 
 #### Data Processing
-5. **MVP-05:** GeoJSON loader
+5. **MVP-05:** GeoJSON loader ← NEXT SPRINT (Sprint 3)
    - File: src/processing/geojson_handler.py
    - Load malaysia_states.geojson
    - Parse boundaries
    - **Dependencies:** MVP-01
    - **Assigned:** Builder
 
-6. **MVP-06:** Radar data processor
+6. **MVP-06:** Radar data processor ← NEXT SPRINT (Sprint 3, depends MVP-03+MVP-05)
    - File: src/processing/radar_processor.py
    - Convert precipitation to radar-like format
    - Filter by Malaysia boundaries
@@ -121,12 +121,25 @@
 
 (Completed tasks)
 
-### Setup & Infrastructure
-- **MVP-01:** Setup project structure ✅
-- **MVP-02:** Configure ERA5 API credentials ✅
+### MVP-01 — Setup project structure ✅
+- **Completed:** 2026-03-14
+- **Files:** src/config.py, src/utils/constants.py
+- **Notes:** State names match GeoJSON (W.P. prefix), logging fixed (print→logger), COLOR_MAP added, BBOX format documented
 
-### Data Acquisition
-- **MVP-03:** Implement ERA5 data downloader ✅
+### MVP-02 — Configure ERA5 API credentials ✅
+- **Completed:** 2026-03-15
+- **Files:** src/config.py (get_cds_client function added)
+- **Notes:** Reads from ~/.cdsapirc or CDS_API_KEY env var. cdsapi v0.7.7 in requirements.txt. Direct CDS connection (no proxy)
+
+### MVP-03 — ERA5 data downloader ✅
+- **Completed:** 2026-03-15
+- **Files:** src/data_sources/__init__.py, src/data_sources/era5_api.py (222 lines)
+- **Notes:** ERA5Downloader class, 3-retry exponential backoff (2s, 4s, 8s), cleanup partial downloads, direct cdsapi (no proxy), logging throughout
+
+### EXP-01 — Explore ACP Registry ✅
+- **Completed:** 2026-03-15
+- **Location:** PyCharm → Settings → Tools → AI Assistant → Agents
+- **Result:** 24 agents found. Installed: Qwen Code (free, auth done), Cline, Kilo, OpenCode. Updated: Gemini CLI v0.33.1
 
 ### Documentation Consolidation
 - **B1:** CLAUDE.md expanded ✅
@@ -147,26 +160,30 @@
 | 13 Mac 2026 | Consolidate 6 docs → 3-tier system | Reduce overlap 70-90% → 0% | Agent efficiency ⬆️ |
 | 13 Mac 2026 | Use agent_comms/ for inter-agent communication | Clear handoff protocol | Reduced confusion |
 | 13 Mac 2026 | Phase 1 MVP: Radar only (no forecast) | Scope control, faster delivery | Ship sooner |
-| 15 Mac 2026 | Use Direct CDS API for ERA5 | Proxy is only for AI API calls | Architecture simplified |
+| 15 Mac 2026 | proxy_v3.py is AI proxy only | Builder discovered it routes Claude Code through StepFun, not ERA5 | Fixed all blueprints |
+| 15 Mac 2026 | ERA5 uses direct cdsapi | No proxy needed for weather data downloads | Simplified architecture |
+| 15 Mac 2026 | ACP Registry = Agents page | Found in PyCharm Settings → Tools → AI Assistant → Agents | 24 agents available |
+| 15 Mac 2026 | Qwen Code = free backup agent | Self-contained with free tier, unlike Cline/Kilo/OpenCode | Team expanded to 5 |
 
 ---
 
 ## 🎯 NEXT PRIORITIES
 
-1. **MVP-05 & MVP-06:** GeoJSON loader & Radar data processor
-2. **MVP-07:** Folium Map generator
-3. **MVP-11:** Unit tests for ERA5 integration
+1. **Sprint 3:** MVP-05 (GeoJSON loader) + MVP-06 (Radar processor)
+2. **Sprint 4:** MVP-07 (Map generator) + MVP-08 (PNG export)
+3. **EXP-02 to EXP-04:** Test remaining agents when time permits
 
 ---
 
 ## 📊 METRICS
 
 - **Total Tasks (Phase 1):** 14
-- **Completed:** 3
+- **Completed:** 3 (MVP-01, MVP-02, MVP-03)
 - **In Progress:** 0
 - **Backlog:** 11
 - **Review:** 0
 - **Blocked:** 0
+- **Progress:** 21%
 
 ---
 
@@ -178,3 +195,36 @@
 - **Lead Directives:** `agent_comms/lead_directives.md`
 - **Project Docs:** `docs/PROJECT.md`
 - **Tech Specs:** `docs/SPECS.md`
+
+---
+
+## 🔍 EXPLORATION BACKLOG
+
+### EXP-01: Explore ACP Registry ✅ DONE
+- **Completed:** 2026-03-15
+- **Location:** PyCharm → Settings → Tools → AI Assistant → Agents
+- **Result:** 24 agents total. Installed: Qwen Code (free tier, auth done), Cline, Kilo, OpenCode. Updated: Gemini CLI v0.33.1
+- **Key finding:** Cline/Kilo/OpenCode are agent FRAMEWORKS (need LLM API keys). Qwen Code is self-contained (free tier).
+- **Skip list:** GitHub Copilot (subscription), Corust (Rust-only), DimCode/Autohand/pi ACP (too early)
+
+### EXP-02: Explore Codex in PyCharm
+- **Priority:** Medium
+- **Goal:** Test if OpenAI Codex is available in PyCharm and what it can do
+- **Status:** BACKLOG
+
+### EXP-03: Explore Brave in PyCharm
+- **Priority:** Medium
+- **Goal:** Test Brave AI capabilities in PyCharm
+- **Status:** BACKLOG
+
+### EXP-04: Explore Qwen Code in PyCharm
+- **Completed:** 2026-03-15 (INSTALLED)
+- **Goal:** Test Qwen Code capabilities, especially vision — follow-up testing needed
+- **Status:** BACKLOG (testing pending)
+
+### EXP-05: Test Grok 4 Access
+- **Priority:** Low (needs API key from xAI)
+- **Goal:** Multi-agent beta with image support
+- **Status:** BLOCKED (no API key)
+
+---

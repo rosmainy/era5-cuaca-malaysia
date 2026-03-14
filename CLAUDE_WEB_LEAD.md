@@ -83,13 +83,17 @@ Junie (Editor)
 - Reads: `reviewer_feedback.md`
 - Output: `agent_comms/editor_fixes.md`
 
-### Agent Capabilities (Updated 14 Mac 2026):
-| Agent | Code | Review | Visual | Research | Memory | Test |
-|-------|------|--------|--------|----------|--------|------|
-| Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ |
-| Claude Code (terminal) | ✅ PRIMARY | ⚠️ Basic | ❌ | ❌ | ❌ | ✅ |
-| Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES! | ✅ Google | ✅ save_memory | ⚠️ |
-| Junie | ✅ Fixes | ❌ | ❌ | ❌ | ❌ | ✅ PRIMARY |
+### Agent Capabilities (Updated 15 Mac 2026):
+| Agent | Code | Review | Visual | Research | Memory | Test | Status |
+|-------|------|--------|--------|----------|--------|------|--------|
+| Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ | ✅ ACTIVE — Lead/Brain |
+| Claude Code (terminal) | ✅ PRIMARY | ⚠️ Basic | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Builder |
+| Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
+| Junie | ✅ Fixes | ❌ | ❌ | ❌ | ❌ | ✅ PRIMARY | ✅ ACTIVE — Editor |
+| Qwen Code | ✅ Draft | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ✅ INSTALLED — Auth done, FREE tier, untested |
+| Cline | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
+| Kilo | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
+| OpenCode | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 
 ### Gemini CLI Extended Tools:
 - read_file (including images: PNG, JPG, GIF, WEBP, SVG, BMP)
@@ -98,12 +102,18 @@ Junie (Editor)
 - codebase_investigator (architecture mapping)
 - WARNING: Token limited — max 2 heavy tasks per sprint
 
-### UNEXPLORED AGENTS (To investigate next session):
-- Grok 4 (xAI) — needs API key, multi-agent beta, image support
-- Codex (OpenAI) — available in PyCharm, not yet explored
-- Brave — available in PyCharm, not yet explored
-- Qwen Code — available in PyCharm, not yet explored
-- ACP Registry — PyCharm plugin marketplace for AI agents, not yet explored
+### ACP REGISTRY (Explored 2026-03-15)
+**Location:** PyCharm → Settings → Tools → AI Assistant → Agents
+**Total available:** 24 agents
+**Installed:** Qwen Code (auth done), Cline, Kilo, OpenCode
+**Updated:** Gemini CLI v0.33.1
+**Key finding:** Cline/Kilo/OpenCode are agent FRAMEWORKS that need LLM API keys. Qwen Code is self-contained (free tier).
+**Skip list:** GitHub Copilot (needs subscription), Corust (Rust only), DimCode/Autohand/pi ACP (too early)
+
+### STILL UNEXPLORED:
+- Grok 4 (xAI) — needs API key, not in ACP Registry
+- Codex (OpenAI) — may be in PyCharm separately
+- Brave — may be in PyCharm separately
 
 ### PLATFORM LIMITATIONS (CONFIRMED 14 Mac 2026)
 
@@ -162,10 +172,10 @@ Junie (Editor)
 
 ---
 
-## TASK BOARD SUMMARY (as of 2026-03-14)
+## TASK BOARD SUMMARY (as of 15 Mac 2026)
 
-### Completed (B1-B8 + MVP-01)
-✅ **Documentation Consolidation (B1-B7):**
+### Completed (B1-B8 + MVP-01 + MVP-02 + MVP-03)
+✅ **Documentation Consolidation (B1-B8):**
 - B1: CLAUDE.md expanded
 - B2: GEMINI.md expanded
 - B3: .junie/guidelines.md created
@@ -173,7 +183,7 @@ Junie (Editor)
 - B5: docs/PROJECT.md created
 - B6: docs/SPECS.md created
 - B7: docs/TROUBLESHOOTING.md created
-- B8: Project cleanup (archived old docs, removed clutter)
+- B8: Project cleanup (archived old docs, deleted redundant scripts)
 
 ✅ **MVP-01:** Setup project structure
 - Created src/config.py, src/utils/constants.py
@@ -181,10 +191,27 @@ Junie (Editor)
 - Fixed minor: print→logger, added COLOR_MAP
 - Status: **DONE** (all review issues resolved)
 
+✅ **MVP-02:** Configure ERA5 API credentials
+- Added get_cds_client() to src/config.py
+- Reads API key from ~/.cdsapirc or CDS_API_KEY env var
+- cdsapi v0.7.7 in requirements.txt
+
+✅ **MVP-03:** ERA5 data downloader
+- Created src/data_sources/era5_api.py (222 lines)
+- ERA5Downloader class with 3-retry exponential backoff
+- Direct cdsapi connection (no proxy)
+
+✅ **EXP-01:** Explore ACP Registry
+- Explored 2026-03-15, found 24 agents total
+- Installed: Qwen Code (free), Cline, Kilo, OpenCode
+- Updated: Gemini CLI v0.33.1
+
 ### Current Status
 - **Phase:** Phase 1 MVP — Radar Hujan Malaysia
-- **Backlog:** 13 remaining tasks (MVP-02 to MVP-14)
-- **Active:** None (waiting for you to activate MVP-02)
+- **Progress:** 21% (3 of 14 MVP tasks done)
+- **Backlog:** 11 remaining tasks
+- **Next Sprint:** Sprint 3 — MVP-05 (GeoJSON loader) + MVP-06 (Radar processor)
+- **Active:** None (session ended, resume with Sprint 3)
 
 ---
 
@@ -204,12 +231,12 @@ MVP-02 (config credentials) → MVP-03 (ERA5 downloader)
 ```
 
 **Recommended sprint order (minimize blocking):**
-1. **MVP-02:** Configure ERA5 API credentials (1-2 hours)
-2. **MVP-03:** Implement ERA5 data downloader (3-4 hours)
-3. **MVP-05:** GeoJSON loader (2-3 hours) — can run in parallel with MVP-03 after
-4. **MVP-06:** Radar data processor (4-5 hours) — needs MVP-03 + MVP-05
-5. **MVP-07:** Map generator (3-4 hours) — needs MVP-06
-6. **MVP-08:** Static image export (1-2 hours) — needs MVP-07
+1. **MVP-02:** Configure ERA5 API credentials (1-2 hours) ✅ DONE
+2. **MVP-03:** Implement ERA5 data downloader (3-4 hours) ✅ DONE
+3. **MVP-05:** GeoJSON loader (2-3 hours) ← NEXT SPRINT (Sprint 3)
+4. **MVP-06:** Radar data processor (4-5 hours) ← NEXT SPRINT (Sprint 3, needs MVP-03 + MVP-05)
+5. **MVP-07:** Map generator (3-4 hours) ← BACKLOG (needs MVP-06)
+6. **MVP-08:** Static image export (1-2 hours) ← BACKLOG (needs MVP-07)
 
 **Parallelization strategy:**
 - Start MVP-05 as soon as MVP-03 is in review (no dependency conflict)
@@ -349,7 +376,7 @@ After completing all tasks:
 - **Logs:** `logs/` (auto-created by config.py)
 
 ### Critical Files (DO NOT MODIFY)
-- `proxy_v3.py` — ERA5 download proxy (preserve exactly)
+- `proxy_v3.py` — **AI API proxy for Claude Code** (routes Claude Code requests through StepFun/OpenRouter). This is NOT an ERA5 data proxy. ERA5 uses cdsapi library directly. DO NOT MODIFY. DO NOT reference in ERA5 download code.
 - `data/geojson/malaysia_states.geojson` — source of truth for state names
 - `src/config.py` — API key storage (add your key, but don't commit)
 - `TASK_BOARD.md` — task tracker (update statuses only)
@@ -481,17 +508,28 @@ Start now.
 - Keep functions small, docstrings complete, type hints everywhere
 
 ### Current Sprint Status
-- Last update: 2026-03-14
+- Last update: 2026-03-15
 - MVP-01: DONE (setup complete, state names fixed)
-- Next: MVP-02 (Configure ERA5 API credentials)
+- MVP-02: DONE → MVP-03: DONE
+- Next: MVP-05 (GeoJSON loader) ← Sprint 3
+
+---
+
+## LESSONS LEARNED
+
+### Session 2026-03-15
+1. **proxy_v3.py misidentification:** Lead assumed proxy_v3.py was ERA5 download proxy. Actually it's the AI API proxy routing Claude Code through StepFun/OpenRouter. Builder caught this during implementation. RULE: Always verify file purpose before referencing in blueprints.
+2. **Agent frameworks vs self-contained:** Cline, Kilo, OpenCode are frameworks needing LLM API keys. Only Qwen Code is self-contained with free tier. Check requirements before installing.
+3. **Gemini can skip Junie:** When Gemini review finds zero issues, Junie step can be skipped. Pipeline is flexible.
+4. **__pycache__ in git:** Always verify .gitignore has __pycache__/ and *.pyc before first commit with compiled files.
 
 ---
 
 ## LAST UPDATED
 
-**Date:** 2026-03-14
-**Version:** 1.0 (Initial CLAUDE_WEB_LEAD.md)
-**Based on:** Agent Teams v2.0, post-MVP-01 review fixes
+**Date:** 2026-03-15
+**Version:** 2.0 (Post EXP-01, MVP-02, MVP-03)
+**Session summary:** EXP-01 ACP Registry explored (24 agents found, 4 installed). MVP-02+MVP-03 completed and reviewed. proxy_v3.py role clarified (AI proxy, not ERA5 proxy). Progress 7%→21%.
 
 ---
 

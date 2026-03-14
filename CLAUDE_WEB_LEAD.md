@@ -89,7 +89,7 @@ Junie (Editor)
 | Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ | ✅ ACTIVE — Lead/Brain |
 | Claude Code (terminal) | ✅ PRIMARY | ⚠️ Basic | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Builder |
 | Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
-| Junie | ✅ Fixes | ❌ | ❌ | ❌ | ❌ | ✅ PRIMARY | ✅ ACTIVE — Editor |
+| Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON |
 | Qwen Code | ✅ Draft | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ✅ INSTALLED — Auth done, FREE tier, untested |
 | Cline | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 | Kilo | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
@@ -522,6 +522,8 @@ Start now.
 2. **Agent frameworks vs self-contained:** Cline, Kilo, OpenCode are frameworks needing LLM API keys. Only Qwen Code is self-contained with free tier. Check requirements before installing.
 3. **Gemini can skip Junie:** When Gemini review finds zero issues, Junie step can be skipped. Pipeline is flexible.
 4. **__pycache__ in git:** Always verify .gitignore has __pycache__/ and *.pyc before first commit with compiled files.
+5. **Junie = Gemini 3 Flash Preview:** Junie is NOT a minimal editor. Powered by Gemini 3 Flash with 1M token context. Has web_search, Brave search (ctrl+b toggle), image reading, bash terminal (Linux/WSL), pytest execution, and can enable MCP servers (GitHub, Chrome DevTools). Full coding agent.
+6. **Brave in Junie:** ctrl+b toggles Brave search ON/OFF in Junie terminal. Confirmed working.
 
 ---
 

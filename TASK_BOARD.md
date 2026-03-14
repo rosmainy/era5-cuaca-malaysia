@@ -164,6 +164,8 @@
 | 15 Mac 2026 | ERA5 uses direct cdsapi | No proxy needed for weather data downloads | Simplified architecture |
 | 15 Mac 2026 | ACP Registry = Agents page | Found in PyCharm Settings → Tools → AI Assistant → Agents | 24 agents available |
 | 15 Mac 2026 | Qwen Code = free backup agent | Self-contained with free tier, unlike Cline/Kilo/OpenCode | Team expanded to 5 |
+| 15 Mac 2026 | Junie = Gemini 3 Flash (1M tokens) | Full power agent, not just editor | Pipeline upgrade: Junie can write tests + run them |
+| 15 Mac 2026 | Brave search in Junie | ctrl+b enables Brave search engine | Dual search: web_search + Brave |
 
 ---
 
@@ -226,5 +228,12 @@
 - **Priority:** Low (needs API key from xAI)
 - **Goal:** Multi-agent beta with image support
 - **Status:** BLOCKED (no API key)
+
+### EXP-06: Explore Junie Full Capabilities ✅
+- **Completed:** 2026-03-15
+- **Result:** MAJOR DISCOVERY — Junie is Gemini 3 Flash Preview with 1M token context
+- **Capabilities confirmed:** bash terminal, web_search, Brave search (ctrl+b), image reading, pytest, file CRUD, enable_mcp (GitHub/Chrome DevTools)
+- **Environment:** Linux (WSL) at /mnt/c/Users/rosma/era5-cuaca-malaysia
+- **Brave:** ctrl+b toggle confirmed working (ON)
 
 ---

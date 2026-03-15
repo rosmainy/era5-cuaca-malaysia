@@ -117,3 +117,10 @@
 - Ready for review (all code complete and imports verified)
 - Pending: Integration test with actual ERA5 NetCDF file
 - Pending: Unit tests (MVP-12) after MVP-07/08
+
+---
+
+### Sprint 3 Fixes Summary (15 Mac 2026):
+1. ✅ **requirements.txt encoding fixed** (UTF-8, no BOM).
+2. ✅ **RadarProcessor multi-time data logic verified** (Uses `.mean(dim='time')` aggregation).
+3. ✅ **Unit tests created** for `GeoJSONHandler` and `RadarProcessor`.

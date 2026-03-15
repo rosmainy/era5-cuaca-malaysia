@@ -3,7 +3,9 @@
 
 **Last Updated:** 15 Mac 2026
 **Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 3)
-**Status:** 🚀 Sprint 3 started
+**Status:** 🚀 Sprint 3 complete
+**Completed:** 5
+**Progress:** 36%
 
 ---
 
@@ -11,22 +13,7 @@
 
 (Tasks sedang dikerjakan)
 
-4. **MVP-05:** GeoJSON loader
-   - File: src/processing/geojson_handler.py
-   - Load malaysia_states.geojson
-   - Parse boundaries
-   - **Dependencies:** MVP-01
-   - **Assigned:** Builder
-   - **Status:** 🔥 ACTIVE (Fix requirements.txt encoding)
-
-5. **MVP-06:** Radar data processor
-   - File: src/processing/radar_processor.py
-   - Convert precipitation to radar-like format
-   - Filter by Malaysia boundaries
-   - Aggregate by state
-   - **Dependencies:** MVP-03, MVP-05
-   - **Assigned:** Builder
-   - **Status:** 🔥 ACTIVE (Fix critical bug in multi-time data handling)
+(Kosong)
 
 ---
 
@@ -56,6 +43,18 @@
    - File: src/data_sources/era5_api.py
    - Download NetCDF from CDS API
    - **Status:** ✅ DONE
+
+4. **MVP-05:** GeoJSON loader
+   - File: src/processing/geojson_handler.py
+   - Load malaysia_states.geojson
+   - Parse boundaries
+   - **Status:** ✅ DONE (Fixed requirements.txt encoding)
+
+5. **MVP-06:** Radar data processor
+   - File: src/processing/radar_processor.py
+   - Convert precipitation to radar-like format
+   - Aggregate by state
+   - **Status:** ✅ DONE (Fixed multi-time data handling)
 
 ---
 

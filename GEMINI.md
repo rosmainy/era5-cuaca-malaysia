@@ -25,6 +25,13 @@ When you find issues during review:
 5. DO NOT push — Claude Code will push
 6. Update TASK_BOARD.md status only (REVIEW → back to ACTIVE if issues found)
 
+### POST-REVIEW: Update Lessons
+After every review that finds issues:
+1. For each Critical or Minor issue found, create a lesson entry
+2. Format: | [today's date] | [what was wrong] | [rule to prevent next time] |
+3. Add to tasks/lessons.md in the correct severity table
+4. This ensures the same mistake is NEVER repeated
+
 ---
 
 ## ENVIRONMENT

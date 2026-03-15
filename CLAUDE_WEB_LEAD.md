@@ -226,6 +226,7 @@ Tuan = Final Inspector
 - `CLAUDE_WEB_LEAD.md` — **This file** (Lead brain backup)
 
 ### Tier 2: Task & Communication (Live Updates)
+- `tasks/lessons.md` — Evolving rulebook (corrections become permanent rules, read by all agents at session start)
 - `TASK_BOARD.md` — Sprint backlog, status, metrics
 - `agent_comms/lead_directives.md` — **You write here** (sprint briefing)
 - `agent_comms/builder_output.md` — Builder's progress reports
@@ -621,6 +622,7 @@ Start now.
 19. **Junie WSL venv:** .venv-wsl created at /mnt/c/Users/rosma/era5-cuaca-malaysia/.venv-wsl (Python 3.12). All dependencies installed. pytest 12/12 pass. Use this venv for all Junie test tasks.
 20. **Pipeline v2.4 rationale:** Since Claude Code (Step 3.5 Flash) is FREE, no need to restrict its usage. Claude Code becomes main workhorse for code + fix + test + push. Gemini reverts to review-only. Role separation is for QUALITY CONTROL not cost control.
 21. **StepFun weather showcase:** StepFun's official examples include "Tactical Weather Intelligence Dashboard" — direct proof their model can handle weather visualization projects like ours.
+22. **Persistent learning system:** tasks/lessons.md captures every correction as a permanent rule. Claude Code reads it at session start. After N sessions, the agent has a personalised rulebook built from real corrections — our standards, our patterns, our preferences. Better than AI memory because it's curated (only real corrections, no noise).
 
 ### LAST UPDATED
 

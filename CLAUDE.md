@@ -185,10 +185,11 @@ Version: 2.0 (Consolidated from SKILLS.md §2.1)
 
 ## SESSION START PROTOCOL
 When starting a new session, ALWAYS read these files IN ORDER:
-1. agent_comms/lead_directives.md (current sprint orders)
-2. TASK_BOARD.md (what's done, what's next)
-3. agent_comms/builder_output.md (your last output)
-4. agent_comms/reviewer_feedback.md (any pending fixes)
+1. tasks/lessons.md (READ LESSONS FIRST: Read tasks/lessons.md COMPLETELY. Apply EVERY rule listed before touching any code. These are corrections from past sessions — violating them means repeating known mistakes.)
+2. agent_comms/lead_directives.md (current sprint orders)
+3. TASK_BOARD.md (what's done, what's next)
+4. agent_comms/builder_output.md (your last output)
+5. agent_comms/reviewer_feedback.md (any pending fixes)
 
 ## SESSION END PROTOCOL
 Before session ends, ALWAYS:

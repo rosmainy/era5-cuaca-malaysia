@@ -95,6 +95,12 @@
 - Clear improvement
 - Zero risk
 
+### POST-FIX: Update Lessons
+After fixing any issue from Gemini review or PyCharm inspection:
+1. Add a lesson entry to tasks/lessons.md
+2. Format: | [today's date] | [what was wrong] | [rule to prevent next time] |
+3. This builds the project's evolving rulebook
+
 ---
 
 ## WSL ENVIRONMENT (CONFIRMED 2026-03-16)

@@ -107,7 +107,7 @@ Junie — TESTER + DOCS:
 ✅ Run pytest in WSL (.venv-wsl)
 ✅ Update ALL documentation files
 ✅ Git add + commit (local only)
-❌ CANNOT git push (WSL no internet — permanent)
+✅ Git push ✅ (WSL network confirmed working)
 ❌ DO NOT write new feature code
 ❌ DO NOT fix bugs
 
@@ -617,7 +617,7 @@ Start now.
 ### Session 2026-03-16 (continued)
 16. **Claude Code identity:** Claude Code claims to be "Claude Sonnet 4" but actually runs Step 3.5 Flash (StepFun) via proxy_v3.py → OpenRouter. TARGET_MODEL = "stepfun/step-3.5-flash:free" in proxy_v3.py.
 17. **All agents FREE:** Claude Web (arena.ai), Claude Code (StepFun free tier on OpenRouter), Gemini CLI (Google free daily cap), Junie (PyCharm included). Total cost = $0.
-18. **Junie WSL no internet:** WSL nameserver 10.255.255.254, ping google.com = 100% packet loss. Git push will NEVER work from Junie. Accept Claude Code as sole push agent.
+18. **Junie WSL network:** Initially reported as "no internet" (100% packet loss). Later confirmed WORKING — was likely temporary network drop. Junie CAN git push. DNS 10.255.255.254 is functional. Junie remains full closer agent (test + docs + push).
 19. **Junie WSL venv:** .venv-wsl created at /mnt/c/Users/rosma/era5-cuaca-malaysia/.venv-wsl (Python 3.12). All dependencies installed. pytest 12/12 pass. Use this venv for all Junie test tasks.
 20. **Pipeline v2.4 rationale:** Since Claude Code (Step 3.5 Flash) is FREE, no need to restrict its usage. Claude Code becomes main workhorse for code + fix + test + push. Gemini reverts to review-only. Role separation is for QUALITY CONTROL not cost control.
 21. **StepFun weather showcase:** StepFun's official examples include "Tactical Weather Intelligence Dashboard" — direct proof their model can handle weather visualization projects like ours.

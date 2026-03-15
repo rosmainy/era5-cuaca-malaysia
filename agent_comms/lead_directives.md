@@ -3,7 +3,7 @@
 ## Meta
 - **Sprint:** Sprint 3: GeoJSON Loader + Radar Processor
 - **Generated:** 2026-03-16
-- **Status:** ACTIVE
+- **Status:** COMPLETE
 
 ## Sprint Goal
 Build GeoJSON state boundary loader and ERA5 precipitation-to-radar processor. End state: given a NetCDF file path, system returns {state_name: {"precip_mm": float, "intensity": str, "color": str}} for all 16 Malaysian states.

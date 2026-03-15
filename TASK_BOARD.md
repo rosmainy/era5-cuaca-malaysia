@@ -13,7 +13,7 @@
 
 (Tasks sedang dikerjakan)
 
-(Kosong)
+(Kosong — tiada task aktif)
 
 ---
 
@@ -44,17 +44,15 @@
    - Download NetCDF from CDS API
    - **Status:** ✅ DONE
 
-4. **MVP-05:** GeoJSON loader
-   - File: src/processing/geojson_handler.py
-   - Load malaysia_states.geojson
-   - Parse boundaries
-   - **Status:** ✅ DONE (Fixed requirements.txt encoding)
+4. **MVP-05:** GeoJSON Loader ✅
+   - **Completed:** 2026-03-16
+   - **Files:** src/processing/__init__.py, src/processing/geojson_handler.py (187 lines)
+   - **Notes:** 16 states loaded, shapely point-in-polygon, sorted by area ascending for enclave states (KL/PJY/LBN)
 
-5. **MVP-06:** Radar data processor
-   - File: src/processing/radar_processor.py
-   - Convert precipitation to radar-like format
-   - Aggregate by state
-   - **Status:** ✅ DONE (Fixed multi-time data handling and variable name mismatch)
+5. **MVP-06:** Radar Data Processor ✅
+   - **Completed:** 2026-03-16
+   - **Files:** src/processing/radar_processor.py (225 lines)
+   - **Notes:** ERA5 NetCDF to radar format, metres to mm, 5-level intensity classification, @staticmethod for pure functions
 
 ---
 
@@ -188,6 +186,10 @@
 | 15 Mac 2026 | Pipeline v2.0: AI + IDE combined | PyCharm inspections catch what AI cannot | Tuan = final inspector, not just dispatcher |
 | 15 Mac 2026 | PyCharm has unexplored potential | Only using agent hosting + terminal | Scientific Mode, HTTP Client, Inspections to explore |
 | 15 Mac 2026 | Pipeline v2.1: Remove PowerShell step | Claude Code + Junie can do git/test/install | Pipeline 6 steps → 4 steps |
+| 16 Mac 2026 | Sort polygons by area ascending | Federal territories are enclaves inside larger states | Correct KL/PJY/LBN identification |
+| 16 Mac 2026 | shapely + json only, no geopandas | Lighter dependency, sufficient for needs | Faster install, smaller footprint |
+| 16 Mac 2026 | @staticmethod for pure methods | PyCharm inspection cleanup | Cleaner code, explicit intent |
+| 16 Mac 2026 | .idea/ removed from git tracking | IDE config should not be in repo | Cleaner repository |
 
 ---
 
@@ -202,12 +204,12 @@
 ## 📊 METRICS
 
 - **Total Tasks (Phase 1):** 14
-- **Completed:** 3 (MVP-01, MVP-02, MVP-03)
+- **Completed:** 5 (MVP-01, MVP-02, MVP-03, MVP-05, MVP-06)
 - **In Progress:** 0
-- **Backlog:** 11
+- **Backlog:** 9
 - **Review:** 0
 - **Blocked:** 0
-- **Progress:** 21%
+- **Progress:** 36%
 
 ---
 

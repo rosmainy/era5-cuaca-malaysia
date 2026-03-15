@@ -68,7 +68,7 @@ class RadarProcessor:
             raise FileNotFoundError(f"NetCDF file not found: {netcdf_path}")
 
         try:
-            ds = xr.open_dataset(netcdf_path)
+            dataset: xr.Dataset = xr.open_dataset(netcdf_path)
         except Exception as e:
             logger.error(f"Failed to open NetCDF file: {e}")
             raise
@@ -85,7 +85,8 @@ class RadarProcessor:
         logger.info(f"Spatial dimensions: {ds.dims}")
         return ds
 
-    def _classify_intensity(self, precip_mm: float) -> str:
+    @staticmethod
+    def _classify_intensity(precip_mm: float) -> str:
         """
         Classify precipitation intensity based on mm value.
 
@@ -103,7 +104,8 @@ class RadarProcessor:
         logger.warning(f"Unexpected precip value {precip_mm} mm")
         return "No Rain"
 
-    def _get_color(self, intensity: str) -> str:
+    @staticmethod
+    def _get_color(intensity: str) -> str:
         """
         Get color for intensity category.
 
@@ -158,7 +160,6 @@ class RadarProcessor:
         state_totals: Dict[str, float] = {}
         state_counts: Dict[str, int] = {}
 
-        total_points = len(lats) * len(lons)
         processed_points = 0
         sea_points = 0
 

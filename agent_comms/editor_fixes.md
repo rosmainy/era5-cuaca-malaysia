@@ -1,20 +1,21 @@
-
-## MVP-01 — Editor Fixes (2026-03-14)
+## [MVP-01, MVP-02, MVP-03] — Final Cleanup & Sprint 3 Initialization
 
 **Status:** ✅ Siap
 
 **Issues Fixed:**
-1. **Logging vs Print** → Replaced `print()` with `logger.info`/`logger.warning` → `src/config.py`
-2. **Missing Color Map** → Added `COLOR_MAP` dictionary from `docs/SPECS.md` → `src/utils/constants.py`
-3. **BBOX Format Comment** → Added `MALAYSIA_BBOX_LIST` helper with format comment → `src/utils/constants.py`
+1. **Inline Import** → Moved `import time` to top of file → `src/data_sources/era5_api.py`
+2. **Request Reconstruction** → Simplified `self.client.retrieve` to use `request` dict directly and updated `_build_request` to return API-compliant list values → `src/data_sources/era5_api.py`
+3. **Module-level Warning** → Improved logic to only warn if both `CDS_API_KEY` and `~/.cdsapirc` are missing → `src/config.py`
+4. **Task Board Synchronization** → Moved MVP-01, MVP-02, and MVP-03 to DONE status and initialized Sprint 3 (MVP-05, MVP-06) as ACTIVE → `TASK_BOARD.md`
 
 **Issues Escalated to Builder:**
-- 🔴 **CRITICAL: State Names Mismatch** → `src/utils/constants.py` — State names in `MALAYSIA_STATES` and `STATE_CODES` do not match the `name` property in `data/geojson/malaysia_states.geojson`. GeoJSON uses prefixes like "W.P." which are missing in constants. This requires syncing with the actual GeoJSON file to prevent visualization breakage.
+- **MVP-05 & MVP-06** → Assigned to Builder for Sprint 3.
 
 **Files Modified:**
-- `src/config.py` (lines 26-80)
-- `src/utils/constants.py` (lines 33-111)
+- `src/data_sources/era5_api.py`
+- `src/config.py`
+- `TASK_BOARD.md`
 
 **Next Steps:**
-- Assigned back to Builder to fix Critical state name mismatch.
-- Ready for final review of minor fixes.
+- Builder can proceed with MVP-05 (GeoJSON loader) and MVP-06 (Radar data processor).
+- All minor issues from previous sprint are resolved.

@@ -4,6 +4,7 @@ Downloads total precipitation from Copernicus Climate Data Store (CDS).
 """
 
 import logging
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
@@ -58,11 +59,10 @@ class ERA5Downloader:
             Dictionary with CDS API request parameters
         """
         request = {
-            "dataset": self.DATASET,
-            "variable": self.VARIABLE,
-            "year": str(date.year),
-            "month": f"{date.month:02d}",
-            "day": f"{date.day:02d}",
+            "variable": [self.VARIABLE],
+            "year": [str(date.year)],
+            "month": [f"{date.month:02d}"],
+            "day": [f"{date.day:02d}"],
             "time": [f"{h:02d}:00" for h in range(24)],
             "format": "netcdf",
             "area": MALAYSIA_BBOX_LIST  # [north, west, south, east]
@@ -108,16 +108,8 @@ class ERA5Downloader:
 
                 # Execute download
                 self.client.retrieve(
-                    request["dataset"],
-                    {
-                        "variable": [request["variable"]],
-                        "year": [request["year"]],
-                        "month": [request["month"]],
-                        "day": [request["day"]],
-                        "time": request["time"],
-                        "format": request["format"],
-                        "area": request["area"]
-                    },
+                    self.DATASET,
+                    request,
                     str(output_path)
                 )
 
@@ -136,7 +128,6 @@ class ERA5Downloader:
                 if attempt < max_retries:
                     delay = retry_delays[attempt - 1]
                     logger.info(f"Retrying in {delay} seconds...")
-                    import time
                     time.sleep(delay)
                 else:
                     logger.error(f"All {max_retries} attempts failed for {output_path.name}")

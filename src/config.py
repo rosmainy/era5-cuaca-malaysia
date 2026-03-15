@@ -118,10 +118,14 @@ logger = _root_logger  # Export for other modules
 
 logger.info("Loading FalakTech Weather Configuration...")
 
-if CDS_API_KEY:
-    logger.info("CDS API key loaded from environment")
-else:
-    logger.warning("CDS_API_KEY not found in environment")
-    logger.info("Set with: export CDS_API_KEY='your-key'")
+# Verify credentials (only log warning if both environment and .cdsapirc are missing)
+cdsapirc_path = Path.home() / ".cdsapirc"
+if not CDS_API_KEY and not cdsapirc_path.exists():
+    logger.warning("CDS API credentials not found in environment or ~/.cdsapirc")
+    logger.info("Set CDS_API_KEY environment variable or create ~/.cdsapirc")
+elif CDS_API_KEY:
+    logger.info("CDS API key available via environment variable")
+elif cdsapirc_path.exists():
+    logger.info("CDS API credentials available via ~/.cdsapirc")
 
 logger.info("Configuration loaded successfully")

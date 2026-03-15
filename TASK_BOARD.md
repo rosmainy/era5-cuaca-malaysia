@@ -17,7 +17,7 @@
    - Parse boundaries
    - **Dependencies:** MVP-01
    - **Assigned:** Builder
-   - **Status:** 👀 REVIEW
+   - **Status:** 🔥 ACTIVE (Fix requirements.txt encoding)
 
 5. **MVP-06:** Radar data processor
    - File: src/processing/radar_processor.py
@@ -26,7 +26,7 @@
    - Aggregate by state
    - **Dependencies:** MVP-03, MVP-05
    - **Assigned:** Builder
-   - **Status:** 👀 REVIEW
+   - **Status:** 🔥 ACTIVE (Fix critical bug in multi-time data handling)
 
 ---
 

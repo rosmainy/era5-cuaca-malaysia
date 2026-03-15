@@ -37,6 +37,7 @@ class GeoJSONHandler:
         """
         self.geojson_path = geojson_path or GEOJSON_PATH
         self._geometries: Dict[str, Any] = {}
+        self._sorted_boundaries: list[tuple[str, Any]] = []  # sorted by area asc
         self._load()
 
     def _load(self) -> None:
@@ -77,7 +78,15 @@ class GeoJSONHandler:
                 logger.error(f"Failed to parse geometry for {state_name}: {e}")
                 raise
 
+        # Sort by area ascending to prioritize smaller polygons (e.g., federal territories)
+        # This ensures enclaves like W.P. Kuala Lumpur (inside Selangor) are checked first
+        self._sorted_boundaries = sorted(
+            self._geometries.items(),
+            key=lambda item: item[1].area
+        )
+
         logger.info(f"Successfully loaded {len(self._geometries)} state boundaries")
+        logger.debug(f"Sorted order (smallest first): {[name for name, _ in self._sorted_boundaries]}")
 
     def get_state_names(self) -> list[str]:
         """
@@ -130,10 +139,15 @@ class GeoJSONHandler:
         Note:
             Shapely Point expects (lon, lat) NOT (lat, lon).
             Points in the sea or outside Malaysia return None.
+
+            Geometries are checked in order of ascending area to ensure
+            that smaller polygons (e.g., federal territories within larger
+            states) are matched before their enclosing state.
         """
         point = sg.Point(lon, lat)  # CRITICAL: (lon, lat) order
 
-        for state_name, geometry in self._geometries.items():
+        # Check sorted boundaries (smallest first) to handle enclaves
+        for state_name, geometry in self._sorted_boundaries:
             if geometry.contains(point):
                 logger.debug(f"Point ({lat}, {lon}) is in {state_name}")
                 return state_name

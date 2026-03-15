@@ -74,16 +74,16 @@ class RadarProcessor:
             raise
 
         # Validate presence of 'tp' variable
-        if 'tp' not in ds:
-            available_vars = list(ds.data_vars)
+        if 'tp' not in dataset:
+            available_vars = list(dataset.data_vars)
             raise ValueError(
                 f"Expected variable 'tp' (total precipitation) not found. "
                 f"Available variables: {available_vars}"
             )
 
-        logger.info(f"Loaded dataset with variables: {list(ds.data_vars)}")
-        logger.info(f"Spatial dimensions: {ds.dims}")
-        return ds
+        logger.info(f"Loaded dataset with variables: {list(dataset.data_vars)}")
+        logger.info(f"Spatial dimensions: {dataset.dims}")
+        return dataset
 
     @staticmethod
     def _classify_intensity(precip_mm: float) -> str:

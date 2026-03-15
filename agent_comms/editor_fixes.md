@@ -29,6 +29,7 @@
 **Critical Fixes Verified:**
 1. **requirements.txt encoding** → Fixed to pure UTF-8 without BOM, removed corrupted characters → `requirements.txt`
 2. **RadarProcessor multi-time data** → Verified `aggregate_by_state` uses `.mean(dim='time')` if time dimension exists → `src/processing/radar_processor.py`
+3. **RadarProcessor bug fix** → Resolved `ds`/`dataset` variable name mismatch found by PyCharm inspection → `src/processing/radar_processor.py`
 
 **Tests Written:**
 1. `tests/test_geojson_handler.py`:

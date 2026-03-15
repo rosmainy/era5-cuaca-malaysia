@@ -133,6 +133,7 @@ class RadarProcessor:
         Note:
             Grid points in the sea (no state match) are skipped.
             ERA5 'tp' is in meters → multiply by 1000 for mm.
+            If dataset has a time dimension, average over time first.
         """
         tp = dataset['tp']
 
@@ -141,8 +142,15 @@ class RadarProcessor:
 
         logger.info(f"Aggregating precipitation by state")
         logger.info(f"Data range: {float(tp_mm.min()):.3f} to {float(tp_mm.max()):.3f} mm")
+        logger.info(f"Dimensions: {list(tp_mm.dims)}")
 
-        # Get coordinate arrays
+        # If time dimension exists, aggregate over time to get temporal average
+        if 'time' in tp_mm.dims:
+            logger.info("Averaging over time dimension")
+            tp_mm = tp_mm.mean(dim='time')
+            logger.info(f"After time averaging - shape: {tp_mm.shape}")
+
+        # Get coordinate arrays (2D after time processing)
         lats = tp_mm.latitude.values
         lons = tp_mm.longitude.values
 

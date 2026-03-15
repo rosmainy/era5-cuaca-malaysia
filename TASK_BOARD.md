@@ -195,6 +195,9 @@
 | 16 Mac 2026 | Pipeline v2.3 → v2.4 | Claude Code FREE means no need to restrict | Claude Code = main workhorse |
 | 16 Mac 2026 | Junie WSL no internet | ping google.com 100% loss, DNS fails | Claude Code = sole push agent |
 | 16 Mac 2026 | Junie WSL venv created | .venv-wsl with Python 3.12, all deps installed | pytest reliable in WSL |
+| 17 Mac 2026 | Core features = Nemotron VL | Chat only for images, coding via terminal agents | Image reading FREE in IDE |
+| 17 Mac 2026 | Codex = SKIP | Needs paid OpenAI API key | Not viable for $0 pipeline |
+| 17 Mac 2026 | Qwen Code = backup chat only | CLI broken, chat works | Viable for simple tasks |
 
 ---
 
@@ -238,20 +241,18 @@
 - **Key finding:** Cline/Kilo/OpenCode are agent FRAMEWORKS (need LLM API keys). Qwen Code is self-contained (free tier).
 - **Skip list:** GitHub Copilot (subscription), Corust (Rust-only), DimCode/Autohand/pi ACP (too early)
 
-### EXP-02: Explore Codex in PyCharm
-- **Priority:** Medium
-- **Goal:** Test if OpenAI Codex is available in PyCharm and what it can do
-- **Status:** BACKLOG
+### EXP-02: Explore Codex in PyCharm ✅ DONE
+- **Completed:** 2026-03-17
+- **Result:** Codex requires OpenAI API key (paid). Not viable for FREE pipeline. SKIP.
 
-### EXP-03: Explore Brave in PyCharm
-- **Priority:** Medium
-- **Goal:** Test Brave AI capabilities in PyCharm
-- **Status:** BACKLOG
+### EXP-03: Explore Brave in PyCharm ✅ DONE
+- **Completed:** 2026-03-17
+- **Result:** No standalone Brave plugin exists. Brave search only inside Junie (ctrl+b). DONE.
 
-### EXP-04: Explore Qwen Code in PyCharm
-- **Completed:** 2026-03-15 (INSTALLED)
-- **Goal:** Test Qwen Code capabilities, especially vision — follow-up testing needed
-- **Status:** BACKLOG (testing pending)
+### EXP-04: Explore Qwen Code in PyCharm ✅ DONE
+- **Completed:** 2026-03-17
+- **Tests:** Test 1 READ PASS (accurate code analysis). CLI broken (tiktoken_bg.wasm bug).
+- **Result:** VIABLE as backup builder via PyCharm AI chat only.
 
 ### EXP-05: Test Grok 4 Access
 - **Priority:** Low (needs API key from xAI)
@@ -275,5 +276,12 @@
   - Run Configurations: preset pytest and app.py launch
   - AI Assistant native: what can PyCharm AI do without agents?
 - **Status:** BACKLOG
+
+### EXP-08: PyCharm AI Model Discovery ✅ DONE
+- **Completed:** 2026-03-17
+- **Result:** OpenRouter powers PyCharm AI. 10+ FREE models found including vision.
+- **Image reading:** Confirmed working via AI Chat attachment "Image..." button
+- **Setup:** Core features = nvidia/nemotron-nano-12b-v2-vl:free (permanent)
+- **Impact:** Pipeline v2.5 — image reading in IDE at $0
 
 ---

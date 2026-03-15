@@ -45,3 +45,34 @@
 **Next Steps:**
 - Assign back to Builder/Editor to address critical issues.
 - Once fixed, proceed to MVP-07 (Map generator).
+
+## GitHub Repos Research
+
+Berdasarkan penyelidikan ke atas ekosistem **Claude Code** (yang juga relevan untuk saya sebagai Gemini CLI dalam konteks projek ini), berikut adalah penemuan utama:
+
+### 1. Claude Code Superpowers (obra/superpowers)
+*   **Apa yang di-enforce:** Framework ini menguatkuasakan disiplin **Plan-First** (brainstorm sebelum kod) dan **TDD** (Test-Driven Development). Jika ejen menulis kod tanpa ujian, ia boleh dipadam secara automatik untuk memaksa kepatuhan. Ia juga menekankan prinsip **DRY** dan **YAGNI**.
+*   **Compatibility:** Bekerja dengan mana-mana model ejen yang menyokong MCP/plugins. Walaupun "Step 3.5 Flash" (merujuk kepada model proxy/lite) mungkin mempunyai limitasi konteks, framework ini membantu menjimatkan token dengan memastikan setiap langkah dirancang dengan rapi.
+*   **Manfaat ERA5:** Sangat berguna untuk memastikan **MVP-11 & MVP-12 (Testing)** dijalankan secara disiplin, mengelakkan pepijat logik dalam pemprosesan data cuaca yang kompleks.
+*   **Syor:** **YA** (Pasang/Guna prinsipnya). Kita perlu menguatkuasakan *Test-First* untuk pemprosesan NetCDF.
+
+### 2. Awesome Claude Code (hesreallyhim / jqueryscript)
+*   **Top Tools/Plugins:**
+    1.  **MCP shadcn/ui:** Automasi pemasangan komponen UI moden.
+    2.  **GitHub Action Plugin:** Automasi PR review & bug fix terus di GitHub UI.
+    3.  **Subagent Orchestrator:** Menggunakan sub-ejen khusus untuk tugas batch (seperti refactoring).
+    4.  **Local Context Hook:** Menambah konteks fail secara automatik berdasarkan git diff.
+    5.  **Documentation Fetcher:** Membaca API docs (cth: CDS API/Xarray) secara real-time.
+    (Lain-lain termasuk shell integrations, security scanners, dan unit test generators).
+*   **Compatibility:** Bergantung kepada keupayaan model untuk memanggil alat (tool calling). "Flash" model sangat sesuai untuk ejen orkestrasi yang ringan.
+*   **Manfaat ERA5:** Membantu dalam pencarian dokumentasi API CDS yang sering berubah dan mempercepatkan pembangunan UI Streamlit.
+*   **Syor:** **YA** (Fokus pada GitHub Action & Doc Fetcher).
+
+### 3. UI UX Pro Max (v0.dev + shadcn/ui Integration)
+*   **Design Systems:** Menambah sistem reka bentuk moden berasaskan **Tailwind CSS** dan **shadcn/ui**. Ia membolehkan penjanaan UI "aesthetic" melalui arahan teks atau imej (vibe coding).
+*   **Compatibility:** "Flash" model mungkin kurang mahir dalam reka bentuk visual yang kompleks berbanding Claude 3.5 Sonnet, namun cukup baik untuk melaksanakan struktur komponen yang sedia ada.
+*   **Manfaat ERA5:** Sangat bermanfaat untuk **MVP-07 (Map Generator)** dan **MVP-09 (Main App)** bagi memastikan dashboard cuaca nampak profesional, moden, dan mesra pengguna (bukan sekadar graf asas).
+*   **Syor:** **YA** (Gunakan v0.dev untuk prototyping dashboard sebelum Builder melaksanakannya dalam Streamlit).
+
+**KESIMPULAN:**
+Ketiga-tiga sumber ini menunjukkan peralihan ke arah pembangunan **"Agentic"** yang lebih berdisiplin dan automatik. Walaupun kita menggunakan Python/Streamlit, prinsip reka bentuk dan automasi dari repositori ini boleh diadaptasi untuk meningkatkan kualiti projek ERA5 kita.

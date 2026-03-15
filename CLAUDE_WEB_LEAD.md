@@ -624,11 +624,20 @@ Start now.
 21. **StepFun weather showcase:** StepFun's official examples include "Tactical Weather Intelligence Dashboard" — direct proof their model can handle weather visualization projects like ours.
 22. **Persistent learning system:** tasks/lessons.md captures every correction as a permanent rule. Claude Code reads it at session start. After N sessions, the agent has a personalised rulebook built from real corrections — our standards, our patterns, our preferences. Better than AI memory because it's curated (only real corrections, no noise).
 
+### Session 2026-03-17
+23. OpenRouter powers PyCharm AI — separate from proxy_v3.py terminal agents.
+24. Core features set to Nemotron VL permanently — PyCharm Chat only for image reading.
+25. Image reading via AI Chat attachment "Image..." button — NOT Ctrl+V.
+26. Qwen Code CLI broken (tiktoken bug) — chat mode works fine.
+27. Codex needs paid OpenAI key — SKIP.
+28. 10+ FREE models on OpenRouter — preserve $9.95 for emergency.
+29. Split large Claude Code commands — one file per command prevents timeout.
+
 ### LAST UPDATED
 
-**Date:** 2026-03-16
-**Version:** 2.4 (Pipeline v2.4, StepFun FREE discovery, Junie WSL confirmed)
-**Session summary:** Sprint 3 completed (MVP-05, MVP-06). Discovered Claude Code = Step 3.5 Flash (FREE via OpenRouter). All agents confirmed FREE. Junie WSL venv working (pytest OK) but no internet (push impossible). Pipeline v2.4 — Claude Code as main workhorse, Gemini review-only, Junie test+docs only.
+**Date:** 2026-03-17
+**Version:** 2.5 (Image reading in IDE, OpenRouter discovery, all EXP done)
+**Session summary:** EXP tasks completed. Discovered OpenRouter powers PyCharm AI. Nemotron VL FREE for image reading. Codex SKIP (paid). Qwen Code backup (chat only). Pipeline v2.5 with image reading in IDE.
 
 ---
 

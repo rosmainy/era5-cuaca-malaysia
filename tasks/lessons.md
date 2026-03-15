@@ -42,3 +42,26 @@ When Gemini, Junie, or Tuan finds an error:
 2. Add to the correct table above
 3. Format: | [date] | [what happened] | [rule to prevent it] |
 4. Commit with message: "lessons: add rule — [brief description]"
+
+
+### Session 2026-03-17
+
+23. **OpenRouter powers PyCharm AI:** PyCharm AI Assistant uses OpenRouter API key at https://openrouter.ai/api/v1. All models in OpenRouter accessible via Core features dropdown. This is SEPARATE from proxy_v3.py (which routes Claude Code only). Changing PyCharm AI model does NOT affect terminal agents.
+
+24. **Dual model strategy eliminated:** Core features set to nvidia/nemotron-nano-12b-v2-vl:free permanently. No need for Gemini 2.5 Flash in chat because all coding is done via terminal agents (Claude Code, Gemini CLI, Junie). PyCharm Chat only used for IMAGE READING.
+
+25. **Image reading in PyCharm:** Use AI Chat → attachment "Image..." → select file. Model nvidia/nemotron-nano-12b-v2-vl:free reads images accurately. Ctrl+V paste does NOT work — must use "Image..." attachment button. FREE, unlimited.
+
+26. **PyCharm Chat ≠ Terminal agents:** Core features model only affects PyCharm built-in AI (chat, in-editor suggestions, commit messages). Claude Code (proxy_v3.py → StepFun), Gemini CLI (Google account), Junie (JetBrains managed Gemini 3 Flash) are all independent.
+
+27. **Qwen Code CLI broken:** npm install succeeds but CLI crashes with tiktoken_bg.wasm error. Bug is upstream in qwen-code package. Qwen Code works ONLY via PyCharm AI chat panel (not terminal). Viable as backup builder for chat-based tasks only.
+
+28. **Codex needs OpenAI API key:** Not viable for FREE pipeline. SKIP.
+
+29. **Brave is not a plugin:** Brave search exists only inside Junie (ctrl+b toggle). No standalone Brave plugin for PyCharm.
+
+30. **10+ FREE models on OpenRouter:** StepFun 3.5 Flash, Nemotron 3 Super (1M ctx), Nemotron Nano VL (vision), Arcee Trinity Large (agent), Qwen3 Coder 480B, and more. All $0/M input+output. Balance $9.95 for paid models — preserve for emergency.
+
+31. **PyCharm AI Chat image method:** Click attachment area → "Image..." → browse file. NOT drag-and-drop, NOT Ctrl+V paste. Only way to send images to AI Chat.
+
+32. **Gemini 2.5 Flash cannot read images via OpenRouter:** Error when image attached. Nemotron VL is the only confirmed FREE vision model that works in PyCharm AI Chat.

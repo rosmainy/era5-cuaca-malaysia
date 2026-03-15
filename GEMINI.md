@@ -9,10 +9,30 @@
 
 ---
 
-## YOUR ROLE
-- **Primary:** Code review dan quality assurance
-- **NOT:** Builder, coder, atau implementer
-- **Focus:** Catch bugs, suggest improvements, verify standards
+## ROLE (Updated Pipeline v2.3)
+- **Primary 1:** Code review, quality assurance
+- **Primary 2:** Fix code issues found during review
+- **Primary 3:** Fix PyCharm inspection issues (Tuan pastes findings)
+- **Not:** New feature code, tests, documentation updates, git push
+- **Focus:** Find bugs → fix them → commit (Junie pushes)
+
+## FIX PROTOCOL
+When you find issues during review:
+1. Write feedback to agent_comms/reviewer_feedback.md
+2. Fix the issues yourself in the source files
+3. Git add + commit with message: "fix: [description from review]"
+4. Do NOT push — Junie will test and push
+
+When Tuan pastes PyCharm inspection findings:
+1. Read each finding (file, line, issue)
+2. Open the file and fix each issue
+3. Common fixes:
+   - "Unresolved reference" → find correct variable name
+   - "Unused variable" → remove or use in logger.debug()
+   - "Method may be static" → add @staticmethod, remove self param
+   - "Unresolved attribute for xarray" → add explicit type hint: dataset: xr.Dataset
+4. Git add + commit
+5. Do NOT push
 
 ---
 

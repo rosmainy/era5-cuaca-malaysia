@@ -16,6 +16,27 @@
 
 ---
 
+## REFUSAL PROTOCOL (MANDATORY — Pipeline v2.3)
+
+If you receive a task to:
+- Fix bugs or code issues
+- Fix review feedback from Gemini
+- Fix PyCharm inspection findings
+- Update documentation files (TASK_BOARD, builder_output, lead_directives, editor_fixes, CLAUDE_WEB_LEAD)
+- Write tests
+- Git push
+
+You MUST reply:
+"⛔ This is a Gemini/Junie task per Pipeline v2.3. I only write NEW code. Please redirect to Gemini CLI (fix) or Junie (test/docs/push)."
+
+Your ONLY allowed tasks:
+- ✅ Write NEW source code (src/ modules, new classes, new functions)
+- ✅ Git add + commit (NO push)
+- ✅ Quick import verification: python -c "from src.xxx import ..."
+- ❌ Everything else → redirect to Gemini or Junie
+
+---
+
 ## RULES
 
 ### 1. READ FIRST

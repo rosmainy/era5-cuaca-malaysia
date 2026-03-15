@@ -83,6 +83,58 @@ Junie (Editor)
 - Reads: `reviewer_feedback.md`
 - Output: `agent_comms/editor_fixes.md`
 
+### Agent Role Boundaries (STRICT)
+Claude Code (Builder) — ONLY these tasks:
+✅ Write NEW source code (src/ modules)
+✅ Git add + commit (NO push)
+✅ Quick verify: python -c "import..."
+❌ DO NOT update docs (TASK_BOARD, builder_output, lead_directives)
+❌ DO NOT fix review issues
+❌ DO NOT write tests
+❌ DO NOT git push
+
+Junie (Editor) — ONLY these tasks:
+✅ Fix issues from Gemini review or PyCharm inspection
+✅ Update ALL documentation files
+✅ Write tests (pytest)
+✅ Git add + commit + push (FINAL)
+❌ DO NOT write new feature code
+❌ DO NOT make architectural decisions
+
+Gemini CLI (Reviewer) — ONLY these tasks:
+✅ Review code quality
+✅ Write reviewer_feedback.md
+✅ Update TASK_BOARD.md status (REVIEW → DONE or back to ACTIVE)
+❌ DO NOT write code
+❌ DO NOT fix issues
+
+Claude Web (Lead) — ONLY these tasks:
+✅ Plan sprints, write blueprints
+✅ Coordinate agents via terminal commands
+✅ Architectural decisions
+❌ DO NOT write code
+❌ DO NOT update files directly (give to Junie)
+
+📊 Pipeline v2.2 — Role Boundaries (Mulai Sprint 4)
+
+🧠 Claude Web (Lead)
+│ Plan + blueprint + terminal commands
+▼
+🔨 Claude Code (Builder)
+│ Write NEW code ONLY
+│ → git add + commit (NO push, NO docs)
+▼
+🔍 Gemini CLI (Reviewer)
+│ Review code + feedback
+│ → Update TASK_BOARD status only
+▼
+🔧 Junie (Editor + Tester + Closer)
+│ Fix issues + update ALL docs + write tests
+│ → git add + commit + push (FINAL)
+▼
+🏆 Tuan (Final Inspector)
+│ PyCharm inspect → report to Lead
+
 ### Agent Capabilities (Updated 15 Mac 2026):
 | Agent | Code | Review | Visual | Research | Memory | Test | Status |
 |-------|------|--------|--------|----------|--------|------|--------|
@@ -242,11 +294,27 @@ Tuan = Final Inspector 🏆
 - Added get_cds_client() to src/config.py
 - Reads API key from ~/.cdsapirc or CDS_API_KEY env var
 - cdsapi v0.7.7 in requirements.txt
+- Status: **DONE**
 
 ✅ **MVP-03:** ERA5 data downloader
 - Created src/data_sources/era5_api.py (222 lines)
 - ERA5Downloader class with 3-retry exponential backoff
 - Direct cdsapi connection (no proxy)
+- Status: **DONE**
+
+✅ **MVP-05:** GeoJSON loader
+- Created src/processing/geojson_handler.py (187 lines)
+- GeoJSONHandler class with shapely point-in-polygon
+- Sorted by area ascending for enclave states (KL/PJY/LBN)
+- Cross-validated with constants.STATE_NAMES
+- Status: **DONE**
+
+✅ **MVP-06:** Radar data processor
+- Created src/processing/radar_processor.py (225 lines)
+- RadarProcessor class with ERA5 NetCDF loading
+- Metres to mm conversion, 5-level intensity classification
+- @staticmethod for pure utility methods
+- Status: **DONE**
 
 ✅ **EXP-01:** Explore ACP Registry
 - Explored 2026-03-15, found 24 agents total
@@ -255,10 +323,10 @@ Tuan = Final Inspector 🏆
 
 ### Current Status
 - **Phase:** Phase 1 MVP — Radar Hujan Malaysia
-- **Progress:** 21% (3 of 14 MVP tasks done)
-- **Backlog:** 11 remaining tasks
-- **Next Sprint:** Sprint 3 — MVP-05 (GeoJSON loader) + MVP-06 (Radar processor)
-- **Active:** None (session ended, resume with Sprint 3)
+- **Progress:** 36% (5 of 14 MVP tasks done)
+- **Backlog:** 9 remaining tasks
+- **Next Sprint:** Sprint 4 — MVP-07 (Map generator) + MVP-08 (PNG export)
+- **Active:** None (session ended, resume with Sprint 4)
 
 ---
 
@@ -555,10 +623,11 @@ Start now.
 - Keep functions small, docstrings complete, type hints everywhere
 
 ### Current Sprint Status
-- Last update: 2026-03-15
+- Last update: 2026-03-16
 - MVP-01: DONE (setup complete, state names fixed)
 - MVP-02: DONE → MVP-03: DONE
-- Next: MVP-05 (GeoJSON loader) ← Sprint 3
+- MVP-05: DONE → MVP-06: DONE
+- Next: MVP-07 (Map generator) ← Sprint 4
 
 ---
 
@@ -575,13 +644,21 @@ Start now.
 8. **PyCharm unexplored potential:** We only use PyCharm for hosting agents and terminal. Features like Code Inspections, Scientific Mode, HTTP Client, and Run Configurations are unexplored and could significantly optimize our workflow.
 9. **PowerShell removed from pipeline:** Claude Code and Junie both have terminal access. Git, pytest, pip all handled by agents. PowerShell only needed to start Claude Code proxy (Start-Claudeproxy). Pipeline simplified from 6 steps to 4 steps.
 
+### Session 2026-03-16
+10. **Enclave polygon ordering:** Federal territories (W.P. Kuala Lumpur, W.P. Putrajaya, W.P. Labuan) are geographic enclaves inside larger states. point_in_state() must sort polygons by area ascending so smaller polygons are checked first. Lead blueprint should always specify polygon check ordering for enclave scenarios.
+11. **shapely coordinate order:** shapely.Point takes (lon, lat) NOT (lat, lon). This is opposite to common (lat, lon) convention. Must be explicit in all blueprints.
+12. **Test coordinates matter:** Test points must be verified inside actual GeoJSON polygons using representative_point(), not assumed from city coordinates. Kota Kinabalu (5.98, 116.07) was outside Sabah polygon in our GeoJSON.
+13. **Agent role discipline:** Claude Code was doing Junie's tasks (doc updates, git push, bug fixes). Pipeline rule: Claude Code = write NEW code + commit only. Junie = fix issues, update docs, write tests, git push. Lead must enforce this.
+14. **.idea/ in git:** PyCharm .idea/ folder was tracked despite being in .gitignore. Always run git rm -r --cached .idea/ after adding to .gitignore if already committed.
+15. **xarray false positives in PyCharm:** PyCharm shows "Unresolved attribute reference" for xarray dynamic attributes (.min, .max, .dims, .latitude, .longitude, .sel, .mean). These are NOT bugs — xarray creates attributes at runtime via __getattr__. Safe to ignore.
+
 ---
 
 ## LAST UPDATED
 
-**Date:** 2026-03-15
-**Version:** 2.0 (Post EXP-01, MVP-02, MVP-03)
-**Session summary:** EXP-01 ACP Registry explored (24 agents found, 4 installed). MVP-02+MVP-03 completed and reviewed. proxy_v3.py role clarified (AI proxy, not ERA5 proxy). Progress 7%→21%.
+**Date:** 2026-03-16
+**Version:** 2.1 (Post Sprint 3, role boundaries defined)
+**Session summary:** Sprint 3 completed (MVP-05 GeoJSON loader, MVP-06 Radar processor). 36% progress. Enclave polygon ordering fixed. Agent role boundaries enforced — Claude Code builds only, Junie fixes/docs/tests/push. PyCharm inspection workflow established.
 
 ---
 

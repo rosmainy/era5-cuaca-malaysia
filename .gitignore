@@ -21,3 +21,4 @@ CLEAN_STRUCTURE.txt
 
 __pycache__/
 *.pyc
+.venv-wsl/

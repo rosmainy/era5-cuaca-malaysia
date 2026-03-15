@@ -97,6 +97,15 @@
 
 ---
 
+## WSL ENVIRONMENT (CONFIRMED 2026-03-16)
+- Virtual environment: .venv-wsl (NOT .venv which is Windows)
+- Activate: source /mnt/c/Users/rosma/era5-cuaca-malaysia/.venv-wsl/bin/activate
+- Python: 3.12
+- All project dependencies installed (shapely 2.1.2, xarray 2026.2.0, cdsapi 0.7.7, pytest)
+- pytest: python3 -m pytest tests/ -v (12/12 passing)
+- ⚠️ NO INTERNET: Cannot git push, cannot pip install new packages online
+- ⚠️ Git push: ALWAYS delegate to Claude Code (only agent with network access)
+
 ## QUICK REFERENCE
 - Read From: `agent_comms/reviewer_feedback.md`
 - Write To: `agent_comms/editor_fixes.md`

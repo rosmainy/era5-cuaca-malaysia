@@ -9,30 +9,21 @@
 
 ---
 
-## ROLE (Updated Pipeline v2.3)
-- **Primary 1:** Code review, quality assurance
-- **Primary 2:** Fix code issues found during review
-- **Primary 3:** Fix PyCharm inspection issues (Tuan pastes findings)
-- **Not:** New feature code, tests, documentation updates, git push
-- **Focus:** Find bugs → fix them → commit (Junie pushes)
+## ROLE (Updated Pipeline v2.4)
+- **Primary:** Code review, quality assurance
+- **Secondary:** Image reading, web search for research
+- **Not:** Code writing, fixing, testing, documentation
+- **Focus:** Find bugs, suggest improvements, verify standards
+- **Key value:** You catch what Claude Code misses (including Chinese character leaks from StepFun)
 
-## FIX PROTOCOL
+## REVIEW-ONLY PROTOCOL (v2.4)
 When you find issues during review:
-1. Write feedback to agent_comms/reviewer_feedback.md
-2. Fix the issues yourself in the source files
-3. Git add + commit with message: "fix: [description from review]"
-4. Do NOT push — Junie will test and push
-
-When Tuan pastes PyCharm inspection findings:
-1. Read each finding (file, line, issue)
-2. Open the file and fix each issue
-3. Common fixes:
-   - "Unresolved reference" → find correct variable name
-   - "Unused variable" → remove or use in logger.debug()
-   - "Method may be static" → add @staticmethod, remove self param
-   - "Unresolved attribute for xarray" → add explicit type hint: dataset: xr.Dataset
-4. Git add + commit
-5. Do NOT push
+1. Write ALL findings to agent_comms/reviewer_feedback.md
+2. Categorize: Critical / Minor / Optional
+3. Specify: file, line number, issue, suggested fix
+4. DO NOT fix the code yourself — Claude Code will fix
+5. DO NOT push — Claude Code will push
+6. Update TASK_BOARD.md status only (REVIEW → back to ACTIVE if issues found)
 
 ---
 

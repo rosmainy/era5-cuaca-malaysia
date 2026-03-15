@@ -83,63 +83,45 @@ Junie (Editor)
 - Reads: `reviewer_feedback.md`
 - Output: `agent_comms/editor_fixes.md`
 
-### Agent Role Boundaries (STRICT)
-Claude Code (Builder) — ONLY these tasks:
-✅ Write NEW source code (src/ modules)
-✅ Git add + commit (NO push)
-✅ Quick verify: python -c "import..."
-❌ DO NOT update docs (TASK_BOARD, builder_output, lead_directives)
-❌ DO NOT fix review issues
-❌ DO NOT write tests
-❌ DO NOT git push
+### Agent Role Boundaries v2.4 (UPDATED)
+Claude Code (Step 3.5 Flash) — MAIN WORKHORSE:
+✅ Write NEW source code
+✅ Fix bugs from Gemini review
+✅ Fix PyCharm inspection issues
+✅ Write tests
+✅ Git add + commit + push
+✅ Quick verify imports
+❌ DO NOT review own code (Gemini does this)
+❌ DO NOT update doc files (Junie does this)
 
-Junie (Editor) — ONLY these tasks:
-✅ Fix issues from Gemini review or PyCharm inspection
-✅ Update ALL documentation files
-✅ Write tests (pytest)
-✅ Git add + commit + push (FINAL)
-❌ DO NOT write new feature code
-❌ DO NOT make architectural decisions
-
-Gemini CLI (Reviewer) — ONLY these tasks:
+Gemini CLI — SPECIALIST REVIEWER:
 ✅ Review code quality
 ✅ Write reviewer_feedback.md
-✅ Update TASK_BOARD.md status (REVIEW → DONE or back to ACTIVE)
+✅ Read images (PyCharm screenshots)
+✅ Web search for API docs
 ❌ DO NOT write code
-❌ DO NOT fix issues
+❌ DO NOT fix issues (Claude Code does this now)
+❌ DO NOT update TASK_BOARD
 
-Claude Web (Lead) — ONLY these tasks:
+Junie — TESTER + DOCS:
+✅ Run pytest in WSL (.venv-wsl)
+✅ Update ALL documentation files
+✅ Git add + commit (local only)
+❌ CANNOT git push (WSL no internet — permanent)
+❌ DO NOT write new feature code
+❌ DO NOT fix bugs
+
+Claude Web (Lead) — BRAIN:
 ✅ Plan sprints, write blueprints
-✅ Coordinate agents via terminal commands
+✅ Coordinate via terminal commands
 ✅ Architectural decisions
-❌ DO NOT write code
-❌ DO NOT update files directly (give to Junie)
-
-📊 Pipeline v2.2 — Role Boundaries (Mulai Sprint 4)
-
-🧠 Claude Web (Lead)
-│ Plan + blueprint + terminal commands
-▼
-🔨 Claude Code (Builder)
-│ Write NEW code ONLY
-│ → git add + commit (NO push, NO docs)
-▼
-🔍 Gemini CLI (Reviewer)
-│ Review code + feedback
-│ → Update TASK_BOARD status only
-▼
-🔧 Junie (Editor + Tester + Closer)
-│ Fix issues + update ALL docs + write tests
-│ → git add + commit + push (FINAL)
-▼
-🏆 Tuan (Final Inspector)
-│ PyCharm inspect → report to Lead
+❌ DO NOT write code or update files directly
 
 ### Agent Capabilities (Updated 15 Mac 2026):
 | Agent | Code | Review | Visual | Research | Memory | Test | Status |
 |-------|------|--------|--------|----------|--------|------|--------|
 | Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ | ✅ ACTIVE — Lead/Brain |
-| Claude Code (terminal) | ✅ PRIMARY | ⚠️ Basic | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Builder |
+| Claude Code (terminal) | ✅ PRIMARY | ✅ Can fix | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Actually Step 3.5 Flash via OpenRouter, FREE |
 | Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
 | Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON |
 | Qwen Code | ✅ Draft | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ✅ INSTALLED — Auth done, FREE tier, untested |
@@ -202,32 +184,21 @@ Claude Web (Lead) — ONLY these tasks:
 
 ## PIPELINE STRATEGY v2.0 — GABUNG AI + IDE
 
-### Sprint Execution Flow v2.1 (Streamlined)
-```
-Claude Web (arena.ai) = Brain
-│ Tuan paste 2 fail → terima arahan lengkap
-▼
-Claude Code (Builder)
-│ Tuan paste SATU BLOK arahan
-│ → Code MVP tasks
-│ → Git commit (but not push)
-▼
-Gemini CLI (Reviewer)
-│ Tuan paste arahan review
-│ → Review code + tulis feedback
-│ → Update TASK_BOARD.md
-▼
-Junie (Editor + Tester + Closer)
-│ Tuan paste arahan fix
-│ → Fix issues + tulis tests + run pytest
-│ → Git add, commit, push (FINAL)
-│ (SKIP jika Gemini zero issues — Claude Code push instead)
-▼
-Tuan = Final Inspector 🏆
-│ PyCharm IDE Inspections
-│ → Highlight merah/kuning? Report ke Claude Web
-│ → Clean? DONE ✅
-```
+### Sprint Execution Flow v2.4 (Role Clarity)
+Claude Web (arena.ai) = Brain — Real Claude Anthropic, FREE
+|
+Claude Code (Builder+Fixer) = Step 3.5 Flash via proxy_v3.py, FREE
+| Write code + fix bugs + write tests + git commit + push
+|
+Gemini CLI (Reviewer) = Gemini 3, FREE (daily cap)
+| Review code only + image reading + web search
+|
+Junie (Tester+Docs) = Gemini 3 Flash, FREE
+| Run pytest (WSL) + update docs
+| CANNOT git push (WSL no internet)
+|
+Tuan = Final Inspector
+| PyCharm inspect + dispatch
 
 ### Why This Works
 - AI agents write, review, fix, and test code
@@ -236,14 +207,13 @@ Tuan = Final Inspector 🏆
 - No one else in the pipeline can access PyCharm's inspection engine
 
 ### Role Clarification
-| Who | Role | Superpower |
-|-----|------|------------|
-| Claude Web | Brain — plan & coordinate | Strategic thinking, blueprint |
-| Claude Code | Builder — write code + commit | Fast implementation |
-| Gemini CLI | Reviewer — find bugs | Image reading + web search |
-| Junie | Tester + Closer — fix, test, push | 1M tokens + pytest + git push |
-| Tuan Rosmainy | Dispatcher + Final Inspector | Human judgment + PyCharm IDE |
-| PowerShell | Emergency only — start proxy | Start-Claudeproxy |
+| Who | Role | Superpower | Cost |
+|-----|------|------------|------|
+| Claude Web | Brain — plan & coordinate | Strategic thinking, real Claude | FREE (arena.ai) |
+| Claude Code | Builder+Fixer — code, fix, test, push | Step 3.5 Flash, SWE-bench 74.4%, 256K context | FREE (OpenRouter) |
+| Gemini CLI | Reviewer — find bugs, research | Image reading, web search, persistent memory | FREE (daily cap) |
+| Junie | Tester+Docs — pytest, update docs | 1M tokens, WSL venv, Brave search | FREE (PyCharm) |
+| Tuan Rosmainy | Dispatcher + Final Inspector | Human judgment + PyCharm IDE | Priceless |
 
 ---
 
@@ -644,21 +614,19 @@ Start now.
 8. **PyCharm unexplored potential:** We only use PyCharm for hosting agents and terminal. Features like Code Inspections, Scientific Mode, HTTP Client, and Run Configurations are unexplored and could significantly optimize our workflow.
 9. **PowerShell removed from pipeline:** Claude Code and Junie both have terminal access. Git, pytest, pip all handled by agents. PowerShell only needed to start Claude Code proxy (Start-Claudeproxy). Pipeline simplified from 6 steps to 4 steps.
 
-### Session 2026-03-16
-10. **Enclave polygon ordering:** Federal territories (W.P. Kuala Lumpur, W.P. Putrajaya, W.P. Labuan) are geographic enclaves inside larger states. point_in_state() must sort polygons by area ascending so smaller polygons are checked first. Lead blueprint should always specify polygon check ordering for enclave scenarios.
-11. **shapely coordinate order:** shapely.Point takes (lon, lat) NOT (lat, lon). This is opposite to common (lat, lon) convention. Must be explicit in all blueprints.
-12. **Test coordinates matter:** Test points must be verified inside actual GeoJSON polygons using representative_point(), not assumed from city coordinates. Kota Kinabalu (5.98, 116.07) was outside Sabah polygon in our GeoJSON.
-13. **Agent role discipline:** Claude Code was doing Junie's tasks (doc updates, git push, bug fixes). Pipeline rule: Claude Code = write NEW code + commit only. Junie = fix issues, update docs, write tests, git push. Lead must enforce this.
-14. **.idea/ in git:** PyCharm .idea/ folder was tracked despite being in .gitignore. Always run git rm -r --cached .idea/ after adding to .gitignore if already committed.
-15. **xarray false positives in PyCharm:** PyCharm shows "Unresolved attribute reference" for xarray dynamic attributes (.min, .max, .dims, .latitude, .longitude, .sel, .mean). These are NOT bugs — xarray creates attributes at runtime via __getattr__. Safe to ignore.
+### Session 2026-03-16 (continued)
+16. **Claude Code identity:** Claude Code claims to be "Claude Sonnet 4" but actually runs Step 3.5 Flash (StepFun) via proxy_v3.py → OpenRouter. TARGET_MODEL = "stepfun/step-3.5-flash:free" in proxy_v3.py.
+17. **All agents FREE:** Claude Web (arena.ai), Claude Code (StepFun free tier on OpenRouter), Gemini CLI (Google free daily cap), Junie (PyCharm included). Total cost = $0.
+18. **Junie WSL no internet:** WSL nameserver 10.255.255.254, ping google.com = 100% packet loss. Git push will NEVER work from Junie. Accept Claude Code as sole push agent.
+19. **Junie WSL venv:** .venv-wsl created at /mnt/c/Users/rosma/era5-cuaca-malaysia/.venv-wsl (Python 3.12). All dependencies installed. pytest 12/12 pass. Use this venv for all Junie test tasks.
+20. **Pipeline v2.4 rationale:** Since Claude Code (Step 3.5 Flash) is FREE, no need to restrict its usage. Claude Code becomes main workhorse for code + fix + test + push. Gemini reverts to review-only. Role separation is for QUALITY CONTROL not cost control.
+21. **StepFun weather showcase:** StepFun's official examples include "Tactical Weather Intelligence Dashboard" — direct proof their model can handle weather visualization projects like ours.
 
----
-
-## LAST UPDATED
+### LAST UPDATED
 
 **Date:** 2026-03-16
-**Version:** 2.1 (Post Sprint 3, role boundaries defined)
-**Session summary:** Sprint 3 completed (MVP-05 GeoJSON loader, MVP-06 Radar processor). 36% progress. Enclave polygon ordering fixed. Agent role boundaries enforced — Claude Code builds only, Junie fixes/docs/tests/push. PyCharm inspection workflow established.
+**Version:** 2.4 (Pipeline v2.4, StepFun FREE discovery, Junie WSL confirmed)
+**Session summary:** Sprint 3 completed (MVP-05, MVP-06). Discovered Claude Code = Step 3.5 Flash (FREE via OpenRouter). All agents confirmed FREE. Junie WSL venv working (pytest OK) but no internet (push impossible). Pipeline v2.4 — Claude Code as main workhorse, Gemini review-only, Junie test+docs only.
 
 ---
 

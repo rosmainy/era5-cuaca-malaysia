@@ -190,6 +190,11 @@
 | 16 Mac 2026 | shapely + json only, no geopandas | Lighter dependency, sufficient for needs | Faster install, smaller footprint |
 | 16 Mac 2026 | @staticmethod for pure methods | PyCharm inspection cleanup | Cleaner code, explicit intent |
 | 16 Mac 2026 | .idea/ removed from git tracking | IDE config should not be in repo | Cleaner repository |
+| 16 Mac 2026 | Claude Code = Step 3.5 Flash (FREE) | proxy_v3.py routes to stepfun/step-3.5-flash:free on OpenRouter | No cost restriction, maximize usage |
+| 16 Mac 2026 | All agents FREE | Claude Web (arena), Code (OpenRouter free), Gemini (daily cap), Junie (PyCharm) | Zero budget concern |
+| 16 Mac 2026 | Pipeline v2.3 → v2.4 | Claude Code FREE means no need to restrict | Claude Code = main workhorse |
+| 16 Mac 2026 | Junie WSL no internet | ping google.com 100% loss, DNS fails | Claude Code = sole push agent |
+| 16 Mac 2026 | Junie WSL venv created | .venv-wsl with Python 3.12, all deps installed | pytest reliable in WSL |
 
 ---
 

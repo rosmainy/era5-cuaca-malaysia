@@ -1,0 +1,234 @@
+"""
+Radar Data Processor for ERA5 Precipitation.
+
+Aggregates precipitation data by Malaysian state and classifies intensity.
+"""
+
+import logging
+from pathlib import Path
+from typing import Dict, Any
+
+import xarray as xr
+
+from .geojson_handler import GeoJSONHandler
+from ..utils.constants import COLOR_MAP
+
+logger = logging.getLogger(__name__)
+
+# Intensity thresholds as per lead_directives.md
+INTENSITY_THRESHOLDS = {
+    (0, 0.1): "No Rain",
+    (0.1, 2.5): "Light",
+    (2.5, 7.5): "Moderate",
+    (7.5, 15): "Heavy",
+    (15, float('inf')): "Very Heavy"
+}
+
+
+class RadarProcessor:
+    """
+    Process ERA5 NetCDF data into radar-like precipitation maps.
+
+    Aggregates grid-level precipitation by Malaysian state boundaries
+    and classifies intensity categories with color assignments.
+
+    Attributes:
+        geojson_handler: GeoJSONHandler instance for state boundary lookups
+        geometries: Cached shapely geometries from the handler
+    """
+
+    def __init__(self, geojson_handler: GeoJSONHandler):
+        """
+        Initialize radar processor.
+
+        Args:
+            geojson_handler: Initialized GeoJSONHandler with state boundaries
+        """
+        self.geojson_handler = geojson_handler
+        self.geometries = geojson_handler.get_all_geometries()
+        logger.info(f"RadarProcessor initialized with {len(self.geometries)} state geometries")
+
+    def load_era5_data(self, netcdf_path: Path) -> xr.Dataset:
+        """
+        Load ERA5 NetCDF file and extract precipitation data.
+
+        Args:
+            netcdf_path: Path to ERA5 NetCDF file
+
+        Returns:
+            xarray Dataset with 'tp' variable (total precipitation)
+
+        Raises:
+            FileNotFoundError: If file doesn't exist
+            ValueError: If 'tp' variable missing
+        """
+        logger.info(f"Loading ERA5 data from {netcdf_path}")
+
+        if not netcdf_path.exists():
+            raise FileNotFoundError(f"NetCDF file not found: {netcdf_path}")
+
+        try:
+            ds = xr.open_dataset(netcdf_path)
+        except Exception as e:
+            logger.error(f"Failed to open NetCDF file: {e}")
+            raise
+
+        # Validate presence of 'tp' variable
+        if 'tp' not in ds:
+            available_vars = list(ds.data_vars)
+            raise ValueError(
+                f"Expected variable 'tp' (total precipitation) not found. "
+                f"Available variables: {available_vars}"
+            )
+
+        logger.info(f"Loaded dataset with variables: {list(ds.data_vars)}")
+        logger.info(f"Spatial dimensions: {ds.dims}")
+        return ds
+
+    def _classify_intensity(self, precip_mm: float) -> str:
+        """
+        Classify precipitation intensity based on mm value.
+
+        Args:
+            precip_mm: Precipitation amount in millimeters
+
+        Returns:
+            Intensity category string (e.g., "Light", "Heavy", "Very Heavy")
+        """
+        for (min_val, max_val), label in INTENSITY_THRESHOLDS.items():
+            if min_val <= precip_mm < max_val:
+                return label
+
+        # Should not reach here with current thresholds
+        logger.warning(f"Unexpected precip value {precip_mm} mm")
+        return "No Rain"
+
+    def _get_color(self, intensity: str) -> str:
+        """
+        Get color for intensity category.
+
+        Args:
+            intensity: Intensity label (e.g., "Light", "Heavy", "Very Heavy")
+
+        Returns:
+            Hex color string
+
+        Note:
+            "Very Heavy" maps to COLOR_MAP["Extreme"] for visualization.
+        """
+        # Map "Very Heavy" to "Extreme" for color lookup
+        color_key = "Extreme" if intensity == "Very Heavy" else intensity
+        return COLOR_MAP.get(color_key, "#FFFFFF")
+
+    def aggregate_by_state(self, dataset: xr.Dataset) -> Dict[str, float]:
+        """
+        Aggregate precipitation values by state.
+
+        Args:
+            dataset: xarray Dataset with 'tp' variable (in meters)
+
+        Returns:
+            Dictionary mapping state names to average precipitation in mm
+
+        Note:
+            Grid points in the sea (no state match) are skipped.
+            ERA5 'tp' is in meters → multiply by 1000 for mm.
+        """
+        tp = dataset['tp']
+
+        # Convert meters to millimeters
+        tp_mm = tp * 1000.0
+
+        logger.info(f"Aggregating precipitation by state")
+        logger.info(f"Data range: {float(tp_mm.min()):.3f} to {float(tp_mm.max()):.3f} mm")
+
+        # Get coordinate arrays
+        lats = tp_mm.latitude.values
+        lons = tp_mm.longitude.values
+
+        # Accumulate per state
+        state_totals: Dict[str, float] = {}
+        state_counts: Dict[str, int] = {}
+
+        total_points = len(lats) * len(lons)
+        processed_points = 0
+        sea_points = 0
+
+        for lat in lats:
+            for lon in lons:
+                state_name = self.geojson_handler.point_in_state(lat, lon)
+
+                if state_name is None:
+                    sea_points += 1
+                    continue
+
+                # Get precipitation value at this grid point
+                # xarray indexing: use .sel() for coordinate-based indexing
+                try:
+                    value = float(tp_mm.sel(latitude=lat, longitude=lon))
+                except Exception as e:
+                    logger.warning(f"Failed to get value at ({lat}, {lon}): {e}")
+                    continue
+
+                state_totals[state_name] = state_totals.get(state_name, 0.0) + value
+                state_counts[state_name] = state_counts.get(state_name, 0) + 1
+                processed_points += 1
+
+        # Calculate averages
+        state_averages: Dict[str, float] = {}
+        for state_name in state_totals:
+            avg_value = state_totals[state_name] / state_counts[state_name]
+            state_averages[state_name] = avg_value
+
+        logger.info(f"Processed {processed_points} grid points across {len(state_averages)} states")
+        logger.info(f"Skipped {sea_points} sea points")
+        logger.debug(f"State averages: {state_averages}")
+
+        return state_averages
+
+    def get_radar_data(self, netcdf_path: Path) -> Dict[str, Dict[str, Any]]:
+        """
+        Main method: Load ERA5 data and return state-level radar format.
+
+        Args:
+            netcdf_path: Path to ERA5 NetCDF file
+
+        Returns:
+            Dictionary: {
+                state_name: {
+                    "precip_mm": float,     # Average precipitation in mm
+                    "intensity": str,       # Intensity category
+                    "color": str            # Hex color code
+                }
+            }
+
+        Raises:
+            FileNotFoundError: If NetCDF file missing
+            ValueError: If data format invalid
+        """
+        logger.info(f"Generating radar data for {netcdf_path.name}")
+
+        # Load data
+        dataset = self.load_era5_data(netcdf_path)
+
+        # Aggregate by state
+        state_averages = self.aggregate_by_state(dataset)
+
+        # Build final result with intensity and color
+        result: Dict[str, Dict[str, Any]] = {}
+        for state_name, precip_mm in state_averages.items():
+            intensity = self._classify_intensity(precip_mm)
+            color = self._get_color(intensity)
+
+            result[state_name] = {
+                "precip_mm": round(precip_mm, 2),
+                "intensity": intensity,
+                "color": color
+            }
+
+            logger.debug(
+                f"{state_name}: {precip_mm:.2f} mm → {intensity} ({color})"
+            )
+
+        logger.info(f"Completed radar data for {len(result)} states")
+        return result

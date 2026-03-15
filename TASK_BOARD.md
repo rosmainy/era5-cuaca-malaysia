@@ -2,7 +2,8 @@
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
 **Last Updated:** 15 Mac 2026
-**Current Phase:** Phase 1 MVP — Radar Hujan Malaysia
+**Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 3)
+**Status:** 🚀 Sprint 3 started
 
 ---
 
@@ -10,7 +11,22 @@
 
 (Tasks sedang dikerjakan)
 
-(Kosong — session ended, resume with Sprint 3)
+4. **MVP-05:** GeoJSON loader
+   - File: src/processing/geojson_handler.py
+   - Load malaysia_states.geojson
+   - Parse boundaries
+   - **Dependencies:** MVP-01
+   - **Assigned:** Builder
+   - **Status:** ✅ DONE
+
+5. **MVP-06:** Radar data processor
+   - File: src/processing/radar_processor.py
+   - Convert precipitation to radar-like format
+   - Filter by Malaysia boundaries
+   - Aggregate by state
+   - **Dependencies:** MVP-03, MVP-05
+   - **Assigned:** Builder
+   - **Status:** ✅ DONE
 
 ---
 
@@ -22,36 +38,40 @@
 
 ---
 
+## 📥 DONE
+
+(Tasks yang sudah siap dan di-review)
+
+1. **MVP-01:** Project structure and constants
+   - File: src/utils/constants.py
+   - Define MALAYSIA_BBOX, STATE_NAMES, paths
+   - **Status:** ✅ DONE
+
+2. **MVP-02:** Configure ERA5 API credentials
+   - File: src/config.py
+   - Handle .cdsapirc and environment variables
+   - **Status:** ✅ DONE
+
+3. **MVP-03:** Implement ERA5 data downloader
+   - File: src/data_sources/era5_api.py
+   - Download NetCDF from CDS API
+   - **Status:** ✅ DONE
+
+---
+
 ## 📥 BACKLOG
 
 (Tasks dalam pipeline)
 
-### Phase 1 MVP — Radar Hujan Malaysia (14 tasks)
+### Phase 1 MVP — Radar Hujan Malaysia (12 tasks)
 
-#### Data Acquisition
-4. **MVP-04:** Add MET Malaysia scraper (optional)
+6. **MVP-04:** Add MET Malaysia scraper (optional)
    - File: src/data_sources/met_malaysia.py
    - Scrape radar images
    - Fallback if ERA5 fails
    - **Dependencies:** MVP-01
    - **Assigned:** Builder
    - **Priority:** Low
-
-#### Data Processing
-5. **MVP-05:** GeoJSON loader ← NEXT SPRINT (Sprint 3)
-   - File: src/processing/geojson_handler.py
-   - Load malaysia_states.geojson
-   - Parse boundaries
-   - **Dependencies:** MVP-01
-   - **Assigned:** Builder
-
-6. **MVP-06:** Radar data processor ← NEXT SPRINT (Sprint 3, depends MVP-03+MVP-05)
-   - File: src/processing/radar_processor.py
-   - Convert precipitation to radar-like format
-   - Filter by Malaysia boundaries
-   - Aggregate by state
-   - **Dependencies:** MVP-03, MVP-05
-   - **Assigned:** Builder
 
 #### Visualization
 7. **MVP-07:** Map generator

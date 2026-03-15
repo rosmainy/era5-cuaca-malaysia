@@ -47,3 +47,73 @@
 
 ### INCOMPLETE:
 - None — all tasks completed
+
+---
+
+## SESSION CONTINUATION — Sprint 3: MVP-05 + MVP-06 — 15 Mac 2026
+
+**Status:** COMPLETE
+**Agent:** Builder (Claude Code)
+**Tasks:** MVP-05 (GeoJSON Loader) + MVP-06 (Radar Processor)
+
+### Completed Tasks:
+
+1. ✅ MVP-05: GeoJSON Loader
+   - File: src/processing/geojson_handler.py (187 lines)
+   - Also created: src/processing/__init__.py
+   - GeoJSON property key found: `"name"` (e.g., "Perlis", "W.P. Kuala Lumpur")
+   - GeoJSON loaded and validated: 16 states confirmed
+   - State names cross-validated with constants.MALAYSIA_STATES — MATCH
+   - point_in_state(lat, lon) uses shapely Point(lon, lat) — CRITICAL FIX
+   - Uses shapely (NOT geopandas) with json loading
+   - Proper logging throughout
+   - Test: `from src.processing.geojson_handler import GeoJSONHandler; h = GeoJSONHandler(); print(h.get_state_names()[:3])` → OK
+
+2. ✅ MVP-06: Radar Data Processor
+   - File: src/processing/radar_processor.py (225 lines)
+   - load_era5_data(): loads xarray.Dataset, validates 'tp' variable exists
+   - aggregate_by_state(): converts tp (meters) → mm (x1000), averages per state
+   - classify_intensity(): uses thresholds: No Rain(0-0.1), Light(0.1-2.5), Moderate(2.5-7.5), Heavy(7.5-15), Very Heavy(15+)
+   - get_radar_data(): main method returns {state: {precip_mm, intensity, color}}
+   - Color mapping: "Very Heavy" → COLOR_MAP["Extreme"] (navy #08306B)
+   - Sea points skipped silently (point_in_state returns None)
+   - Grid point processing: nested loops over lat/lon with xarray .sel() lookups
+   - Test: `from src.processing.radar_processor import RadarProcessor; print('OK')` → OK
+
+3. ✅ Dependency Update
+   - Added `shapely>=2.0` to requirements.txt
+   - Existing dependencies: xarray==2026.2.0, netCDF4, etc. all present
+
+### Key Decisions:
+- GeoJSON property key: `"name"` (inspected actual malaysia_states.geojson file)
+- Intensity thresholds from lead_directives used "Very Heavy" unlike constants.py "Extreme" — handled with mapping
+- Used sg.Point(lon, lat) NOT (lat, lon) — shapely's expected coordinate order
+- Aggregation method: iterate all grid points, accumulate sums/counts per state, then average
+- No geopandas: pure shapely + json for lightweight dependency
+- All imports use relative syntax within src package (..utils.constants)
+
+### Technical Implementation Notes:
+
+**geojson_handler.py:**
+- __init__ loads + validates on creation
+- _geometries cache: Dict[str, shapely.Geometry]
+- get_state_names() raises ValueError if mismatch with constants.MALAYSIA_STATES
+- point_in_state() returns None for sea/outside
+
+**radar_processor.py:**
+- INTENSITY_THRESHOLDS dict maps (min, max) → label
+- _classify_intensity() loops through thresholds
+- _get_color() maps "Very Heavy" → "Extreme" to use existing COLOR_MAP
+- aggregate_by_state() uses two-level coordinate loop (could be optimized later if performance needed)
+- get_radar_data() orchestrates: load → aggregate → classify → color → return
+
+### Testing Results:
+✅ All imports successful
+✅ GeoJSON loads 16 states correctly
+✅ State name validation passes
+✅ RadarProcessor imports without errors
+
+### Next Steps:
+- Ready for review (all code complete and imports verified)
+- Pending: Integration test with actual ERA5 NetCDF file
+- Pending: Unit tests (MVP-12) after MVP-07/08

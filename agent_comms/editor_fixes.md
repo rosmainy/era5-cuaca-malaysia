@@ -60,3 +60,24 @@
 **Next Steps:**
 - Sprint 3 (MVP-05, MVP-06) is now officially CLOSED.
 - Proceed to Phase 1 MVP Sprint 4 (MVP-07 Map Generator).
+
+---
+
+## [Pipeline v2.3] — Role Boundaries Enforcement
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Claude Refusal Protocol** → Added MANDATORY refusal section for bug fixes, doc updates, and pushes → `CLAUDE.md`
+2. **Gemini Fixer Role** → Updated Role and added Fix Protocol for review/inspection findings → `GEMINI.md`
+
+**Issues Escalated to Builder:**
+- N/A (This update restricts Builder from non-coding tasks)
+
+**Files Modified:**
+- `CLAUDE.md` (lines 19-37)
+- `GEMINI.md` (lines 12-35)
+
+**Next Steps:**
+- All agents must follow Pipeline v2.3 protocols.
+- Ready for Sprint 4.

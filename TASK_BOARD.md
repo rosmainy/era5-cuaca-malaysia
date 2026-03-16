@@ -189,6 +189,10 @@
 | 15 Mac 2026 | Qwen Code = free backup agent | Self-contained with free tier, unlike Cline/Kilo/OpenCode | Team expanded to 5 |
 | 15 Mac 2026 | Junie = Gemini 3 Flash (1M tokens) | Full power agent, not just editor | Pipeline upgrade: Junie can write tests + run them |
 | 15 Mac 2026 | Brave search in Junie | ctrl+b enables Brave search engine | Dual search: web_search + Brave |
+| 18 Mac 2026 | Universal learning protocol | All agents read tasks/lessons.md | Consistent knowledge |
+| 18 Mac 2026 | Junie = backup builder | Claude Code 429, Junie built MVP-07 | Pipeline resilience |
+| 18 Mac 2026 | .venv Python 3.11.9 | NumPy 2.4 incompatible with 3.10 | Stable environment |
+| 18 Mac 2026 | python -m pip always | pip launcher hardcoded wrong path | Reliable installs |
 | 15 Mac 2026 | Pipeline v2.0: AI + IDE combined | PyCharm inspections catch what AI cannot | Tuan = final inspector, not just dispatcher |
 | 15 Mac 2026 | PyCharm has unexplored potential | Only using agent hosting + terminal | Scientific Mode, HTTP Client, Inspections to explore |
 | 15 Mac 2026 | Pipeline v2.1: Remove PowerShell step | Claude Code + Junie can do git/test/install | Pipeline 6 steps → 4 steps |

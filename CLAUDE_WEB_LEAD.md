@@ -83,7 +83,7 @@ Junie (Editor)
 - Reads: `reviewer_feedback.md`
 - Output: `agent_comms/editor_fixes.md`
 
-### Agent Role Boundaries v2.4 (UPDATED)
+### Agent Role Boundaries v2.5 (UPDATED)
 Claude Code (Step 3.5 Flash) — MAIN WORKHORSE:
 ✅ Write NEW source code
 ✅ Fix bugs from Gemini review
@@ -108,6 +108,7 @@ Junie — TESTER + DOCS:
 ✅ Update ALL documentation files
 ✅ Git add + commit (local only)
 ✅ Git push ✅ (WSL network confirmed working)
+✅ Backup builder when Claude Code rate-limited (lesson #38)
 ❌ DO NOT write new feature code
 ❌ DO NOT fix bugs
 
@@ -184,11 +185,12 @@ Claude Web (Lead) — BRAIN:
 
 ## PIPELINE STRATEGY v2.0 — GABUNG AI + IDE
 
-### Sprint Execution Flow v2.4 (Role Clarity)
+### Sprint Execution Flow v2.5 (Role Clarity)
 Claude Web (arena.ai) = Brain — Real Claude Anthropic, FREE
 |
 Claude Code (Builder+Fixer) = Step 3.5 Flash via proxy_v3.py, FREE
 | Write code + fix bugs + write tests + git commit + push
+| Note: If Claude Code 429, Junie becomes backup builder. Pipeline continues.
 |
 Gemini CLI (Reviewer) = Gemini 3, FREE (daily cap)
 | Review code only + image reading + web search
@@ -244,7 +246,7 @@ Tuan = Final Inspector
 
 ## TASK BOARD SUMMARY (as of 15 Mac 2026)
 
-### Completed (B1-B8 + MVP-01 + MVP-02 + MVP-03)
+### Completed (B1-B8 + MVP-01 + MVP-02 + MVP-03 + MVP-05 + MVP-06 + MVP-07 + EXP-07)
 ✅ **Documentation Consolidation (B1-B8):**
 - B1: CLAUDE.md expanded
 - B2: GEMINI.md expanded
@@ -287,17 +289,30 @@ Tuan = Final Inspector
 - @staticmethod for pure utility methods
 - Status: **DONE**
 
+✅ **MVP-07:** Interactive Map Generator
+- Completed: 2026-03-18
+- Files: src/visualization/__init__.py, src/visualization/map_generator.py
+- Tests: tests/test_map_generator.py (6 tests)
+- Notes: Built by Junie (backup builder) due to Claude Code 429
+
 ✅ **EXP-01:** Explore ACP Registry
 - Explored 2026-03-15, found 24 agents total
 - Installed: Qwen Code (free), Cline, Kilo, OpenCode
 - Updated: Gemini CLI v0.33.1
 
+✅ **EXP-07:** PyCharm IDE Features
+- Completed: 2026-03-18
+- Test 1 Run Config: PASS (Shift+F10, 12/12, 6x faster)
+- Test 2 Scientific Mode: SKIP (PyCharm Pro only)
+- Test 3 AI Actions: PASS (right-click → Nemotron VL FREE)
+
 ### Current Status
 - **Phase:** Phase 1 MVP — Radar Hujan Malaysia
-- **Progress:** 36% (5 of 14 MVP tasks done)
-- **Backlog:** 9 remaining tasks
-- **Next Sprint:** Sprint 4 — MVP-07 (Map generator) + MVP-08 (PNG export)
-- **Active:** None (session ended, resume with Sprint 4)
+- **Progress:** 43% (6 of 14 MVP tasks done)
+- **Completed:** MVP-01, MVP-02, MVP-03, MVP-05, MVP-06, MVP-07
+- **Backlog:** 8 remaining tasks
+- **Next Sprint:** MVP-08 (Static PNG exporter)
+- **Active:** None (session checkpoint)
 
 ---
 
@@ -451,8 +466,10 @@ After completing all tasks:
 - **OS:** Windows 11
 - **Shell:** PowerShell 7+ (NOT bash/Linux)
 - **IDE:** PyCharm Professional (likely)
-- **Python:** 3.11+ (virtual environment recommended)
-- **Virtual env:** `.venv` folder (created with `python -m venv venv`)
+- **Python:** 3.11.9 (was 3.10.9 Anaconda — recreated due to NumPy mismatch)
+- **Virtual env:** `.venv` folder (C:\Users\rosma\era5-cuaca-malaysia\.venv\Scripts\python.exe)
+- **.venv-broken:** Old venv renamed, safe to delete
+- **pip:** Use python -m pip (launcher hardcoded to wrong path)
 
 ### Important Paths
 - **Repo root:** `C:\Users\rosma\era5-cuaca-malaysia`
@@ -633,10 +650,24 @@ Start now.
 28. 10+ FREE models on OpenRouter — preserve $9.95 for emergency.
 29. Split large Claude Code commands — one file per command prevents timeout.
 
+### Session 2026-03-18
+31. .venv Python version must match packages. NumPy 2.4+ needs Python 3.11+.
+32. Use python -m pip not pip — launcher can hardcode wrong path.
+33. Rename-Item .venv .venv-broken bypasses file lock.
+34. PyCharm Run Config = Shift+F10, 6x faster than terminal.
+35. Scientific Mode = PyCharm Pro only. Skip.
+36. AI Actions = right-click code → Nemotron VL explains FREE.
+37. StepFun 429 after heavy file reading. Split commands (lesson #29).
+38. Junie = backup builder. Multi-model redundancy proven.
+39. ALL agents must read tasks/lessons.md at session start.
+40. .venv recreated Python 3.11.9.
+41. .venv-broken = old venv, safe to delete.
+42. PyCharm interpreter must point to .venv Python 3.11.
+
 ### LAST UPDATED
 
-**Date:** 2026-03-17
-**Version:** 2.5 (Image reading in IDE, OpenRouter discovery, all EXP done)
+**Date:** 2026-03-18
+**Version:** 2.6 (Universal learning, backup builder proven, .venv 3.11.9)
 **Session summary:** EXP tasks completed. Discovered OpenRouter powers PyCharm AI. Nemotron VL FREE for image reading. Codex SKIP (paid). Qwen Code backup (chat only). Pipeline v2.5 with image reading in IDE.
 
 ---

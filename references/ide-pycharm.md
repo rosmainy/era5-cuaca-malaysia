@@ -38,6 +38,22 @@ Last Updated: 2026-03-18
 - **Model**: Configurable via Settings → AI Assistant → select model
 - **Free models**: OpenRouter provides 10+ free models including vision models
 
+### ✅ AI Chat — Image Reading (CONFIRMED WORKING)
+- **Model**: nvidia/nemotron-nano-12b-v2-vl:free (via OpenRouter)
+- **Method**: AI Chat panel → click attachment icon → "Image..." → select file from disk
+- **NOT**: Ctrl+V paste (does not work for images)
+- **Capabilities**: Describe screenshots, read diagrams, analyze UI mockups, read error screenshots
+- **Cost**: $0 (free OpenRouter model)
+- **Use case**: When human cannot describe a visual issue — attach screenshot, AI reads it
+
+### ✅ AI Chat — Code Explanation via Right-Click (CONFIRMED WORKING)
+- **Trigger**: Highlight any code → Right-click → "AI Actions..." → Explain Code
+- **Output**: Detailed breakdown — class overview, method analysis, workflow summary, performance notes
+- **Model**: Uses whatever model set in Settings → AI Assistant (default: Nemotron VL)
+- **Speed**: Instant — no need to copy-paste code into separate chat
+- **Other actions**: Generate Documentation, Suggest Refactoring, Find Bugs
+- **Cost**: $0 (free OpenRouter model)
+
 ### ✅ Python Interpreter Management
 - **Location**: Settings → Project → Python Interpreter
 - **Key**: Interpreter MUST match packages. Python 3.10 interpreter + Python 3.11 packages = crash.
@@ -152,6 +168,13 @@ Last Updated: 2026-03-18
 - AI suggests fix → IDE verifies no side effects → Human approves
 - IDE detects error → Human reports to AI → AI fixes → IDE re-validates
 
+### OpenRouter Integration
+- PyCharm AI Assistant connects to OpenRouter (separate from proxy_v3.py terminal agents)
+- Settings → AI Assistant → Model → select from 10+ free models
+- Free models include vision (Nemotron VL), coding (Qwen3 Coder 480B), reasoning (Nemotron 3 Super)
+- Core features model: Set to Nemotron VL for image capability
+- Credit: Preserve paid credit for emergency — free models sufficient for daily use
+
 ---
 
 ## COMMON ISSUES & FIXES
@@ -181,6 +204,8 @@ Last Updated: 2026-03-18
 ## UPDATE LOG
 | Date | Discovery | Added By |
 |------|-----------|----------|
+| 2026-03-18 | Nemotron VL image reading + AI Actions detail | Session 18 |
+| 2026-03-18 | OpenRouter integration section | Session 18 |
 | 2026-03-18 | Run Config, AI Actions, Scientific Mode status | Session 18 |
 | 2026-03-18 | Python Console locks .venv | Session 18 |
 | 2026-03-18 | AI Chat image reading method | Session 17 |

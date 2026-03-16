@@ -44,24 +44,17 @@ When Gemini, Junie, or Tuan finds an error:
 4. Commit with message: "lessons: add rule — [brief description]"
 
 
-### Session 2026-03-17
+### Session 18 (18 Mac 2026) — Environment Debugging + Backup Builder
 
-23. **OpenRouter powers PyCharm AI:** PyCharm AI Assistant uses OpenRouter API key at https://openrouter.ai/api/v1. All models in OpenRouter accessible via Core features dropdown. This is SEPARATE from proxy_v3.py (which routes Claude Code only). Changing PyCharm AI model does NOT affect terminal agents.
-
-24. **Dual model strategy eliminated:** Core features set to nvidia/nemotron-nano-12b-v2-vl:free permanently. No need for Gemini 2.5 Flash in chat because all coding is done via terminal agents (Claude Code, Gemini CLI, Junie). PyCharm Chat only used for IMAGE READING.
-
-25. **Image reading in PyCharm:** Use AI Chat → attachment "Image..." → select file. Model nvidia/nemotron-nano-12b-v2-vl:free reads images accurately. Ctrl+V paste does NOT work — must use "Image..." attachment button. FREE, unlimited.
-
-26. **PyCharm Chat ≠ Terminal agents:** Core features model only affects PyCharm built-in AI (chat, in-editor suggestions, commit messages). Claude Code (proxy_v3.py → StepFun), Gemini CLI (Google account), Junie (JetBrains managed Gemini 3 Flash) are all independent.
-
-27. **Qwen Code CLI broken:** npm install succeeds but CLI crashes with tiktoken_bg.wasm error. Bug is upstream in qwen-code package. Qwen Code works ONLY via PyCharm AI chat panel (not terminal). Viable as backup builder for chat-based tasks only.
-
-28. **Codex needs OpenAI API key:** Not viable for FREE pipeline. SKIP.
-
-29. **Brave is not a plugin:** Brave search exists only inside Junie (ctrl+b toggle). No standalone Brave plugin for PyCharm.
-
-30. **10+ FREE models on OpenRouter:** StepFun 3.5 Flash, Nemotron 3 Super (1M ctx), Nemotron Nano VL (vision), Arcee Trinity Large (agent), Qwen3 Coder 480B, and more. All $0/M input+output. Balance $9.95 for paid models — preserve for emergency.
-
-31. **PyCharm AI Chat image method:** Click attachment area → "Image..." → browse file. NOT drag-and-drop, NOT Ctrl+V paste. Only way to send images to AI Chat.
-
-32. **Gemini 2.5 Flash cannot read images via OpenRouter:** Error when image attached. Nemotron VL is the only confirmed FREE vision model that works in PyCharm AI Chat.
+#31: .venv Python version MESTI match packages. NumPy 2.4+ needs Python 3.11+. Recreate venv if mismatch.
+#32: Guna `python -m pip` bukan `pip` — pip launcher boleh hardcode path lama (era5-gempa-malaysia bug).
+#33: Kalau .venv locked by process, `Rename-Item .venv .venv-broken` bypass lock. Delete old later.
+#34: PyCharm Run Config = Shift+F10 one-click pytest. 6x faster than terminal (2.38s vs 14.60s).
+#35: Scientific Mode = PyCharm Professional only. Not available in our edition. Skip.
+#36: AI Actions = right-click highlighted code → AI Actions → Nemotron VL explains code FREE.
+#37: StepFun free tier rate limit — 429 error after heavy file reading. Wait 2-3 min between retries. Split commands to reduce token load per request (also see lesson #29).
+#38: Junie = viable backup builder. When Claude Code 429, Junie (Gemini 3 Flash) builds + tests + commits in ONE shot. Multi-model redundancy = pipeline resilience.
+#39: SEMUA agents MESTI baca tasks/lessons.md at session start. Not just Claude Code. Universal learning protocol.
+#40: .venv recreated with Python 3.11.9 (not Anaconda 3.10.9). Path: .venv\Scripts\python.exe. Pip works via python -m pip.
+#41: .venv-broken = renamed old broken venv. Safe to delete when not locked.
+#42: PyCharm interpreter MESTI point to .venv\Scripts\python.exe (Python 3.11). Check: Settings → Project → Python Interpreter.

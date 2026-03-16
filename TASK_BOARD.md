@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 15 Mac 2026
-**Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 3)
-**Status:** 🚀 Sprint 3 complete
-**Completed:** 5
-**Progress:** 36%
+**Last Updated:** 18 Mac 2026
+**Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 4)
+**Status:** 🚀 Sprint 4 in progress
+**Completed:** 6
+**Progress:** 43%
 
 ---
 
@@ -54,6 +54,11 @@
    - **Files:** src/processing/radar_processor.py (225 lines)
    - **Notes:** ERA5 NetCDF to radar format, metres to mm, 5-level intensity classification, @staticmethod for pure functions
 
+6. **MVP-07:** Map generator ✅
+   - **Completed:** 2026-03-16
+   - **Files:** src/visualization/map_generator.py, src/utils/constants.py, tests/test_map_generator.py
+   - **Notes:** Interactive Folium map with GeoJSON overlay, precipitation coloring, and legend. 100% test pass.
+
 ---
 
 ## 📥 BACKLOG
@@ -71,13 +76,14 @@
    - **Priority:** Low
 
 #### Visualization
-7. **MVP-07:** Map generator
+7. **MVP-07:** Map generator ✅
    - File: src/visualization/map_generator.py
    - Use Folium for interactive map
    - Color scale for intensity
    - State boundaries overlay
    - **Dependencies:** MVP-06
    - **Assigned:** Builder
+   - **Status:** ✅ DONE
 
 8. **MVP-08:** Static image export
    - Export map as PNG
@@ -204,7 +210,8 @@
 ## 🎯 NEXT PRIORITIES
 
 1. **Sprint 3:** MVP-05 (GeoJSON loader) + MVP-06 (Radar processor)
-2. **Sprint 4:** MVP-07 (Map generator) + MVP-08 (PNG export)
+2. **Sprint 4:** MVP-07 (Map generator) DONE
+3. **Sprint 5:** MVP-08 (PNG export)
 3. **EXP-02 to EXP-04:** Test remaining agents when time permits
 
 ---
@@ -212,12 +219,12 @@
 ## 📊 METRICS
 
 - **Total Tasks (Phase 1):** 14
-- **Completed:** 5 (MVP-01, MVP-02, MVP-03, MVP-05, MVP-06)
-- **In Progress:** 0
-- **Backlog:** 9
+- **Completed:** 6 (MVP-01, MVP-02, MVP-03, MVP-05, MVP-06, MVP-07)
+- **In Progress:** 1 (MVP-08)
+- **Backlog:** 7
 - **Review:** 0
 - **Blocked:** 0
-- **Progress:** 36%
+- **Progress:** 43%
 
 ---
 
@@ -266,16 +273,14 @@
 - **Environment:** Linux (WSL) at /mnt/c/Users/rosma/era5-cuaca-malaysia
 - **Brave:** ctrl+b toggle confirmed working (ON)
 
-### EXP-07: Explore PyCharm IDE Features for Project Optimization
-- **Priority:** Medium
+### EXP-07: Explore PyCharm IDE Features for Project Optimization ✅ DONE
+- **Completed:** 18 Mac 2026
 - **Goal:** Test PyCharm features beyond agent hosting
-- **Test items:**
-  - Code Inspections: auto-detect bugs in our src/ files
-  - Scientific Mode: view xarray/NetCDF data visually
-  - HTTP Client: test CDS API calls from IDE
-  - Run Configurations: preset pytest and app.py launch
-  - AI Assistant native: what can PyCharm AI do without agents?
-- **Status:** BACKLOG
+- **Results:**
+  - Test 1 Run Config: PASS — Shift+F10, 12/12 green, 6x faster (2.38s vs 14.60s terminal)
+  - Test 2 Scientific Mode: SKIP — PyCharm Professional only. Our edition is Community.
+  - Test 3 AI Actions: PASS — Right-click → AI Actions → Nemotron VL explains code FREE.
+- **Environment:** .venv recreated with Python 3.11.9 (fixed NumPy mismatch). Path: .venv\Scripts\python.exe.
 
 ### EXP-08: PyCharm AI Model Discovery ✅ DONE
 - **Completed:** 2026-03-17

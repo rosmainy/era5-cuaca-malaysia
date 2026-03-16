@@ -124,3 +124,27 @@
 1. ✅ **requirements.txt encoding fixed** (UTF-8, no BOM).
 2. ✅ **RadarProcessor multi-time data logic verified** (Uses `.mean(dim='time')` aggregation).
 3. ✅ **Unit tests created** for `GeoJSONHandler` and `RadarProcessor`.
+
+---
+
+## Session 18 — 18 Mac 2026
+### EXP-07: PyCharm Features
+- Test 1 Run Config: PASS — Shift+F10, 12/12 green, 6x faster
+- Test 2 Scientific Mode: SKIP — PyCharm Pro only
+- Test 3 AI Actions: PASS — Right-click → AI Actions → Nemotron VL explains FREE
+
+### Environment Fix
+- .venv recreated: Python 3.11.9 (was 3.10.9 Anaconda, NumPy mismatch)
+- pip launcher bug: hardcoded to era5-gempa-malaysia, fixed with python -m pip
+- .venv lock: Rename-Item bypass, then recreate
+
+### MVP-07: Completed by Junie (Backup Builder)
+- Claude Code 429 rate-limited (StepFun traffic)
+- Junie took over as backup builder
+- 6 new tests, 18/18 total passing
+- Files: map_generator.py, test_map_generator.py, constants.py updated
+
+### Pipeline Discovery
+- Multi-model redundancy PROVEN: primary down → backup takes over
+- Junie = full builder capability confirmed
+- Universal learning protocol needed (all agents read lessons.md)

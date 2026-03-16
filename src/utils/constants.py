@@ -137,3 +137,7 @@ RETRY_DELAY = 10  # seconds between retries
 LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 LOG_FILE = LOGS_DIR / "era5_cuaca.log"
+
+# Interactive Map Settings
+MALAYSIA_CENTER = (4.0, 109.5)
+DEFAULT_ZOOM = 6

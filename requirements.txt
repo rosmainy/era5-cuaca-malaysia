@@ -36,3 +36,4 @@ urllib3==2.6.3
 xarray==2026.2.0
 shapely>=2.0
 pytest
+folium

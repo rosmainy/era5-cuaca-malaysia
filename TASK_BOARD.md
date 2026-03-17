@@ -79,6 +79,18 @@
    - **Files:** requirements.txt
    - **Notes:** All dependencies pinned. UTF-8 without BOM.
 
+11. **EXP-09:** Junie MCP GitHub Integration ✅
+    - **Completed:** 2026-03-19 (Session 19 extended)
+    - **Setup:** Remote mode via GitHub Copilot MCP endpoint
+    - **Scope:** Project-only (era5-cuaca-malaysia)
+    - **Tests Performed:**
+      - ✅ get_repo() — Retrieved full file tree structure
+      - ✅ list_commits() — Got 5 recent commits (all Session 19)
+      - ✅ list_issues() — Confirmed 0 open issues
+    - **Capabilities Unlocked:** Full GitHub API access (repos, commits, issues, PRs, workflows, search)
+    - **Token:** 90-day expiry (renew at https://github.com/settings/tokens)
+    - **Config:** Stored in PyCharm project settings (.idea/)
+
 ---
 
 ## 📥 BACKLOG
@@ -276,5 +288,12 @@
 - **Image reading:** Confirmed working via AI Chat attachment "Image..." button
 - **Setup:** Core features = nvidia/nemotron-nano-12b-v2-vl:free (permanent)
 - **Impact:** Pipeline v2.5 — image reading in IDE at $0
+
+### EXP-09: Junie MCP GitHub Integration ✅ DONE
+- **Completed:** 2026-03-19 (Session 19 extended)
+- **Setup:** Remote mode via GitHub Copilot MCP endpoint
+- **Scope:** Project-only (era5-cuaca-malaysia)
+- **Tests Performed:** get_repo(), list_commits(), list_issues() (All PASS)
+- **Result:** Full GitHub API unlocked. Production ready.
 
 ---

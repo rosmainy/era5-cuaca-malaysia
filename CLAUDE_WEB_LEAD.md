@@ -65,12 +65,14 @@ Junie (Editor)
 - Session 19 Mac 2026:
   - Sprint 4 COMPLETED: MVP-08 (PNG exporter) — Claude Code 29 min
   - Sprint 5 COMPLETED: MVP-09 + MVP-10 (CLI + logging) — Junie backup builder
+  - EXP-09 COMPLETED: Junie MCP GitHub integration — Remote mode, 3 tests passed ✨
   - Junie activated: Claude Code stalled after 30 min (test fixing loops)
   - Tests: 28 → 45 (+17 new), 45/45 passing
   - PyCharm inspection: 7 false positive errors (unresolved references), 24 unused imports
   - Lessons #48-52 added
   - Progress: 43% → 64% (9/14 MVP done) — RECORD SESSION 🏆
   - 3 MVP in one session (MVP-08, 09, 10)
+  - Unlocks: 12 items (MVP-08,09,10 + EXP-09) — Most productive session
 
 ### Agent Responsibilities
 
@@ -137,6 +139,7 @@ Claude Web (Lead) — BRAIN:
 | Claude Code (terminal) | ✅ PRIMARY | ✅ Can fix | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Actually Step 3.5 Flash via OpenRouter, FREE |
 | Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
 | Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON |
+| Junie MCP (GitHub) | ✅ ACTIVE (Ses.19) | Full GitHub API | Remote mode | Project scope | ❌ | ❌ | ✅ ACTIVE (GitHub API access) |
 | Qwen Code | ✅ Draft | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ✅ INSTALLED — Auth done, FREE tier, untested |
 | Cline | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 | Kilo | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |

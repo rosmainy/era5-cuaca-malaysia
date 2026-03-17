@@ -82,3 +82,11 @@ When Gemini, Junie, or Tuan finds an error:
 #52: logger.py must prevent duplicate handlers on repeated setup_logging() calls.
      Check if handlers already exist before adding new ones.
      Without this, each test that calls setup_logging() adds duplicate handlers.
+
+#53: Junie MCP (Model Context Protocol) enables direct GitHub API access without git CLI.
+     Setup: Remote mode via GitHub Copilot MCP endpoint, project-scoped.
+     Requires GitHub Personal Access Token with scopes: repo, workflow, read:org, read:user.
+     Token stored in PyCharm project config (.idea/), NOT in git.
+     Capabilities: get_repo, list_commits, list_issues, create_issue, search_code, get_workflow_runs, etc.
+     Use cases: Auto-create milestone issues, check CI/CD status, search commit history.
+     Token expires in 90 days — renew at https://github.com/settings/tokens.

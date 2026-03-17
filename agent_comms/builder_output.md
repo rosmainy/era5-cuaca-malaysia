@@ -264,3 +264,58 @@
 ### Next Steps:
 - Sprint 6: MVP-11 (Unit tests for data sources) and MVP-12 (Unit tests for processing)
 - Final documentation (README.md) updates
+- Fixed 12 failing tests from previous partial implementation.
+- All 28 tests passing now.
+
+---
+## Session 19 — 2026-03-19
+
+### Sprint 4: MVP-08
+**Builder:** Claude Code (Step 3.5 Flash)
+**Task:** Static PNG exporter
+**Time:** 29 minutes
+**Result:** ✅ COMPLETE
+
+Files created:
+- src/visualization/static_exporter.py (292 lines)
+- tests/test_static_exporter.py (10 tests)
+
+Notes:
+- Matplotlib-based export with Agg backend (headless)
+- MultiPolygon support for Sabah/Sarawak
+- State labels at centroids
+- Colorbar with precipitation scale
+- plt.close() prevents memory leaks
+- All 10 tests passing
+
+### Sprint 5: MVP-09 + MVP-10
+**Builder:** Junie (BACKUP BUILDER — Claude Code stalled)
+**Task:** CLI orchestrator + logging system
+**Time:** ~45 minutes total
+**Result:** ✅ COMPLETE
+
+Claude Code status:
+- Stalled after 30 min on test fixing loops
+- Fixed parse_args signature but stopped progress
+- Junie activated as backup
+
+Files created by Junie:
+- app.py (CLI entry point)
+- src/utils/logger.py (logging setup)
+- tests/test_app.py (12 tests)
+- tests/test_logger.py (5 tests)
+
+Key fixes:
+- Fixed 17 failing tests from Claude Code partial work
+- Added duplicate handler prevention in logger
+- Recovered from .git/index.lock stale file
+- All 45/45 tests passing
+
+Issues encountered:
+- Git commit timeout (first attempt)
+- .git/index.lock from crashed operation
+- Untracked files from Claude Code (staged + committed)
+
+Resolution:
+- rm -f .git/index.lock
+- Retry git add + commit + push (successful)

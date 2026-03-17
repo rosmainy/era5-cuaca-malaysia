@@ -1,9 +1,9 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 17 Mac 2026
+**Last Updated:** 19 Mac 2026
 **Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 5)
-**Status:** 🚀 Sprint 5 complete
+**Status:** 🎯 Sprint 5 COMPLETE
 **Completed:** 9
 **Progress:** 64%
 
@@ -59,20 +59,20 @@
    - **Files:** src/visualization/map_generator.py, src/utils/constants.py, tests/test_map_generator.py
    - **Notes:** Interactive Folium map with GeoJSON overlay, precipitation coloring, and legend. 100% test pass. Reviewed & Approved.
 
-7. **MVP-08:** Static image export ✅
-   - **Completed:** 2026-03-17
-   - **Files:** src/visualization/static_exporter.py, tests/test_static_exporter.py
-   - **Notes:** Matplotlib static PNG export with MultiPolygon support and memory leak prevention. Reviewed & Approved.
+8. **MVP-08:** Static PNG exporter ✅
+   - **Completed:** 2026-03-19 (Session 19)
+   - **Files:** src/visualization/static_exporter.py (292 lines), tests/test_static_exporter.py (10 tests)
+   - **Notes:** Matplotlib-based export with MultiPolygon support, state labels, colorbar, memory leak prevention (plt.close). Built by Claude Code.
 
-9. **MVP-09:** Main application entry ✅
-   - **Completed:** 2026-03-17
-   - **Files:** app.py, tests/test_app.py
-   - **Notes:** Full pipeline orchestration with CLI (argparse), error handling, and directory management.
+9. **MVP-09:** Main application entry (app.py) ✅
+   - **Completed:** 2026-03-19 (Session 19)
+   - **Files:** app.py (root), tests/test_app.py (12 tests)
+   - **Notes:** CLI orchestrator with argparse. Flags: --date, --output-dir, --format, --states, --verbose. Full pipeline integration. Built by Junie (backup builder, Claude Code stalled).
 
-10. **MVP-10:** Add logging ✅
-    - **Completed:** 2026-03-17
-    - **Files:** src/utils/logger.py, tests/test_logger.py
-    - **Notes:** Standardized logging with rotating file handler (5MB) and console handler.
+10. **MVP-10:** Python logging system ✅
+    - **Completed:** 2026-03-19 (Session 19)
+    - **Files:** src/utils/logger.py, tests/test_logger.py (5 tests)
+    - **Notes:** Console + rotating file handlers (5MB, 3 backups). Duplicate handler prevention. DEBUG/INFO levels. Built by Junie (backup builder).
 
 8. **MVP-14:** Create requirements.txt ✅
    - **Completed:** 2026-03-16
@@ -191,22 +191,25 @@
 | 17 Mac 2026 | Core features = Nemotron VL | Chat only for images, coding via terminal agents | Image reading FREE in IDE |
 | 17 Mac 2026 | Codex = SKIP | Needs paid OpenAI API key | Not viable for $0 pipeline |
 | 17 Mac 2026 | Qwen Code = backup chat only | CLI broken, chat works | Viable for simple tasks |
+| 19 Mac 2026 | Junie backup builder used twice (MVP-07, MVP-09+10) | Claude Code stalled on multi-file test loops | Pipeline v2.6 resilience confirmed |
+| 19 Mac 2026 | PyCharm inspection shows false positives | 45/45 tests pass but 7 "unresolved reference" errors | Tests are source of truth, not IDE inference |
 
 ---
 
 ## 🎯 NEXT PRIORITIES
 
-1. **Sprint 6: MVP-11 + MVP-12:** Automated Testing for Data & Processing
-2. **Sprint 6: MVP-13:** Final Documentation Update
+1. Sprint 6: MVP-11 (Unit tests — data sources) + MVP-12 (Unit tests — processing)
+2. Sprint 7: MVP-13 (README.md) + MVP-14 (requirements.txt final)
+3. Phase 1 MVP COMPLETE by Session 20-21 🏁
 
 ---
 
 ## 📊 METRICS
 
-- **Total Tasks (Phase 1):** 14
+- **Total Tasks:** 14
 - **Completed:** 9 (MVP-01,02,03,05,06,07,08,09,10)
 - **In Progress:** 0
-- **Backlog:** 5
+- **Backlog:** 5 (MVP-04,11,12,13,14)
 - **Review:** 0
 - **Blocked:** 0
 - **Progress:** 64%

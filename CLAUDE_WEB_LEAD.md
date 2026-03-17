@@ -60,6 +60,18 @@ Junie (Editor)
     → [cycles back to Builder if critical issues]
 ```
 
+### Agent Teams Structure (with session updates)
+- Session 15-18 Mac 2026: Exploration and initial sprints.
+- Session 19 Mac 2026:
+  - Sprint 4 COMPLETED: MVP-08 (PNG exporter) — Claude Code 29 min
+  - Sprint 5 COMPLETED: MVP-09 + MVP-10 (CLI + logging) — Junie backup builder
+  - Junie activated: Claude Code stalled after 30 min (test fixing loops)
+  - Tests: 28 → 45 (+17 new), 45/45 passing
+  - PyCharm inspection: 7 false positive errors (unresolved references), 24 unused imports
+  - Lessons #48-52 added
+  - Progress: 43% → 64% (9/14 MVP done) — RECORD SESSION 🏆
+  - 3 MVP in one session (MVP-08, 09, 10)
+
 ### Agent Responsibilities
 
 **CLAUDE.md — Builder (Claude Code)**
@@ -651,24 +663,21 @@ Start now.
 29. Split large Claude Code commands — one file per command prevents timeout.
 
 ### Session 2026-03-18
-31. .venv Python version must match packages. NumPy 2.4+ needs Python 3.11+.
-32. Use python -m pip not pip — launcher can hardcode wrong path.
-33. Rename-Item .venv .venv-broken bypasses file lock.
-34. PyCharm Run Config = Shift+F10, 6x faster than terminal.
-35. Scientific Mode = PyCharm Pro only. Skip.
-36. AI Actions = right-click code → Nemotron VL explains FREE.
-37. StepFun 429 after heavy file reading. Split commands (lesson #29).
-38. Junie = backup builder. Multi-model redundancy proven.
-39. ALL agents must read tasks/lessons.md at session start.
-40. .venv recreated Python 3.11.9.
 41. .venv-broken = old venv, safe to delete.
 42. PyCharm interpreter must point to .venv Python 3.11.
 
+### Session 2026-03-19
+48. Claude Code stalls on complex multi-file tasks — activate Junie backup earlier
+49. .git/index.lock fix: rm -f .git/index.lock
+50. Git commit+push timeout in WSL — split into separate commands
+51. Junie backup builder 2/2 success rate — pipeline resilience confirmed
+52. logger.py duplicate handler prevention required
+
 ### LAST UPDATED
 
-**Date:** 2026-03-18
-**Version:** 2.6 (Universal learning, backup builder proven, .venv 3.11.9)
-**Session summary:** EXP tasks completed. Discovered OpenRouter powers PyCharm AI. Nemotron VL FREE for image reading. Codex SKIP (paid). Qwen Code backup (chat only). Pipeline v2.5 with image reading in IDE.
+**Date:** 2026-03-19
+**Version:** 2.6 (Session 19 — record session, 3 MVP delivered)
+**Session summary:** Sprint 4+5 complete. MVP-08 (Claude Code), MVP-09+10 (Junie backup). 45/45 tests. PyCharm false positives. Progress 64%.
 
 ---
 

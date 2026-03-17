@@ -62,3 +62,23 @@ When Gemini, Junie, or Tuan finds an error:
 #40: .venv recreated with Python 3.11.9 (not Anaconda 3.10.9). Path: .venv\Scripts\python.exe. Pip works via python -m pip.
 #41: .venv-broken = renamed old broken venv. Safe to delete when not locked.
 #42: PyCharm interpreter MESTI point to .venv\Scripts\python.exe (Python 3.11). Check: Settings → Project → Python Interpreter.
+
+#48: Claude Code (Step 3.5 Flash) can stall on complex multi-file tasks with iterative test-fixing loops. 
+     When builder churns for 20+ min without progress report, activate Junie backup builder.
+     Split large tasks into smaller commands to prevent timeout.
+
+#49: .git/index.lock can remain from crashed git operations (timeout, force quit).
+     Fix: rm -f .git/index.lock before retrying git commands.
+     Symptom: "fatal: Unable to create .git/index.lock: File exists"
+
+#50: Git commit + push in ONE command can timeout in WSL environment.
+     Split into separate commands: git add → git commit → git push
+     Especially for commits with 5+ files or large diffs.
+
+#51: Junie as backup builder: 2 successful deployments (MVP-07 Session 18, MVP-09+10 Session 19).
+     Pipeline v2.6 multi-model redundancy fully validated across sessions.
+     Junie can handle full build cycle: code + tests + docs + push.
+
+#52: logger.py must prevent duplicate handlers on repeated setup_logging() calls.
+     Check if handlers already exist before adding new ones.
+     Without this, each test that calls setup_logging() adds duplicate handlers.

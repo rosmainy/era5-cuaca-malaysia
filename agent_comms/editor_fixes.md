@@ -186,3 +186,54 @@
 **Next Steps:**
 - Proceed to MVP-11 and MVP-12 (Testing expansion).
 - Push all changes to origin main.
+
+---
+## Session 19 — 2026-03-19
+
+### Sprint 4 Close (Junie as Editor)
+**Task:** Fix Gemini review issues + DRY refactoring
+**Result:** ✅ COMPLETE
+
+Changes:
+- Harmonized intensity thresholds across 4 modules
+- Extracted RadarProcessor.get_color() as shared utility
+- Fixed hardcoded map bounds → MALAYSIA_BBOX
+- Updated 7 files total (src + tests)
+- All 28 tests passing → confirmed no regressions
+
+Git:
+- Committed + pushed successfully
+- Message: "Sprint 4 close: MVP-07 + MVP-08 reviewed, TASK_BOARD cleanup"
+
+### Sprint 5 Build (Junie as BACKUP BUILDER)
+**Task:** Complete MVP-09 + MVP-10 (Claude Code stalled)
+**Result:** ✅ COMPLETE
+
+Activation reason:
+- Claude Code stalled after 30 min
+- Fixed parse_args but stopped on test loop
+- 17 tests failing, no progress for 10+ min
+
+Work completed:
+- Fixed all 17 failing tests
+- Completed app.py CLI orchestrator
+- Completed src/utils/logger.py
+- Added duplicate handler prevention
+- Created 17 new tests (12 app + 5 logger)
+- Updated TASK_BOARD.md metrics
+- Updated documentation files
+
+Git recovery:
+- Encountered .git/index.lock stale file
+- Fix: rm -f .git/index.lock
+- Retry: successful commit + push
+
+Final state:
+- 45/45 tests passing
+- Progress: 64% (9/14 MVP)
+- All files pushed to main
+
+Notes:
+- Second time as backup builder (first: MVP-07 Session 18)
+- Pipeline v2.6 multi-model redundancy working perfectly
+- Junie can handle full build cycle independently

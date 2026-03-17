@@ -1,26 +1,33 @@
-# LEAD DIRECTIVES — Session 17 Mac 2026
+# LEAD DIRECTIVES — Session 19 COMPLETE
 
 ## Meta
-- **Sprint:** EXP Completion + Sprint 4 Prep
-- **Generated:** 2026-03-17
-- **Status:** EXP PHASE COMPLETE, SPRINT 4 PENDING
+- **Session:** 19 Mac 2026
+- **Status:** ✅ COMPLETE
 
-## Session Discoveries
-1. OpenRouter API key powers PyCharm AI Assistant (separate from proxy_v3.py)
-2. nvidia/nemotron-nano-12b-v2-vl:free = image reading in IDE ($0)
-3. 10+ FREE models available via OpenRouter
-4. Codex = SKIP (needs paid key)
-5. Brave = inside Junie only (no standalone plugin)
-6. Qwen Code = backup builder (chat only, CLI broken)
-7. PyCharm Core features model does NOT affect terminal agents
+## Session Summary
+**RECORD SESSION — 3 MVP in one session**
 
-## Pipeline v2.5
-- Claude Web (arena.ai) = Brain
-- Claude Code (StepFun via proxy_v3.py) = Builder + Fixer
-- Gemini CLI (Google Gemini 3) = Reviewer
-- Junie (Gemini 3 Flash) = Tester + Docs + Push
-- PyCharm AI Chat (Nemotron VL FREE) = Image Reader (NEW!)
-- Tuan + PyCharm = Final Inspector
+Sprint 4:
+- MVP-08: Static PNG exporter (Claude Code, 29 min)
+- Review: Gemini CLI (APPROVED, 0 critical)
+- Close: Junie (DRY refactoring + push)
 
-## Next: Sprint 4 — MVP-07 + MVP-08
-Blueprint ready. Awaiting execution after EXP-07 testing.
+Sprint 5:
+- MVP-09 + MVP-10: CLI + logging (Junie backup builder)
+- Reason: Claude Code stalled after 30 min (test fixing loops)
+- Tests: 45/45 passing
+- PyCharm: 7 false positives, 24 unused imports (cleanup next session)
+
+## Results
+- Progress: 43% → 64% (+21%)
+- Tests: 28 → 45 (+17 new)
+- MVP completed: 9/14
+- Pipeline: Multi-model redundancy proven again
+- Cost: $0 (all FREE)
+
+## Next Session Priority
+1. Add lessons #48-52 to tasks/lessons.md ✅ (done this session close)
+2. Clean 24 unused imports (10 min task)
+3. Fix 3 grammar typos (5 min task)
+4. Sprint 6: MVP-11 + MVP-12 (testing expansion)
+5. Target: 64% → 86% (12/14)

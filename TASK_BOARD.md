@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 18 Mac 2026
-**Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 4)
-**Status:** 🚀 Sprint 4 in progress
-**Completed:** 8
-**Progress:** 57%
+**Last Updated:** 17 Mac 2026
+**Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 5)
+**Status:** 🚀 Sprint 5 complete
+**Completed:** 9
+**Progress:** 64%
 
 ---
 
@@ -64,6 +64,16 @@
    - **Files:** src/visualization/static_exporter.py, tests/test_static_exporter.py
    - **Notes:** Matplotlib static PNG export with MultiPolygon support and memory leak prevention. Reviewed & Approved.
 
+9. **MVP-09:** Main application entry ✅
+   - **Completed:** 2026-03-17
+   - **Files:** app.py, tests/test_app.py
+   - **Notes:** Full pipeline orchestration with CLI (argparse), error handling, and directory management.
+
+10. **MVP-10:** Add logging ✅
+    - **Completed:** 2026-03-17
+    - **Files:** src/utils/logger.py, tests/test_logger.py
+    - **Notes:** Standardized logging with rotating file handler (5MB) and console handler.
+
 8. **MVP-14:** Create requirements.txt ✅
    - **Completed:** 2026-03-16
    - **Files:** requirements.txt
@@ -86,20 +96,7 @@
    - **Priority:** Low
 
 #### Application
-9. **MVP-09:** Main application entry
-   - File: app.py
-   - CLI interface
-   - Orchestrate all modules
-   - Error handling
-   - **Dependencies:** MVP-03, MVP-06, MVP-07
-   - **Assigned:** Builder
-
-10. **MVP-10:** Add logging
-    - Setup Python logging
-    - Log levels: DEBUG, INFO, ERROR
-    - Log to file + console
-    - **Dependencies:** MVP-09
-    - **Assigned:** Builder
+(Kosong - moved to DONE)
 
 #### Testing
 11. **MVP-11:** Unit tests for data sources
@@ -199,20 +196,20 @@
 
 ## 🎯 NEXT PRIORITIES
 
-1. **Sprint 5: MVP-09:** Main Application Entry (CLI & Orchestration)
-2. **Sprint 5: MVP-10:** Integrated Logging
+1. **Sprint 6: MVP-11 + MVP-12:** Automated Testing for Data & Processing
+2. **Sprint 6: MVP-13:** Final Documentation Update
 
 ---
 
 ## 📊 METRICS
 
 - **Total Tasks (Phase 1):** 14
-- **Completed:** 8 (MVP-01, MVP-02, MVP-03, MVP-05, MVP-06, MVP-07, MVP-08, MVP-14)
+- **Completed:** 9 (MVP-01,02,03,05,06,07,08,09,10)
 - **In Progress:** 0
-- **Backlog:** 6
+- **Backlog:** 5
 - **Review:** 0
 - **Blocked:** 0
-- **Progress:** 57%
+- **Progress:** 64%
 
 ---
 

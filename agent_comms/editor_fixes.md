@@ -157,3 +157,32 @@
 **Next Steps:**
 - Sprint 4 (MVP-07, MVP-08) is CLOSED.
 - Proceed to MVP-09 (Main application entry).
+
+---
+
+## Session 20 — Backup Builder Activation (MVP-09, MVP-10)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Backup Builder Activation** → Successfully completed CLI orchestrator (`app.py`) and integrated logging (`src/utils/logger.py`) after Claude Code stalled.
+2. **Logging Handler Duplication** → Fixed `src/utils/logger.py` to prevent duplicate handlers while preserving pytest internal handlers. Updated `tests/test_logger.py` to correctly identify console handlers.
+3. **Output Directory Creation** → Fixed `app.py` to ensure the output directory is created before attempting to save results. Verified with `tests/test_app.py`.
+4. **Task Board Metrics** → Updated `TASK_BOARD.md` (MVP-09 DONE, MVP-10 DONE, 64% progress).
+5. **Verification** → All 45 project tests (100%) now pass. CLI `--help` and logger initialization verified manually.
+
+**Issues Escalated to Builder:**
+- **MVP-11 & MVP-12** → Assigned to Builder for Sprint 6.
+
+**Files Modified:**
+- `src/utils/logger.py`
+- `app.py`
+- `tests/test_logger.py`
+- `tests/test_app.py`
+- `TASK_BOARD.md`
+- `agent_comms/builder_output.md`
+- `agent_comms/editor_fixes.md`
+
+**Next Steps:**
+- Proceed to MVP-11 and MVP-12 (Testing expansion).
+- Push all changes to origin main.

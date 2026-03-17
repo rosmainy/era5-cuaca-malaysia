@@ -148,3 +148,119 @@
 - Multi-model redundancy PROVEN: primary down → backup takes over
 - Junie = full builder capability confirmed
 - Universal learning protocol needed (all agents read lessons.md)
+
+---
+
+## Session 19 — 17 Mac 2026
+### MVP-08: Static PNG Exporter
+**Status:** COMPLETE
+**Agent:** Builder (Claude Code)
+**Task:** MVP-08 — Static image export
+
+### Completed Tasks:
+
+1. ✅ MVP-08: Static PNG exporter
+   - File: src/visualization/static_exporter.py (292 lines)
+   - File: src/visualization/__init__.py (updated)
+   - Tests: tests/test_static_exporter.py (10 tests)
+   - Features:
+     - Exports matplotlib static PNG maps
+     - Loads GeoJSON state boundaries (16 states)
+     - Colors by precipitation using COLOR_MAP thresholds
+     - Handles MultiPolygon (Sabah/Sarawak)
+     - State labels at approximate centroids
+     - Horizontal colorbar with precipitation scale
+     - Filename format: radar_hujan_YYYYMMDD_HHMM.png
+     - Uses Agg backend for headless operation
+     - plt.close(fig) after save to prevent memory leak
+   - Tests: 10/10 passing (import OK)
+
+### Technical Implementation:
+
+**static_exporter.py:**
+- `StaticExporter.__init__(geojson_path, output_dir)` loads GeoJSON and builds `_state_geometries` dict (state → list of polygon coordinate lists)
+- `export_png(state_data, timestamp, title)` creates figure, calls `_plot_states()`, `_add_colorbar()`, `_add_state_labels()`, saves to PNG, closes figure
+- `_plot_states()` iterates over MALAYSIA_STATES and uses matplotlib.patches.Polygon for each polygon
+- `_add_colorbar()` creates horizontal colorbar with 256-colormap from COLOR_MAP
+- `_add_state_labels()` places state names at approximate centroids (manually defined)
+- `_get_color()` static method maps precip → color using ≤ thresholds: <0.1 (No Rain), ≤2.5 (Light), ≤10 (Moderate), ≤50 (Heavy), >50 (Extreme)
+- `_generate_filename()` static returns f"radar_hujan_{timestamp:%Y%m%d_%H%M}.png"
+
+### Key Decisions:
+- Used matplotlib Agg backend for headless operation (no display needed)
+- Pre-built `_state_geometries` in __init__ avoids repeated geometry parsing
+- State labels manually positioned centroids (could use shapely centroid but would require coordinate calculation from polygons)
+- Colorbar uses LinearSegmentedColormap from COLOR_MAP for smooth gradient
+- Functions stateless (except __init__ caches GeoJSON)
+
+### Testing Results:
+✅ 10/10 tests passing:
+- Default/custom path initialization
+- PNG file creation and Path return
+- Filename format correctness
+- Empty state data handling (all gray)
+- All 16 states plotted with data
+- Color threshold mapping
+- Polygon count verification
+- Output directory auto-creation
+
+### Dependencies:
+- matplotlib already in requirements.txt (3.10.8 ≥ 3.8.0)
+
+### Next Steps:
+- Ready for review
+- TASK_BOARD.md updated: MVP-08 moved to DONE (Progress: 6 → 7 → 50%)
+- Git commit: "MVP-08: Static PNG exporter with matplotlib" (3 files added)
+- Junie: update docs + create MVP-09 when ready
+
+---
+
+## Session 20 — 17 Mac 2026
+### MVP-09 + MVP-10: CLI App & Logging
+**Status:** COMPLETE
+**Agent:** Backup Builder (Junie)
+**Task:** MVP-09 — Main Application Entry, MVP-10 — Integrated Logging
+
+### Completed Tasks:
+
+1. ✅ MVP-09: Main application entry
+   - File: `app.py`
+   - Features:
+     - CLI interface using `argparse`
+     - Parameters: `--date`, `--output-dir`, `--format` (html/png/both), `--states`, `--verbose`
+     - Orchestrates complete pipeline: Download → Process → Load boundaries → Visualize (HTML/PNG)
+     - Automatic output directory creation
+     - Comprehensive error handling and summary reporting
+
+2. ✅ MVP-10: Integrated Logging
+   - File: `src/utils/logger.py`
+   - Features:
+     - Standardized logging setup with `setup_logging(verbose=False)`
+     - Console handler (INFO/DEBUG) and Rotating File Handler (DEBUG, 5MB max, 3 backups)
+     - Fixed handler duplication issue that affected testing
+
+3. ✅ Tests Fixed & Expanded
+   - Files: `tests/test_app.py`, `tests/test_logger.py`
+   - Fixed tests failing due to handler management in `logger.py`
+   - Fixed `app.py` output directory creation test
+   - All 45 project tests are now PASSING (100%)
+
+### Technical Implementation:
+
+**app.py:**
+- Uses `run_pipeline` function for testability
+- Integrates `ERA5Downloader`, `RadarProcessor`, `GeoJSONHandler`, `MapGenerator`, and `StaticExporter`
+- Handles state filtering and date validation
+
+**logger.py:**
+- `setup_logging` now explicitly removes existing `StreamHandler` and `RotatingFileHandler` to avoid duplicates while preserving pytest's internal handlers
+- Standardized format: `%(asctime)s [%(levelname)s] %(name)s: %(message)s`
+
+### Key Decisions:
+- Output directory is created at the start of `run_pipeline` to ensure consistency
+- Logging is initialized immediately in `run_pipeline` based on `--verbose` flag
+- Retained `RotatingFileHandler` as a subclass check in `tests/test_logger.py` to ensure correct console vs file handler counting
+
+### Next Steps:
+- Sprint 6: MVP-11 (Unit tests for data sources) and MVP-12 (Unit tests for processing)
+- Final documentation (README.md) updates

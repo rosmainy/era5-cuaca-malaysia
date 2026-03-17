@@ -1,11 +1,53 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 19 Mac 2026
-**Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 5)
-**Status:** 🎯 Sprint 5 COMPLETE
-**Completed:** 9
-**Progress:** 64%
+**Last Updated:** 19 Mac 2026 (Strategic Pivot)
+**Current Phase:** Agent Framework Development (ERA5 paused at 64%)
+**Status:** 🚀 Strategic Pivot — Building Product Factory
+**Completed:** 9 (MVP-01,02,03,05,06,07,08,09,10)
+**Progress:** 64% ERA5 frozen | Agent upgrade Phase 1 starting
+
+---
+
+## 🔄 STRATEGIC PIVOT ANNOUNCEMENT
+
+**Date:** 2026-03-19 (End of Session 19)  
+**Decision:** Pause ERA5 development → Upgrade agent team capabilities
+
+### Rationale
+ERA5 Cuaca Malaysia successfully validated multi-agent pipeline (64% complete, 45/45 tests passing). 
+Rather than complete one project, we're upgrading the agents themselves to build MULTIPLE products 10x faster.
+
+### New Mission
+Build self-upgrading multi-agent team with:
+- MCP GitHub integration (learn from 100M+ repos)
+- MCP Memory (persistent context across sessions)
+- Pattern library (10K+ proven practices)
+- Multi-project capability
+
+### Business Strategy
+**Keep Internal (Secret Weapon):**
+- Multi-agent team architecture
+- Pipeline orchestration
+- Pattern library
+- Learning systems
+
+**Sell to Market (Revenue):**
+- FalakTech products (apps, tools, services)
+- ERA5 Cuaca Malaysia (first product, after agent upgrade)
+- Legacy FalakTech projects (upgraded versions)
+- New products (built 10x faster with upgraded agents)
+
+### ERA5 Status
+- **Phase:** Paused at 64% (9/14 MVP complete)
+- **Role:** Testbed for agent capabilities
+- **Resume:** After agent upgrade complete (Session 25+)
+- **Deploy:** As first revenue-generating product
+
+### Agent Upgrade Roadmap
+- **Session 20-22:** Foundation (MCP GitHub, Memory, Pattern Library)
+- **Session 23-25:** Testing & Validation (multi-project capability)
+- **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ---
 
@@ -97,7 +139,10 @@
 
 (Tasks dalam pipeline)
 
-### Phase 1 MVP — Radar Hujan Malaysia (12 tasks)
+### ERA5 Cuaca Malaysia — PAUSED (Resume Session 25+)
+
+⏸️ ON HOLD — These tasks will resume after agent upgrade complete.
+Agent upgrade will make completion 2-3x faster with higher quality.
 
 6. **MVP-04:** Add MET Malaysia scraper (optional)
    - File: src/data_sources/met_malaysia.py
@@ -208,11 +253,26 @@
 
 ---
 
-## 🎯 NEXT PRIORITIES
+## 🎯 NEXT PRIORITIES (UPDATED)
 
-1. Sprint 6: MVP-11 (Unit tests — data sources) + MVP-12 (Unit tests — processing)
-2. Sprint 7: MVP-13 (README.md) + MVP-14 (requirements.txt final)
-3. Phase 1 MVP COMPLETE by Session 20-21 🏁
+### Phase 1: Agent Upgrade (Session 20-22)
+1. **EXP-10:** Gemini CLI + MCP GitHub (enable research capability)
+2. **EXP-11:** Claude Code + MCP GitHub (enable pattern-aware building)
+3. **EXP-12:** MCP Memory System (persistent context across sessions)
+4. **Build:** Pattern Library (auto-learn from GitHub repos)
+5. **Test:** Multi-domain capability (not just weather)
+
+### Phase 2: Product Factory Activation (Session 23-25)
+1. Resume ERA5 (complete remaining 36% with upgraded agents)
+2. Deploy ERA5 as first revenue product
+3. Audit legacy FalakTech projects
+4. Upgrade priority legacy project #1
+5. Build pattern library for Islamic Tech domain
+
+### Phase 3: Portfolio Expansion (Session 26+)
+1. Launch 2-3 new products per quarter
+2. Revenue target: $750K ARR by Year 1
+3. Product portfolio: 10+ products by Month 12
 
 ---
 

@@ -20,17 +20,21 @@
 
 ## PROJECT SUMMARY
 
-### What We're Building
-ERA5 Cuaca Malaysia: A weather visualization system for Malaysia using ERA5 climate reanalysis data.
+### What We're Building (UPDATED)
+**Primary Mission:** Self-upgrading multi-agent development team
 
-**Phase 1 MVP — Radar Hujan Malaysia:**
-- Download precipitation data from Copernicus CDS ERA5 API
-- Process into radar-like format
-- Display as interactive maps (Folium)
-- State-by-state breakdown for all 16 Malaysian states
-- Command-line interface for batch processing
+**Use Cases:**
+1. FalakTech Product Portfolio (Islamic tech apps/services)
+2. Legacy project upgrades (existing FalakTech products)
+3. Rapid MVP development (new product ideas)
+4. Client work (custom development for organizations)
 
-### Tech Stack
+**Phase 1 Testbed:** ERA5 Cuaca Malaysia (paused at 64%, resume Session 25+)
+- Purpose: Validate multi-agent pipeline
+- Status: Successfully proven (45/45 tests, Junie backup builder 2x)
+- Next: Complete after agent upgrade, deploy as first revenue product
+
+**Tech Stack:**
 - **Language:** Python 3.11+
 - **Data:** ERA5 NetCDF via CDS API
 - **Processing:** xarray, NumPy, Pandas
@@ -38,6 +42,9 @@ ERA5 Cuaca Malaysia: A weather visualization system for Malaysia using ERA5 clim
 - **Web (Phase 2):** Streamlit (planned)
 - **Proxy:** Custom proxy_v3.py for CDS downloads
 - **Storage:** Local files (NetCDF, GeoJSON, PNG)
+- **NEW — MCP Servers:** GitHub, Memory, (future: Drive, Slack, etc)
+- **Pattern Library:** Auto-learned best practices from 100M+ GitHub repos
+- **Multi-Domain:** Weather (ERA5), Islamic Tech, General SaaS
 
 ### Repository
 **Path:** `C:\Users\rosma\era5-cuaca-malaysia`
@@ -73,6 +80,15 @@ Junie (Editor)
   - Progress: 43% → 64% (9/14 MVP done) — RECORD SESSION 🏆
   - 3 MVP in one session (MVP-08, 09, 10)
   - Unlocks: 12 items (MVP-08,09,10 + EXP-09) — Most productive session
+
+- Strategic Pivot (End Session 19):
+  - DECISION: Pause ERA5 (64%) → Upgrade agent team
+  - RATIONALE: Build product factory, not single product
+  - NEW MISSION: Self-upgrading agents for FalakTech portfolio
+  - BUSINESS MODEL: Keep agents internal, sell products externally
+  - ROADMAP: Session 20-22 (agent upgrade) → Session 23-25 (validation) → Session 26+ (product factory)
+  - FIRST PRODUCT: ERA5 (resume after agent upgrade, deploy as SaaS)
+  - TARGET: 10 products, $750K ARR, Year 1
 
 ### Agent Responsibilities
 
@@ -322,11 +338,12 @@ Tuan = Final Inspector
 - Test 3 AI Actions: PASS (right-click → Nemotron VL FREE)
 
 ### Current Status
-- **Phase:** Phase 1 MVP — Radar Hujan Malaysia
-- **Progress:** 43% (6 of 14 MVP tasks done)
-- **Completed:** MVP-01, MVP-02, MVP-03, MVP-05, MVP-06, MVP-07
-- **Backlog:** 8 remaining tasks
-- **Next Sprint:** MVP-08 (Static PNG exporter)
+- **Phase:** Agent Framework Development (ERA5 paused at 64%)
+- **Status:** 🚀 Strategic Pivot — Building Product Factory
+- **Completed:** 9 (MVP-01,02,03,05,06,07,08,09,10)
+- **Progress:** 64% ERA5 frozen | Agent upgrade Phase 1 starting
+- **Backlog:** 5 remaining tasks (PAUSED)
+- **Next Sprint:** Agent Upgrade Phase 1 (Session 20-22)
 - **Active:** None (session checkpoint)
 
 ---
@@ -669,6 +686,14 @@ Start now.
 41. .venv-broken = old venv, safe to delete.
 42. PyCharm interpreter must point to .venv Python 3.11.
 
+NEXT SESSION (20) PRIORITY:
+1. EXP-10: Gemini CLI + MCP GitHub (research capability)
+2. EXP-11: Claude Code + MCP GitHub (pattern-aware building)
+3. EXP-12: MCP Memory feasibility research
+4. Build: Initial pattern library from top repos
+5. Test: Agent learns and applies patterns automatically
+6. Document: Product strategy, legacy project audit plan
+
 ### Session 2026-03-19
 48. Claude Code stalls on complex multi-file tasks — activate Junie backup earlier
 49. .git/index.lock fix: rm -f .git/index.lock
@@ -676,11 +701,21 @@ Start now.
 51. Junie backup builder 2/2 success rate — pipeline resilience confirmed
 52. logger.py duplicate handler prevention required
 
+### Session 2026-03-19 (Strategic Pivot)
+53. Claude Code stalls on complex multi-file tasks — activate Junie backup earlier
+54. .git/index.lock fix: rm -f .git/index.lock
+55. Git commit+push timeout in WSL — split into separate commands
+56. Junie backup builder 2/2 success rate — pipeline resilience confirmed
+57. logger.py duplicate handler prevention required
+58. Strategic pivot from single-project completion to agent capability upgrade.
+59. Business model: Keep agent framework internal, sell products externally.
+60. Product portfolio approach beats single product focus for AI-assisted development.
+
 ### LAST UPDATED
 
 **Date:** 2026-03-19
 **Version:** 2.6 (Session 19 — record session, 3 MVP delivered)
-**Session summary:** Sprint 4+5 complete. MVP-08 (Claude Code), MVP-09+10 (Junie backup). 45/45 tests. PyCharm false positives. Progress 64%.
+**Session summary:** Sprint 4+5 complete. MVP-08 (Claude Code), MVP-09+10 (Junie backup). 45/45 tests. PyCharm false positives. Progress 64%. Strategic pivot initiated.
 
 ---
 

@@ -90,3 +90,19 @@ When Gemini, Junie, or Tuan finds an error:
      Capabilities: get_repo, list_commits, list_issues, create_issue, search_code, get_workflow_runs, etc.
      Use cases: Auto-create milestone issues, check CI/CD status, search commit history.
      Token expires in 90 days — renew at https://github.com/settings/tokens.
+
+#54: Strategic pivot from single-project completion to agent capability upgrade.
+     ERA5 paused at 64% (9/14 MVP, 45/45 tests) to serve as testbed, not end goal.
+     Rationale: Upgrading agents once enables 10x faster development on ALL future projects.
+     One product at 100% < Multi-agent team that builds unlimited products at 10x speed.
+
+#55: Business model: Keep agent framework internal (competitive advantage), sell products externally (revenue).
+     Don't sell the tool that gives you unfair advantage — sell the outputs it produces.
+     Example: GitHub uses AI internally but sells GitHub product, not their AI framework.
+     FalakTech strategy: Agent team = secret weapon, Products = revenue streams.
+
+#56: Product portfolio approach beats single product focus for AI-assisted development.
+     With 10x speed advantage, building 10 products in Year 1 is feasible.
+     Revenue diversification: 10 products × $5K MRR avg = $50K MRR vs 1 product × $10K MRR.
+     Risk mitigation: If 3 products fail, 7 still generate income.
+     Market opportunity: Islamic Tech niche (1.8B Muslims) underserved by Big Tech.

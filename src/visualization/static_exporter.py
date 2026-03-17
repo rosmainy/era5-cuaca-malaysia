@@ -11,7 +11,8 @@ from matplotlib.patches import Polygon
 from matplotlib.colors import LinearSegmentedColormap
 from shapely.geometry import shape, MultiPolygon
 
-from src.utils.constants import GEOJSON_PATH, OUTPUT_DIR, COLOR_MAP, MALAYSIA_STATES
+from src.utils.constants import GEOJSON_PATH, OUTPUT_DIR, COLOR_MAP, MALAYSIA_STATES, MALAYSIA_BBOX
+from src.processing.radar_processor import RadarProcessor
 
 logger = logging.getLogger(__name__)
 
@@ -114,9 +115,9 @@ class StaticExporter:
         # Add state labels (state name at centroid of first polygon)
         self._add_state_labels(ax)
 
-        # Set map bounds (approximate Malaysia bounds)
-        ax.set_xlim(98, 120)  # longitude
-        ax.set_ylim(-1, 8)    # latitude
+        # Set map bounds from constants
+        ax.set_xlim(MALAYSIA_BBOX['west'], MALAYSIA_BBOX['east'])
+        ax.set_ylim(MALAYSIA_BBOX['south'], MALAYSIA_BBOX['north'])
 
         ax.set_xlabel('Longitude')
         ax.set_ylabel('Latitude')
@@ -150,7 +151,7 @@ class StaticExporter:
 
             # Get precipitation value (default 0.0)
             precip = state_data.get(state_name, 0.0)
-            color = self._get_color(precip)
+            color = RadarProcessor.get_color(precip)
 
             # Plot each polygon for this state
             for poly_coords in geometries:
@@ -162,14 +163,14 @@ class StaticExporter:
         """Add a horizontal colorbar below the map."""
         # Create a scalar mappable for the colorbar
         # We'll map the precipitation range [0, 50+] to colors
-        bounds = [0, 0.1, 2.5, 10, 50, 100]
+        bounds = [0, 0.1, 2.5, 7.5, 15, 50]
         colors = [COLOR_MAP["No Rain"], COLOR_MAP["Light"], COLOR_MAP["Moderate"],
-                  COLOR_MAP["Heavy"], COLOR_MAP["Extreme"]]
+                  COLOR_MAP["Heavy"], COLOR_MAP["Very Heavy"]]
 
         cmap = LinearSegmentedColormap.from_list("precip_cmap", colors, N=256)
 
-        # Normalize: 0-100 mm
-        norm = plt.Normalize(vmin=0, vmax=100)
+        # Normalize: 0-50 mm
+        norm = plt.Normalize(vmin=0, vmax=50)
 
         # Add colorbar axis
         cbar_ax = fig.add_axes([0.15, 0.08, 0.7, 0.03])  # [left, bottom, width, height]
@@ -179,8 +180,8 @@ class StaticExporter:
             orientation='horizontal'
         )
         cbar.set_label('Precipitation (mm)', fontsize=12)
-        cbar.set_ticks([0, 10, 20, 30, 40, 50, 75, 100])
-        cbar.set_ticklabels(['0', '10', '20', '30', '40', '50', '75', '100+'])
+        cbar.set_ticks([0, 2.5, 7.5, 15, 30, 50])
+        cbar.set_ticklabels(['0', '2.5', '7.5', '15', '30', '50+'])
 
     def _add_state_labels(self, ax: plt.Axes) -> None:
         """
@@ -218,28 +219,6 @@ class StaticExporter:
                 color='black',
                 bbox=dict(boxstyle='round,pad=0.2', facecolor='white', alpha=0.7, edgecolor='none')
             )
-
-    @staticmethod
-    def _get_color(precip_mm: float) -> str:
-        """
-        Get fill color based on precipitation level.
-
-        Args:
-            precip_mm: Precipitation in millimeters.
-
-        Returns:
-            Hex color string.
-        """
-        if precip_mm < 0.1:
-            return COLOR_MAP["No Rain"]
-        elif precip_mm <= 2.5:
-            return COLOR_MAP["Light"]
-        elif precip_mm <= 10.0:
-            return COLOR_MAP["Moderate"]
-        elif precip_mm <= 50.0:
-            return COLOR_MAP["Heavy"]
-        else:
-            return COLOR_MAP["Extreme"]
 
     @staticmethod
     def _generate_filename(timestamp: datetime) -> str:

@@ -3,6 +3,7 @@ import folium
 from pathlib import Path
 from src.visualization.map_generator import MapGenerator
 from src.utils.constants import GEOJSON_PATH, COLOR_MAP
+from src.processing.radar_processor import RadarProcessor
 
 def test_map_generator_init():
     """Test that MapGenerator initializes correctly and loads 16 states."""
@@ -18,21 +19,21 @@ def test_create_map_returns_folium():
     assert isinstance(m, folium.Map)
 
 def test_get_color_all_levels():
-    """Test _get_color for all precipitation levels."""
-    # Using the static method directly
-    assert MapGenerator._get_color(0.0) == COLOR_MAP["No Rain"]
-    assert MapGenerator._get_color(1.5) == COLOR_MAP["Light"]
-    assert MapGenerator._get_color(5.0) == COLOR_MAP["Moderate"]
-    assert MapGenerator._get_color(25.0) == COLOR_MAP["Heavy"]
-    assert MapGenerator._get_color(60.0) == COLOR_MAP["Extreme"]
+    """Test get_color for all precipitation levels."""
+    # Using the static method directly from RadarProcessor
+    assert RadarProcessor.get_color(0.0) == COLOR_MAP["No Rain"]
+    assert RadarProcessor.get_color(1.5) == COLOR_MAP["Light"]
+    assert RadarProcessor.get_color(5.0) == COLOR_MAP["Moderate"]
+    assert RadarProcessor.get_color(10.0) == COLOR_MAP["Heavy"]
+    assert RadarProcessor.get_color(25.0) == COLOR_MAP["Very Heavy"]
 
 def test_get_intensity_label():
     """Test _get_intensity_label for BM labels."""
     assert MapGenerator._get_intensity_label(0.0) == "Tiada"
     assert MapGenerator._get_intensity_label(1.5) == "Ringan"
     assert MapGenerator._get_intensity_label(5.0) == "Sederhana"
-    assert MapGenerator._get_intensity_label(25.0) == "Lebat"
-    assert MapGenerator._get_intensity_label(60.0) == "Sangat Lebat"
+    assert MapGenerator._get_intensity_label(10.0) == "Lebat"
+    assert MapGenerator._get_intensity_label(25.0) == "Sangat Lebat"
 
 def test_save_html_creates_file(tmp_path):
     """Test that save_html creates an HTML file."""

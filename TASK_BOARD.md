@@ -4,8 +4,8 @@
 **Last Updated:** 18 Mac 2026
 **Current Phase:** Phase 1 MVP — Radar Hujan Malaysia (Sprint 4)
 **Status:** 🚀 Sprint 4 in progress
-**Completed:** 6
-**Progress:** 43%
+**Completed:** 8
+**Progress:** 57%
 
 ---
 
@@ -55,9 +55,19 @@
    - **Notes:** ERA5 NetCDF to radar format, metres to mm, 5-level intensity classification, @staticmethod for pure functions
 
 6. **MVP-07:** Map generator ✅
-   - **Completed:** 2026-03-16
+   - **Completed:** 2026-03-16 (Refined 2026-03-17)
    - **Files:** src/visualization/map_generator.py, src/utils/constants.py, tests/test_map_generator.py
-   - **Notes:** Interactive Folium map with GeoJSON overlay, precipitation coloring, and legend. 100% test pass.
+   - **Notes:** Interactive Folium map with GeoJSON overlay, precipitation coloring, and legend. 100% test pass. Reviewed & Approved.
+
+7. **MVP-08:** Static image export ✅
+   - **Completed:** 2026-03-17
+   - **Files:** src/visualization/static_exporter.py, tests/test_static_exporter.py
+   - **Notes:** Matplotlib static PNG export with MultiPolygon support and memory leak prevention. Reviewed & Approved.
+
+8. **MVP-14:** Create requirements.txt ✅
+   - **Completed:** 2026-03-16
+   - **Files:** requirements.txt
+   - **Notes:** All dependencies pinned. UTF-8 without BOM.
 
 ---
 
@@ -74,23 +84,6 @@
    - **Dependencies:** MVP-01
    - **Assigned:** Builder
    - **Priority:** Low
-
-#### Visualization
-7. **MVP-07:** Map generator ✅
-   - File: src/visualization/map_generator.py
-   - Use Folium for interactive map
-   - Color scale for intensity
-   - State boundaries overlay
-   - **Dependencies:** MVP-06
-   - **Assigned:** Builder
-   - **Status:** ✅ DONE
-
-8. **MVP-08:** Static image export
-   - Export map as PNG
-   - Save to output/
-   - Timestamp filename
-   - **Dependencies:** MVP-07
-   - **Assigned:** Builder
 
 #### Application
 9. **MVP-09:** Main application entry
@@ -131,18 +124,11 @@
     - **Dependencies:** MVP-09
     - **Assigned:** Builder
 
-14. **MVP-14:** Create requirements.txt
-    - List all dependencies
-    - Pin versions
-    - Test fresh install
-    - **Dependencies:** MVP-09
-    - **Assigned:** Builder
-
 ---
 
-## ✅ DONE
+## ✅ DONE (EXPLORATIONS & BASELINE)
 
-(Completed tasks)
+(Completed exploration tasks)
 
 ### MVP-01 — Setup project structure ✅
 - **Completed:** 2026-03-14
@@ -213,22 +199,20 @@
 
 ## 🎯 NEXT PRIORITIES
 
-1. **Sprint 3:** MVP-05 (GeoJSON loader) + MVP-06 (Radar processor)
-2. **Sprint 4:** MVP-07 (Map generator) DONE
-3. **Sprint 5:** MVP-08 (PNG export)
-3. **EXP-02 to EXP-04:** Test remaining agents when time permits
+1. **Sprint 5: MVP-09:** Main Application Entry (CLI & Orchestration)
+2. **Sprint 5: MVP-10:** Integrated Logging
 
 ---
 
 ## 📊 METRICS
 
 - **Total Tasks (Phase 1):** 14
-- **Completed:** 6 (MVP-01, MVP-02, MVP-03, MVP-05, MVP-06, MVP-07)
-- **In Progress:** 1 (MVP-08)
-- **Backlog:** 7
+- **Completed:** 8 (MVP-01, MVP-02, MVP-03, MVP-05, MVP-06, MVP-07, MVP-08, MVP-14)
+- **In Progress:** 0
+- **Backlog:** 6
 - **Review:** 0
 - **Blocked:** 0
-- **Progress:** 43%
+- **Progress:** 57%
 
 ---
 

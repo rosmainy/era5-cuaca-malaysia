@@ -87,9 +87,9 @@ PRECIPITATION_THRESHOLD = 0.1  # Below this = no rain
 INTENSITY_SCALE = {
     (0, 0.1): "No Rain",
     (0.1, 2.5): "Light",      # 0.1-2.5 mm/hr
-    (2.5, 10): "Moderate",    # 2.5-10 mm/hr
-    (10, 50): "Heavy",        # 10-50 mm/hr
-    (50, float('inf')): "Extreme"  # >50 mm/hr
+    (2.5, 7.5): "Moderate",   # 2.5-7.5 mm/hr
+    (7.5, 15): "Heavy",       # 7.5-15 mm/hr
+    (15, float('inf')): "Very Heavy"  # >15 mm/hr
 }
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -107,7 +107,7 @@ COLOR_MAP = {
     "Light": "#C6DBEF",      # Light blue
     "Moderate": "#6BAED6",   # Blue
     "Heavy": "#2171B5",      # Dark blue
-    "Extreme": "#08306B"     # Navy blue
+    "Very Heavy": "#08306B"  # Navy blue (Mapped to Extreme previously)
 }
 
 # ════════════════════════════════════════════════════════════════════════════════

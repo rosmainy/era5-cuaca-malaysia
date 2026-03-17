@@ -8,9 +8,9 @@ import folium
 from src.utils.constants import (
     MALAYSIA_CENTER,
     DEFAULT_ZOOM,
-    COLOR_MAP,
     OUTPUT_DIR
 )
+from src.processing.radar_processor import RadarProcessor
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,7 @@ class MapGenerator:
             state_name = feature['properties'].get('name')
             precip = state_precip.get(state_name, 0.0)
             return {
-                'fillColor': self._get_color(precip),
+                'fillColor': RadarProcessor.get_color(precip),
                 'color': 'black',
                 'weight': 1,
                 'fillOpacity': 0.7
@@ -128,41 +128,28 @@ class MapGenerator:
         return output_path
 
     @staticmethod
-    def _get_color(precip_mm: float) -> str:
-        """Get color based on precipitation levels."""
-        if precip_mm < 0.1:
-            return COLOR_MAP["No Rain"]
-        elif precip_mm <= 2.5:
-            return COLOR_MAP["Light"]
-        elif precip_mm <= 10.0:
-            return COLOR_MAP["Moderate"]
-        elif precip_mm <= 50.0:
-            return COLOR_MAP["Heavy"]
-        else:
-            return COLOR_MAP["Extreme"]
-
-    @staticmethod
     def _get_intensity_label(precip_mm: float) -> str:
         """Get BM intensity label based on precipitation levels."""
         if precip_mm < 0.1:
             return "Tiada"
         elif precip_mm <= 2.5:
             return "Ringan"
-        elif precip_mm <= 10.0:
+        elif precip_mm <= 7.5:
             return "Sederhana"
-        elif precip_mm <= 50.0:
+        elif precip_mm <= 15.0:
             return "Lebat"
         else:
             return "Sangat Lebat"
 
     def _create_legend_html(self, title: str) -> str:
         """Create HTML for the map legend."""
+        from src.utils.constants import COLOR_MAP
         labels = [
             ("Tiada", COLOR_MAP["No Rain"]),
             ("Ringan", COLOR_MAP["Light"]),
             ("Sederhana", COLOR_MAP["Moderate"]),
             ("Lebat", COLOR_MAP["Heavy"]),
-            ("Sangat Lebat", COLOR_MAP["Extreme"])
+            ("Sangat Lebat", COLOR_MAP["Very Heavy"])
         ]
         
         legend_items = ""

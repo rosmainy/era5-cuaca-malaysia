@@ -127,3 +127,33 @@
 **Next Steps:**
 - Proceed to MVP-08 (static PNG exporter).
 - Push to origin main (when network connection restored).
+
+---
+
+## [MVP-07, MVP-08] — Editor Final Cleanup & Sprint 4 Close
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Threshold Harmonization** → Updated `INTENSITY_SCALE` and `COLOR_MAP` in `src/utils/constants.py` to match `lead_directives.md`. Standardized thresholds across all modules.
+2. **Logic Redundancy (DRY)** → Extracted `_get_color` to `RadarProcessor.get_color` as a shared utility. Removed duplicate methods from `MapGenerator` and `StaticExporter`.
+3. **Hardcoded Bounds** → Updated `StaticExporter.py` to use `MALAYSIA_BBOX` from `constants.py` instead of hardcoded values.
+4. **Task Board Cleanup** → Removed duplicate MVP-08 from DONE, moved MVP-07 to DONE, updated header metrics (57% progress), and set Sprint 5 as next priority.
+5. **Test Verification** → Updated `tests/test_map_generator.py` and `tests/test_static_exporter.py` to reflect new thresholds and shared logic. All 28 tests passing.
+6. **Language Consistency** → Standardized labels and docstrings.
+
+**Issues Escalated to Builder:**
+- **MVP-09 & MVP-10** → Assigned to Builder for Sprint 5.
+
+**Files Modified:**
+- `src/utils/constants.py`
+- `src/processing/radar_processor.py`
+- `src/visualization/map_generator.py`
+- `src/visualization/static_exporter.py`
+- `tests/test_map_generator.py`
+- `tests/test_static_exporter.py`
+- `TASK_BOARD.md`
+
+**Next Steps:**
+- Sprint 4 (MVP-07, MVP-08) is CLOSED.
+- Proceed to MVP-09 (Main application entry).

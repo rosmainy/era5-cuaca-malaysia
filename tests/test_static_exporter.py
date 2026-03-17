@@ -11,8 +11,9 @@ from pathlib import Path
 import pytest
 from matplotlib.figure import Figure
 
-from src.utils.constants import GEOJSON_PATH, OUTPUT_DIR, COLOR_MAP, MALAYSIA_STATES
+from src.utils.constants import GEOJSON_PATH, OUTPUT_DIR, COLOR_MAP, MALAYSIA_STATES, MALAYSIA_BBOX
 from src.visualization.static_exporter import StaticExporter
+from src.processing.radar_processor import RadarProcessor
 
 
 def test_init_default_paths():
@@ -112,17 +113,16 @@ def test_color_thresholds():
         (0.05, "No Rain"),
         (0.1, "Light"),
         (1.5, "Light"),
-        (2.5, "Light"),  # Implementation uses <=, so 2.5 is Light
+        (2.5, "Moderate"),  # New threshold is [2.5, 7.5) for Moderate
         (5.0, "Moderate"),
-        (10.0, "Moderate"),  # Implementation uses <=, so 10.0 is Moderate
-        (25.0, "Heavy"),
-        (50.0, "Heavy"),  # Implementation uses <=, so 50.0 is Heavy
-        (75.0, "Extreme"),
-        (100.0, "Extreme"),
+        (7.5, "Heavy"),     # New threshold is [7.5, 15) for Heavy
+        (10.0, "Heavy"),
+        (15.0, "Very Heavy"), # New threshold is >= 15 for Very Heavy
+        (50.0, "Very Heavy"),
     ]
 
     for precip, expected_label in test_cases:
-        color = StaticExporter._get_color(precip)
+        color = RadarProcessor.get_color(precip)
         expected_color = COLOR_MAP[expected_label]
         assert color == expected_color, f"Failed for {precip}mm: expected {expected_color}, got {color}"
 

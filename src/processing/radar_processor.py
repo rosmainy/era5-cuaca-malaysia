@@ -11,18 +11,9 @@ from typing import Dict, Any
 import xarray as xr
 
 from .geojson_handler import GeoJSONHandler
-from ..utils.constants import COLOR_MAP
+from ..utils.constants import COLOR_MAP, INTENSITY_SCALE
 
 logger = logging.getLogger(__name__)
-
-# Intensity thresholds as per lead_directives.md
-INTENSITY_THRESHOLDS = {
-    (0, 0.1): "No Rain",
-    (0.1, 2.5): "Light",
-    (2.5, 7.5): "Moderate",
-    (7.5, 15): "Heavy",
-    (15, float('inf')): "Very Heavy"
-}
 
 
 class RadarProcessor:
@@ -96,13 +87,29 @@ class RadarProcessor:
         Returns:
             Intensity category string (e.g., "Light", "Heavy", "Very Heavy")
         """
-        for (min_val, max_val), label in INTENSITY_THRESHOLDS.items():
+        for (min_val, max_val), label in INTENSITY_SCALE.items():
             if min_val <= precip_mm < max_val:
                 return label
 
         # Should not reach here with current thresholds
         logger.warning(f"Unexpected precip value {precip_mm} mm")
         return "No Rain"
+
+    @staticmethod
+    def get_color(precip_mm: float) -> str:
+        """
+        Get color based on precipitation levels.
+
+        Args:
+            precip_mm: Precipitation amount in millimeters
+
+        Returns:
+            Hex color string
+        """
+        # First classify intensity
+        intensity = RadarProcessor._classify_intensity(precip_mm)
+        # Then get color from map
+        return COLOR_MAP.get(intensity, "#FFFFFF")
 
     @staticmethod
     def _get_color(intensity: str) -> str:
@@ -114,13 +121,8 @@ class RadarProcessor:
 
         Returns:
             Hex color string
-
-        Note:
-            "Very Heavy" maps to COLOR_MAP["Extreme"] for visualization.
         """
-        # Map "Very Heavy" to "Extreme" for color lookup
-        color_key = "Extreme" if intensity == "Very Heavy" else intensity
-        return COLOR_MAP.get(color_key, "#FFFFFF")
+        return COLOR_MAP.get(intensity, "#FFFFFF")
 
     def aggregate_by_state(self, dataset: xr.Dataset) -> Dict[str, float]:
         """

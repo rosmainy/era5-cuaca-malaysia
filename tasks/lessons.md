@@ -35,6 +35,10 @@
 | 2026-03-15 | Hardcoded file paths | ALWAYS use constants from src/utils/constants.py. Never hardcode paths |
 | 2026-03-16 | Used geopandas (too heavy) | Use shapely + json only. No geopandas dependency |
 
+| 2026-03-17 | Repeated color mapping logic | Extract shared visual logic to `src/processing/radar_processor.py` (DRY principle) |
+| 2026-03-17 | Hardcoded map bounds in StaticExporter | ALWAYS use `MALAYSIA_BBOX` from `src/utils/constants.py` for map limits |
+| 2026-03-17 | Inconsistent intensity thresholds | Harmonize thresholds across constants, processor, and visualizer based on `lead_directives.md` |
+
 ## 📝 HOW TO ADD NEW RULES
 
 When Gemini, Junie, or Tuan finds an error:

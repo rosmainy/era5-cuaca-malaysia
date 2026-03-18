@@ -199,28 +199,62 @@ Revenue diversification:
 
 ---
 
-## Next Steps (Session 20)
+## Session 20 Progress (18 Mac 2026)
+
+### Completed
+- ✅ EXP-10: Gemini MCP GitHub (26 tools)
+- ✅ EXP-11: Claude Code MCP (not possible → Pattern Injection)
+- ✅ EXP-12: MCP Memory (rejected → keep lessons.md)
+- ✅ EXP-13: Obsidian Knowledge Vault (12 files, graph working)
+
+### New Capabilities
+| Agent | Before Session 20 | After Session 20 |
+|-------|------------------|------------------|
+| Gemini CLI | Web search only | + 26 GitHub tools |
+| Claude Code | File read only | + Pattern Injection workflow |
+| All Agents | Flat files | + Linked Knowledge Vault |
+| Tuan | Text files | + Obsidian Graph View |
+
+### Lessons Added
+- #57-63 (7 new lessons)
+- Total: 63 lessons
+
+### Knowledge Vault Structure
+- 12 notes across 5 folders
+- Bidirectional links active
+- Agent profiles documented
+- Pipeline SOPs captured
+
+---
+
+## Next Steps (Session 21)
 
 **Morning:**
-1. Install MCP GitHub in Gemini CLI
-2. Install MCP GitHub in Claude Code
-3. Research MCP Memory feasibility
+- Completed: EXP-10 (Gemini MCP GitHub)
+- Completed: EXP-11 (Claude Code pattern research)
+- Completed: EXP-12 (MCP Memory rejection)
+- Completed: EXP-13 (Obsidian vault build)
 
 **Afternoon:**
-4. Gemini: Research top 10 weather viz repos → extract patterns
-5. Claude Code: Apply learned pattern to existing code
-6. Junie: Test multi-domain capability
+- Build: Pattern library from Gemini research
+- Implement: MCP Obsidian for Gemini+Junie (pending Session 21)
+- Test: Cross-agent knowledge sharing via files
 
 **Documentation:**
-7. Update all files with pivot context (this task)
-8. Create PRODUCT_STRATEGY.md
-9. Audit legacy FalakTech projects
+- Complete: All files synced with Session 20 outcomes
+- Complete: PRODUCT_STRATEGY.md created
+- Complete: LEGACY_PROJECTS.md audit done
+- Complete: Obsidian vault populated (12 notes)
 
 **End State:**
-- ✅ All agents have GitHub learning capability
-- ✅ First patterns extracted and applied
-- ✅ Product roadmap clear
-- ✅ Team aligned on new mission
+- ✅ Gemini has 26 GitHub MCP tools
+- ✅ Claude Code has Pattern Injection workflow
+- ✅ MCP Memory rejected (lessons.md keeps winning)
+- ✅ Obsidian vault LIVE with 12 notes, kebab-case enforced
+- ✅ All agents can read knowledge vault directly
+- ✅ Knowledge graph active in Obsidian
+
+**Session 20 Success:** Agent upgrade foundation complete. All EXP-10..13 delivered.
 
 ---
 

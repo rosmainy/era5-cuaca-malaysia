@@ -160,6 +160,7 @@ Claude Web (Lead) — BRAIN:
 | Cline | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 | Kilo | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 | OpenCode | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
+| Obsidian Vault | ✅ Direct read | ✅ MCP pending | ✅ MCP pending | ✅ App | ✅ ACTIVE | N/A | ✅ ACTIVE — Linked knowledge base for all agents |
 
 ### Gemini CLI Extended Tools:
 - read_file (including images: PNG, JPG, GIF, WEBP, SVG, BMP)
@@ -272,6 +273,16 @@ Tuan = Final Inspector
 - `docs/TROUBLESHOOTING.md` — Debugging guide, common issues
 
 **Token-saving rule:** Point agents to Tier 3 files instead of repeating content.
+
+### Tier 4: Knowledge Vault (Obsidian)
+- `knowledge/README.md` — Vault overview
+- `knowledge/10-agents/` — Agent profiles with capabilities
+- `knowledge/20-codex/` — Domain knowledge maps (MOCs)
+- `knowledge/30-engine/` — SOPs, pipelines, patterns
+- `knowledge/40-projects/` — Project notes (ERA5, Strategic Pivot)
+- **Format:** Kebab-case filenames, YAML frontmatter, bidirectional [[links]]
+- **Access:** Claude Code (direct files), Gemini+Junie (MCP Obsidian pending), Tuan (Obsidian app)
+- **Purpose:** Linked brain, persistent across sessions, graph view for knowledge discovery
 
 ---
 
@@ -710,6 +721,15 @@ NEXT SESSION (20) PRIORITY:
 58. Strategic pivot from single-project completion to agent capability upgrade.
 59. Business model: Keep agent framework internal, sell products externally.
 60. Product portfolio approach beats single product focus for AI-assisted development.
+
+### Session 20 (18 Mac 2026) — Agent Upgrade Foundation
+61. Gemini CLI supports MCP via .gemini/settings.json — npx transport for local servers
+62. Claude Code (Step 3.5 Flash proxy) cannot support MCP — use Pattern Injection via files
+63. MCP Memory rejected — tasks/lessons.md superior (curated, git-tracked, universal access)
+64. Gemini CLI = Primary Researcher (26 MCP GitHub tools > Junie's remote mode)
+65. Pattern library: references/research/*.md (raw) + patterns/*.md (curated)
+66. Legacy audit template: docs/LEGACY_PROJECTS.md
+67. Obsidian Knowledge Vault at knowledge/ — linked brain for all agents, kebab-case mandatory
 
 ### LAST UPDATED
 

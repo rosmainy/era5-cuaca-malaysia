@@ -150,15 +150,17 @@ Build self-upgrading multi-agent team with:
     - **Output:** `docs/PRODUCT_STRATEGY.md`.
     - **Result:** Pivot to multi-product development confirmed.
 
-16. **EXP-13:** Obsidian Knowledge Base ✅
+17. **EXP-13:** Obsidian Knowledge Vault ✅
     - **Completed:** 2026-03-19 (Session 20)
-    - **Mission:** Assess Obsidian for shared agent memory.
-    - **Output:** `agent_comms/reviewer_feedback.md` (EXP-13 section).
-    - **Result:** YES. Recommended for Session 21 implementation.
+    - **Files:** knowledge/ folder with 12 files, 5 subfolders
+    - **Structure:** Hybrid PARA + Agent-centric
+    - **Features:** Bidirectional [[links]], YAML frontmatter, Graph View
+    - **Access:** Claude Code (direct files), Gemini+Junie (MCP pending), Tuan (Obsidian app)
+    - **Lesson:** #63 added
 
 ---
 
-## 📥 BACKLOG
+## 📥 DONE (EXPLORATIONS & BASELINE)
 
 (Tasks dalam pipeline)
 
@@ -312,13 +314,15 @@ Build self-upgrading multi-agent team with:
 
 ## 📊 METRICS
 
-- **Total Tasks:** 14
-- **Completed:** 9 (MVP-01,02,03,05,06,07,08,09,10)
+- **Total Tasks:** 17
+- **Completed:** 11 (MVP-01,02,03,05,06,07,08,09,10 + EXP-09,10,12,13)
 - **In Progress:** 0
-- **Backlog:** 5 (MVP-04,11,12,13,14)
+- **Backlog:** 5 (MVP-04,11,12,13,14 + EXP-11 pending)
 - **Review:** 0
 - **Blocked:** 0
-- **Progress:** 64%
+- **Progress:** 64% ERA5 frozen | Agent upgrade: 5/6 EXP done (83%)
+- **Total Lessons:** 63 (7 new in Session 20)
+- **Knowledge Vault:** ✅ LIVE (12 notes, graph active)
 
 ---
 

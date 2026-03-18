@@ -150,6 +150,12 @@ Build self-upgrading multi-agent team with:
     - **Output:** `docs/PRODUCT_STRATEGY.md`.
     - **Result:** Pivot to multi-product development confirmed.
 
+16. **EXP-13:** Obsidian Knowledge Base ✅
+    - **Completed:** 2026-03-19 (Session 20)
+    - **Mission:** Assess Obsidian for shared agent memory.
+    - **Output:** `agent_comms/reviewer_feedback.md` (EXP-13 section).
+    - **Result:** YES. Recommended for Session 21 implementation.
+
 ---
 
 ## 📥 BACKLOG
@@ -162,6 +168,15 @@ Build self-upgrading multi-agent team with:
    - Apply pattern to `src/utils/logger.py`
    - Verify tests pass
    - **Status:** ⏳ PENDING (Instruction ready)
+
+2. **Build:** Pattern Library (auto-learn from top repos)
+   - **Status:** ⏳ PENDING
+
+3. **Implement:** Obsidian Vault (`knowledge/`) ✅
+   - **Completed:** 2026-03-19 (Session 20)
+   - **Mission:** Build shared knowledge base for agents.
+   - **Output:** `knowledge/` folder with 12 files.
+   - **Result:** Obsidian vault ready with agent profiles, pipeline docs, and project notes.
 
 6. **MVP-04:** Add MET Malaysia scraper (optional)
    - File: src/data_sources/met_malaysia.py

@@ -139,3 +139,8 @@ Use `docs/LEGACY_PROJECTS.md` format for all FalakTech product evaluations:
 - Revenue potential (High/Medium/Low)
 - Upgrade effort estimate
 - Priority ranking
+
+### Lesson #63: Obsidian Knowledge Vault
+FalakTech knowledge vault at knowledge/ inside repo. All agents read vault files.
+Gemini+Junie will use MCP Obsidian. Claude Code reads directly (no MCP).
+Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.

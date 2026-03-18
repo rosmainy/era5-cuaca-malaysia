@@ -106,3 +106,36 @@ When Gemini, Junie, or Tuan finds an error:
      Revenue diversification: 10 products × $5K MRR avg = $50K MRR vs 1 product × $10K MRR.
      Risk mitigation: If 3 products fail, 7 still generate income.
      Market opportunity: Islamic Tech niche (1.8B Muslims) underserved by Big Tech.
+
+---
+
+## Session 20 Lessons (18 Mac 2026)
+
+### Lesson #57: Gemini CLI MCP Configuration
+Gemini CLI supports MCP natively via `.gemini/settings.json`. Use npx transport for local servers (requires Node.js). Command `/mcp` shows active servers and tools.
+
+### Lesson #58: Claude Code Cannot Use MCP
+Claude Code (Step 3.5 Flash via proxy_v3.py) cannot support MCP servers. The proxy blocks MCP handshake. Alternative: Pattern Injection — read `patterns/` or `references/research/` files before building code.
+
+### Lesson #59: MCP Memory Decision — NO
+MCP Memory servers exist (SQLite, Postgres, Vector) but `tasks/lessons.md` is superior for our scale:
+- Git-tracked (version history, never lost)
+- Human-curated (high quality, no noise)
+- All agents can read (universal file access)
+- Zero server maintenance
+Decision: Keep current system. Enhance lessons.md instead of adding MCP Memory.
+
+### Lesson #60: Gemini CLI = Primary Research Agent
+Gemini CLI with MCP GitHub has 26 tools — more powerful than Junie's remote mode (limited tools). Use Gemini for pattern research, repo analysis, code search. Junie remains Editor + Tester + Closer.
+
+### Lesson #61: Pattern Library Structure
+- `references/research/*.md` = Raw research data from GitHub repos
+- `patterns/*.md` = Curated actionable patterns for agents to apply
+- Claude Code reads patterns before building → pattern-aware output
+
+### Lesson #62: Legacy Audit Template
+Use `docs/LEGACY_PROJECTS.md` format for all FalakTech product evaluations:
+- Project name, tech stack, status, last update
+- Revenue potential (High/Medium/Low)
+- Upgrade effort estimate
+- Priority ranking

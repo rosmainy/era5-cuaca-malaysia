@@ -28,3 +28,6 @@ __pycache__/
 
 # Gemini CLI MCP Configuration (contains secrets)
 .gemini/settings.json
+
+# Obsidian
+.obsidian/

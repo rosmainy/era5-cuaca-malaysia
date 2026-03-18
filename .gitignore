@@ -22,3 +22,9 @@ CLEAN_STRUCTURE.txt
 __pycache__/
 *.pyc
 .venv-wsl/
+.venv/
+.venv-broken/
+.junie/mcp/
+
+# Gemini CLI MCP Configuration (contains secrets)
+.gemini/settings.json

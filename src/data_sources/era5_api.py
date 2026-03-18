@@ -11,8 +11,10 @@ from typing import Optional
 
 import cdsapi
 
-from ..config import get_cds_client, logger
+from ..config import get_cds_client
 from ..utils.constants import MALAYSIA_BBOX_LIST, RAW_DATA_DIR
+
+logger = logging.getLogger(__name__)
 
 # ════════════════════════════════════════════════════════════════════════════════
 # ERA5Downloader CLASS

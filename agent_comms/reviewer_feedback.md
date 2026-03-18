@@ -76,3 +76,96 @@ Berdasarkan penyelidikan ke atas ekosistem **Claude Code** (yang juga relevan un
 
 **KESIMPULAN:**
 Ketiga-tiga sumber ini menunjukkan peralihan ke arah pembangunan **"Agentic"** yang lebih berdisiplin dan automatik. Walaupun kita menggunakan Python/Streamlit, prinsip reka bentuk dan automasi dari repositori ini boleh diadaptasi untuk meningkatkan kualiti projek ERA5 kita.
+
+---
+
+## MVP-07 & MVP-08 — Review for Map Generator & Static Exporter (17 Mac 2026)
+
+**Overall Status:** ✅ APPROVED
+
+**Files Reviewed:**
+- src/visualization/__init__.py
+- src/visualization/map_generator.py (MVP-07)
+- src/visualization/static_exporter.py (MVP-08)
+- tests/test_map_generator.py
+- tests/test_static_exporter.py
+
+**✅ GOOD PRACTICES:**
+- **Robust Visualization:** Both interactive (Folium) and static (Matplotlib) maps are implemented with professional aesthetics.
+- **MultiPolygon Support:** `StaticExporter` correctly handles `MultiPolygon` geometries, ensuring Sabah and Sarawak are fully rendered.
+- **Memory Management:** `plt.close(fig)` is explicitly called in `StaticExporter` to prevent memory leaks during batch processing.
+- **Headless Testing:** `tests/test_static_exporter.py` correctly uses the `Agg` backend for matplotlib, making it CI-ready.
+- **Type Safety:** 100% type hint coverage and Google-style docstrings on all public methods.
+- **Constants Usage:** Proper use of `COLOR_MAP`, `MALAYSIA_STATES`, and `OUTPUT_DIR` from `constants.py`.
+
+**⚠️ ISSUES FOUND:**
+
+### Critical (must fix):
+- *None.*
+
+### Minor (should fix):
+1. **Logic Redundancy** — Both `MapGenerator` and `StaticExporter` have identical `_get_color()` static methods. 
+   - **Suggestion:** Move this logic to `src/processing/radar_processor.py` or a dedicated visual utility to adhere to DRY (Don't Repeat Yourself) principles.
+2. **Hardcoded Map Bounds** — `StaticExporter.export_png` (lines 111-112) has hardcoded `xlim` (98, 120) and `ylim` (-1, 8).
+   - **Suggestion:** Derive these from `MALAYSIA_BBOX` in `constants.py` to ensure consistency if the bounding box is updated.
+3. **Language Inconsistency** — `MapGenerator` uses Bahasa Melayu for tooltips/legend ("Negeri", "Ringan"), while `StaticExporter` uses English for colorbar/axes ("Precipitation", "Longitude").
+   - **Suggestion:** Harmonize labels to BM as the project primary focus is Malaysia.
+
+### Optional (nice to have):
+1. **Dynamic Centroids** — `StaticExporter._add_state_labels` uses hardcoded centroids. 
+   - **Improvement:** In a future sprint, calculate centroids dynamically using `shapely`'s `representative_point()` to ensure labels are always inside state boundaries.
+
+**RECOMMENDATION:**
+- ✅ **Approve and proceed to MVP-09 (Main Application).** The identified minor issues can be addressed during the final refactoring phase (MVP-14).
+
+
+## EXP-12: MCP Memory Research
+
+### A. Top 3 MCP Memory Servers (2025-2026)
+
+| Server Name | Source / Provider | Storage Type | Pros / Cons | Cost |
+| :--- | :--- | :--- | :--- | :--- |
+| **SQLite Memory Server** | `@modelcontextprotocol/server-memory` | File-based (`.db`) | **Pros:** Zero-config, fast, offline support. **Cons:** Single machine only, no semantic search. | Free (Open Source) |
+| **PostgreSQL MCP** | `prisma/mcp` / Supabase | Database (Relational) | **Pros:** Scalable, multi-agent safe, supports `pgvector`. **Cons:** Requires server setup/Docker. | Free (Self-host) |
+| **Vector Memory (Chroma)** | `chroma-mcp` | Vector DB (Semantic) | **Pros:** Search by meaning (RAG), handles massive data. **Cons:** Complex setup, high memory usage. | Free (Local) / Paid (SaaS) |
+
+### B. Agent Compatibility Analysis
+
+- **Claude Code:** ✅ **NATIVE SUPPORT.** Since late 2025, Claude Code CLI supports MCP natively. Even if using `proxy_v3.py` for model routing, the CLI can still call local MCP tools.
+- **Gemini CLI:** ✅ **NATIVE SUPPORT.** Already validated with GitHub MCP. Can easily add Memory MCP via `settings.json`.
+- **Junie (Gemini 3 Flash):** ✅ **NATIVE SUPPORT.** Accesses MCP via PyCharm's integrated environment.
+
+### C. Comparison: Current System (`lessons.md`) vs. MCP Memory
+
+| Feature | `tasks/lessons.md` (Current) | MCP Memory Server |
+| :--- | :--- | :--- |
+| **Curation** | High (Human-in-the-loop) | Mixed (Can be noisy) |
+| **Search** | Linear (Grep/Read) | Semantic (RAG / Vector) |
+| **Scalability** | Medium (Token cost increases) | High (Only fetches relevant bits) |
+| **Versioning** | ✅ Git-tracked (Permanent) | ❌ Database-only (Hard to diff) |
+| **Accessibility** | Universal (All agents read files) | Specific (Requires MCP config) |
+
+**Conclusion:** `lessons.md` is superior for **Critical Rules** and **Universal Learning** because it is human-readable and git-versioned. MCP Memory is better for **Massive Knowledge Bases** (e.g., searching 1,000+ API docs) or **Ephemeral Context**.
+
+### D. Risk Analysis
+
+- **Crash:** If the server crashes, agents lose "brain" access. SQLite is safest (file-based). Cloud/Postgres requires active uptime.
+- **Portability:** Exporting a SQLite `.db` is easy, but migrating between different MCP implementations (e.g., SQLite to Vector) is currently difficult (2026).
+- **Offline:** SQLite and Chroma (Local) work offline. Supabase/Pinecone do NOT.
+
+### E. FINAL RECOMMENDATION: **NO (Hybrid Approach)**
+
+**Rationale:**
+For a project of this scale (Phase 1-2), the overhead of an MCP Memory server outweighs the benefits. Our `tasks/lessons.md` (56 lessons) is still small enough to fit in a single `read_file` call at session start, costing only ~2,000 tokens. The "Human-in-the-loop" curation of `lessons.md` prevents the AI from hallucinating or remembering "noisy" temporary fixes as permanent rules.
+
+**If we change to YES later:**
+- **Server:** SQLite Memory Server (for simplicity and offline support).
+- **Migration:** Auto-generate entries from `lessons.md` into the DB.
+
+**Improvements to `tasks/lessons.md` (Instead of MCP):**
+1. **Categorization:** Split into `rules_critical.md`, `rules_style.md`, etc., to reduce reading tokens when only specific context is needed.
+2. **Indexing:** Use a short "Manifest" at the top of the file to help agents skip sections.
+3. **Automated Cleanup:** Create a script to archive old/obsolete lessons.
+
+---
+

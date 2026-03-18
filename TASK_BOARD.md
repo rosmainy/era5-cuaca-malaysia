@@ -125,13 +125,30 @@ Build self-upgrading multi-agent team with:
     - **Completed:** 2026-03-19 (Session 19 extended)
     - **Setup:** Remote mode via GitHub Copilot MCP endpoint
     - **Scope:** Project-only (era5-cuaca-malaysia)
-    - **Tests Performed:**
-      - ✅ get_repo() — Retrieved full file tree structure
-      - ✅ list_commits() — Got 5 recent commits (all Session 19)
-      - ✅ list_issues() — Confirmed 0 open issues
-    - **Capabilities Unlocked:** Full GitHub API access (repos, commits, issues, PRs, workflows, search)
-    - **Token:** 90-day expiry (renew at https://github.com/settings/tokens)
-    - **Config:** Stored in PyCharm project settings (.idea/)
+    - **Tests Performed:** get_repo(), list_commits(), list_issues()
+    - **Result:** Full GitHub API unlocked. Production ready.
+
+12. **EXP-10:** Gemini CLI + MCP GitHub ✅
+    - **Completed:** 2026-03-19 (Session 20)
+    - **Mission:** Research weather visualization patterns.
+    - **Output:** `references/research/weather-viz-patterns.md`.
+    - **Result:** Gemini CLI can search 100M+ repos for best practices.
+
+13. **EXP-12:** MCP Memory Research ✅
+    - **Completed:** 2026-03-19 (Session 20)
+    - **Mission:** Assess feasibility of MCP Memory server.
+    - **Output:** `agent_comms/reviewer_feedback.md` (EXP-12 section).
+    - **Decision:** NO (Hybrid Approach). Keep `lessons.md` for curation/git-tracking.
+
+14. **Audit:** Legacy FalakTech Projects ✅
+    - **Completed:** 2026-03-19 (Session 20)
+    - **Output:** `docs/LEGACY_PROJECTS.md`.
+    - **Result:** 5 legacy projects identified and prioritized for upgrade.
+
+15. **Strategy:** FalakTech Product Factory ✅
+    - **Completed:** 2026-03-19 (Session 20)
+    - **Output:** `docs/PRODUCT_STRATEGY.md`.
+    - **Result:** Pivot to multi-product development confirmed.
 
 ---
 
@@ -139,10 +156,12 @@ Build self-upgrading multi-agent team with:
 
 (Tasks dalam pipeline)
 
-### ERA5 Cuaca Malaysia — PAUSED (Resume Session 25+)
-
-⏸️ ON HOLD — These tasks will resume after agent upgrade complete.
-Agent upgrade will make completion 2-3x faster with higher quality.
+### Phase 1: Agent Upgrade (Session 20-22)
+1. **EXP-11:** Claude Code + MCP GitHub (enable pattern-aware building)
+   - Search "python logging best practices"
+   - Apply pattern to `src/utils/logger.py`
+   - Verify tests pass
+   - **Status:** ⏳ PENDING (Instruction ready)
 
 6. **MVP-04:** Add MET Malaysia scraper (optional)
    - File: src/data_sources/met_malaysia.py

@@ -159,3 +159,6 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 70. MCP servers provide external data access without subscription lock-in. FalakTech uses 26 GitHub + 11 Obsidian MCP tools at $0/month vs competitors paying $200-500/month for vector DBs and API subscriptions. Swap providers anytime (no vendor lock-in).
 71. IDE monitoring (PyCharm + Obsidian) beats cloud dashboards. Local, instant feedback, no vendor dependency. Graph View shows knowledge growth in real-time. Ctrl+G reveals vault structure, color groups show domains, filters hide noise.
 72. Model updates don't break file-tree based agents. When GPT-5 releases, FalakTech just updates proxy_v3.py (1 line, 5 minutes). LangChain users rewrite entire codebase (2-4 weeks). Future-proof by design.
+73. 2026-03-19 | File Tree Abstraction is FalakTech's core competitive advantage (validated Session 22A). $4,440/year savings by using folders/files as workflows instead of complex code frameworks.
+74. 2026-03-19 | Claude Web = 1st brain (blueprints, strategy), Obsidian = 2nd brain (self-learning, patterns). Agents use VaultReader to bridge the two.
+75. 2026-03-19 | Daily file tree sync monitoring prevents drift (PyCharm count = Obsidian nodes). Sync monitor role assigned to Junie.

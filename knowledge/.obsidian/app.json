@@ -2,5 +2,11 @@
   "strictLineBreaks": false,
   "showFrontmatter": true,
   "defaultViewMode": "preview",
-  "promptDelete": false
+  "promptDelete": false,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00-inbox",
+  "attachmentFolderPath": "00-inbox",
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": false,
+  "showUnsupportedFiles": true
 }

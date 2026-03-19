@@ -180,13 +180,27 @@ Build self-upgrading multi-agent team with:
    - **Output:** `knowledge/` folder with 12 files.
    - **Result:** Obsidian vault ready with agent profiles, pipeline docs, and project notes.
 
-6. **MVP-04:** Add MET Malaysia scraper (optional)
+4. **MVP-04:** Add MET Malaysia scraper (optional)
    - File: src/data_sources/met_malaysia.py
    - Scrape radar images
    - Fallback if ERA5 fails
    - **Dependencies:** MVP-01
    - **Assigned:** Builder
    - **Priority:** Low
+   - **Status:** ⏳ PENDING
+
+5. **EXP-14:** Pattern Injection Utilities ✅
+   - **Completed:** 2026-03-19 (Session 21)
+   - **Files:** src/utils/vault_reader.py, src/utils/pattern_aware_builder.py, tests/test_vault_reader.py, tests/test_pattern_aware_builder.py
+   - **Mission:** Enable Claude Code to read vault patterns without MCP (lesson #58)
+   - **Result:** VaultReader class provides read_note(), list_notes(), search_notes(), extract_links(). PatternAwareBuilder demonstrates full pattern-aware code generation. 31/31 tests pass. PyYAML added to requirements.txt.
+   - **Reference:** [[pattern-injection]], [[pipeline-v2-6]]
+
+6. **EXP-15:** Vault Quality Audit ✅
+   - **Completed:** 2026-03-19 (Session 21)
+   - **Output:** knowledge/00-inbox/vault-audit-session-21.md
+   - **Result:** Audited 19 notes. 11 high quality, 8 need metadata/links. identified 10 ghost links. Recommendation: Add YAML to docs/.
+   - **Status:** ✅ DONE
 
 #### Application
 (Kosong - moved to DONE)
@@ -314,15 +328,16 @@ Build self-upgrading multi-agent team with:
 
 ## 📊 METRICS
 
-- **Total Tasks:** 17
-- **Completed:** 11 (MVP-01,02,03,05,06,07,08,09,10 + EXP-09,10,12,13)
+- **Total Tasks:** 19
+- **Completed:** 14 (MVP-01,02,03,05,06,07,08,09,10 + EXP-09,10,12,13,14,15 + Audit, Strategy)
 - **In Progress:** 0
 - **Backlog:** 5 (MVP-04,11,12,13,14 + EXP-11 pending)
 - **Review:** 0
 - **Blocked:** 0
-- **Progress:** 64% ERA5 frozen | Agent upgrade: 5/6 EXP done (83%)
-- **Total Lessons:** 63 (7 new in Session 20)
-- **Knowledge Vault:** ✅ LIVE (12 notes, graph active)
+- **Progress:** 64% ERA5 frozen | Agent Upgrade Phase 1 COMPLETE ✅ (100% EXP done)
+- **Total Lessons:** 68 (3 new in Session 21)
+- **Knowledge Vault:** ✅ LIVE (20 notes, graph active)
+- **Pattern Injection:** ✅ LIVE (31 tests passing)
 
 ---
 

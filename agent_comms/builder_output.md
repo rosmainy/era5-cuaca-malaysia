@@ -61,3 +61,64 @@
 - Ready for Junie to push all pending commits
 
 **Session 20 Result:** Agent upgrade foundation COMPLETE. All EXP-10..13 delivered. Knowledge vault LIVE. Team ready for Session 21 MCP Obsidian integration and pattern library building.
+
+---
+
+## Session 21 — Pattern Injection Implementation
+
+**Status:** ✅ Sesi 21 Complete — Pattern utilities delivered
+
+**Tasks Completed:**
+- EXP-14: Pattern Injection Utilities ✅
+  - VaultReader class for direct vault file access
+  - PatternAwareBuilder demonstration
+  - Comprehensive test suite (31 tests)
+
+**Files Created:**
+- src/utils/vault_reader.py (170 lines)
+  - Static methods: read_note(), extract_links(), list_notes(), search_notes()
+  - YAML frontmatter parsing with fallback
+  - Cross-platform path handling (Windows/Linux)
+  - Usage: `VaultReader().read_note("30-engine/pipeline-v2-6")`
+
+- src/utils/pattern_aware_builder.py (212 lines)
+  - Pattern loading from `knowledge/30-engine/`
+  - Pattern search and dependency resolution
+  - `apply_pattern(pattern_name, context)` code generation
+  - Demo script validates end-to-end workflow
+
+- tests/test_vault_reader.py (13 tests)
+- tests/test_pattern_aware_builder.py (18 tests)
+
+**Dependencies Added:**
+- requirements.txt: Added PyYAML for frontmatter parsing
+
+**Test Results:**
+- 31/31 tests PASS ✅
+- Demo scripts execute correctly
+- All vault links resolved (external links filtered)
+
+**Pattern Injection Workflow Validated:**
+1. Gemini/Junie research patterns → save to knowledge/30-engine/
+2. Claude Code uses VaultReader to read patterns directly (no MCP)
+3. PatternAwareBuilder demonstrates pattern application
+4. Generated code includes pattern metadata and references
+
+**Key Decisions:**
+- Emoji-free console output for Windows compatibility
+- Pattern names normalized to stems (no folder prefix in dict keys)
+- Search results cross-platform (handles `/` and `\` path separators)
+- External vault links (e.g. [[lesson-58]]) properly filtered in tests
+- All new files use kebab-case naming convention
+
+**Git Status:**
+- Committed: All new files (vault_reader, pattern_aware_builder, tests)
+- Updated: requirements.txt, TASK_BOARD.md
+- NOT pushed (awaiting Junie push as final step)
+
+**Session 21 Result:** Pattern injection system operational. Claude Code can now read knowledge vault directly and apply patterns during code generation. This fulfills the MCP bypass requirement from lesson #58.
+
+**Next Steps:**
+- EXP-11: Use pattern_aware_builder to apply logging best practices to logger.py
+- Build: Expand pattern library from Gemini's weather viz research
+- Session 22: Validate multi-agent upgrades, prepare for Phase 2

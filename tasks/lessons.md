@@ -38,6 +38,8 @@
 | 2026-03-17 | Repeated color mapping logic | Extract shared visual logic to `src/processing/radar_processor.py` (DRY principle) |
 | 2026-03-17 | Hardcoded map bounds in StaticExporter | ALWAYS use `MALAYSIA_BBOX` from `src/utils/constants.py` for map limits |
 | 2026-03-17 | Inconsistent intensity thresholds | Harmonize thresholds across constants, processor, and visualizer based on `lead_directives.md` |
+| 2026-03-19 | Broken vault link tests | Skip [[links]] that point to files outside the knowledge/ folder |
+| 2026-03-19 | Missing PyYAML in WSL venv | ALWAYS verify imports work in target environment after restore/setup |
 
 ## 📝 HOW TO ADD NEW RULES
 
@@ -144,3 +146,12 @@ Use `docs/LEGACY_PROJECTS.md` format for all FalakTech product evaluations:
 FalakTech knowledge vault at knowledge/ inside repo. All agents read vault files.
 Gemini+Junie will use MCP Obsidian. Claude Code reads directly (no MCP).
 Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
+
+### Lesson #66: Vault Reader (Bypass MCP)
+`src/utils/vault_reader.py` enables Claude Code to inject patterns directly from the knowledge vault without needing MCP. This is the primary solution for the proxy-blocking-MCP limitation in lesson #58.
+
+### Lesson #67: Pattern Injection Workflow
+`pattern_aware_builder.py` proves the end-to-end pattern injection workflow: research (Gemini) → save to `knowledge/30-engine/` → load (VaultReader) → apply (PatternAwareBuilder) → generated code.
+
+### Lesson #68: YAML Frontmatter Requirement
+The Vault quality audit revealed that `docs/` and `references/` need YAML frontmatter to enable proper Obsidian graph tracking and metadata extraction by the `VaultReader`.

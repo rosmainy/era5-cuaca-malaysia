@@ -1,5 +1,6 @@
 {
   "strictLineBreaks": false,
   "showFrontmatter": true,
-  "defaultViewMode": "preview"
+  "defaultViewMode": "preview",
+  "promptDelete": false
 }

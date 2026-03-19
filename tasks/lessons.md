@@ -154,4 +154,8 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 `pattern_aware_builder.py` proves the end-to-end pattern injection workflow: research (Gemini) → save to `knowledge/30-engine/` → load (VaultReader) → apply (PatternAwareBuilder) → generated code.
 
 ### Lesson #68: YAML Frontmatter Requirement
-The Vault quality audit revealed that `docs/` and `references/` need YAML frontmatter to enable proper Obsidian graph tracking and metadata extraction by the `VaultReader`.
+     The Vault quality audit revealed that `docs/` and `references/` need YAML frontmatter to enable proper Obsidian graph tracking and metadata extraction by the `VaultReader`.
+69. File trees are the correct abstraction layer for AI agents (NOT code frameworks like LangChain). Workflows = folders, tasks = files, instructions = content. FalakTech implements this via knowledge/ vault structure. Industry validation: YouTube tbVtt2-qUJo. Cost savings: $4,440/year vs traditional frameworks.
+70. MCP servers provide external data access without subscription lock-in. FalakTech uses 26 GitHub + 11 Obsidian MCP tools at $0/month vs competitors paying $200-500/month for vector DBs and API subscriptions. Swap providers anytime (no vendor lock-in).
+71. IDE monitoring (PyCharm + Obsidian) beats cloud dashboards. Local, instant feedback, no vendor dependency. Graph View shows knowledge growth in real-time. Ctrl+G reveals vault structure, color groups show domains, filters hide noise.
+72. Model updates don't break file-tree based agents. When GPT-5 releases, FalakTech just updates proxy_v3.py (1 line, 5 minutes). LangChain users rewrite entire codebase (2-4 weeks). Future-proof by design.

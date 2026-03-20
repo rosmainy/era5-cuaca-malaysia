@@ -162,3 +162,10 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 73. 2026-03-19 | File Tree Abstraction is FalakTech's core competitive advantage (validated Session 22A). $4,440/year savings by using folders/files as workflows instead of complex code frameworks.
 74. 2026-03-19 | Claude Web = 1st brain (blueprints, strategy), Obsidian = 2nd brain (self-learning, patterns). Agents use VaultReader to bridge the two.
 75. 2026-03-19 | Daily file tree sync monitoring prevents drift (PyCharm count = Obsidian nodes). Sync monitor role assigned to Junie.
+
+### Session 23 (20 Mac 2026) — Vault Cleanup + Pattern Research
+76. Ghost links grow with vault expansion — re-audit after every major session (10 ghosts found Session 21, grew to 15 by Session 22A)
+77. Gemini MCP GitHub research: max 2 heavy searches per pattern category to conserve daily token cap
+78. Stub notes with `status: stub` in YAML frontmatter enable future content growth without breaking graph integrity
+79. Pattern research workflow: Gemini researches (GitHub MCP) → saves to 00-inbox/ → Tuan curates quality → promotes winners to 30-engine/
+80. Vault can double in one session (15→29 files) — file tree abstraction scales linearly with no performance cost

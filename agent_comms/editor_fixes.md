@@ -289,6 +289,29 @@
 - Inject YAML frontmatter to missing files.
 
 ---
+## [Sprint 23A] — Vault Cleanup Execution
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Stub Note Creation** → Created 10 stub notes (including promoted patterns) to resolve ghost links. → `knowledge/20-codex/`, `knowledge/30-engine/`
+2. **Ghost Link Removal** → Removed `[[bidirectional]]` and `[[links]]` from `README.md` and `file-tree-abstraction.md`.
+3. **Link Redirection** → Redirected `[[lesson-58]]`, `[[lesson-51]]`, `[[patterns]]`, and `[[lessons]]` to `[[lessons-learned]]`, `[[pattern-injection]]`, or `[[weather-viz-patterns]]`.
+4. **YAML Frontmatter Injection** → Added YAML frontmatter to 4 `docs/` files and 2 `knowledge/` READMEs.
+5. **Pattern Promotion** → Promoted `weather-viz-patterns.md` from `references/research/` to `knowledge/20-codex/`.
+6. **Inbox Upgrade** → Updated `knowledge/00-inbox/README.md` with a formal curation workflow.
+
+**Issues Escalated to Builder:**
+- None. (Vault is now clean and synchronized).
+
+**Files Modified:**
+- 25 files in `knowledge/`, `docs/`, and `agent_comms/` (see git log for full list).
+
+**Next Steps:**
+- Ready for Phase 2: Product Factory Activation (Session 25+).
+- Continue monitoring file tree sync (25 PyCharm = 25 Obsidian).
+
+---
 ## Session 19 — 2026-03-19
 
 ### Sprint 4 Close (Junie as Editor)

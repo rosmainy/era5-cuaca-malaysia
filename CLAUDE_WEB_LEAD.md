@@ -731,6 +731,13 @@ NEXT SESSION (20) PRIORITY:
 66. Legacy audit template: docs/LEGACY_PROJECTS.md
 67. Obsidian Knowledge Vault at knowledge/ — linked brain for all agents, kebab-case mandatory
 
+### Session 23 (20 Mac 2026) — Vault Cleanup + Pattern Research
+76. Ghost links grow with vault expansion — re-audit after every major session
+77. Gemini GitHub MCP: max 2 heavy searches per pattern (token conservation)
+78. Stub notes (status: stub) enable graph growth without blocking integrity
+79. Pattern research workflow: Gemini → inbox → Tuan curates → 30-engine/ promotion
+80. Vault doubled (15→29) in one session — file tree abstraction scales linearly
+
 ### LAST UPDATED
 
 **Date:** 2026-03-19

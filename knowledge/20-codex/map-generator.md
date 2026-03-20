@@ -1,17 +1,15 @@
 ---
 title: Map Generator
-tags: [implementation, visualization, python]
+tags: [visualization, generator]
 created: 2026-03-20
 session: 23
 status: stub
 ---
 
-Implementation stub pointing to `src/visualization/map_generator.py`. This module handles the core map generation logic.
+Implementation stub pointing to `src/visualization/map_generator.py`. This component handles the core map creation logic for both static and interactive outputs.
 
-## Related Notes
-- [[weather-visualization]]
-- [[folium-choropleth]]
+Connected to [[weather-visualization]] and [[static-exporter]].
 
 ## TODO
-- Document API for `map_generator.py`.
-- Add usage examples for Folium integration.
+- Add detailed API documentation for `map_generator.py`.
+- Document dependency requirements (e.g., Cartopy, Folium).

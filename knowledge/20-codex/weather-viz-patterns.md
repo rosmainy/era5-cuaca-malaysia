@@ -1,33 +1,31 @@
 ---
 title: Weather Visualization Patterns
-tags: [visualization, pattern, research, python]
+tags: [visualization, research, patterns]
 created: 2026-03-20
 session: 23
-status: production
+status: core
 ---
 
-Core architectural patterns for weather visualization, promoted from research findings in `references/research/weather-viz-patterns.md`.
+Core architectural patterns for weather visualization in Python, promoted from research notes. This note outlines industry standards and best practices for meteorological data display.
 
-## Core Patterns
+## Core Architectural Patterns
 
-### 1. Data Handling (The "NetCDF/Xarray" Pattern)
-- **Lazy Loading:** Use `xarray` with `dask` for large ERA5 datasets to avoid memory issues.
+### A. Data Handling (The "NetCDF/Xarray" Pattern)
+- **Lazy Loading:** Use `xarray` with `dask` to handle large ERA5 datasets without overwhelming RAM.
 - **Coordinate Normalization:** Standardize `(lat, lon)` early to prevent projection errors.
-- **Unit Conversion:** Convert ERA5 raw "meters of water" to "millimeters" for standard radar visualization.
+- **Unit Conversion:** Convert raw ERA5 units (e.g., meters of water) to standard meteorological units (e.g., millimeters) using explicit factors.
 
-### 2. Spatial Analysis (The "Boundary" Pattern)
-- **Enclave Handling:** Sort polygons by area ascending for correct point-in-polygon checks (e.g., Kuala Lumpur inside Selangor).
-- **Representative Points:** Use `shapely.representative_point()` instead of `centroid` for accurate label placement.
+### B. Spatial Analysis (The "Boundary" Pattern)
+- **GeoJSON Enclave Handling:** Sort polygons by area ascending to ensure smaller enclaves are processed before their containing regions.
+- **Representative Points:** Use `shapely.representative_point()` instead of `centroid` for label placement within irregular polygons.
 
-### 3. Visualization (The "Dual-Output" Pattern)
-- **Interactive (Folium/Leaflet):** For exploration; uses GeoJson layers and popups.
-- **Static (Matplotlib/Agg):** For reports; uses `Agg` backend for headless server-side generation.
+### C. Visualization (The "Dual-Output" Pattern)
+- **Interactive (Folium/Leaflet):** Used for "Explore" mode, layering Choropleth or GeoJson over base maps.
+- **Static (Matplotlib/Agg):** Used for "Report" mode, employing the `Agg` backend for headless PNG generation.
 
-## Implementation in ERA5 Project
-- [[weather-visualization]] — Main MOC for visualization logic.
-- [[folium-choropleth]] — Implementation of interactive maps.
-- [[matplotlib-static]] — Implementation of static reports.
+Connected to [[weather-visualization]], [[folium-choropleth]], and [[matplotlib-static]].
 
-## TODO
-- Implement `dask` for multi-year analysis.
-- Update `static_exporter.py` to use `representative_point()`.
+## Implementation Checklist
+- [ ] Implement `dask` for multi-year analysis scalability.
+- [ ] Adopt `representative_point()` for label placement in `static_exporter.py`.
+- [ ] Ensure `plt.close('all')` is called in all exporters to prevent memory leaks.

@@ -11,14 +11,20 @@ status: production
 This directory serves as the primary landing zone for all agent-generated discoveries, research, and audit logs.
 
 ## Curation Workflow
-1. **Agent Capture:** Agent saves discovery to `00-inbox/` using `kebab-case.md`.
-2. **Review:** Tuan reviews new notes in Obsidian (daily check).
-3. **Promotion:** Quality content is moved to `20-codex/` (domain knowledge) or `30-engine/` (SOPs).
-4. **Cleanup:** Low-quality or redundant content is deleted or merged into existing notes.
-5. **Standardization:** Promoted files must have full YAML frontmatter and 2+ bidirectional [[links]]
+1. **Agent saves discovery to 00-inbox/**
+   - Use `kebab-case.md` for all new files (Lesson #63).
+2. **Tuan reviews in Obsidian (daily check)**
+   - Visual inspection using the Graph View and local note review.
+3. **Quality content promoted to 20-codex/ or 30-engine/**
+   - Domain knowledge goes to `20-codex/`.
+   - SOPs, pipelines, and technical patterns go to `30-engine/`.
+4. **Low quality content deleted or merged**
+   - Redundant or transient notes are cleaned up regularly.
+5. **Promoted files get full YAML + [[links]]**
+   - Standardization is required before a note leaves the inbox.
 
 ## Quality Criteria for Promotion
 - [ ] Has YAML frontmatter
 - [ ] Has 2+ bidirectional [[links]]
-- [ ] Contains actionable knowledge (not just raw notes)
+- [ ] Contains actionable knowledge (not just notes)
 - [ ] Filename is kebab-case.md

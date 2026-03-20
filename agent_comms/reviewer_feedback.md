@@ -43,3 +43,21 @@
 - ✅ Proceed with stub creation (Junie).
 - ✅ Move `references/research/weather-viz-patterns.md` to `knowledge/20-codex/`.
 - ✅ Standardize bridge nodes for external files (e.g., `lessons-learned.md`).
+
+# PATTERN RESEARCH — Session 23B
+
+## Summary
+- Research notes created: 4
+- Location: `knowledge/00-inbox/`
+- Categories: Error Handling, Testing, API Design, Logging
+
+## Files Created
+- `pattern-error-handling-research.md`
+- `pattern-testing-research.md`
+- `pattern-api-design-research.md`
+- `pattern-logging-research.md`
+
+## Next Steps for Builder (Claude Code)
+- Read these research notes before refactoring `src/` files in Session 25+.
+- Apply `urllib3.Retry` pattern to `era5_api.py`.
+- Apply `dictConfig` logging pattern to `src/utils/logger.py`.

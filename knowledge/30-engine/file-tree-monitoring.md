@@ -11,7 +11,7 @@ This SOP outlines the procedure for ensuring the PyCharm file system and Obsidia
 ## Daily Checklist
 - [ ] **Count Check:** Compare PyCharm file count with Obsidian node count.
 - [ ] **Orphan Check:** Identify files with no incoming/outgoing links.
-- [ ] **Broken Link Check:** Verify all `[[links]]` point to valid files.
+- [ ] **Broken Link Check:** Verify all links point to valid files.
 - [ ] **Metadata Check:** Ensure new files have required YAML frontmatter.
 
 ## PyCharm Monitoring Commands

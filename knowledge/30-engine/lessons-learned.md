@@ -3,15 +3,17 @@ title: Lessons Learned
 tags: [lessons, bridge, metadata]
 created: 2026-03-20
 session: 23
-status: stub
+status: core
 ---
 
-Bridge note pointing to `tasks/lessons.md` which is located outside the vault. This note serves as a centralized hub for all project-wide learning points.
+Bridge note pointing to `tasks/lessons.md` (the primary project rulebook outside the knowledge vault). This note ensures the vault can reference specific project-wide rules and history.
 
-## Related Notes
-- [[claude-code-builder]]
-- [[junie-editor]]
+Connected to [[pattern-injection]] and [[file-tree-abstraction]].
+
+## Repository Rules
+All lessons are documented in the main rulebook:
+- Location: `/tasks/lessons.md`
+- Total lessons as of session 23: 75
 
 ## TODO
-- Add a table summarizing major lesson categories.
-- Link directly to `tasks/lessons.md` in Obsidian.
+- Synchronize critical lessons from `lessons.md` into specific vault notes when appropriate.

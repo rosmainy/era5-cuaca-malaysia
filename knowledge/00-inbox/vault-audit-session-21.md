@@ -52,11 +52,11 @@ Audited: 19 notes across 5 vault folders + 2 support folders
 | Note | Frontmatter | Links | Quality | Orphan | Issues |
 |------|-------------|-------|---------|--------|--------|
 | docs/STRATEGIC_PIVOT | ❌ | ✅ | ✅ | ✅ | Custom header, no YAML |
-| docs/PRODUCT_STRATEGY| ❌ | ❌ | ✅ | ✅ | No YAML, no [[links]] |
-| docs/LEGACY_PROJECTS | ❌ | ❌ | ✅ | ✅ | No YAML, no [[links]] |
-| docs/PROJECT | ❌ | ❌ | ✅ | ✅ | No YAML, no [[links]] |
-| docs/SPECS | ❌ | ❌ | ✅ | ✅ | No YAML, no [[links]] |
-| docs/TROUBLESHOOTING | ❌ | ❌ | ✅ | ✅ | No YAML, no [[links]] |
+| docs/PRODUCT_STRATEGY| ❌ | ❌ | ✅ | ✅ | No YAML, no links |
+| docs/LEGACY_PROJECTS | ❌ | ❌ | ✅ | ✅ | No YAML, no links |
+| docs/PROJECT | ❌ | ❌ | ✅ | ✅ | No YAML, no links |
+| docs/SPECS | ❌ | ❌ | ✅ | ✅ | No YAML, no links |
+| docs/TROUBLESHOOTING | ❌ | ❌ | ✅ | ✅ | No YAML, no links |
 | references/ide-pycharm | ❌ | ❌ | ✅ | ❌ | No incoming links |
 
 ## Ghost Links Analysis

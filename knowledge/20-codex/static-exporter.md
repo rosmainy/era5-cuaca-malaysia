@@ -1,17 +1,15 @@
 ---
 title: Static Exporter
-tags: [implementation, visualization, python]
+tags: [visualization, exporter]
 created: 2026-03-20
 session: 23
 status: stub
 ---
 
-Implementation stub pointing to `src/visualization/static_exporter.py`. This component handles the export of weather maps to static image formats.
+Implementation stub pointing to `src/visualization/static_exporter.py`. This module handles the conversion and output of weather visualizations to static formats like PNG or PDF.
 
-## Related Notes
-- [[weather-visualization]]
-- [[matplotlib-static]]
+Connected to [[weather-visualization]] and [[map-generator]].
 
 ## TODO
-- Document supported export formats.
-- Provide instructions for configuring output resolution.
+- Add detailed API documentation for `static_exporter.py`.
+- Document output resolution and DPI settings for publication.

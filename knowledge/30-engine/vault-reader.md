@@ -1,17 +1,15 @@
 ---
 title: Vault Reader
-tags: [implementation, utility, python]
+tags: [implementation, engine, vault]
 created: 2026-03-20
 session: 23
 status: stub
 ---
 
-Implementation stub for `src/utils/vault_reader.py`. This utility allows agents to programmatically search and extract knowledge from the vault.
+Implementation stub for `src/utils/vault_reader.py`. This component handles the retrieval and parsing of knowledge notes for use in the agent's reasoning loops.
 
-## Related Notes
-- [[file-tree-abstraction]]
-- [[pattern-injection]]
+Connected to [[file-tree-abstraction]] and [[pattern-injection]].
 
 ## TODO
-- Document API for `vault_reader.py`.
-- Add patterns for regex-based content extraction.
+- Document API for metadata parsing.
+- Add support for recursive file tree traversal.

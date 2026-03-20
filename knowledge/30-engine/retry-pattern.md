@@ -1,17 +1,20 @@
 ---
 title: Retry Pattern
-tags: [implementation, reliability, python]
+tags: [architecture, robustness, network]
 created: 2026-03-20
 session: 23
 status: stub
 ---
 
-Description of 3-retry exponential backoff used in `era5_api.py`. This pattern ensures robust handling of intermittent network failures or API rate limiting.
+Description of 3-retry exponential backoff pattern used for network robustness in `era5_api.py` and other external service integrations.
 
-## Related Notes
-- [[file-tree-abstraction]]
-- [[pipeline-v2-6]]
+Connected to [[pipeline-v2-6]].
+
+## Pattern Specification
+- **Retries:** 3
+- **Algorithm:** Exponential backoff with jitter.
+- **Backoff factor:** 1.5x to 2x between attempts.
 
 ## TODO
-- Document backoff timing parameters.
-- Provide implementation snippet from `era5_api.py`.
+- Document `urllib3.Retry` configuration used in production.
+- Add error types that trigger a retry vs. immediate failure.

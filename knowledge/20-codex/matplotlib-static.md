@@ -1,17 +1,15 @@
 ---
-title: Matplotlib Static Maps
-tags: [visualization, map, matplotlib]
+title: Matplotlib Static
+tags: [visualization, matplotlib]
 created: 2026-03-20
 session: 23
 status: stub
 ---
 
-Overview of static map generation using Matplotlib for weather data visualization. These maps provide high-quality static outputs suitable for reports.
+Overview of static map generation using Matplotlib. This note focuses on the usage of Basemap or Cartopy for creating high-quality static weather maps.
 
-## Related Notes
-- [[weather-visualization]]
-- [[static-exporter]]
+Connected to [[weather-visualization]].
 
 ## TODO
-- Detail Cartopy integration.
-- Provide examples of contour and quiver plots.
+- Document standard color scales for ERA5 variables.
+- Add examples of map overlays with geographical boundaries.

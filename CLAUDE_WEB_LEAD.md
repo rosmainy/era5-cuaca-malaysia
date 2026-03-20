@@ -747,3 +747,18 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 *This file is the Lead agent's brain backup. Point agents here for context. Update when sprint/architecture changes.*
+
+---
+
+## Metrics
+- **Vault Files:** 31 (Session 23 end)
+- **Research Notes:** 6 in inbox (4 patterns + 2 strategic)
+- **Next Session:** 24 (RAG Integration)
+
+---
+
+## DECISIONS LOG
+| Date | Decision | Rationale | Impact |
+|------|----------|-----------|--------|
+| 20 Mac 2026 | Adopt RAG + Nemotron Dual Cloud | Research shows $0 cost, 85.6% benchmark > 74.4% Step 3.5, 1M context | Pipeline v3.0 (Tier 1 + Tier 2) approved |
+| 20 Mac 2026 | Dual cloud strategy (Ollama + NVIDIA) | Redundancy without vendor lock-in, Ollama FREE renewable + NVIDIA credits | Session 24 implementation |

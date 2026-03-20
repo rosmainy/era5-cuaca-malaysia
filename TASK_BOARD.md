@@ -62,6 +62,13 @@ Build self-upgrading multi-agent team with:
   - Junie: Promoted `weather-viz-patterns.md` to core vault.
   - Junie: Upgraded inbox README with curation workflow.
   - **Status:** ✅ COMPLETE
+- **Strategic Research:** RAG + Nemotron Integration Analysis ✅
+  - Gemini: Researched RAG in Obsidian (Smart Connections plugin, $0 setup)
+  - Gemini: Compared NVIDIA Build vs Ollama Cloud (dual cloud strategy)
+  - Findings: Both viable, FREE tier available, 1M context confirmed
+  - Decision: ✅ GO for Session 24 (RAG + Nemotron Tier 2 agent)
+  - Files created: 2 research notes in knowledge/00-inbox/
+  - **Status:** ✅ COMPLETE
 - **Sprint 23B:** Pattern Library Research Phase 1 ✅
   - Gemini: Researched top GitHub repos for 4 pattern categories.
   - Gemini: Created 4 high-quality research notes in `knowledge/00-inbox/`.
@@ -328,6 +335,21 @@ Build self-upgrading multi-agent team with:
 
 ## 🎯 NEXT PRIORITIES (UPDATED)
 
+### Session 24 (RAG Integration) — PLANNED
+- **Sprint 24A:** RAG in Obsidian Setup (1-2 hours)
+  - Install Smart Connections plugin (or similar)
+  - Configure Google Gemini API for free embeddings
+  - Index vault (31 files)
+  - Test semantic search vs keyword search
+  - Document in knowledge/30-engine/rag-integration.md
+  - **Priority:** HIGH
+  - **Status:** ⏳ PENDING TUAN RESUME
+
+- **Sprint 24B:** Nemotron Integration Test (DEFERRED to after 24A)
+  - EXP-17: Benchmark Nemotron vs Step 3.5 Flash
+  - Dual cloud setup (Ollama + NVIDIA Build)
+  - **Status:** ⏳ PLANNED
+
 ### Phase 1: Agent Upgrade (COMPLETE)
 1. **EXP-10..15:** Foundation delivered (GitHub MCP, Pattern Injection, Knowledge Vault)
 2. **Session 22A:** File Tree Abstraction documented & validated
@@ -348,11 +370,12 @@ Build self-upgrading multi-agent team with:
 
 ## Metrics
 - **Total Lessons:** 80 (was 75, +5 new in Session 23)
-- **Vault Files:** 29 (was 15, +14 new)
+- **Vault Files:** 31 (was 29, +2 research notes)
 - **Ghost Links:** 0 resolved (was 10)
 - **Tests:** 58/58 passing
 - **Agent Upgrade:** Phase 1 COMPLETE (7/7 EXP)
-- **Pattern Research:** 4 raw notes in inbox (pending curation)
+- **Pattern Research:** 4 raw notes + 2 strategic research = 6 total in inbox
+- **Session 24 Priority:** Sprint 24A (RAG Integration, 1-2 hours)
 
 ---
 

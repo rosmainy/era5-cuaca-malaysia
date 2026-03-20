@@ -1,4 +1,10 @@
 ---
+title: Technical Specifications
+tags: [specs, technical, era5]
+created: 2026-03-19
+session: 20
+type: documentation
+---
 # 🔧 TECHNICAL SPECIFICATIONS — ERA5 Cuaca Malaysia
 
 **Project:** ERA5 Cuaca Malaysia / FalakTech Weather

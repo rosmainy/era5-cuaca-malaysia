@@ -1,4 +1,10 @@
 ---
+title: Strategic Pivot
+tags: [strategy, pivot, meta]
+created: 2026-03-19
+session: 20
+type: documentation
+---
 # Strategic Pivot — Session 19 to 20
 
 **Date:** 2026-03-19  

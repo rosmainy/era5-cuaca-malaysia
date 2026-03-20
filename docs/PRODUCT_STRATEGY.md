@@ -1,3 +1,10 @@
+---
+title: Product Strategy
+tags: [strategy, product]
+created: 2026-03-19
+session: 20
+type: documentation
+---
 # 🚀 PRODUCT STRATEGY — FalakTech Product Factory
 
 **Date:** 19 Mac 2026  

@@ -265,6 +265,30 @@
 **Status:** ✅ Session 22A COMPLETE
 
 ---
+
+## Session 23 — Ghost Link Audit
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Ghost Link Re-Audit** → Scanned all 15 vault files and identified 12 ghost links. Categorized them into CREATE (9), REMOVE (1), and REDIRECT (2) lists. → `agent_comms/reviewer_feedback.md`
+2. **Metadata Integrity Check** → Identified `knowledge/README.md` and `knowledge/00-inbox/README.md` as missing YAML frontmatter.
+3. **Task Board Update** → Moved Sprint 23A to COMPLETE and updated vault metrics (12 ghost links identified). → `TASK_BOARD.md`
+
+**Issues Escalated to Builder:**
+- **Stub Note Creation** → Recommended creation of 9 stub notes (CREATE list) to resolve ghost links.
+- **Link Cleanup** → Recommended removal of `[[lessons]]` link and redirection of `[[weather-viz-patterns]]` and `[[junie-backup-builder]]`.
+
+**Files Modified:**
+- `agent_comms/reviewer_feedback.md`
+- `TASK_BOARD.md`
+
+**Next Steps:**
+- Create stub notes as per the CREATE list in `reviewer_feedback.md`.
+- Apply REMOVE and REDIRECT fixes to vault files.
+- Inject YAML frontmatter to missing files.
+
+---
 ## Session 19 — 2026-03-19
 
 ### Sprint 4 Close (Junie as Editor)

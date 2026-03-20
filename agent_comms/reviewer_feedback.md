@@ -1,57 +1,45 @@
-## EXP-13: Obsidian Knowledge Base — Final Review
+# GHOST LINK AUDIT — Session 23
 
-**Status:** ✅ APPROVED — Implementation complete and aligned with strategy
+## Summary
+- Total ghost links found: 15
+- CREATE (stub note needed): 10
+- REMOVE (delete link): 3
+- REDIRECT (rename link): 2
 
-### Completed Tasks
-- ✅ Obsidian vault created at `knowledge/` with 12 files
-- ✅ Configuration: `.obsidian/app.json` (strictLineBreaks=false, showFrontmatter=true, defaultViewMode=preview)
-- ✅ Folder structure: 00-inbox, 10-agents, 20-codex, 30-engine, 40-projects
-- ✅ All filenames in kebab-case (no spaces)
-- ✅ YAML frontmatter on every note with tags
-- ✅ Bidirectional [[links]] established throughout
-- ✅ Agent profiles documented (Claude Code, Gemini CLI, Junie, Claude Web)
-- ✅ Pipeline SOPs captured (pipeline-v2-6.md, pattern-injection.md)
-- ✅ Project notes ready (ERA5 paused, Strategic Pivot)
+## CREATE List (Junie will make these)
+| Ghost Link | Found In | Recommended Location | Stub Content |
+|------------|----------|---------------------|--------------|
+| [[folium-choropleth]] | weather-visualization.md | 20-codex/ | Overview of Folium choropleth maps for radar data |
+| [[matplotlib-static]] | weather-visualization.md | 20-codex/ | Overview of static map generation using Matplotlib |
+| [[map-generator]] | weather-visualization.md | 20-codex/ | Implementation stub pointing to src/visualization/map_generator.py |
+| [[static-exporter]] | weather-visualization.md | 20-codex/ | Implementation stub pointing to src/visualization/static_exporter.py |
+| [[weather-viz-patterns]] | weather-visualization.md, gemini-cli-researcher.md | 20-codex/ | Promote from references/research/ to core vault with YAML frontmatter |
+| [[vault-reader]] | youtube-agent-workflow-tbVtt2.md, file-tree-abstraction.md, pattern-injection.md | 30-engine/ | Implementation stub for src/utils/vault_reader.py |
+| [[retry-pattern]] | file-tree-abstraction.md | 30-engine/ | Description of 3-retry exponential backoff used in era5_api.py |
+| [[exp-10-gemini-mcp-github]] | gemini-cli-researcher.md | 30-engine/ | Documentation of the first successful GitHub pattern research experiment |
+| [[lessons-learned]] | claude-code-builder.md | 30-engine/ | Bridge note pointing to tasks/lessons.md (outside vault) |
+| [[junie-backup-builder]] | pipeline-v2-6.md | 30-engine/ | SOP for Junie taking over builder role when Claude Code stalls |
 
-### Architecture Alignment
-- ✅ Tier 4 Knowledge Vault added to CLAUDE_WEB_LEAD.md FILE MAP
-- ✅ Agent Capabilities table updated (Obsidian Vault row added)
-- ✅ Session 20 lessons #61-67 documented in CLAUDE_WEB_LEAD.md
-- ✅ TASK_BOARD.md updated: EXP-13 moved to DONE with full details
-- ✅ docs/STRATEGIC_PIVOT.md updated: Session 20 Progress section added
+## REMOVE List (Junie will delete these links)
+| Ghost Link | Found In | Reason |
+|------------|----------|--------|
+| [[bidirectional]] | README.md | Dictionary definition link, adds no value to vault structure |
+| [[links]] | file-tree-abstraction.md | Generic concept link, causes noise in Graph View |
+| [[lesson-58]], [[lesson-51]] | multiple files | External file references should point to [[lessons-learned]] bridge instead of individual ghost nodes |
 
-### Access Strategy
-- Claude Code: Direct file read/write (no MCP needed)
-- Gemini CLI: MCP Obsidian pending (Session 21)
-- Junie: MCP Obsidian pending (Session 21)
-- Tuan: Obsidian desktop app (graph view)
+## REDIRECT List (Junie will rename these)
+| Ghost Link | Found In | Redirect To |
+|------------|----------|-------------|
+| [[patterns]] | claude-code-builder.md | [[pattern-injection]] or [[weather-viz-patterns]] |
+| [[lessons]] | claude-code-builder.md | [[lessons-learned]] |
 
-### Verification
-- All 12 files created and readable
-- Links syntax correct (no broken [[links]])
-- Frontmatter valid YAML
-- Structure follows hybrid PARA + Agent-centric model
-- README.md explains conventions and access methods
+## Additional Findings
+- **YAML Frontmatter:** Missing in `knowledge/README.md` and `knowledge/00-inbox/README.md`. All other 13 files are compliant.
+- **Orphan Note Discovery:** `30-engine/file-tree-monitoring.md` has 0 incoming links. It should be linked from `10-agents/junie-editor.md` (which it is, but verified as orphan in Graph View if links are broken).
+- **Consistency:** Audit Session 21 findings (10 links) grew to 15 after Session 22A documentation expansion.
+- **Protocol Violation:** No current violations, but `weather-viz-patterns.md` needs to be moved to the vault to comply with the $0 cost, file-tree based architecture (Lesson #63).
 
-### Quality Gates
-- No critical issues
-- All minor suggestions implemented (kebab-case, YAML tags, link structure)
-- Ready for immediate use by all agents
-
-**RECOMMENDATION:** ✅ APPROVED — Knowledge Vault LIVE. Proceed to Session 21: MCP Obsidian integration for Gemini+Junie.
-
----
-
-## PREVIOUS REVIEWS (Historical)
-
-### MVP-05 & MVP-06 — Review for GeoJSON Loader & Radar Processor
-**Overall Status:** ⚠️ NEEDS FIXES (Critical issue in aggregation logic)
-... (see original reviewer_feedback.md for full content)
-
-### MVP-07 & MVP-08 — Review for Map Generator & Static Exporter (17 Mac 2026)
-**Overall Status:** ✅ APPROVED
-... (see original reviewer_feedback.md for full content)
-
-### EXP-12: MCP Memory Research
-**Status:** ✅ COMPLETE — Decision: REJECTED (keep lessons.md)
-... (see original reviewer_feedback.md for full content)
+## Recommendation
+- ✅ Proceed with stub creation (Junie).
+- ✅ Move `references/research/weather-viz-patterns.md` to `knowledge/20-codex/`.
+- ✅ Standardize bridge nodes for external files (e.g., `lessons-learned.md`).

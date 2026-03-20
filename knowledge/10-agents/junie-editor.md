@@ -12,7 +12,7 @@ Final quality gate before push. Now also responsible for file tree synchronizati
 - pytest via WSL bash
 - Git add, commit, push (FINAL)
 - MCP GitHub (remote mode)
-- Backup builder when Claude Code stalls ([[lesson-51]])
+- Backup builder when Claude Code stalls ([[lessons-learned]])
 - File tree synchronization monitoring ([[file-tree-monitoring]])
 
 ## NEW ROLE: File Tree Synchronization Monitor
@@ -22,4 +22,4 @@ Final quality gate before push. Now also responsible for file tree synchronizati
 
 ## Links
 - [[pipeline-v2-6]]
-- [[lesson-51]]
+- [[lessons-learned]]

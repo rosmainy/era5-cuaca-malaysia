@@ -4,7 +4,7 @@ tags: [engine, pattern, workflow]
 
 # Pattern Injection Workflow
 
-Since Claude Code cannot use MCP ([[lesson-58]]), patterns are injected via files:
+Since Claude Code cannot use MCP ([[lessons-learned]]), patterns are injected via files:
 
 1. Gemini/Junie search GitHub → extract patterns
 2. Save to knowledge/20-codex/ or patterns/
@@ -12,5 +12,5 @@ Since Claude Code cannot use MCP ([[lesson-58]]), patterns are injected via file
 4. Result: Pattern-aware code output
 
 ## Links
-- [[lesson-58]]
+- [[lessons-learned]]
 - [[weather-viz-patterns]]

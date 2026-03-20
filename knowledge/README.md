@@ -14,7 +14,7 @@ Obsidian-powered knowledge base for FalakTech multi-agent team.
 
 ## Conventions
 - Filenames: kebab-case.md (NO spaces)
-- Links: [[bidirectional]] always
+- Links: bidirectional always
 - Frontmatter: YAML tags on every note
 - Updates: Junie pushes, agents read
 

@@ -55,4 +55,4 @@ Claude Web (Brain) → Claude Code (Builder) → Gemini CLI (Reviewer) → Junie
 - [[claude-code-builder]]
 - [[gemini-cli-researcher]]
 - [[junie-editor]]
-- [[lesson-51]]
+- [[lessons-learned]]

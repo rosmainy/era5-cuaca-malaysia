@@ -11,10 +11,10 @@ Primary code builder for FalakTech agent team.
 ## Capabilities
 - Write, edit, test code
 - Git add + commit (NOT push)
-- Read [[patterns]] and [[lessons]] before building
+- Read [[pattern-injection]] and [[lessons-learned]] before building
 
 ## Limitations
-- No MCP support ([[lesson-58]])
+- No MCP support ([[lessons-learned]])
 - No web search, no image reading
 
 ## Links

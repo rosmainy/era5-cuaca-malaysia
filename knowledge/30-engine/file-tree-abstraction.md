@@ -91,7 +91,7 @@ knowledge/
 | Instructions | File content (prompts, blueprints) | CLAUDE_WEB_LEAD.md |
 | Tools | MCP servers | 26 GitHub + 11 Obsidian |
 | Data | Vault notes | weather-visualization.md |
-| Sub-agents | Linked notes via [[links]] | [[claude-code-builder]] |
+| Sub-agents | Linked notes via bidirectional links | [[claude-code-builder]] |
 | Memory | Obsidian vault (local) | tasks/lessons.md (68 lessons) |
 | Monitor | PyCharm + Obsidian Graph | Ctrl+G shows connections |
 

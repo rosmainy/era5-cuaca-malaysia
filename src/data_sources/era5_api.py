@@ -10,6 +10,9 @@ from pathlib import Path
 from typing import Optional
 
 import cdsapi
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from ..config import get_cds_client
 from ..utils.constants import MALAYSIA_BBOX_LIST, RAW_DATA_DIR
@@ -17,7 +20,15 @@ from ..utils.constants import MALAYSIA_BBOX_LIST, RAW_DATA_DIR
 logger = logging.getLogger(__name__)
 
 # ════════════════════════════════════════════════════════════════════════════════
-# ERA5Downloader CLASS
+# STEP 3.5 FLASH REFACTOR PLAN (Task 5A):
+# 1. Import urllib3.Retry and HTTPAdapter ✓ DONE
+# 2. Create retry_strategy in __init__
+# 3. Create session with adapter
+# 4. Replace manual retry loop in download()
+# 5. Update error handling
+# 6. Run tests
+# Estimated difficulty: Medium
+# Estimated time: 15-20 minutes
 # ════════════════════════════════════════════════════════════════════════════════
 
 class ERA5Downloader:
@@ -43,8 +54,20 @@ class ERA5Downloader:
         self.output_dir = output_dir or RAW_DATA_DIR
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
+        # Create session with urllib3.Retry for automatic retry handling
+        retry_strategy = Retry(
+            total=3,
+            backoff_factor=2,
+            status_forcelist=[429, 500, 502, 503, 504],
+            allowed_methods=["HEAD", "GET", "OPTIONS", "POST"]
+        )
+        adapter = HTTPAdapter(max_retries=retry_strategy)
+        session = requests.Session()
+        session.mount("https://", adapter)
+        session.mount("http://", adapter)
+
         try:
-            self.client = get_cds_client()
+            self.client = get_cds_client(session=session)
             logger.info(f"ERA5Downloader initialized with output_dir: {self.output_dir}")
         except Exception as e:
             logger.error(f"Failed to initialize CDS client: {e}")
@@ -89,53 +112,36 @@ class ERA5Downloader:
         """
         Execute CDS API download with retry logic.
 
+        Retries are handled automatically by the underlying requests session
+        with urllib3.Retry (3 attempts, exponential backoff, status codes: 429, 500-504).
+
         Args:
             request: CDS API request dictionary
             output_path: Path to save downloaded file
 
         Raises:
-            Exception: If all retries fail
+            Exception: If download fails after all automatic retries
         """
-        max_retries = 3
-        retry_delays = [2, 4, 8]  # exponential backoff in seconds
-        last_error = None
+        # Remove partial file if it exists
+        if output_path.exists():
+            output_path.unlink()
 
-        for attempt in range(1, max_retries + 1):
-            try:
-                logger.info(f"Download attempt {attempt}/{max_retries} to {output_path.name}")
+        logger.info(f"Downloading to {output_path.name}")
 
-                # Remove file if it exists (partial download from previous attempt)
-                if output_path.exists():
-                    output_path.unlink()
+        # The session's retry adapter handles all retry logic automatically.
+        # We make one call; if it fails after 3 retries, the exception propagates.
+        self.client.retrieve(
+            self.DATASET,
+            request,
+            str(output_path)
+        )
 
-                # Execute download
-                self.client.retrieve(
-                    self.DATASET,
-                    request,
-                    str(output_path)
-                )
-
-                # Verify file was created
-                if output_path.exists() and output_path.stat().st_size > 0:
-                    logger.info(f"Successfully downloaded {output_path.name} "
-                              f"({output_path.stat().st_size:,} bytes)")
-                    return
-                else:
-                    raise RuntimeError("Download completed but file is empty or missing")
-
-            except Exception as e:
-                last_error = e
-                logger.warning(f"Download attempt {attempt} failed: {e}")
-
-                if attempt < max_retries:
-                    delay = retry_delays[attempt - 1]
-                    logger.info(f"Retrying in {delay} seconds...")
-                    time.sleep(delay)
-                else:
-                    logger.error(f"All {max_retries} attempts failed for {output_path.name}")
-
-        # All retries exhausted
-        raise Exception(f"Download failed after {max_retries} attempts") from last_error
+        # Verify file was created
+        if output_path.exists() and output_path.stat().st_size > 0:
+            logger.info(f"Successfully downloaded {output_path.name} "
+                      f"({output_path.stat().st_size:,} bytes)")
+        else:
+            raise RuntimeError("Download completed but file is empty or missing")
 
     def download(self, date: datetime) -> Path:
         """

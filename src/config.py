@@ -5,6 +5,7 @@ Centralized configuration and credentials for ERA5 Cuaca Malaysia.
 
 import logging
 import os
+import requests
 from pathlib import Path
 from typing import Optional
 
@@ -38,9 +39,13 @@ from .utils.constants import (
 CDS_API_URL = "https://cds.climate.copernicus.eu/api/v2"
 CDS_API_KEY: Optional[str] = os.getenv("CDS_API_KEY")
 
-def get_cds_client() -> 'cdsapi.Client':
+def get_cds_client(session: Optional[requests.Session] = None) -> 'cdsapi.Client':
     """
     Get configured CDS API client.
+
+    Args:
+        session: Optional requests.Session with custom adapters/retry logic.
+                 If provided, the session will be used instead of the default.
 
     Reads API key from ~/.cdsapirc file first, then falls back to CDS_API_KEY
     environment variable.
@@ -63,11 +68,15 @@ def get_cds_client() -> 'cdsapi.Client':
     if cdsapirc_path.exists():
         # cdsapi.Client() reads ~/.cdsapirc automatically
         logger.info(f"Using CDS API key from {cdsapirc_path}")
+        if session is not None:
+            return cdsapi.Client(session=session)
         return cdsapi.Client()
 
     # Fallback to environment variable
     if CDS_API_KEY:
         logger.info("Using CDS API key from CDS_API_KEY environment variable")
+        if session is not None:
+            return cdsapi.Client(url=CDS_API_URL, key=CDS_API_KEY, session=session)
         return cdsapi.Client(url=CDS_API_URL, key=CDS_API_KEY)
 
     # No key found

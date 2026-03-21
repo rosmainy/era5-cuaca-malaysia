@@ -38,3 +38,4 @@ shapely>=2.0
 pytest
 folium
 PyYAML
+python-dotenv

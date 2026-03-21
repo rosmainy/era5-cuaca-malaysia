@@ -741,8 +741,8 @@ NEXT SESSION (20) PRIORITY:
 ### LAST UPDATED
 
 **Date:** 2026-03-20
-**Version:** 2.7 (Session 24 COMPLETE — RAG + Nemotron evaluation)
-**Session summary:** Sprint 24A delivered RAG semantic search ($0 cost, 179 embeddings, 0.696 avg similarity). Sprint 24B evaluated Nemotron-3-Super (benchmark failed: no code output, analysis only). Decision: Skip Nemotron, keep Step 3.5 Flash as proven Tier 1 builder. Pipeline v2.7 unchanged. Vault: 31 → 33 files, Lessons: 80 → 88.
+**Version:** 2.7 (Session 24 COMPLETE — RAG + Nemotron + Patterns)
+**Session summary:** Sprint 24A: RAG semantic search (179 embeddings, $0 cost). Sprint 24B: Nemotron evaluated, skipped (no code output). Sprint 24C: Pattern curation (4 research notes → production patterns, 903 words). Vault: 31 → 37 files (+19%), Lessons: 80 → 91 (+14%). Agent upgrade Phase 2: 100% COMPLETE.
 
 ---
 
@@ -751,12 +751,13 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 33 (Session 24B end, +2 from Session 23)
-- **Research Notes:** 8 in inbox (4 patterns + 2 strategic + 2 cloud access)
-- **Lessons:** 88 (Session 24B, +8 new since Session 23)
-- **RAG:** Active (Smart Connections v4.1.8, 179 embeddings)
-- **Pipeline:** v2.7 (Tier 1 only, Step 3.5 Flash proven)
-- **Next Session:** 25 (Resume ERA5 64% → 100% OR Pattern Curation)
+- **Vault Files:** 37 (Session 24C end, +6 from Session 23)
+- **Production Patterns:** 15 in 30-engine/ (SOPs + curated patterns)
+- **Research Notes:** 9 in inbox (raw research, kept as references)
+- **Lessons:** 91 (Session 24C, +11 since Session 23)
+- **RAG:** Active (Smart Connections, 179 embeddings, 0.696 avg similarity)
+- **Pipeline:** v2.7 (Tier 1, Step 3.5 Flash proven)
+- **Next Session:** 25 (Resume ERA5 64% → 100%)
 
 ---
 

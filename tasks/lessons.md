@@ -181,3 +181,8 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 86. API working ≠ production-ready — successful API calls don't mean integration is viable.
 87. Nemotron-3-Super unsuitable for direct code generation (analysis only, prompt confusion on refactor tasks).
 88. Step 3.5 Flash proven sufficient — 10+ tasks completed reliably (MVP-01..10 + urllib3.Retry refactor), no Tier 2 needed yet.
+
+### Session 24C (20 Mac 2026) — Pattern Curation
+89. Curate research notes into production patterns — extract KEY practices only, remove research noise.
+90. Keep raw research in inbox as references — don't delete, link from curated patterns.
+91. Pattern structure: When to use + Code example + Reference link (3-part format works best).

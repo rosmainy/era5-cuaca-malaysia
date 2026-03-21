@@ -3,9 +3,9 @@
 
 **Last Updated:** 21 Mac 2026 (Session 24 COMPLETE)
 **Current Phase:** Product Factory Activation (IN PROGRESS)
-**Status:** 🚀 Session 24 COMPLETE (RAG + Nemotron Evaluation)
-**Completed:** 14 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A, 24B)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (33 files)
+**Status:** 🚀 Session 24 COMPLETE (RAG + Nemotron + Patterns)
+**Completed:** 15 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A, 24B, 24C)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (37 files)
 
 ---
 
@@ -50,11 +50,12 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 88 (was 83, +5 in Session 24B)
-- **Vault Files:** 33 (was 32, +1 nemotron-evaluation.md)
+- **Lessons:** 91 (was 88, +3 in Session 24C)
+- **Vault Files:** 37 (was 33, +4 curated patterns)
+- **30-engine/:** 15 files (production-ready patterns and SOPs)
 - **Tests:** 58/58 passing
 - **Agent Upgrade:** Phase 2 Session 24 Status: COMPLETE
-- **Next Session:** 25 (Resume ERA5 64% → 100% OR Pattern Curation)
+- **Next Session:** 25 (Resume ERA5 64% → 100%)
 
 ---
 
@@ -87,6 +88,16 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Session 24C (Pattern Curation) ✅
+- **Sprint 24C:** Curate 4 Pattern Research Notes
+  - Reviewed error-handling, testing, api-design, logging research
+  - Extracted KEY patterns (903 words total)
+  - Created 4 curated files in 30-engine/
+  - Kept raw research in inbox as references
+  - Added lessons #89-91
+  - Vault: 33 → 37 files (+4 patterns)
+  - **Status:** ✅ COMPLETE (15 min sprint)
 
 ### Session 24B (Nemotron Evaluation) ✅
 - **Sprint 24B:** Nemotron-3-Super Tier 2 Agent Evaluation

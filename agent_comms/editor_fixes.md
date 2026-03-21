@@ -136,6 +136,56 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 
 **Next:** Session 25 (Resume ERA5 OR Pattern Curation)
 
+---
+
+## Session 24C — Pattern Curation (20 Mac 2026)
+
+**Sprint Goal:** Curate 4 raw research notes into production-ready patterns.
+
+**Tasks Completed:**
+
+### Pattern Curation (Gemini CLI)
+- Reviewed 4 research files from Session 23 (error-handling, testing, api-design, logging)
+- Extracted KEY patterns only (removed research noise)
+- Created 4 curated files in knowledge/30-engine/:
+  - error-handling-patterns.md (245 words)
+  - testing-patterns.md (228 words)
+  - api-design-patterns.md (188 words)
+  - logging-patterns.md (242 words)
+- Total: 903 words of production-ready patterns
+
+**Strategy:**
+- Keep raw research in 00-inbox/ as references
+- Link from curated patterns back to research (bidirectional)
+- 3-part format: When to use + Code example + Reference link
+
+**Vault Growth:**
+- Files: 33 → 37 (+4 curated patterns)
+- 30-engine/: 11 → 15 (+4 patterns)
+- 00-inbox/: 9 (unchanged, kept as references)
+
+**Lessons Added:**
+- #89: Curate research → production patterns (extract key only)
+- #90: Keep raw research as references (don't delete)
+- #91: Pattern 3-part structure (when/code/reference)
+- Total: 88 → 91 lessons
+
+**File Tree Sync:**
+- PyCharm: 37 files (expected)
+- Obsidian: 37 files (pending verification)
+
+**Sprint Duration:** ~15 minutes (fast curation)
+
+**Status:** ✅ Sprint 24C COMPLETE
+
+**Session 24 Summary:**
+- 24A: RAG Integration (45 min) ✅
+- 24B: Nemotron Evaluation (2h 15min) ✅
+- 24C: Pattern Curation (15 min) ✅
+- **Total:** ~3h 15min, 3 sprints, 37 files, 91 lessons, pipeline v2.7 proven
+
+**Next:** Session 25 (Tuan rests first! ☕)
+
 **Next:** Sprint 24B (Nemotron-3-Super Tier 2 Agent)
 
 ## Session 23 Closeout

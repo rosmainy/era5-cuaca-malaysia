@@ -6,13 +6,13 @@ tags: [meta]
 Obsidian-powered knowledge base for FalakTech multi-agent team.
 
 ## Structure
-- **00-inbox/**: 9 files (was 7, +2 strategic research) — Quick captures and drafts
-- **10-agents/**: 4 files (unchanged) — Agent profiles and capabilities
-- **20-codex/**: 6 files (was 1) — Domain knowledge maps (MOCs)
-- **30-engine/**: 11 files (was 10) — added nemotron-evaluation.md
-- **40-projects/**: 2 files (unchanged) — Active and paused project notes
+- **00-inbox/**: 9 files (unchanged, kept as references)
+- **10-agents/**: 4 files (agent profiles)
+- **20-codex/**: 6 files (domain knowledge)
+- **30-engine/**: 15 files (was 11, +4 curated patterns)
+- **40-projects/**: 2 files (active projects)
 - **README**: 1 file
-- **Total**: 33 files (was 32)
+- **Total**: 37 files total (Session 24C end)
 - **Ghost links**: 0 (was 10)
 
 ## Conventions

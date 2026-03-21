@@ -42,6 +42,29 @@ Monitor = PyCharm + Obsidian Graph
 Reference: [[file-tree-abstraction]] — Full pattern documentation
 Source: Validated by industry (YouTube video tbVtt2-qUJo)
 
+### Pattern Injection
+
+Patterns are injected via files to enable Claude Code (Builder) to follow vault best practices:
+1. Gemini/Junie search/extract patterns → Save to `knowledge/`
+2. Claude Code reads these pattern files before building
+3. Result: Pattern-aware code output ($0 cost)
+
+### RAG Layer (Session 24)
+
+**Semantic Search Enhancement:**
+- Plugin: Smart Connections v4.1.8
+- Model: TaylorAI/bge-micro-v2 (local embeddings)
+- Index: 31 files → 179 embeddings
+- Performance: 0.696 average similarity, <1s response time
+- Access: Manual (Smart Lookup), MCP integration pending
+
+**What RAG Adds:**
+- Agents discover related concepts without exact keywords
+- Example: Query "API failures" → finds [[retry-pattern]] semantically
+- 50% fewer "information not found" errors expected
+
+**Reference:** [[rag-integration]] for full details and test results.
+
 ## Flow
 Claude Web (Brain) → Claude Code (Builder) → Gemini CLI (Reviewer) → Junie (Closer)
 

@@ -169,3 +169,8 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 78. Stub notes with `status: stub` in YAML frontmatter enable future content growth without breaking graph integrity
 79. Pattern research workflow: Gemini researches (GitHub MCP) → saves to 00-inbox/ → Tuan curates quality → promotes winners to 30-engine/
 80. Vault can double in one session (15→29 files) — file tree abstraction scales linearly with no performance cost
+
+### Session 24 (20 Mac 2026) — RAG Integration
+81. Smart Connections v4 auto-indexes vault on first enable — no manual setup needed.
+82. Local embeddings (bge-micro-v2) superior to cloud APIs — $0 cost, unlimited queries, 100% privacy.
+83. RAG semantic search: Technical queries (0.71-0.79) score higher than strategic queries (0.54-0.59) — vault structure matters.

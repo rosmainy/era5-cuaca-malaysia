@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 20 Mac 2026 (Session 23 Research Complete)
+**Last Updated:** 21 Mac 2026 (Session 24A COMPLETE)
 **Current Phase:** Product Factory Activation (IN PROGRESS)
-**Status:** 🚀 Session 23 COMPLETE — Pattern Library Research Phase 1
-**Completed:** 12 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (29 files)
+**Status:** 🚀 Session 24A COMPLETE — RAG Integration Active ($0 cost)
+**Completed:** 13 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (32 files)
 
 ---
 
@@ -49,31 +49,25 @@ Build self-upgrading multi-agent team with:
 - **Session 23-25:** Testing & Validation (multi-project capability)
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
+### Current Metrics
+- **Lessons:** 83 (was 80, +3 in Session 24A)
+- **Vault Files:** 32 (was 31, +1 rag-integration.md)
+- **Tests:** 58/58 passing
+- **Agent Upgrade:** Phase 2 Sprint 24A COMPLETE
+- **Next Sprint:** 24B (Nemotron Integration)
+
 ---
 
 ## 🔥 ACTIVE
 
-### Session 23 (Vault Cleanup & Research)
-- **Sprint 23A:** Vault Cleanup Execution ✅
-  - Junie: Created 10 stub notes (resolving 15 ghost links).
-  - Junie: Removed 2 generic ghost links.
-  - Junie: Redirected 4 links to `[[lessons-learned]]` or pattern notes.
-  - Junie: Injected YAML frontmatter to 4 `docs/` and 2 `knowledge/` READMEs.
-  - Junie: Promoted `weather-viz-patterns.md` to core vault.
-  - Junie: Upgraded inbox README with curation workflow.
-  - **Status:** ✅ COMPLETE
-- **Strategic Research:** RAG + Nemotron Integration Analysis ✅
-  - Gemini: Researched RAG in Obsidian (Smart Connections plugin, $0 setup)
-  - Gemini: Compared NVIDIA Build vs Ollama Cloud (dual cloud strategy)
-  - Findings: Both viable, FREE tier available, 1M context confirmed
-  - Decision: ✅ GO for Session 24 (RAG + Nemotron Tier 2 agent)
-  - Files created: 2 research notes in knowledge/00-inbox/
-  - **Status:** ✅ COMPLETE
-- **Sprint 23B:** Pattern Library Research Phase 1 ✅
-  - Gemini: Researched top GitHub repos for 4 pattern categories.
-  - Gemini: Created 4 high-quality research notes in `knowledge/00-inbox/`.
-  - Categories: Error Handling, Testing, API Design, Logging.
-  - **Status:** ✅ COMPLETE
+### Session 24B (Nemotron Integration) ⏳
+- **Sprint 24B:** Nemotron-3-Super Tier 2 Agent Setup
+  - Setup Ollama Cloud account (FREE, renewable 5h)
+  - Setup NVIDIA Build account (1K-5K free credits)
+  - Benchmark Nemotron vs Step 3.5 Flash
+  - Test task: Complex refactor with "thinking" traces
+  - Decision: Add as Tier 2 Architect OR skip
+  - **Status:** ⏳ PENDING (estimated 2 hours)
 
 ---
 
@@ -100,6 +94,17 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Session 24A (RAG Integration) ✅
+- **Sprint 24A:** RAG in Obsidian Setup
+  - Installed Smart Connections v4.1.8 plugin
+  - Auto-indexed 31 files → 179 embeddings (bge-micro-v2 local)
+  - Tested 5 semantic queries (avg 0.696 similarity, <1s response)
+  - Created rag-integration.md documentation (912 words)
+  - Updated pipeline-v2-6.md with RAG layer
+  - Added lessons #81-83
+  - Vault: 31 → 32 files
+  - **Status:** ✅ COMPLETE (45 min, 57% faster than planned)
 
 1. **MVP-01:** Project structure and constants
    - File: src/utils/constants.py

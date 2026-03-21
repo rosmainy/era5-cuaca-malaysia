@@ -73,6 +73,69 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 
 **Status:** ✅ Sprint 24A COMPLETE
 
+---
+
+## Session 24B — Nemotron Evaluation (20 Mac 2026)
+
+**Sprint Goal:** Evaluate Nemotron-3-Super as Tier 2 Architect Agent.
+
+**Tasks Completed:**
+
+### Research Phase (Tasks 1-2)
+- Researched Ollama Cloud (nemotron-3-super:120b-cloud, 10 RPM, 5h sessions)
+- Researched NVIDIA Build (nemotron-3-super-120b-a12b, 40 RPM, 1M context)
+- Files: research-ollama-cloud-access.md (545 words), research-nvidia-build-access.md (532 words)
+
+### Integration Test (Task 4)
+- Created tests/test_nemotron_api.py (181 lines)
+- Test 1: Basic connection ✅ (Status 200)
+- Test 2: Thinking traces ✅ (77.92s response, traces visible)
+- Added python-dotenv to requirements.txt
+
+### Benchmark Test (Task 5)
+- Task: Refactor era5_api.py to use urllib3.Retry
+- Step 3.5 Flash: ✅ 15 min, full code, 12/12 tests passed
+- Nemotron: ❌ 142s, NO CODE (analysis only, prompt confusion)
+- Created benchmark-nemotron-vs-step35.md (full analysis)
+
+### Decision (Task 9)
+- **Verdict:** SKIP Nemotron integration (Option C)
+- **Rationale:** No code output, Step 3.5 Flash sufficient, network latency adds no value
+- **Pipeline:** v2.7 UNCHANGED (Tier 1 only)
+
+### Documentation (Task 7)
+- Created nemotron-evaluation.md (1,154 words, archived status)
+- Documents full evaluation: research, testing, benchmark, decision
+
+### Side Benefits
+- era5_api.py now uses urllib3.Retry (production improvement) ✅
+- config.py accepts optional session parameter ✅
+- All 12 app tests passing ✅
+
+**Git Activity:**
+- Commit 1: 228f069 (Nemotron API test script)
+- Commit 2: 8516700 (Benchmark + urllib3.Retry refactor)
+- Commit 3: PENDING (Session 24B final updates)
+
+**Vault Growth:**
+- Files: 32 → 33 (+nemotron-evaluation.md)
+- Research: 6 → 8 (+2 cloud access notes)
+- Lessons: 83 → 88 (+5 new)
+
+**File Tree Sync:**
+- PyCharm: 33 files (expected)
+- Obsidian: 33 files (pending verification)
+
+**Sprint Results:**
+- Duration: ~2.5 hours (Tasks 1-8)
+- Evaluation: COMPLETE (integration skipped based on evidence)
+- Pipeline: v2.7 stable (no changes)
+- Knowledge: Archived for future reference
+
+**Status:** ✅ Sprint 24B COMPLETE
+
+**Next:** Session 25 (Resume ERA5 OR Pattern Curation)
+
 **Next:** Sprint 24B (Nemotron-3-Super Tier 2 Agent)
 
 ## Session 23 Closeout

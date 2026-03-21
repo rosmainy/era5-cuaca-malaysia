@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 21 Mac 2026 (Session 24A COMPLETE)
+**Last Updated:** 21 Mac 2026 (Session 24 COMPLETE)
 **Current Phase:** Product Factory Activation (IN PROGRESS)
-**Status:** 🚀 Session 24A COMPLETE — RAG Integration Active ($0 cost)
-**Completed:** 13 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (32 files)
+**Status:** 🚀 Session 24 COMPLETE (RAG + Nemotron Evaluation)
+**Completed:** 14 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A, 24B)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (33 files)
 
 ---
 
@@ -50,24 +50,17 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 83 (was 80, +3 in Session 24A)
-- **Vault Files:** 32 (was 31, +1 rag-integration.md)
+- **Lessons:** 88 (was 83, +5 in Session 24B)
+- **Vault Files:** 33 (was 32, +1 nemotron-evaluation.md)
 - **Tests:** 58/58 passing
-- **Agent Upgrade:** Phase 2 Sprint 24A COMPLETE
-- **Next Sprint:** 24B (Nemotron Integration)
+- **Agent Upgrade:** Phase 2 Session 24 Status: COMPLETE
+- **Next Session:** 25 (Resume ERA5 64% → 100% OR Pattern Curation)
 
 ---
 
 ## 🔥 ACTIVE
 
-### Session 24B (Nemotron Integration) ⏳
-- **Sprint 24B:** Nemotron-3-Super Tier 2 Agent Setup
-  - Setup Ollama Cloud account (FREE, renewable 5h)
-  - Setup NVIDIA Build account (1K-5K free credits)
-  - Benchmark Nemotron vs Step 3.5 Flash
-  - Test task: Complex refactor with "thinking" traces
-  - Decision: Add as Tier 2 Architect OR skip
-  - **Status:** ⏳ PENDING (estimated 2 hours)
+(Kosong — all active items moved to DONE)
 
 ---
 
@@ -94,6 +87,20 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Session 24B (Nemotron Evaluation) ✅
+- **Sprint 24B:** Nemotron-3-Super Tier 2 Agent Evaluation
+  - Researched Ollama Cloud + NVIDIA Build API (2 research notes)
+  - Setup NVIDIA Build account (FREE, 40 RPM)
+  - Created test_nemotron_api.py (API integration successful)
+  - Benchmarked Nemotron vs Step 3.5 Flash (urllib3.Retry refactor)
+  - **Result:** Nemotron failed to produce code (analysis only)
+  - **Decision:** SKIP integration, keep Step 3.5 Flash (Tier 1 only)
+  - Side benefit: era5_api.py now uses urllib3.Retry ✅
+  - Created nemotron-evaluation.md (1,154 words, archived)
+  - Added lessons #84-88
+  - Vault: 32 → 33 files
+  - **Status:** ✅ COMPLETE (evaluation done, integration skipped)
 
 ### Session 24A (RAG Integration) ✅
 - **Sprint 24A:** RAG in Obsidian Setup

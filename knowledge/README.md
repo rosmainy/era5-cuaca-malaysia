@@ -9,10 +9,10 @@ Obsidian-powered knowledge base for FalakTech multi-agent team.
 - **00-inbox/**: 9 files (was 7, +2 strategic research) — Quick captures and drafts
 - **10-agents/**: 4 files (unchanged) — Agent profiles and capabilities
 - **20-codex/**: 6 files (was 1) — Domain knowledge maps (MOCs)
-- **30-engine/**: 10 files (was 9) — added rag-integration.md
+- **30-engine/**: 11 files (was 10) — added nemotron-evaluation.md
 - **40-projects/**: 2 files (unchanged) — Active and paused project notes
 - **README**: 1 file
-- **Total**: 32 files (was 31)
+- **Total**: 33 files (was 32)
 - **Ghost links**: 0 (was 10)
 
 ## Conventions

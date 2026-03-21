@@ -174,3 +174,10 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 81. Smart Connections v4 auto-indexes vault on first enable — no manual setup needed.
 82. Local embeddings (bge-micro-v2) superior to cloud APIs — $0 cost, unlimited queries, 100% privacy.
 83. RAG semantic search: Technical queries (0.71-0.79) score higher than strategic queries (0.54-0.59) — vault structure matters.
+
+### Session 24B (20 Mac 2026) — Nemotron Evaluation
+84. "Thinking traces" ≠ code quality — visible reasoning doesn't guarantee correct executable output.
+85. Benchmark claims (85.6%) must be validated with real-world tasks before integration decisions.
+86. API working ≠ production-ready — successful API calls don't mean integration is viable.
+87. Nemotron-3-Super unsuitable for direct code generation (analysis only, prompt confusion on refactor tasks).
+88. Step 3.5 Flash proven sufficient — 10+ tasks completed reliably (MVP-01..10 + urllib3.Retry refactor), no Tier 2 needed yet.

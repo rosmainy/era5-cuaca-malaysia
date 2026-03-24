@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 21 Mac 2026 (Session 24 COMPLETE)
-**Current Phase:** Product Factory Activation (IN PROGRESS)
-**Status:** 🚀 Session 24 COMPLETE (RAG + Nemotron + Patterns)
-**Completed:** 15 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A, 24B, 24C)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (37 files)
+**Last Updated:** 21 Mac 2026 (Session 26 IN PROGRESS)
+**Current Phase:** Pilot ECC Installation (test-ecc-pilot branch)
+**Status:** 🚀 Session 26 IN PROGRESS (Pilot Install Preparation)
+**Completed:** 16 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A, 24B, 24C, Session 25)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (40 files)
 
 ---
 
@@ -50,12 +50,12 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 91 (was 88, +3 in Session 24C)
-- **Vault Files:** 37 (was 33, +4 curated patterns)
+- **Lessons:** 95 (Session 26 in progress, +4 lessons #92-95)
+- **Vault Files:** 40 (Session 26: +1 research note)
 - **30-engine/:** 15 files (production-ready patterns and SOPs)
 - **Tests:** 58/58 passing
 - **Agent Upgrade:** Phase 2 Session 24 Status: COMPLETE
-- **Next Session:** 25 (Resume ERA5 64% → 100%)
+- **Next Session:** 26 (ECC Pilot Installation)
 
 ---
 
@@ -98,6 +98,22 @@ Build self-upgrading multi-agent team with:
   - Added lessons #89-91
   - Vault: 33 → 37 files (+4 patterns)
   - **Status:** ✅ COMPLETE (15 min sprint)
+
+### Session 25 (Blueprint & Climate Indices Ready) ✅
+- **Sprint 25:** Pre-Pilot Readiness
+  - Blueprint for Climate Indices Prepared
+  - Agent upgrade validation completed
+  - Vault health check: 39 files confirmed (HEALTHY)
+  - Readiness check: 100% for ECC Pilot
+  - **Status:** ✅ COMPLETE (Ready for Session 26)
+
+SESSION 26 (ECC Pilot Installation) 🚀 IN PROGRESS:
+- Research complete: affaan-m/everything-claude-code analyzed (Gemini)
+- Decision: INSTALL (Selective/Partial) — Python + hooks only
+- Research note: knowledge/00-inbox/research-everything-claude-code.md ✅
+- Pilot branch: test-ecc-pilot (isolated testing)
+- Status: Pre-install file updates (token conservation)
+- Next: Selective install → compatibility test → evaluation
 
 ### Session 24B (Nemotron Evaluation) ✅
 - **Sprint 24B:** Nemotron-3-Super Tier 2 Agent Evaluation

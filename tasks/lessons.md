@@ -186,3 +186,29 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 89. Curate research notes into production patterns — extract KEY practices only, remove research noise.
 90. Keep raw research in inbox as references — don't delete, link from curated patterns.
 91. Pattern structure: When to use + Code example + Reference link (3-part format works best).
+
+### Session 26 (21 Mac 2026) — ECC Pilot Installation
+
+**#92: Terminal prompts should be STATIC**
+- Problem: Hard-coded expected values (e.g., "91 lessons expected") create maintenance debt
+- Solution: Terminal prompts = static role/protocol only. Agents discover current state from files
+- Rationale: Obsidian vault = single source of truth for evolving data
+- Impact: Zero maintenance on terminal prompts as vault grows
+
+**#93: Update documentation BEFORE risky operations**
+- Problem: Token limits can cause disconnection mid-task
+- Solution: Update TASK_BOARD, lessons, vault notes FIRST, then execute
+- Rationale: If disconnect happens, progress is recorded
+- Impact: No lost work from incomplete sessions
+
+**#94: 50K+ stars = production-grade signal**
+- Problem: Hard to distinguish serious tools from hobby projects
+- Solution: GitHub stars + active maintenance + Anthropic validation = reliable indicator
+- Example: everything-claude-code (50K stars, v1.9.0 Mar 2026, hackathon winner)
+- Impact: Faster tool evaluation, less time wasted on dead projects
+
+**#95: Pilot install on isolated branch = safe experimentation**
+- Problem: Installing external tools risks breaking working setup
+- Solution: Create test branch, install there, evaluate, then decide merge/abandon
+- Command: `git checkout -b test-ecc-pilot`
+- Impact: Zero risk to main pipeline, easy rollback

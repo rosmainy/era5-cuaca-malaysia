@@ -653,12 +653,21 @@ Start now.
 - Test imports before commit: `python -c "from src.config import *"`
 - Keep functions small, docstrings complete, type hints everywhere
 
-### Current Sprint Status
-- Last update: 2026-03-16
-- MVP-01: DONE (setup complete, state names fixed)
-- MVP-02: DONE → MVP-03: DONE
-- MVP-05: DONE → MVP-06: DONE
-- Next: MVP-07 (Map generator) ← Sprint 4
+SESSION 25 (Blueprint & Climate Indices Ready) ✅
+- Blueprint for Climate Indices Prepared
+- Agent upgrade validation completed
+- Vault health check: 39 files confirmed (HEALTHY)
+- Readiness check: 100% for ECC Pilot
+- Status: ✅ COMPLETE (Ready for Session 26)
+
+SESSION 26 (ECC Pilot Installation) 🚀 IN PROGRESS:
+- ECC repo analyzed: 50K stars, Anthropic hackathon winner, v1.9.0 (Mar 2026)
+- Gemini research complete: knowledge/00-inbox/research-everything-claude-code.md
+- Decision: INSTALL (Selective) — Python + hooks only, $0 cost maintained
+- Method: Isolated branch (test-ecc-pilot) for safe testing
+- Goal: Empirical validation (session persistence, quality gates, instinct learning)
+- Lessons #92-95 added (4 new lessons, total = 95)
+- Status: Pre-install file updates → then pilot install
 
 ---
 
@@ -740,9 +749,9 @@ NEXT SESSION (20) PRIORITY:
 
 ### LAST UPDATED
 
-**Date:** 2026-03-20
-**Version:** 2.7 (Session 24 COMPLETE — RAG + Nemotron + Patterns)
-**Session summary:** Sprint 24A: RAG semantic search (179 embeddings, $0 cost). Sprint 24B: Nemotron evaluated, skipped (no code output). Sprint 24C: Pattern curation (4 research notes → production patterns, 903 words). Vault: 31 → 37 files (+19%), Lessons: 80 → 91 (+14%). Agent upgrade Phase 2: 100% COMPLETE.
+**Date:** 2026-03-21
+**Version:** 2.8 (Session 26 IN PROGRESS — ECC Pilot Installation)
+**Session summary:** Session 24 COMPLETE (RAG + Nemotron + Patterns). Session 25: Blueprint preparation for Climate Indices completed. Session 26: Pilot ECC installation started on isolated branch (test-ecc-pilot). Vault: 37 → 40 files, Lessons: 91 → 95 (+4 lessons #92-95).
 
 ---
 
@@ -751,13 +760,15 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 37 (Session 24C end, +6 from Session 23)
+- **Vault Files:** 40 (Session 26: +1 research note) ✅
 - **Production Patterns:** 15 in 30-engine/ (SOPs + curated patterns)
-- **Research Notes:** 9 in inbox (raw research, kept as references)
-- **Lessons:** 91 (Session 24C, +11 since Session 23)
+- **Research Notes:** 10 in inbox (raw research, kept as references)
+- **Lessons:** 95 (Session 26, +4 lessons #92-95)
 - **RAG:** Active (Smart Connections, 179 embeddings, 0.696 avg similarity)
 - **Pipeline:** v2.7 (Tier 1, Step 3.5 Flash proven)
-- **Next Session:** 25 (Resume ERA5 64% → 100%)
+- **Current Session:** 26 (ECC Pilot Installation)
+- **Status:** 🚀 ACTIVE (pilot install test-ecc-pilot branch)
+- **Last Updated:** 2026-03-21 (Session 26 in progress)
 
 ---
 

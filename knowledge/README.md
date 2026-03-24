@@ -13,6 +13,9 @@ Obsidian-powered knowledge base for FalakTech multi-agent team.
 - **40-projects/**: 2 files (active projects)
 - **README**: 1 file
 - **Total**: 37 files total (Session 24C end)
+- 39 files total (Session 25 end: +2 blueprint files) ✅
+- 40 files total (Session 26: +1 research note) ✅
+  - New: research-everything-claude-code.md (ECC analysis)
 - **Ghost links**: 0 (was 10)
 
 ## Conventions

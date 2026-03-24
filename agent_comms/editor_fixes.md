@@ -188,6 +188,28 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 
 **Next:** Sprint 24B (Nemotron-3-Super Tier 2 Agent)
 
+## Session 26 (25 Mac 2026) — ECC Pilot Installation
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Pipeline Version → Upgraded to v3.0 (ECC-Enhanced) → CLAUDE_WEB_LEAD.md, TASK_BOARD.md
+2. Documentation Metrics → Updated to 41 vault files, 95 lessons → knowledge/README.md, TASK_BOARD.md
+3. Session Status → Marked Session 26 as COMPLETE → TASK_BOARD.md, CLAUDE_WEB_LEAD.md
+
+**Issues Escalated to Builder:**
+- None.
+
+**Files Modified:**
+- TASK_BOARD.md
+- CLAUDE_WEB_LEAD.md
+- knowledge/README.md
+
+**Next Steps:**
+- Ready for Session 27 (Resume ERA5 or New Product Selection)
+
+---
+
 ## Session 23 Closeout
 - All tracking files updated
 - Tests: 58/58 passing (no regressions)

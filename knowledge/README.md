@@ -29,4 +29,4 @@ Obsidian-powered knowledge base for FalakTech multi-agent team.
 
 **Session 23 Update:** Vault doubled from 15 to 29 files. Ghost links resolved. 4 pattern research notes in inbox awaiting Tuan curation.
 
-**Session 23 Strategic Research:** RAG + Nemotron-3-Super analyzed. Decision: ADOPT both for Pipeline v3.0 (Tier 1 + Tier 2 architecture). Session 24 will implement RAG integration.
+**Session 27 Strategy:** Transitioning from manual pattern injection (`vault_reader.py`) to automated "ECC Instincts". Migration of 15 curated patterns to `.md` skills for Pipeline v3.0 🔥. Initial hook harmonization for automated session summaries and context-aware tool use.

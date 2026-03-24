@@ -392,18 +392,29 @@ Build self-upgrading multi-agent team with:
   - Dual cloud setup (Ollama + NVIDIA Build)
   - **Status:** ⏳ PLANNED
 
+### Session 27 (Skill Migration & Hook Harmonization) — PLANNED
+- **Sprint 27A:** Migrate 30-engine/ patterns to ECC Skills
+  - Convert 15 curated patterns into SKILL.md format
+  - Verify skill health via `skill-health` command
+  - Document in knowledge/30-engine/ecc-skill-migration.md
+- **Sprint 27B:** Harmonize ECC Hooks with FalakTech Workflow
+  - Customize `session-end.js` to update TASK_BOARD.md automatically
+  - Integrate `vault_reader.py` logic into ECC `PreToolUse` hook
+  - Status: ⏳ PLANNED
+
 ### Phase 1: Agent Upgrade (COMPLETE)
 1. **EXP-10..15:** Foundation delivered (GitHub MCP, Pattern Injection, Knowledge Vault)
 2. **Session 22A:** File Tree Abstraction documented & validated
+3. **Session 26:** ECC Pilot Installation & Pipeline v3.0 🔥
 
-### Phase 2: Product Factory Activation (Session 23-25)
+### Phase 2: Product Factory Activation (Session 27-29)
 1. **Option B:** Vault Cleanup (Inject YAML frontmatter to all `docs/` files)
 2. **Option C:** Pattern Library (Auto-learn weather visualization best practices)
 3. **Option D:** Legacy Audit (Upgrade #1 priority: MET Malaysia Scraper or similar)
 4. Resume ERA5 (complete remaining 36% with upgraded agents)
 5. Deploy ERA5 as first revenue product
 
-### Phase 3: Portfolio Expansion (Session 26+)
+### Phase 3: Portfolio Expansion (Session 30+)
 1. Launch 2-3 new products per quarter
 2. Revenue target: $750K ARR by Year 1
 3. Product portfolio: 10+ products by Month 12
@@ -411,13 +422,13 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## Metrics
-- **Total Lessons:** 80 (was 75, +5 new in Session 23)
-- **Vault Files:** 31 (was 29, +2 research notes)
-- **Ghost Links:** 0 resolved (was 10)
-- **Tests:** 58/58 passing
-- **Agent Upgrade:** Phase 1 COMPLETE (7/7 EXP)
-- **Pattern Research:** 4 raw notes + 2 strategic research = 6 total in inbox
-- **Session 24 Priority:** Sprint 24A (RAG Integration, 1-2 hours)
+- **Total Lessons:** 95 (Session 26 complete)
+- **Vault Files:** 41 (Session 26: +2 ECC files)
+- **Ghost Links:** 0
+- **Tests:** 59/59 passing (+1 ECC test skill)
+- **Agent Upgrade:** Phase 1 COMPLETE ✅
+- **Pattern Research:** 11 notes in inbox
+- **Session 27 Priority:** Sprint 27A (Skill Migration, 2 hours)
 
 ---
 

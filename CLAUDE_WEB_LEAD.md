@@ -750,9 +750,9 @@ NEXT SESSION (20) PRIORITY:
 
 ### LAST UPDATED
 
-**Date:** 2026-03-21
-**Version:** 2.8 (Session 26 IN PROGRESS — ECC Pilot Installation)
-**Session summary:** Session 24 COMPLETE (RAG + Nemotron + Patterns). Session 25: Blueprint preparation for Climate Indices completed. Session 26: Pilot ECC installation started on isolated branch (test-ecc-pilot). Vault: 37 → 40 files, Lessons: 91 → 95 (+4 lessons #92-95).
+**Date:** 2026-03-25
+**Version:** 3.0 🔥 (Session 27 PLANNED — Product Factory Activation)
+**Session summary:** Session 26 COMPLETE: ECC Pilot merged to main. Pipeline v3.0 active. Session 27: Skill migration from 30-engine to ECC format and hook harmonization planned. Vault: 41 files, Lessons: 95.
 
 ---
 

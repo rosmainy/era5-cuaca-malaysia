@@ -6,17 +6,14 @@ tags: [meta]
 Obsidian-powered knowledge base for FalakTech multi-agent team.
 
 ## Structure
-- **00-inbox/**: 9 files (unchanged, kept as references)
+- **00-inbox/**: 11 files (research-ecc, ecc-pilot-results)
 - **10-agents/**: 4 files (agent profiles)
 - **20-codex/**: 6 files (domain knowledge)
 - **30-engine/**: 15 files (was 11, +4 curated patterns)
 - **40-projects/**: 2 files (active projects)
 - **README**: 1 file
-- **Total**: 37 files total (Session 24C end)
-- 39 files total (Session 25 end: +2 blueprint files) ✅
-- 40 files total (Session 26: +1 research note) ✅
-  - New: research-everything-claude-code.md (ECC analysis)
-- **Ghost links**: 0 (was 10)
+- **Total**: 41 files total (Session 26 end: +2 ECC files) ✅
+- **Ghost links**: 0
 
 ## Conventions
 - Filenames: kebab-case.md (NO spaces)

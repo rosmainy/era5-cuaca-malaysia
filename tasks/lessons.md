@@ -45,6 +45,9 @@
 | 2026-03-17 | Inconsistent intensity thresholds | Harmonize thresholds across constants, processor, and visualizer based on `lead_directives.md` |
 | 2026-03-19 | Broken vault link tests | Skip [[links]] that point to files outside the knowledge/ folder |
 | 2026-03-19 | Missing PyYAML in WSL venv | ALWAYS verify imports work in target environment after restore/setup |
+| 2026-03-26 | Assumed skill count from agent reports | #104: Never assume skill count from agent self-reports. Gemini said 15, Claude said 11, reality is 56. Always audit filesystem directly with tools like ls, find, or file counting scripts. |
+| 2026-03-26 | Missed 46 base skills in ECC install | #105: ECC pilot installation (Session 26) included FULL skill library (46 base skills), not just framework code. MANDATORY: Run comprehensive inventory audits immediately after installing ANY agent framework. |
+| 2026-03-26 | Skill discovery confusion | #106: Skill discovery confusion happens when different agents scan different directories. Claude Code scans ~/.claude/skills/ (global), Gemini scans .gemini/skills/ (project-local), Junie sees both. Verify with filesystem audit. |
 
 ## 📝 HOW TO ADD NEW RULES
 

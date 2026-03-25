@@ -816,6 +816,46 @@ SESSION 26 (ECC Pilot Installation) ✅ COMPLETE:
 
 ---
 
+---
+
+## 🔥 SESSION 27 MAJOR DISCOVERY: 56 SKILLS
+
+### The Discovery
+Session 27E filesystem audit (by Junie) revealed we have **56 active skills**, 
+not 11-15 as previously assumed:
+
+- **46 ECC base skills** (came with Session 26 ECC pilot installation)
+- **10 FalakTech custom skills** (created Session 27A migration)
+- **Total: 56 skills** available to Claude Code
+
+### Why We Didn't Know
+Different agents reported different counts:
+- Gemini CLI: Scanned `.gemini/skills/` (project-local) → found 15 folders
+- Claude Code: Self-reported "what I created" → counted 11 migrations
+- Junie: Audited `~/.claude/skills/` (global) → **found 56 SKILL.md files** ✅
+
+### Strategic Impact
+| Metric | Assumed | Reality | Multiplier |
+|--------|---------|---------|------------|
+| Total Skills | 11-15 | **56** | **5x** |
+| ECC Base | 1 (api-design) | **46** | **46x** |
+| FalakTech Custom | 10 | 10 | 1x |
+| Competitive Moat | "10 custom skills" | "46 base + 10 custom + knowledge of full library" | **MASSIVE** |
+
+### Lessons Learned
+- **#104:** Always audit filesystem, never trust agent self-reports
+- **#105:** Framework installations may include hidden value (46 skills)
+- **#106:** Different agents scan different directories (standardize awareness)
+
+### Next Actions (Session 28 Priority)
+1. Review `knowledge/00-inbox/ecc-skills-inventory.md` (full 56-skill list)
+2. Check for overlaps between FalakTech 10 and ECC 46
+3. Identify high-value ECC skills to activate strategically
+4. Update competitive advantage understanding
+5. Decide: Keep all 10 FalakTech or merge/retire duplicates
+
+---
+
 ## LESSONS LEARNED
 
 ### Session 2026-03-15
@@ -905,9 +945,11 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 43
-- **Lessons:** 100
-- **ECC Skills:** 11 (10 new + 1 pre-existing)
+- **Vault Files:** 45
+- **Lessons:** 106
+- **ECC Skills:** **56 TOTAL (46 ECC base + 10 FalakTech)** 🔥
+- **Last Updated:** 2026-03-26 (Session 27F — Major Discovery)
+- **Version:** 3.2 (56 Skills Active)
 - **Tests:** 78/78 (76 pass + 2 skip)
 - **RAG:** 179 embeddings (bge-micro-v2 local)
 - **Pipeline:** v3.1 (Auto-Approve Active)

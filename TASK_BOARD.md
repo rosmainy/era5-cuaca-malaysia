@@ -90,6 +90,14 @@ Build self-upgrading multi-agent team with:
 
 (Tasks yang sudah siap dan di-review)
 
+### Session 27 (Skill Migration & Hook Harmonization) ✅
+- **Sprint 27E:** ECC Skills Inventory & Audit
+  - Verified 56 skills in `~/.claude/skills/`
+  - 46 ECC base skills + 10 FalakTech custom skills
+  - Repository status: Pilot-install verified (447+ components active)
+  - Documentation: `knowledge/00-inbox/ecc-skills-inventory.md`
+  - **Status:** ✅ COMPLETE
+
 ### Session 27D (Auto-Approve Setup) ✅
 - **Sprint 27D:** Agent Auto-Approve Configuration
   - Gemini CLI: autoApproveTools enabled in settings.json

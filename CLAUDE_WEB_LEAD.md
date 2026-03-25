@@ -217,6 +217,150 @@ Claude Web (Lead) — BRAIN:
 
 ## PIPELINE STRATEGY v2.0 — GABUNG AI + IDE
 
+---
+
+## SESSION START PROTOCOL (EVERY SESSION)
+
+### Claude Web (Lead) — arena.ai
+Static prompt + paste 2 files:
+1. CLAUDE_WEB_LEAD.md (this file — full context)
+2. TASK_BOARD.md (current priorities)
+
+### Claude Code (Builder) — PyCharm terminal
+Paste static warm-up prompt → reads 9 files automatically:
+1. tasks/lessons.md
+2. CLAUDE.md
+3. knowledge/README.md
+4. knowledge/30-engine/pipeline-v2-6.md
+5. knowledge/30-engine/file-tree-abstraction.md
+6. knowledge/10-agents/claude-code-builder.md
+7. agent_comms/lead_directives.md
+8. TASK_BOARD.md
+9. agent_comms/builder_output.md
+
+### Gemini CLI (Reviewer) — PyCharm terminal
+Paste static warm-up prompt → reads 9 files automatically:
+1. tasks/lessons.md
+2. GEMINI.md
+3. knowledge/README.md
+4. knowledge/10-agents/gemini-cli-researcher.md
+5. knowledge/20-codex/weather-visualization.md
+6. knowledge/30-engine/file-tree-abstraction.md
+7. agent_comms/lead_directives.md
+8. TASK_BOARD.md
+9. agent_comms/reviewer_feedback.md
+
+### Junie (Closer) — PyCharm terminal
+Paste static warm-up prompt → reads 9 files automatically:
+1. tasks/lessons.md
+2. .junie/guidelines.md
+3. knowledge/README.md
+4. knowledge/10-agents/junie-editor.md
+5. knowledge/30-engine/file-tree-monitoring.md
+6. knowledge/30-engine/junie-backup-builder.md
+7. agent_comms/lead_directives.md
+8. TASK_BOARD.md
+9. agent_comms/editor_fixes.md
+FIRST ACTION: File tree sync check (MANDATORY)
+
+### Verification Checklist
+After all agents loaded, confirm:
+- Lessons count matches across agents
+- Vault file count matches across agents
+- Junie reports: "File Tree Sync: X = Y → HEALTHY"
+- Servers running: proxy_v3.py (port 4000) + obsidian-mcp
+
+### Critical Setup (Start Servers)
+Window 1: python proxy_v3.py (port 4000, stays running)
+Window 2: obsidian-mcp "C:\Users\rosma\era5-cuaca-malaysia\knowledge"
+OR use: .\start-all-servers.bat (auto-launches both)
+
+.venv uses Python 3.11.9 (Windows)
+.venv-wsl uses Python 3.12 (WSL/Linux)
+Use python -m pip (NOT pip) — launcher bug (lesson #32)
+
+---
+
+## COMPETITIVE ADVANTAGE
+
+### Competitors (WRONG abstraction layer)
+- Use: Code frameworks (LangChain, Anthropic SDK, Semantic Kernel)
+- Cost: $200-500/month subscriptions + vector DBs = $4,440/year
+- Memory: Lost after chat session ends
+- Knowledge: Locked in code or developer brains
+
+### FalakTech (CORRECT abstraction layer)
+- Use: File trees (knowledge/ folder structure) + RAG
+- Cost: $0/month (local Obsidian + FREE agents + local embeddings)
+- Memory: Persists in vault (lessons, files, growing each session)
+- Knowledge: Compounds in vault (self-learning) + AI-searchable (RAG)
+
+### Moat Summary
+| Advantage | Detail |
+|-----------|--------|
+| Cost | $4,440/year savings vs competitors |
+| Speed | Knowledge compounds (not reset each session) |
+| Search | RAG semantic search ($0, local, 179+ embeddings) |
+| Patterns | Production patterns (curated, proven, ECC-active) |
+| Lessons | Comprehensive lessons (empirical, not theoretical) |
+| Replication | 18-24 months for competitors to catch up |
+
+---
+
+## DUAL BRAIN SYSTEM
+
+### 1st Brain: Claude Web (arena.ai)
+- Role: Strategic thinking, blueprints, sprint planning
+- Platform: arena.ai (NOT claude.ai)
+- Access: Text + PDF only (no images, no URLs)
+- Limitation: Cannot read files directly — Tuan pastes content
+
+### 2nd Brain: Obsidian Vault (knowledge/) + RAG
+- Role: Self-learning, pattern storage, knowledge persistence
+- Platform: Obsidian app + MCP server (11 tools) + Smart Connections RAG
+- Access: All agents (Claude Code via vault_reader, Gemini/Junie via MCP)
+
+### How They Work Together
+1. 1st Brain thinks → writes blueprint
+2. 2nd Brain stores → patterns, lessons, research
+3. Agent reads 2nd Brain → applies pattern → writes back
+4. Next agent reads updated 2nd Brain → smarter execution
+5. RAG: Agents find patterns they didn't know existed (semantic search)
+
+Traditional AI: Memory lost after chat ends ❌
+FalakTech: Memory persists in vault, grows each session ✅
+
+---
+
+## OBSIDIAN KNOWLEDGE VAULT — STRUCTURE
+
+Location: knowledge/ folder (C:\Users\rosma\era5-cuaca-malaysia\knowledge)
+Access: Tuan opens Obsidian app → Ctrl+G for Graph View
+
+### Folder Layout
+- 00-inbox/ — Research notes, raw discoveries (pre-curation)
+- 10-agents/ — Agent profiles with capabilities
+- 20-codex/ — Domain knowledge maps (weather viz, etc.)
+- 30-engine/ — SOPs, pipelines, curated patterns (PRODUCTION)
+- 40-projects/ — Project notes (ERA5, Strategic Pivot)
+- README.md — Vault overview with file counts
+
+### Conventions
+- Filenames: kebab-case.md (NO SPACES — lesson #63)
+- Links: [[bidirectional]] throughout
+- Frontmatter: YAML tags on every note
+- Graph View: Tuan monitors growth (Ctrl+G daily)
+
+### Knowledge Flow
+- MANUAL: Tuan curates lessons, promotes inbox → codex/engine
+- AUTO: Agents discover patterns, save to inbox
+- MERGE: Tuan reviews inbox, promotes winners to 30-engine/
+- ECC: Skills in ~/.claude/skills/ auto-discovered by Claude Code
+
+---
+
+## PIPELINE STRATEGY v2.0 — GABUNG AI + IDE
+
 ### Sprint Execution Flow v2.5 (Role Clarity)
 Claude Web (arena.ai) = Brain — Real Claude Anthropic, FREE
 |
@@ -761,14 +905,15 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 42 (Session 27A: +1 migration log)
-- **Lessons:** 98 (Session 27A complete)
+- **Vault Files:** 42
+- **Lessons:** 98
 - **ECC Skills:** 11 (10 new + 1 pre-existing)
-- **RAG:** Active (Smart Connections, 179 embeddings, 0.696 avg similarity)
+- **Tests:** 78/78 (76 pass + 2 skip)
+- **RAG:** 179 embeddings (bge-micro-v2 local)
 - **Pipeline:** v3.1 (Skill Migration Complete)
-- **Current Session:** 27A (COMPLETE)
+- **Current Session:** 27 COMPLETE
 - **Status:** 🚀 ACTIVE (Pipeline v3.1)
-- **Last Updated:** 2026-03-26 (Session 27A complete)
+- **Last Updated:** 2026-03-26 (Session 27 complete)
 
 ---
 

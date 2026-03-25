@@ -20,6 +20,7 @@
 | 2026-03-25 | ECC skills installation scope | #96: ECC skills install to global ~/.claude/skills/, not project repo. Only migration docs tracked in git. Skills are agent-global, shared across projects. |
 | 2026-03-25 | Duplicate skill detection | #97: Always check for pre-existing ECC skills before creating duplicates. api-design already existed in ECC base — saved work in Sprint 27A. |
 | 2026-03-25 | Gemini CLI auto-updates | #98: Gemini CLI auto-updates between sessions (v0.34→v0.35). May cause capacity-related errors during high traffic. Monitor and retry. |
+| 2026-03-26 | Static prompt efficiency | #99: Claude Web static prompt hanya perlu ~150 words + 2 fail (CLAUDE_WEB_LEAD.md + TASK_BOARD.md). System prompt besar sentiasa basi — fail terkini adalah single source of truth. Jimat 67% token, hapus konflik data antara prompt dan fail sebenar. |
 
 ## 🟡 STYLE RULES (should follow)
 

@@ -50,13 +50,13 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 99 (Session 27C complete)
-- **Vault Files:** 42 (Session 27A: +1 migration log)
-- **30-engine/:** 16 files (production-ready patterns and SOPs)
+- **Lessons:** 100 (Session 27D complete)
+- **Vault Files:** 43 (Session 27D: +1 setup doc)
+- **30-engine/:** 17 files (production-ready patterns and SOPs)
 - **ECC Skills:** 10 new + 1 pre-existing = 11 total
 - **Tests:** 78/78 accounted for (76 PASSED, 2 SKIPPED)
-- **Agent Upgrade:** Phase 3 Session 27C Status: COMPLETE (Static Prompt System)
-- **Next Session:** 27D (Hook Harmonization)
+- **Agent Upgrade:** Phase 3 Session 27D Status: COMPLETE (Auto-Approve Setup)
+- **Next Session:** 28A (Strategic Pivot)
 
 ---
 
@@ -89,6 +89,16 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Session 27D (Auto-Approve Setup) ✅
+- **Sprint 27D:** Agent Auto-Approve Configuration
+  - Gemini CLI: autoApproveTools enabled in settings.json
+  - Claude Code: autoApproveCommands enabled in config.json
+  - Both configs backed up (.backup files)
+  - Documentation: knowledge/30-engine/agent-auto-approve-setup.md
+  - Lesson #100 added
+  - Restart required: All 3 terminals
+  - **Status:** ✅ COMPLETE
 
 ### Session 27C (Static Prompt System) ✅
 - **Sprint 27C:** Add Missing Sections for Static Prompt System to CLAUDE_WEB_LEAD.md

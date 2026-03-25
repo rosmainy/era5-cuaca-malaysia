@@ -9,10 +9,10 @@ Obsidian-powered knowledge base for FalakTech multi-agent team.
 - **00-inbox/**: 11 files (research-ecc, ecc-pilot-results)
 - **10-agents/**: 4 files (agent profiles)
 - **20-codex/**: 6 files (domain knowledge)
-- **30-engine/**: 16 files (was 15, +1 migration log)
+- **30-engine/**: 17 files (production-ready patterns and SOPs)
 - **40-projects/**: 2 files (active projects)
 - **README**: 1 file
-- **Total**: 42 files total (Session 27A: +1 migration log) ✅
+- **Total**: 43 files total (Session 27D: +1 setup doc) ✅
 - **Ghost links**: 0
 
 ## ECC Skills

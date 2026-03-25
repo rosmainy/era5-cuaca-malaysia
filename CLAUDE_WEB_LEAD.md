@@ -905,15 +905,15 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 42
-- **Lessons:** 98
+- **Vault Files:** 43
+- **Lessons:** 100
 - **ECC Skills:** 11 (10 new + 1 pre-existing)
 - **Tests:** 78/78 (76 pass + 2 skip)
 - **RAG:** 179 embeddings (bge-micro-v2 local)
-- **Pipeline:** v3.1 (Skill Migration Complete)
-- **Current Session:** 27 COMPLETE
+- **Pipeline:** v3.1 (Auto-Approve Active)
+- **Current Session:** 27D COMPLETE
 - **Status:** 🚀 ACTIVE (Pipeline v3.1)
-- **Last Updated:** 2026-03-26 (Session 27 complete)
+- **Last Updated:** 2026-03-26 (Session 27D complete)
 
 ---
 

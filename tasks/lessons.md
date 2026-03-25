@@ -21,6 +21,7 @@
 | 2026-03-25 | Duplicate skill detection | #97: Always check for pre-existing ECC skills before creating duplicates. api-design already existed in ECC base — saved work in Sprint 27A. |
 | 2026-03-25 | Gemini CLI auto-updates | #98: Gemini CLI auto-updates between sessions (v0.34→v0.35). May cause capacity-related errors during high traffic. Monitor and retry. |
 | 2026-03-26 | Static prompt efficiency | #99: Claude Web static prompt hanya perlu ~150 words + 2 fail (CLAUDE_WEB_LEAD.md + TASK_BOARD.md). System prompt besar sentiasa basi — fail terkini adalah single source of truth. Jimat 67% token, hapus konflik data antara prompt dan fail sebenar. |
+| 2026-03-26 | Agent Auto-Approve Setup | #100: Agent auto-approve configs eliminate manual permission prompts. Gemini: autoApproveTools:true in .gemini/settings.json. Claude Code: autoApproveCommands:true in .claude/config.json. Safe within project scope + git safety net. Requires terminal restart to activate. Workflow speed improvement significant. |
 
 ## 🟡 STYLE RULES (should follow)
 

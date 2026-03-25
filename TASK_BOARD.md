@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-26 (Session 27B COMPLETE)
-**Current Phase:** Product Factory Mode (Pipeline v3.0, 11 ECC Skills Active)
-**Status:** ✅ Session 27B COMPLETE (Regression Fixes)
-**Completed:** 19 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A, Session 27B)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (42 files) | Tests 78/78 (76P, 2S)
+**Last Updated:** 2026-03-26 (Session 27C COMPLETE)
+**Current Phase:** Product Factory Mode (Pipeline v3.1, 11 ECC Skills Active)
+**Status:** ✅ Session 27C COMPLETE (Static Prompt System)
+**Completed:** 20 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..C)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (42 files) | Tests 78/78 (76P, 2S) | Lessons 99
 
 ---
 
@@ -50,13 +50,13 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 98 (Session 27A complete)
+- **Lessons:** 99 (Session 27C complete)
 - **Vault Files:** 42 (Session 27A: +1 migration log)
 - **30-engine/:** 16 files (production-ready patterns and SOPs)
 - **ECC Skills:** 10 new + 1 pre-existing = 11 total
 - **Tests:** 78/78 accounted for (76 PASSED, 2 SKIPPED)
-- **Agent Upgrade:** Phase 3 Session 27B Status: COMPLETE (Regression Fixes)
-- **Next Session:** 27C (Hook Harmonization)
+- **Agent Upgrade:** Phase 3 Session 27C Status: COMPLETE (Static Prompt System)
+- **Next Session:** 27D (Hook Harmonization)
 
 ---
 
@@ -89,6 +89,13 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Session 27C (Static Prompt System) ✅
+- **Sprint 27C:** Add Missing Sections for Static Prompt System to CLAUDE_WEB_LEAD.md
+  - Added Session Start Protocol, Competitive Advantage, Dual Brain System, Vault Structure
+  - Updated all Metrics to v3.1 (99 Lessons, 42 Vault Files, 11 Skills, 78 Tests)
+  - Added Lesson #99 regarding static prompt efficiency
+  - **Status:** ✅ COMPLETE
 
 ### Session 27B (Regression Fixes) ✅
 - **Sprint 27B:** Fix 4 Failing Regressions from Sprint 27A
@@ -440,13 +447,13 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## Metrics
-- **Total Lessons:** 95 (Session 26 complete)
-- **Vault Files:** 41 (Session 26: +2 ECC files)
+- **Total Lessons:** 99 (Session 27C complete)
+- **Vault Files:** 42 (Session 27A complete)
 - **Ghost Links:** 0
-- **Tests:** 59/59 passing (+1 ECC test skill)
+- **Tests:** 78/78 (76P, 2S)
 - **Agent Upgrade:** Phase 1 COMPLETE ✅
 - **Pattern Research:** 11 notes in inbox
-- **Session 27 Priority:** Sprint 27A (Skill Migration, 2 hours)
+- **Session 27 Priority:** Sprint 27D (Hook Harmonization, 2 hours)
 
 ---
 

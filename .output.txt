@@ -1,206 +1,160 @@
 Command finished with exit code 1.
 Command output:
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0
+platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0 -- /mnt/c/Users/rosma/era5-cuaca-malaysia/.venv-wsl/bin/python3
+cachedir: .pytest_cache
 rootdir: /mnt/c/Users/rosma/era5-cuaca-malaysia
-collected 78 items
+collecting ... collected 78 items
 
-tests/test_app.py ............                                           [ 15%]
-tests/test_geojson_handler.py .....                                      [ 21%]
-tests/test_logger.py .....                                               [ 28%]
-tests/test_map_generator.py ......                                       [ 35%]
-tests/test_nemotron_api.py .F                                            [ 38%]
-tests/test_pattern_aware_builder.py ..............F...                   [ 61%]
-tests/test_radar_processor.py .......                                    [ 70%]
-tests/test_static_exporter.py ..........                                 [ 83%]
-tests/test_vault_reader.py F...........F                                 [100%]
+tests/test_app.py::TestParseArgs::test_parse_args_date_required PASSED   [  1%]
+tests/test_app.py::TestParseArgs::test_parse_args_defaults PASSED        [  2%]
+tests/test_app.py::TestParseArgs::test_parse_args_format_choices PASSED  [  3%]
+tests/test_app.py::TestParseArgs::test_parse_args_verbose_flag PASSED    [  5%]
+tests/test_app.py::TestParseArgs::test_parse_args_states_list PASSED     [  6%]
+tests/test_app.py::TestRunPipeline::test_run_pipeline_success_both_formats PASSED [  7%]
+tests/test_app.py::TestRunPipeline::test_run_pipeline_html_only PASSED   [  8%]
+tests/test_app.py::TestRunPipeline::test_run_pipeline_png_only PASSED    [ 10%]
+tests/test_app.py::TestRunPipeline::test_run_pipeline_with_states_filter PASSED [ 11%]
+tests/test_app.py::TestRunPipeline::test_run_pipeline_invalid_date PASSED [ 12%]
+tests/test_app.py::TestRunPipeline::test_run_pipeline_output_dir_creation PASSED [ 14%]
+tests/test_app.py::test_main_function PASSED                             [ 15%]
+tests/test_geojson_handler.py::test_load_geojson_returns_16_states PASSED [ 16%]
+tests/test_geojson_handler.py::test_state_names_match_constants PASSED   [ 17%]
+tests/test_geojson_handler.py::test_point_in_kuala_lumpur PASSED         [ 19%]
+tests/test_geojson_handler.py::test_point_in_sea_returns_none PASSED     [ 20%]
+tests/test_geojson_handler.py::test_handles_multipolygon PASSED          [ 21%]
+tests/test_logger.py::test_setup_logging_creates_log_dir PASSED          [ 23%]
+tests/test_logger.py::test_setup_logging_console_handler PASSED          [ 24%]
+tests/test_logger.py::test_setup_logging_file_handler PASSED             [ 25%]
+tests/test_logger.py::test_setup_logging_no_duplicate_handlers PASSED    [ 26%]
+tests/test_logger.py::test_setup_logging_formatter PASSED                [ 28%]
+tests/test_map_generator.py::test_map_generator_init PASSED              [ 29%]
+tests/test_map_generator.py::test_create_map_returns_folium PASSED       [ 30%]
+tests/test_map_generator.py::test_get_color_all_levels PASSED            [ 32%]
+tests/test_map_generator.py::test_get_intensity_label PASSED             [ 33%]
+tests/test_map_generator.py::test_save_html_creates_file PASSED          [ 34%]
+tests/test_map_generator.py::test_missing_state_data PASSED              [ 35%]
+tests/test_nemotron_api.py::test_basic_connection FAILED                 [ 37%]
+tests/test_nemotron_api.py::test_thinking_traces SKIPPED (NVIDIA API...) [ 38%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_init_loads_patterns PASSED [ 39%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_get_pattern_success PASSED [ 41%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_get_pattern_missing PASSED [ 42%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_list_available_patterns PASSED [ 43%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_list_patterns_matches_loaded PASSED [ 44%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_search_patterns_by_keyword PASSED [ 46%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_search_patterns_case_insensitive PASSED [ 47%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_search_patterns_no_results PASSED [ 48%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_get_pattern_dependencies PASSED [ 50%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_get_pattern_dependencies_filters_external PASSED [ 51%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_get_pattern_dependencies_missing_pattern PASSED [ 52%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_apply_pattern_success PASSED [ 53%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_apply_pattern_missing_required_keys PASSED [ 55%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_apply_pattern_missing_pattern PASSED [ 56%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_apply_pattern_includes_dependencies PASSED [ 57%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_apply_pattern_includes_version PASSED [ 58%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_pattern_structure PASSED [ 60%]
+tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_vault_integration PASSED [ 61%]
+tests/test_radar_processor.py::test_import_radar_processor PASSED        [ 62%]
+tests/test_radar_processor.py::test_classify_intensity_no_rain PASSED    [ 64%]
+tests/test_radar_processor.py::test_classify_intensity_light PASSED      [ 65%]
+tests/test_radar_processor.py::test_classify_intensity_moderate PASSED   [ 66%]
+tests/test_radar_processor.py::test_classify_intensity_heavy PASSED      [ 67%]
+tests/test_radar_processor.py::test_classify_intensity_very_heavy PASSED [ 69%]
+tests/test_radar_processor.py::test_metres_to_mm_conversion PASSED       [ 70%]
+tests/test_static_exporter.py::test_init_default_paths PASSED            [ 71%]
+tests/test_static_exporter.py::test_init_custom_paths PASSED             [ 73%]
+tests/test_static_exporter.py::test_export_png_creates_file PASSED       [ 74%]
+tests/test_static_exporter.py::test_export_png_returns_path PASSED       [ 75%]
+tests/test_static_exporter.py::test_filename_format PASSED               [ 76%]
+tests/test_static_exporter.py::test_empty_state_data PASSED              [ 78%]
+tests/test_static_exporter.py::test_all_states_have_data PASSED          [ 79%]
+tests/test_static_exporter.py::test_color_thresholds PASSED              [ 80%]
+tests/test_static_exporter.py::test_plot_states_has_all_polygons PASSED  [ 82%]
+tests/test_static_exporter.py::test_output_dir_creation PASSED           [ 83%]
+tests/test_vault_reader.py::TestVaultReader::test_read_note_success PASSED [ 84%]
+tests/test_vault_reader.py::TestVaultReader::test_read_note_missing PASSED [ 85%]
+tests/test_vault_reader.py::TestVaultReader::test_read_note_no_frontmatter PASSED [ 87%]
+tests/test_vault_reader.py::TestVaultReader::test_extract_links PASSED   [ 88%]
+tests/test_vault_reader.py::TestVaultReader::test_extract_links_empty PASSED [ 89%]
+tests/test_vault_reader.py::TestVaultReader::test_extract_links_multiple PASSED [ 91%]
+tests/test_vault_reader.py::TestVaultReader::test_list_notes_specific_folder PASSED [ 92%]
+tests/test_vault_reader.py::TestVaultReader::test_list_notes_empty_folder PASSED [ 93%]
+tests/test_vault_reader.py::TestVaultReader::test_list_notes_agents_folder PASSED [ 94%]
+tests/test_vault_reader.py::TestVaultReader::test_search_notes_by_keyword PASSED [ 96%]
+tests/test_vault_reader.py::TestVaultReader::test_search_notes_case_insensitive PASSED [ 97%]
+tests/test_vault_reader.py::TestVaultReader::test_search_notes_no_results PASSED [ 98%]
+tests/test_vault_reader.py::TestVaultReader::test_integration_read_and_verify_links PASSED [100%]
 
 =================================== FAILURES ===================================
-_____________________________ test_thinking_traces _____________________________
+____________________________ test_basic_connection _____________________________
+.venv-wsl/lib/python3.12/site-packages/urllib3/connectionpool.py:534: in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+.venv-wsl/lib/python3.12/site-packages/urllib3/connection.py:571: in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/http/client.py:1448: in getresponse
+    response.begin()
+/usr/lib/python3.12/http/client.py:336: in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/http/client.py:297: in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/socket.py:707: in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/ssl.py:1252: in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/ssl.py:1104: in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TimeoutError: The read operation timed out
 
-    def test_thinking_traces() -> None:
-        """Test 'thinking' traces feature (visible reasoning)."""
-        if not API_KEY:
-            raise ValueError("NVIDIA_API_KEY not found in .env file.")
-    
-        prompt: str = "Explain the retry pattern with exponential backoff in Python. Show your reasoning step by step."
-        start_time: float = time.time()
-    
-        try:
-            response = requests.post(
-                ENDPOINT,
-                headers=_get_headers(),
-                json=_build_payload(prompt, enable_thinking=True, max_tokens=500),
-                timeout=60
-            )
-        except requests.exceptions.Timeout:
-            raise RuntimeError("Request timed out after 60 seconds. The API may be slow or unreachable.")
-        except requests.exceptions.ConnectionError:
-            raise RuntimeError("Cannot connect to NVIDIA API. Check network connection.")
-        except requests.exceptions.RequestException as e:
-            raise RuntimeError(f"Network error: {e}")
-    
-        elapsed: float = time.time() - start_time
-        print(f"Response time: {elapsed:.2f} seconds")
-    
-        if response.status_code == 401:
-            raise RuntimeError("API key invalid or missing. Check NVIDIA_API_KEY in .env file.")
-        elif response.status_code == 429:
-            raise RuntimeError("Rate limit exceeded. Please wait before retrying.")
-        elif response.status_code != 200:
-            raise RuntimeError(f"API request failed: {response.status_code} - {response.text[:200]}")
-    
-        try:
-            data: Dict[str, Any] = response.json()
-        except ValueError:
-            raise RuntimeError("Invalid JSON response from API")
-    
-        if "choices" not in data or not data["choices"]:
-            raise RuntimeError("Malformed response: missing choices array")
-        message: Dict[str, Any] = data["choices"][0]["message"]
-    
-        # Check for thinking traces (NVIDIA API may include reasoning in content or separate field)
-        content: str = message.get("content", "")
-        reasoning: Optional[str] = message.get("reasoning") or message.get("thinking")
-    
-        if reasoning:
-            print("\nThinking Traces:")
-            print(reasoning.encode('cp1252', errors='replace').decode('cp1252'))
-        else:
-            print("\nNote: No explicit thinking field found. Full content follows:")
-            print(content[:500].encode('cp1252', errors='replace').decode('cp1252') + ("..." if len(content) > 500 else ""))
-    
->       preview = content[:150] + "..." if len(content) > 150 else content
-                                           ^^^^^^^^^^^^
-E       TypeError: object of type 'NoneType' has no len()
+The above exception was the direct cause of the following exception:
+.venv-wsl/lib/python3.12/site-packages/requests/adapters.py:644: in send
+    resp = conn.urlopen(
+.venv-wsl/lib/python3.12/site-packages/urllib3/connectionpool.py:841: in urlopen
+    retries = retries.increment(
+.venv-wsl/lib/python3.12/site-packages/urllib3/util/retry.py:490: in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-wsl/lib/python3.12/site-packages/urllib3/util/util.py:39: in reraise
+    raise value
+.venv-wsl/lib/python3.12/site-packages/urllib3/connectionpool.py:787: in urlopen
+    response = self._make_request(
+.venv-wsl/lib/python3.12/site-packages/urllib3/connectionpool.py:536: in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+.venv-wsl/lib/python3.12/site-packages/urllib3/connectionpool.py:367: in _raise_timeout
+    raise ReadTimeoutError(
+E   urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30)
 
-tests/test_nemotron_api.py:152: TypeError
------------------------------ Captured stdout call -----------------------------
-Response time: 33.60 seconds
+During handling of the above exception, another exception occurred:
+tests/test_nemotron_api.py:62: in test_basic_connection
+    response = requests.post(
+.venv-wsl/lib/python3.12/site-packages/requests/api.py:115: in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-wsl/lib/python3.12/site-packages/requests/api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-wsl/lib/python3.12/site-packages/requests/sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-wsl/lib/python3.12/site-packages/requests/sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv-wsl/lib/python3.12/site-packages/requests/adapters.py:690: in send
+    raise ReadTimeout(e, request=request)
+E   requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30)
 
-Thinking Traces:
-Okay, the user is asking about the retry pattern with exponential backoff in Python, and they want me to show my reasoning step by step. This is a pretty common but important topic in software engineering, especially for handling transient failures in network calls or external services.
-
-Hmm, the user seems to be either a developer learning best practices or maybe preparing for an interview. The request for "step by step" reasoning suggests they want to understand not just the code but the underlying logic. I should make sure to explain why we need retries at all before diving into the implementation.
-
-First, I need to cover why retry patterns exist: transient failures happen (network blips, temporary server overloads), and immediate retries can make things worse (like thundering herd problem). Then exponential backoff is the solution - waiting longer between attempts to avoid overwhelming the system.
-
-I recall the standard approach: start with small delay (like 1s), double it each time (2s, 4s, 8s...), and add jitter to prevent synchronized retries. Jitter is crucial - without it, all clients might retry at exactly the same time after a server outage, causing another spike.
-
-For Python implementation, I'll need to show:
-- A retry decorator or function wrapper
-- How to calculate delays with exponential growth
-- Adding random jitter (full jitter is best practice)
-- Setting max attempts and max delay to prevent infinite loops
-- Handling specific exceptions (not catching everything!)
-
-Wait, should I mention the tenacity library? Maybe briefly, but since they asked for reasoning step by step, I should build it from scratch first to show understanding. Tenacity is great for production but obscures the mechanics.
-
-Important pitfalls to address:
-- Never retry on permanent errors (like 4xx HTTP errors)
-- Must respect idempotency (only retry safe operations)
-- Logging attempts for debugging
-
-Let me structure the explanation:
-1. Problem statement (why naive retry fails)
-2. Core idea of exponential backoff
-3. Adding jitter (with math explanation)
-4. Step-by-step code walkthrough
-5. Usage example
-6. Caveats and best practices
-
-For the jitter part, I should clarify that full jitter (random delay between 0 and 2^attempt * base) is better than equal jitter. The AWS architecture blog has good docs on this.
-
-*checks mental notes* 
+During handling of the above exception, another exception occurred:
+tests/test_nemotron_api.py:69: in test_basic_connection
+    raise RuntimeError("Request timed out after 30 seconds. The API may be slow or unreachable.")
+E   RuntimeError: Request timed out after 30 seconds. The API may be slow or unreachable.
 ------------------------------ Captured log call -------------------------------
 DEBUG    urllib3.connectionpool:connectionpool.py:1049 Starting new HTTPS connection (1): integrate.api.nvidia.com:443
-DEBUG    urllib3.connectionpool:connectionpool.py:544 https://integrate.api.nvidia.com:443 "POST /v1/chat/completions HTTP/1.1" 200 5393
-_______ TestPatternAwareBuilder.test_apply_pattern_includes_dependencies _______
-
-self = <tests.test_pattern_aware_builder.TestPatternAwareBuilder object at 0x72107bf4ed50>
-
-    def test_apply_pattern_includes_dependencies(self):
-        """Test that generated code includes linked pattern references"""
-        builder = PatternAwareBuilder()
-    
-        context = {
-            "target_file": "test.py",
-            "function_name": "test_func",
-            "purpose": "test"
-        }
-    
-        code = builder.apply_pattern("pipeline-v2-6", context)
-    
-        # Should mention related patterns
->       assert "Related patterns:" in code or "pattern body preview" in code.lower()
-E       assert ('Related patterns:' in '"""\nGenerated using pattern: [[pipeline-v2-6]] (v2.6)\nSource: knowledge/30-engine/pipeline-v2-6.md\n\nPurpose: test...based on pattern above"""\n    pass\n\n# TODO: Add error handling (see [[lesson-#]] for error handling best practices)' or 'pattern body preview' in '"""\ngenerated using pattern: [[pipeline-v2-6]] (v2.6)\nsource: knowledge/30-engine/pipeline-v2-6.md\n\npurpose: test...based on pattern above"""\n    pass\n\n# todo: add error handling (see [[lesson-#]] for error handling best practices)')
-E        +  where '"""\ngenerated using pattern: [[pipeline-v2-6]] (v2.6)\nsource: knowledge/30-engine/pipeline-v2-6.md\n\npurpose: test...based on pattern above"""\n    pass\n\n# todo: add error handling (see [[lesson-#]] for error handling best practices)' = <built-in method lower of str object at 0x3e0d36e0>()
-E        +    where <built-in method lower of str object at 0x3e0d36e0> = '"""\nGenerated using pattern: [[pipeline-v2-6]] (v2.6)\nSource: knowledge/30-engine/pipeline-v2-6.md\n\nPurpose: test...based on pattern above"""\n    pass\n\n# TODO: Add error handling (see [[lesson-#]] for error handling best practices)'.lower
-
-tests/test_pattern_aware_builder.py:184: AssertionError
-____________________ TestVaultReader.test_read_note_success ____________________
-
-self = <tests.test_vault_reader.TestVaultReader object at 0x72107bfa0140>
-
-    def test_read_note_success(self):
-        """Test reading a valid note with frontmatter"""
-        note = VaultReader.read_note("30-engine/pipeline-v2-6")
-    
-        assert "error" not in note, f"Failed to read note: {note.get('error')}"
-        assert note["filename"] == "30-engine/pipeline-v2-6"
-        assert isinstance(note["frontmatter"], dict)
-        assert "tags" in note["frontmatter"]
-        assert "Pipeline v2.6" in note["body"]
->       assert len(note["links"]) >= 1
-E       assert 0 >= 1
-E        +  where 0 = len([])
-
-tests/test_vault_reader.py:24: AssertionError
-____________ TestVaultReader.test_integration_read_and_verify_links ____________
-
-self = <tests.test_vault_reader.TestVaultReader object at 0x72107bfa0c80>
-
-    def test_integration_read_and_verify_links(self):
-        """Full integration: read note and check its links resolve"""
-        note = VaultReader.read_note("30-engine/pattern-injection")
-    
-        assert "error" not in note
-        links = note["links"]
-    
-        # All vault-internal links should be readable
-        # External links (like tasks/lessons.md) are allowed but won't be in vault
-        # We only check links that are meant to be in the vault (contain / or match vault subfolder pattern)
-        # Or simpler: only check if the link actually exists in the list of all vault notes
-    
-        # Get list of ALL actual vault note filenames (stems) recursively
-        all_vault_stems = set()
-        for folder in ["00-inbox", "10-agents", "20-codex", "30-engine", "40-projects"]:
-            all_vault_stems.update(VaultReader.list_notes(folder))
-    
-        for link in links:
-            # Skip links that are clearly external (contain / or .md extension)
-            if '/' in link or link.endswith('.md'):
-                continue
-    
-            # Skip links that don't match any known vault note stem
-            # These are usually external Obsidian references like [[lesson-58]]
-            if link not in all_vault_stems:
-                continue
-    
-            # Check if link exists in vault
-            linked_note = VaultReader.read_note(link)
->           assert "error" not in linked_note, f"Broken vault link: [[{link}]]"
-E           AssertionError: Broken vault link: [[lessons-learned]]
-E           assert 'error' not in {'error': 'Note not found: lessons-learned'}
-
-tests/test_vault_reader.py:135: AssertionError
 =========================== short test summary info ============================
-FAILED tests/test_nemotron_api.py::test_thinking_traces - TypeError: object of type 'NoneType' has no len()
-FAILED tests/test_pattern_aware_builder.py::TestPatternAwareBuilder::test_apply_pattern_includes_dependencies - assert ('Related patterns:' in '"""\nGenerated using pattern: [[pipeline-v2-6]] (v2.6)\nSource: knowledge/30-engine/pipeline-v2-6.md\n\nPurpose: test...based on pattern above"""\n    pass\n\n# TODO: Add error handling (see [[lesson-#]] for error handling best practices)' or 'pattern body preview' in '"""\ngenerated using pattern: [[pipeline-v2-6]] (v2.6)\nsource: knowledge/30-engine/pipeline-v2-6.md\n\npurpose: test...based on pattern above"""\n    pass\n\n# todo: add error handling (see [[lesson-#]] for error handling best practices)')
- +  where '"""\ngenerated using pattern: [[pipeline-v2-6]] (v2.6)\nsource: knowledge/30-engine/pipeline-v2-6.md\n\npurpose: test...based on pattern above"""\n    pass\n\n# todo: add error handling (see [[lesson-#]] for error handling best practices)' = <built-in method lower of str object at 0x3e0d36e0>()
- +    where <built-in method lower of str object at 0x3e0d36e0> = '"""\nGenerated using pattern: [[pipeline-v2-6]] (v2.6)\nSource: knowledge/30-engine/pipeline-v2-6.md\n\nPurpose: test...based on pattern above"""\n    pass\n\n# TODO: Add error handling (see [[lesson-#]] for error handling best practices)'.lower
-FAILED tests/test_vault_reader.py::TestVaultReader::test_read_note_success - assert 0 >= 1
- +  where 0 = len([])
-FAILED tests/test_vault_reader.py::TestVaultReader::test_integration_read_and_verify_links - AssertionError: Broken vault link: [[lessons-learned]]
-assert 'error' not in {'error': 'Note not found: lessons-learned'}
-=================== 4 failed, 74 passed in 75.40s (0:01:15) ====================
+FAILED tests/test_nemotron_api.py::test_basic_connection - RuntimeError: Request timed out after 30 seconds. The API may be slow or unreachable.
+============== 1 failed, 76 passed, 1 skipped in 72.19s (0:01:12) ==============

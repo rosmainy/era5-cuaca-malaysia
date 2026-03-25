@@ -57,18 +57,21 @@ class VaultReader:
         except UnicodeDecodeError as e:
             return {"error": f"Encoding error in {filename}: {str(e)}"}
 
-        # Parse YAML frontmatter (between --- markers)
-        parts = content.split('---')
-        frontmatter: Dict[str, Any] = {}
-        body = content
-
-        if HAS_YAML and len(parts) >= 3:
-            try:
-                frontmatter = yaml.safe_load(parts[1]) or {}
-                body = parts[2].strip()
-            except yaml.YAMLError:
-                # Frontmatter parse failed, treat whole file as body
+        if HAS_YAML and content.startswith('---'):
+            parts = content.split('---', 2)
+            if len(parts) >= 3:
+                try:
+                    frontmatter = yaml.safe_load(parts[1]) or {}
+                    body = parts[2].strip()
+                except yaml.YAMLError:
+                    # Frontmatter parse failed, treat whole file as body
+                    body = content.strip()
+            else:
+                # Only one '---' or trailing '---', treat whole file as body
                 body = content.strip()
+        else:
+            # No frontmatter or YAML disabled, treat whole file as body
+            body = content.strip()
 
         return {
             "filename": filename,

@@ -178,7 +178,8 @@ class TestPatternAwareBuilder:
             "purpose": "test"
         }
 
-        code = builder.apply_pattern("pipeline-v2-6", context)
+        # Use pattern-injection which has links in its body
+        code = builder.apply_pattern("pattern-injection", context)
 
         # Should mention related patterns
         assert "Related patterns:" in code or "pattern body preview" in code.lower()

@@ -121,7 +121,11 @@ class TestVaultReader:
             all_vault_stems.update(VaultReader.list_notes(folder))
 
         for link in links:
-            # Skip links that are clearly external (contain / or .md extension)
+            # Skip links that match vault subfolders (they are probably folders, not notes)
+            if link in ["00-inbox", "10-agents", "20-codex", "30-engine", "40-projects"]:
+                continue
+            
+            # Skip links that are clearly external (contain / or .md extension or are not in vault)
             if '/' in link or link.endswith('.md'):
                 continue
             
@@ -130,9 +134,20 @@ class TestVaultReader:
             if link not in all_vault_stems:
                 continue
 
-            # Check if link exists in vault
-            linked_note = VaultReader.read_note(link)
-            assert "error" not in linked_note, f"Broken vault link: [[{link}]]"
+            # Try reading from known folders if it's a stem
+            if link in all_vault_stems:
+                # Need to find WHICH folder it's in
+                found = False
+                for folder in ["00-inbox", "10-agents", "20-codex", "30-engine", "40-projects"]:
+                    check_note = VaultReader.read_note(f"{folder}/{link}")
+                    if "error" not in check_note:
+                        found = True
+                        break
+                assert found, f"Broken vault link: [[{link}]] (stem exists but could not be read from any folder)"
+            else:
+                # Check if it's already a relative path
+                linked_note = VaultReader.read_note(link)
+                assert "error" not in linked_note, f"Broken vault link: [[{link}]]"
 
 
 if __name__ == "__main__":

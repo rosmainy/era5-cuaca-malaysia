@@ -125,6 +125,131 @@
 
 ---
 
+## Session 28A — 56 Skills Strategic Audit (Sprint 28A)
+
+**Status:** ✅ Session 28A Complete — Strategic audit delivered
+
+**Tasks Completed:**
+- Sprint 28A: Strategic Audit of 56 Skills Portfolio ✅
+  - Analyzed all 10 FalakTech custom skills vs 46 ECC base skills
+  - Key finding: **NO file duplicates**, only conceptual domain overlaps
+  - Strategic decision: **KEEP all 10 FalakTech skills** (they're specialized, not redundant)
+  - Defined optimized active skill set: ~20 core skills (10 FalakTech + 10 ECC)
+  - Competitive advantage quantified: Knowledge breadth + curation expertise
+
+**Files Created:**
+- `knowledge/00-inbox/session-28a-56-skills-overlap-matrix.md` (detailed matrix, 300+ lines)
+- `knowledge/00-inbox/session-28a-skill-audit-analysis.md` (final analysis & recommendations)
+- `TASK_BOARD.md` (updated with Session 28A completion)
+- Metrics updated: Vault 47 files, Active Skill Set defined
+
+**Audit Findings:**
+
+| Category | Count | Decision |
+|----------|-------|----------|
+| FalakTech Custom (10) | 10 | **KEEP ALL** — Each provides unique value: |
+| | | • `file-tree-abstraction` (CORE IP) |
+| | | • `pattern-injection` (unique MCP bypass) |
+| | | • `rag-query-usage` (Obsidian RAG) |
+| | | • `vault-reader-usage` (utility reference) |
+| | | • Others provide domain-specialized patterns |
+| ECC Base (46) | 46 | **USE SELECTIVELY** — Activate as needed |
+| **Total** | **56** | **Active set: ~20 core skills** |
+
+**No Duplicates Exist Because:**
+- Different file names (all unique)
+- Different origins (ECC vs FalakTech Session 27A)
+- Different scopes (broad industry vs domain-specific)
+- Both sets coexist in `~/.claude/skills/` without conflict
+
+**Competitive Moat Re-Assessment:**
+- **Old:** 10 custom skills vs 0
+- **New:** 56 total skills (knowledge breadth) + **curation expertise** (knowing which to apply when) + FalakTech IP (file-tree, pattern-injection)
+- **Advantage:** Not just having patterns, but having a **curated, multi-layered portfolio** covering both industry best practices (ECC) and our specialized operational excellence (FalakTech).
+
+**Key Decisions:**
+- Keep all FalakTech skills — they're specialized to our context, not redundant
+- Define core activation set (~20 skills) for daily work
+- ECC skills provide breadth; FalakTech skills provide depth
+- No file changes required — audit was documentation/strategy only
+
+**Next Steps:**
+- Tuan to review session-28a-skill-audit-analysis.md final report
+- Consider running `/skill-health` to verify all 56 skills load correctly
+- Update CLAUDE_WEB_LEAD.md with 56-skill portfolio metrics
+- Resume next priority (likely Session 29 or 28B based on TASK_BOARD)
+- Continue ERA5 development with upgraded skill set
+
+**Git Status:**
+- Documentation files: Staged (new analysis docs)
+- Skills: Already installed in `~/.claude/skills/` (not in project git)
+- TASK_BOARD.md: Updated
+- Ready for Junie to push new documentation commits
+
+**Session 28A Result:** Strategic clarity achieved. We have **no duplicates to merge or retire** — instead, we have a powerful 56-skill portfolio with clear role definitions. Core active set of ~20 skills identified for optimal development workflow. Competitive moat strengthened.
+
+---
+
+## Session 28B — Vault Cleanup: YAML Frontmatter Injection (Sprint 28B)
+
+**Status:** ✅ Session 28B Complete — YAML frontmatter standardization
+
+**Tasks Completed:**
+- Sprint 28B: Add YAML frontmatter to all docs/*.md files ✅
+  - Scanned 11 total files in docs/ and docs/archive/
+  - Modified 7 files that lacked proper YAML frontmatter
+  - Skipped 4 files that already had compliant frontmatter
+  - All files now follow consistent YAML frontmatter standard
+
+**Files Modified:**
+- `docs/LEGACY_PROJECTS.md` (Added YAML frontmatter)
+- `docs/TROUBLESHOOTING.md` (Added proper YAML, replaced inline separator-only `---`)
+- `docs/archive/CONTEXT_FOR_NEW_CHAT.md` (Added YAML)
+- `docs/archive/HANDOVER.md` (Added YAML)
+- `docs/archive/MULTI_AGENT_GUIDE.md` (Added YAML)
+- `docs/archive/README_old.md` (Added YAML)
+- `docs/archive/SKILLS.md` (Added YAML)
+
+**Files Skipped (Already Compliant):**
+- `docs/PRODUCT_STRATEGY.md`
+- `docs/PROJECT.md`
+- `docs/SPECS.md`
+- `docs/STRATEGIC_PIVOT.md`
+
+**YAML Frontmatter Template Used:**
+```yaml
+---
+title: [Extracted from filename or heading]
+type: reference
+status: active (or archived for archive/*.md)
+tags: [docs, era5, falaktech] (+ topic-specific tags)
+created: 2026-03-[best guess]
+updated: 2026-03-27
+---
+```
+
+**Key Decisions:**
+- `type: reference` for all docs files (standard for documentation)
+- `status: archived` for files in docs/archive/
+- Tags customized per file content (e.g., `troubleshooting`, `legacy`, `multi-agent`)
+- Created dates estimated based on git history and content context
+- No body text modifications — pure frontmatter prepend
+
+**Git Status:**
+- Committed: All 7 modified files
+- Commit hash: 08b0cf0
+- Message: "chore: add YAML frontmatter to docs/ (Sprint 28B)"
+- Ready for Junie to push
+
+**Session 28B Result:** Documentation vault now has consistent YAML frontmatter across all 11 docs/ files. Metadata available for indexing, search, and automated tooling. Standards compliance: 100%.
+
+**Next Steps:**
+- Tuan to verify `git push` if needed
+- Continue with remaining Session 28 priorities (if any) or proceed to Session 29
+- Consider running full vault health check to confirm all files now have proper frontmatter
+
+---
+
 ## Session 27A — ECC Skill Migration (Sprint 27A)
 
 **Status:** ✅ Session 27A Complete — 11 patterns migrated to ECC skill format

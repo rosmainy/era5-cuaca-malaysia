@@ -103,6 +103,32 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 - **Rationale:** No code output, Step 3.5 Flash sufficient, network latency adds no value
 - **Pipeline:** v2.7 UNCHANGED (Tier 1 only)
 
+## Sprint 28A+28B: Skills Audit & Vault Cleanup ✅ (Editor)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Sprint 28A: 56 Skills Audit → Confirmed 0 duplicates, specialized depth verified → `knowledge/30-engine/ecc-skills-strategic-map.md`
+2. Sprint 28B: docs/ YAML compliance → 11/11 files verified/updated with YAML frontmatter → `docs/*.md`
+3. Vault Sync: 45 → 48 files (inventory + map + audit docs) → `knowledge/`
+
+**Key Decisions:**
+- **KEEP ALL 10 FalakTech Skills:** Domain specialization in ERA5/Vault/Python outweighs industry breadth of ECC.
+- **PROMOTE Analysis:** Strategic map moved to `30-engine/` for production use.
+- **YAML Standard:** 100% compliance achieved for all docs/ files.
+
+**File Tree Sync:**
+- Status: ✅ HEALTHY (48 PyCharm = 48 Obsidian)
+
+**Next Steps:**
+- Sprint 28A+28B complete. Ready for final review.
+- All metrics updated in TASK_BOARD.md.
+
+**Files Modified:**
+- TASK_BOARD.md
+- agent_comms/editor_fixes.md
+- knowledge/30-engine/ecc-skills-strategic-map.md (New)
+
 ### Documentation (Task 7)
 - Created nemotron-evaluation.md (1,154 words, archived status)
 - Documents full evaluation: research, testing, benchmark, decision

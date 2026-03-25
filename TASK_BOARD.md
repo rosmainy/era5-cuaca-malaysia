@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-26 (Session 27F COMPLETE)
+**Last Updated:** 2026-03-26 (Sprint 28A+28B COMPLETE)
 **Current Phase:** Product Factory Mode (Pipeline v3.2, 56 ECC Skills Active)
-**Status:** ✅ Session 27F COMPLETE (Critical Discovery Documentation)
-**Completed:** 20 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (44 files) | Tests 78/78 (76P, 2S) | Lessons 106
+**Status:** ✅ Sprint 28A+28B COMPLETE (Skills Audit + YAML Cleanup)
+**Completed:** 21 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (48 files) | Tests 78/78 (76P, 2S) | Lessons 106 | Skills 56 (Optimized) | Docs Compliance 100%
 
 ---
 
@@ -51,10 +51,11 @@ Build self-upgrading multi-agent team with:
 
 ### Current Metrics
 - **Lessons:** 106 (Session 27F complete)
-- **Vault Files:** 45 (Session 27F: +1 inventory, +1 brief)
-- **30-engine/:** 17 files (production-ready patterns and SOPs)
+- **Vault Files:** 48 (Sprint 28B: +3 documented/moved)
+- **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
 - **ECC Skills:** **56 TOTAL** (46 base + 10 custom) 🔥
 - **Discovery Impact:** 5x capability multiplier
+- **Docs Compliance:** 100% YAML (11/11 files)
 - **Session 27 Sprints:** 6 total (27A-F)
 - **Tests:** 78/78 accounted for (76 PASSED, 2 SKIPPED)
 - **Agent Upgrade:** Phase 3 Session 27F Status: COMPLETE (56 Skills Documented)
@@ -91,6 +92,23 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Sprint 28A (56 Skills Strategic Audit) ✅
+- **Sprint 28A:** Strategic Audit of 56 Skills Portfolio
+  - Analyzed all 56 skills (46 ECC base + 10 FalakTech)
+  - Discovered: NO file duplicates, only conceptual overlaps
+  - Decision: KEEP all 10 FalakTech skills (they're domain-specialized, not redundant)
+  - Defined core active set: ~20 core skills (10 FalakTech + 10 ECC)
+  - Documentation: `knowledge/30-engine/ecc-skills-strategic-map.md` (PROMOTED)
+  - **Status:** ✅ DONE (Skills audit: 56 skills, 0 duplicates, ~20 core active set)
+
+### Sprint 28B (Vault Cleanup: YAML Frontmatter) ✅
+- **Sprint 28B:** Add YAML Frontmatter to docs/*.md
+  - Scanned 11 files in docs/ and docs/archive/
+  - Verified YAML frontmatter in all 11 files (11/11 compliant)
+  - Content integrity verified via git diff (PASS)
+  - **Status:** ✅ DONE (YAML frontmatter injection: 11/11 files compliant)
+  - **Status:** ✅ COMPLETE
 
 ### Session 27 (Skill Migration & Hook Harmonization) ✅
 
@@ -479,13 +497,15 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## Metrics
-- **Total Lessons:** 99 (Session 27C complete)
-- **Vault Files:** 42 (Session 27A complete)
+- **Total Lessons:** 106 (Session 27F complete)
+- **Vault Files:** 47 (Session 28A analysis docs + Session 28B YAML work)
 - **Ghost Links:** 0
 - **Tests:** 78/78 (76P, 2S)
-- **Agent Upgrade:** Phase 1 COMPLETE ✅
-- **Pattern Research:** 11 notes in inbox
-- **Session 27 Priority:** Sprint 27D (Hook Harmonization, 2 hours)
+- **Agent Upgrade:** Phase 1 COMPLETE ✅ (56 Skills Portfolio Optimized)
+- **Pattern Research:** 14 notes in inbox (Session 28A adds 3)
+- **Docs Compliance:** 11/11 docs files have YAML frontmatter (100%)
+- **Active Skill Set:** ~20 core skills identified (optimized from 56)
+- **Competitive Moat:** Knowledge breadth (56 skills) + curation expertise + FalakTech IP
 
 ---
 

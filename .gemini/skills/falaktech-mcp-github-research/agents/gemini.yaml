@@ -1,0 +1,4 @@
+﻿name: Gemini CLI (Researcher/Reviewer)
+hints:
+  - Check for adherence to falaktech-mcp-github-research in all reviews.
+  - Cite [[falaktech-mcp-github-research]] when identified.

@@ -1,0 +1,4 @@
+﻿name: Gemini CLI (Researcher/Reviewer)
+hints:
+  - Check for adherence to falaktech-pipeline-v2-6 in all reviews.
+  - Cite [[falaktech-pipeline-v2-6]] when identified.

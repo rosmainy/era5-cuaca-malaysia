@@ -17,6 +17,9 @@
 | 2026-03-16 | Test coordinates outside actual polygon | ALWAYS use representative_point() or verify coordinates against actual GeoJSON polygon before writing tests |
 | 2026-03-16 | requirements.txt had UTF-16LE BOM encoding | ALWAYS save text files as UTF-8 without BOM |
 | 2026-03-16 | @staticmethod conversion broke variable references | When converting to @staticmethod, ALWAYS verify all variable references still work. Remove `self` param AND check no `self.xxx` usage remains |
+| 2026-03-25 | ECC skills installation scope | #96: ECC skills install to global ~/.claude/skills/, not project repo. Only migration docs tracked in git. Skills are agent-global, shared across projects. |
+| 2026-03-25 | Duplicate skill detection | #97: Always check for pre-existing ECC skills before creating duplicates. api-design already existed in ECC base — saved work in Sprint 27A. |
+| 2026-03-25 | Gemini CLI auto-updates | #98: Gemini CLI auto-updates between sessions (v0.34→v0.35). May cause capacity-related errors during high traffic. Monitor and retry. |
 
 ## 🟡 STYLE RULES (should follow)
 

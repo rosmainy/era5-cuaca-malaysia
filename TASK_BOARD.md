@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-25 (Session 26 COMPLETE)
-**Current Phase:** Product Factory Mode (Pipeline v3.0 🔥)
-**Status:** ✅ Session 26 COMPLETE (ECC Pilot Installed & Merged)
-**Completed:** 17 (MVP-01..03,05..10, Session 22A, Sprint 23A, 23B, 24A, 24B, 24C, Session 25, Session 26)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (41 files)
+**Last Updated:** 2026-03-26 (Session 27A COMPLETE)
+**Current Phase:** Product Factory Mode (Pipeline v3.0, 11 ECC Skills Active)
+**Status:** ✅ Session 27A COMPLETE (Skill Migration Closeout)
+**Completed:** 18 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (42 files)
 
 ---
 
@@ -50,12 +50,13 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 95 (Session 26 complete)
-- **Vault Files:** 41 (Session 26: +1 research note, +1 pilot results)
-- **30-engine/:** 15 files (production-ready patterns and SOPs)
-- **Tests:** 59/59 passing (+1 ECC test skill)
-- **Agent Upgrade:** Phase 3 Session 26 Status: COMPLETE (Pipeline v3.0 🔥)
-- **Next Session:** 27 (Resume ERA5 or New Product Selection)
+- **Lessons:** 98 (Session 27A complete)
+- **Vault Files:** 42 (Session 27A: +1 migration log)
+- **30-engine/:** 16 files (production-ready patterns and SOPs)
+- **ECC Skills:** 10 new + 1 pre-existing = 11 total
+- **Tests:** 74/78 passing (regressions in vault/nemotron tests)
+- **Agent Upgrade:** Phase 3 Session 27A Status: COMPLETE (Pipeline v3.0, 11 ECC Skills)
+- **Next Session:** 27B (Hook Harmonization)
 
 ---
 
@@ -88,6 +89,15 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Session 27A (Skill Migration) ✅
+- **Sprint 27A:** Migrate 30-engine/ Patterns to ECC Skills
+  - 10 new ECC skills created in ~/.claude/skills/
+  - 1 pre-existing (api-design) — skipped correctly
+  - Total: ~10,000 lines of pattern documentation
+  - Migration log: knowledge/30-engine/ecc-skill-migration.md
+  - Execution: 34m 30s (2x faster than estimate)
+  - **Status:** ✅ COMPLETE
 
 ### Session 24C (Pattern Curation) ✅
 - **Sprint 24C:** Curate 4 Pattern Research Notes

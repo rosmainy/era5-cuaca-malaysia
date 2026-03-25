@@ -1,0 +1,6 @@
+name: Gemini CLI (Researcher/Reviewer)
+hints:
+  - Check for urllib3.Retry implementation in all network code reviews.
+  - Verify backoff factor is at least 1.5.
+  - Ensure forcelist includes 500, 502, 503, 504.
+  - Flag any direct requests.get() or session.get() without an adapter as a MINOR issue.

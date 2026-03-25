@@ -1,0 +1,4 @@
+﻿name: Gemini CLI (Researcher/Reviewer)
+hints:
+  - Check for adherence to falaktech-backup-builder in all reviews.
+  - Cite [[falaktech-backup-builder]] when identified.

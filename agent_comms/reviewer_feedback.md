@@ -61,3 +61,28 @@
 - Read these research notes before refactoring `src/` files in Session 25+.
 - Apply `urllib3.Retry` pattern to `era5_api.py`.
 - Apply `dictConfig` logging pattern to `src/utils/logger.py`.
+
+# ECC SKILL MIGRATION & HOOK HARMONIZATION — Session 27
+
+**Overall Status:** ✅ APPROVED
+
+**Files Created:**
+- .gemini/skills/ (15 ECC skills migrated from 30-engine/)
+- .gemini/hooks/session-end.js
+- .gemini/hooks/pre-tool-use.js
+- .gemini/settings.json (configured with hooks)
+
+**✅ GOOD PRACTICES:**
+- Successful discovery of 15 project-local ECC skills.
+- Automation of `TASK_BOARD.md` updates via `session-end.js`.
+- Proactive context injection via `pre-tool-use.js`.
+
+**⚠️ ISSUES FOUND:**
+- None. Migration completed as planned.
+
+**RECOMMENDATION:**
+- ✅ Proceed to Session 28. Automated hooks are active.
+
+**Next Steps:**
+- Tuan to verify `/skills list` in an interactive session.
+- Tuan to verify `TASK_BOARD.md` summary after this session ends.

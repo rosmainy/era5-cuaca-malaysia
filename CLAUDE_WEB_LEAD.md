@@ -750,9 +750,9 @@ NEXT SESSION (20) PRIORITY:
 
 ### LAST UPDATED
 
-**Date:** 2026-03-25
-**Version:** 3.0 🔥 (Session 27 PLANNED — Product Factory Activation)
-**Session summary:** Session 26 COMPLETE: ECC Pilot merged to main. Pipeline v3.0 active. Session 27: Skill migration from 30-engine to ECC format and hook harmonization planned. Vault: 41 files, Lessons: 95.
+**Date:** 2026-03-26
+**Version:** 3.1 (Skill Migration Complete)
+**Session summary:** Session 27A COMPLETE: 11 ECC skills migrated from 30-engine to ~/.claude/skills/. Pipeline v3.0 fully active with agent instincts. Vault: 42 files, Lessons: 98.
 
 ---
 
@@ -761,15 +761,14 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 41 (Session 26: +1 research note, +1 pilot results) ✅
-- **Production Patterns:** 15 in 30-engine/ (SOPs + curated patterns)
-- **Research Notes:** 11 in inbox (raw research, kept as references)
-- **Lessons:** 95 (Session 26 complete)
+- **Vault Files:** 42 (Session 27A: +1 migration log)
+- **Lessons:** 98 (Session 27A complete)
+- **ECC Skills:** 11 (10 new + 1 pre-existing)
 - **RAG:** Active (Smart Connections, 179 embeddings, 0.696 avg similarity)
-- **Pipeline:** v3.0 🔥 (ECC-Enhanced)
-- **Current Session:** 27 (Planning)
-- **Status:** 🚀 ACTIVE (Pipeline v3.0)
-- **Last Updated:** 2026-03-25 (Session 26 complete)
+- **Pipeline:** v3.1 (Skill Migration Complete)
+- **Current Session:** 27A (COMPLETE)
+- **Status:** 🚀 ACTIVE (Pipeline v3.1)
+- **Last Updated:** 2026-03-26 (Session 27A complete)
 
 ---
 

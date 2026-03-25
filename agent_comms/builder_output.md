@@ -122,3 +122,53 @@
 - EXP-11: Use pattern_aware_builder to apply logging best practices to logger.py
 - Build: Expand pattern library from Gemini's weather viz research
 - Session 22: Validate multi-agent upgrades, prepare for Phase 2
+
+---
+
+## Session 27A — ECC Skill Migration (Sprint 27A)
+
+**Status:** ✅ Session 27A Complete — 11 patterns migrated to ECC skill format
+
+**Tasks Completed:**
+- Sprint 27A: Migrate 30-engine/ patterns to ECC SKILL.md format ✅
+  - Converted 11 source patterns to ECC-compatible skills
+  - 10 new skills created + 1 (api-design) already existed in ECC
+  - Migration log created: `knowledge/30-engine/ecc-skill-migration.md`
+  - All skills follow Session 26 pmx-patterns template format
+
+**Skills Created (10 new):**
+- `error-handling` (215 lines) — Graceful degradation, fail fast, circuit breaker
+- `testing-strategy` (355 lines) — AAA, fixtures, parametrize, mocking
+- `logging-standards` (480 lines) — Log levels, structured logging, security
+- `retry-with-backoff` (335 lines) — urllib3.Retry, exponential backoff
+- `pattern-injection` (220 lines) — VaultReader workflow, MCP bypass
+- `vault-reader-usage` (253 lines) — VaultReader API reference
+- `file-tree-abstraction` (268 lines) — Core competitive advantage
+- `file-tree-monitoring` (257 lines) — Junie's sync monitoring SOP
+- `backup-builder-protocol` (224 lines) — Junie takeover procedure
+- `rag-query-usage` (269 lines) — Obsidian semantic search usage
+
+**Pre-existing Skill:**
+- `api-design` — Already in ECC, matches our pattern (no new file needed)
+
+**Source Patterns Preserved:**
+All 11 original files in `knowledge/30-engine/` remain untouched as the single source of truth.
+
+**Migration Log:**
+Created `knowledge/30-engine/ecc-skill-migration.md` documenting:
+- Complete migration matrix (source → skill mapping)
+- Format specification (YAML frontmatter, triggers, examples)
+- Validation checklist (11/11 converted, kebab-case, etc.)
+- Integration notes for ECC hooks
+
+**Git Status:**
+- Added: `knowledge/30-engine/ecc-skill-migration.md` (staged, ready to commit)
+- Skills created in global ECC directory: `C:\Users\rosma\.claude\skills\` (not in project git)
+- No modifications to source patterns (preserved)
+
+**Next Steps:**
+- Run `/skill-health` to validate all 10 new skills
+- Proceed to Session 27B (Hook Harmonization)
+- Update TASK_BOARD.md after skill-health validation
+
+---

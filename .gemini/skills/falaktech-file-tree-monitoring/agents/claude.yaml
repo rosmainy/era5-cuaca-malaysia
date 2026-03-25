@@ -1,0 +1,4 @@
+﻿name: Claude Code (Builder)
+hints:
+  - ALWAYS apply the patterns from falaktech-file-tree-monitoring when building code.
+  - Ensure implementation is PEP 8 compliant and type-safe.

@@ -9,11 +9,15 @@ Obsidian-powered knowledge base for FalakTech multi-agent team.
 - **00-inbox/**: 11 files (research-ecc, ecc-pilot-results)
 - **10-agents/**: 4 files (agent profiles)
 - **20-codex/**: 6 files (domain knowledge)
-- **30-engine/**: 15 files (was 11, +4 curated patterns)
+- **30-engine/**: 16 files (was 15, +1 migration log)
 - **40-projects/**: 2 files (active projects)
 - **README**: 1 file
-- **Total**: 41 files total (Session 26 end: +2 ECC files) ✅
+- **Total**: 42 files total (Session 27A: +1 migration log) ✅
 - **Ghost links**: 0
+
+## ECC Skills
+- **Total Active Skills**: 11 (10 new, 1 pre-existing)
+- **Last Migration Log**: [[ecc-skill-migration]]
 
 ## Conventions
 - Filenames: kebab-case.md (NO spaces)

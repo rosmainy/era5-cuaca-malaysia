@@ -1,0 +1,4 @@
+﻿name: Gemini CLI (Researcher/Reviewer)
+hints:
+  - Check for adherence to falaktech-file-tree-abstraction in all reviews.
+  - Cite [[falaktech-file-tree-abstraction]] when identified.

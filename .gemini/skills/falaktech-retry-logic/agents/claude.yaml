@@ -1,0 +1,6 @@
+name: Claude Code (Builder)
+hints:
+  - ALWAYS use urllib3.Retry when building network-bound components.
+  - Default to 3 retries and 1.5 backoff_factor.
+  - Implement a helper like get_retry_session() in utils/ if it doesn't already exist.
+  - Add specific error messages for all failed retry attempts.

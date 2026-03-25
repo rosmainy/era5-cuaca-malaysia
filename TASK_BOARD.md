@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-26 (Sprint 28A+28B COMPLETE)
+**Last Updated:** 2026-03-27 (Session 28 pause checkpoint)
 **Current Phase:** Product Factory Mode (Pipeline v3.2, 56 ECC Skills Active)
 **Status:** ✅ Sprint 28A+28B COMPLETE (Skills Audit + YAML Cleanup)
-**Completed:** 21 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (48 files) | Tests 78/78 (76P, 2S) | Lessons 106 | Skills 56 (Optimized) | Docs Compliance 100%
+**Completed:** 23 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B)
+**Progress:** 64% ERA5 frozen | Vault 100% Synced (49 files) | Tests 78/78 (76P, 2S) | Lessons 106 | Skills 56 (Optimized) | Docs Compliance 100%
 
 ---
 
@@ -51,9 +51,11 @@ Build self-upgrading multi-agent team with:
 
 ### Current Metrics
 - **Lessons:** 106 (Session 27F complete)
-- **Vault Files:** 48 (Sprint 28B: +3 documented/moved)
+- **Vault Files:** 49 (Session 28 pause: +4 new)
 - **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
 - **ECC Skills:** **56 TOTAL** (46 base + 10 custom) 🔥
+- **Docs YAML Compliance:** 100% (was ~60%)
+- **Current Session:** 28 (pause checkpoint)
 - **Discovery Impact:** 5x capability multiplier
 - **Docs Compliance:** 100% YAML (11/11 files)
 - **Session 27 Sprints:** 6 total (27A-F)
@@ -65,7 +67,14 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
-(Kosong — all active items moved to DONE)
+### Sprint 28C: EXP-11 Logging Patterns 🟡
+- **Status:** 50% COMPLETE (research done)
+- **Next:** Apply patterns (resume tomorrow, ~40 min)
+- **Research note:** research-python-logging-patterns.md
+- **Patterns ready:** JSON logging, QueueHandler, async context
+- **Target:** Production-grade logging for Pipeline v3.0
+
+---
 
 ---
 
@@ -93,22 +102,23 @@ Build self-upgrading multi-agent team with:
 
 (Tasks yang sudah siap dan di-review)
 
-### Sprint 28A (56 Skills Strategic Audit) ✅
-- **Sprint 28A:** Strategic Audit of 56 Skills Portfolio
-  - Analyzed all 56 skills (46 ECC base + 10 FalakTech)
-  - Discovered: NO file duplicates, only conceptual overlaps
-  - Decision: KEEP all 10 FalakTech skills (they're domain-specialized, not redundant)
-  - Defined core active set: ~20 core skills (10 FalakTech + 10 ECC)
-  - Documentation: `knowledge/30-engine/ecc-skills-strategic-map.md` (PROMOTED)
-  - **Status:** ✅ DONE (Skills audit: 56 skills, 0 duplicates, ~20 core active set)
+### Sprint 28A: Strategic Skills Audit ✅
+- Analyzed all 56 skills (46 ECC base + 10 FalakTech)
+- Discovered: NO file duplicates, only conceptual overlaps
+- Decision: KEEP all 10 FalakTech skills (they're domain-specialized, not redundant)
+- Defined core active set: ~20 core skills (10 FalakTech + 10 ECC)
+- Files: `knowledge/30-engine/ecc-skills-strategic-map.md` (PROMOTED)
+- Time: 40 min (Claude Code + Gemini)
+- **Status:** ✅ DONE (Skills audit: 56 skills, 0 duplicates, ~20 core active set)
 
-### Sprint 28B (Vault Cleanup: YAML Frontmatter) ✅
-- **Sprint 28B:** Add YAML Frontmatter to docs/*.md
-  - Scanned 11 files in docs/ and docs/archive/
-  - Verified YAML frontmatter in all 11 files (11/11 compliant)
-  - Content integrity verified via git diff (PASS)
-  - **Status:** ✅ DONE (YAML frontmatter injection: 11/11 files compliant)
-  - **Status:** ✅ COMPLETE
+### Sprint 28B: Vault YAML Cleanup ✅
+- Scanned 11 files in docs/ and docs/archive/
+- Verified YAML frontmatter in all 11 files (11/11 compliant, 100% compliance)
+- Files: 7 modified, 4 already compliant
+- Content integrity verified via git diff (PASS)
+- Time: 16 min (Claude Code)
+- Commit: 08b0cf0
+- **Status:** ✅ DONE (YAML frontmatter injection: 11/11 files compliant)
 
 ### Session 27 (Skill Migration & Hook Harmonization) ✅
 
@@ -498,9 +508,10 @@ Build self-upgrading multi-agent team with:
 
 ## Metrics
 - **Total Lessons:** 106 (Session 27F complete)
-- **Vault Files:** 47 (Session 28A analysis docs + Session 28B YAML work)
+- **Vault Files:** 49 (Session 28 pause checkpoint)
 - **Ghost Links:** 0
 - **Tests:** 78/78 (76P, 2S)
+- **Docs YAML Compliance:** 100%
 - **Agent Upgrade:** Phase 1 COMPLETE ✅ (56 Skills Portfolio Optimized)
 - **Pattern Research:** 14 notes in inbox (Session 28A adds 3)
 - **Docs Compliance:** 11/11 docs files have YAML frontmatter (100%)

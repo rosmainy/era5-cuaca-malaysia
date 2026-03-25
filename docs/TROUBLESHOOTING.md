@@ -1,4 +1,13 @@
 ---
+title: Troubleshooting Guide
+type: reference
+status: active
+tags: [docs, troubleshooting, support]
+created: 2026-03-13
+updated: 2026-03-27
+---
+
+---
 # 🔧 TROUBLESHOOTING GUIDE — ERA5 Cuaca Malaysia
 
 **Project:** ERA5 Cuaca Malaysia / FalakTech Weather

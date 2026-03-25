@@ -1,4 +1,13 @@
-﻿# CONTEXT FOR AI ASSISTANT - ERA5 Cuaca Malaysia Project
+﻿---
+title: Context for AI Assistant
+type: reference
+status: archived
+tags: [docs, context, ai-assistant, archive]
+created: 2026-03-01
+updated: 2026-03-27
+---
+
+# CONTEXT FOR AI ASSISTANT - ERA5 Cuaca Malaysia Project
 
 > ARAHAN: Baca dokumen ini sepenuhnya sebelum menjawab.
 > User: Rosmainy al Falaki dari FalakTech.

@@ -1,3 +1,12 @@
+---
+title: MULTI-AGENT COLLABORATION GUIDE
+type: reference
+status: archived
+tags: [docs, multi-agent, guide, archive]
+created: 2026-03-15
+updated: 2026-03-27
+---
+
 # MULTI-AGENT COLLABORATION GUIDE 🤖🚀
 ### FalakTech Weather Project: Era5 Cuaca Malaysia
 

@@ -1,3 +1,12 @@
+---
+title: Multi-Agent Team Workflow Guide
+type: reference
+status: archived
+tags: [docs, skills, multi-agent, guide, archive]
+created: 2026-03-13
+updated: 2026-03-27
+---
+
 # SKILLS.md - Panduan Multi-Agent Team Workflow (FalakTech Weather Project)
 
 > Panduan lengkap untuk mengendalikan projek ERA5 Cuaca Malaysia dengan sistem AI multi-agent

@@ -54,6 +54,15 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 30 (2026-03-27) — REST API Verification ✅
+- **Sprint 30A:** Gemini research (Obsidian REST API + Smart Connections)
+- **Sprint 30B:** REST API verified working (knowledge vault access confirmed)
+- **Discovery:** HTTP server enabled, 50 vault files accessible via curl
+- **Architecture:** Hybrid access (project files via read_file, knowledge via REST)
+- **Outcome:** True 2nd Brain integration unlocked 🔥
+- **Time:** 35 min total (20 research + 15 verification)
+- **Lessons:** #110 (REST API scope), #111 (HTTP toggle)
+
 ### Session 29 (2026-03-26) — Warm-up Optimization + REST API Discovery
 - **Sprint 29A Phase 1:** 4 ECC Skills Created (builder-role, vault-structure, builder-profile, lessons-core)
 - **Sprint 29A Phase 2:** MCP Obsidian FAILED (proxy blocks execution — definitive, lesson #107)
@@ -962,17 +971,18 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 50 (was 49, +1 research note)
-- **Lessons:** 109 (was 106-108)
+- **Vault Files:** 50 (was 49)
+- **Lessons:** 111 (add #110-111)
 - **ECC Skills:** 60 TOTAL (46 ECC base + 14 FalakTech)
-- **Last Updated:** 2026-03-26 (Session 29 complete)
-- **Version:** 3.4 (Sprint 29A COMPLETE — Warm-up Optimization)
+- **Last Updated:** 2026-03-27 (Session 30 complete)
+- **Version:** 3.5 (REST API verified)
 - **Warm-up:** 3 files (was 9) — 67% reduction
-- **Current Session:** 29 (COMPLETE)
+- **Current Session:** 30 (COMPLETE)
 
 ---
 
 ## DECISIONS LOG
+| 27 Mac 2026 | REST API verified working | Obsidian Local REST API serves knowledge/ vault via HTTP localhost:27123 | Hybrid access pattern: project files (read_file) + knowledge (REST API) |
 | 26 Mac 2026 | MCP Obsidian incompatible with proxy | proxy_v3.py blocks MCP execution (tools load, calls hang 41+ min) | Lesson #107 — NEVER retry MCP with proxy |
 | 26 Mac 2026 | Obsidian REST API = MCP alternative | REST API bypasses proxy entirely via bash curl, $0 cost | Session 30 research priority — GAME CHANGER |
 | 26 Mac 2026 | Skills-only warm-up (67% faster) | 4 static skills auto-loaded, 9→3 dynamic files | Permanent improvement every session |

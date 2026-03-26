@@ -23,6 +23,8 @@
 | 2026-03-26 | Static prompt efficiency | #99: Claude Web static prompt hanya perlu ~150 words + 2 fail (CLAUDE_WEB_LEAD.md + TASK_BOARD.md). System prompt besar sentiasa basi — fail terkini adalah single source of truth. Jimat 67% token, hapus konflik data antara prompt dan fail sebenar. |
 | 2026-03-26 | Agent Auto-Approve Setup | #100: Agent auto-approve configs eliminate manual permission prompts. Gemini: autoApproveTools:true in .gemini/settings.json. Claude Code: autoApproveCommands:true in .claude/config.json. Safe within project scope + git safety net. Requires terminal restart to activate. Workflow speed improvement significant. |
 | 2026-03-26 | MCP proxy blocks but alternatives exist | #109: Obsidian Local REST API plugin exposes vault via http://localhost:27123. Claude Code can query via bash curl (no MCP needed, no proxy interference). Smart Connections may also expose semantic search API. REST API approach: zero proxy dependency, zero cost, instant response. Research in Session 30. GAME CHANGER for 2nd Brain access. |
+| 2026-03-27 | REST API scope and hybrid access | #110: Obsidian Local REST API provides full read access to the knowledge vault, enabling a hybrid architecture: project files are read via standard tools (read_file), while knowledge/ patterns are fetched via curl (zero cost, zero proxy dependency). |
+| 2026-03-27 | HTTP Server Toggle for API access | #111: Ensure "Local REST API" plugin is enabled in Obsidian settings for external agents to access the vault via port 27123. Verification confirmed 50 vault files accessible across all subfolders. |
 
 ## 🟡 STYLE RULES (should follow)
 

@@ -25,6 +25,8 @@
 | 2026-03-26 | MCP proxy blocks but alternatives exist | #109: Obsidian Local REST API plugin exposes vault via http://localhost:27123. Claude Code can query via bash curl (no MCP needed, no proxy interference). Smart Connections may also expose semantic search API. REST API approach: zero proxy dependency, zero cost, instant response. Research in Session 30. GAME CHANGER for 2nd Brain access. |
 | 2026-03-27 | REST API scope and hybrid access | #110: Obsidian Local REST API provides full read access to the knowledge vault, enabling a hybrid architecture: project files are read via standard tools (read_file), while knowledge/ patterns are fetched via curl (zero cost, zero proxy dependency). |
 | 2026-03-27 | HTTP Server Toggle for API access | #111: Ensure "Local REST API" plugin is enabled in Obsidian settings for external agents to access the vault via port 27123. Verification confirmed 50 vault files accessible across all subfolders. |
+| 2026-03-27 | MCP task delegation verification | #112: Before assigning MCP-dependent research, verify /mcp list shows required server. If not configured, specify fallback method (google_web_search) in blueprint to avoid 20+ min timeout loops. Setup MCP properly > rely on fallbacks. |
+| 2026-03-27 | MCP GitHub setup requirements | #113: Requires: (1) GitHub PAT with repo scope, (2) Token in .env (NOT PowerShell $env - temporary), (3) .gemini/settings.json config, (4) Server running (verify /mcp list). Setup once = permanent benefit. 26 tools available: search repos, read code, list commits, analyze issues. |
 
 ## 🟡 STYLE RULES (should follow)
 

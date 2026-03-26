@@ -22,6 +22,7 @@
 | 2026-03-25 | Gemini CLI auto-updates | #98: Gemini CLI auto-updates between sessions (v0.34→v0.35). May cause capacity-related errors during high traffic. Monitor and retry. |
 | 2026-03-26 | Static prompt efficiency | #99: Claude Web static prompt hanya perlu ~150 words + 2 fail (CLAUDE_WEB_LEAD.md + TASK_BOARD.md). System prompt besar sentiasa basi — fail terkini adalah single source of truth. Jimat 67% token, hapus konflik data antara prompt dan fail sebenar. |
 | 2026-03-26 | Agent Auto-Approve Setup | #100: Agent auto-approve configs eliminate manual permission prompts. Gemini: autoApproveTools:true in .gemini/settings.json. Claude Code: autoApproveCommands:true in .claude/config.json. Safe within project scope + git safety net. Requires terminal restart to activate. Workflow speed improvement significant. |
+| 2026-03-26 | MCP proxy blocks but alternatives exist | #109: Obsidian Local REST API plugin exposes vault via http://localhost:27123. Claude Code can query via bash curl (no MCP needed, no proxy interference). Smart Connections may also expose semantic search API. REST API approach: zero proxy dependency, zero cost, instant response. Research in Session 30. GAME CHANGER for 2nd Brain access. |
 
 ## 🟡 STYLE RULES (should follow)
 
@@ -47,7 +48,8 @@
 | 2026-03-19 | Missing PyYAML in WSL venv | ALWAYS verify imports work in target environment after restore/setup |
 | 2026-03-26 | Assumed skill count from agent reports | #104: Never assume skill count from agent self-reports. Gemini said 15, Claude said 11, reality is 56. Always audit filesystem directly with tools like ls, find, or file counting scripts. |
 | 2026-03-26 | Missed 46 base skills in ECC install | #105: ECC pilot installation (Session 26) included FULL skill library (46 base skills), not just framework code. MANDATORY: Run comprehensive inventory audits immediately after installing ANY agent framework. |
-| 2026-03-26 | Skill discovery confusion | #106: Skill discovery confusion happens when different agents scan different directories. Claude Code scans ~/.claude/skills/ (global), Gemini scans .gemini/skills/ (project-local), Junie sees both. Verify with filesystem audit. |
+| 2026-03-26 | Config path confusion in WSL | #107: `~/.claude.json` in WSL points to `/home/user/.claude.json`, but Claude Code (Windows) uses `/mnt/c/Users/user/.claude.json`. ALWAYS verify the exact physical path before editing global configs in hybrid environments. |
+| 2026-03-26 | Manual JSON editing risk | #108: Editing `~/.claude.json` manually is prone to syntax errors. ALWAYS use Python `json` module or `jq` for safe manipulation, and validate with `python -m json.tool` before finalizing. |
 
 ## 📝 HOW TO ADD NEW RULES
 

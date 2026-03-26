@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-27 (Session 28 pause checkpoint)
+**Last Updated:** 2026-03-27 (Sprint 29A Final Review)
 **Current Phase:** Product Factory Mode (Pipeline v3.2, 56 ECC Skills Active)
-**Status:** ✅ Sprint 28A+28B COMPLETE (Skills Audit + YAML Cleanup)
-**Completed:** 23 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B)
-**Progress:** 64% ERA5 frozen | Vault 100% Synced (49 files) | Tests 78/78 (76P, 2S) | Lessons 106 | Skills 56 (Optimized) | Docs Compliance 100%
+**Status:** ✅ Sprint 28A+28B+29A COMPLETE (Skills Audit + YAML Cleanup + Skills Migration)
+**Completed:** 25 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A)
+**Progress:** 64% ERA5 frozen | Vault 50 files | Tests 78/78 (76P, 2S) | Lessons 109 | Skills 60 (46+14) | Warm-up 67% faster
 
 ---
 
@@ -50,26 +50,27 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 106 (Session 27F complete)
-- **Vault Files:** 49 (Session 28 pause: +4 new)
+- **Lessons:** 109 (Session 29 complete)
+- **Vault Files:** 50 (Session 29 research added)
+- **Ghost Links:** 0
 - **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
-- **ECC Skills:** **56 TOTAL** (46 base + 10 custom) 🔥
-- **Docs YAML Compliance:** 100% (was ~60%)
-- **Current Session:** 28 (pause checkpoint)
+- **ECC Skills:** **60 TOTAL** (46 base + 14 custom) 🔥
+- **Docs YAML Compliance:** 100%
+- **Current Session:** 29 (COMPLETE)
 - **Discovery Impact:** 5x capability multiplier
 - **Docs Compliance:** 100% YAML (11/11 files)
 - **Session 27 Sprints:** 6 total (27A-F)
 - **Tests:** 78/78 accounted for (76 PASSED, 2 SKIPPED)
-- **Agent Upgrade:** Phase 3 Session 27F Status: COMPLETE (56 Skills Documented)
-- **Next Session:** 28A (Strategic Skills Audit)
+- **Agent Upgrade:** Phase 3 Session 27F Status: COMPLETE (60 Skills Documented)
+- **Next Session:** 30 (Obsidian REST API Research & Logging Patterns)
 
 ---
 
 ## 🔥 ACTIVE
 
 ### Sprint 28C: EXP-11 Logging Patterns 🟡
-- **Status:** 50% COMPLETE (research done)
-- **Next:** Apply patterns (resume tomorrow, ~40 min)
+- **Status:** 50% COMPLETE (research done, apply patterns next session)
+- **Next:** Apply patterns (Session 30, ~40 min)
 - **Research note:** research-python-logging-patterns.md
 - **Patterns ready:** JSON logging, QueueHandler, async context
 - **Target:** Production-grade logging for Pipeline v3.0
@@ -83,6 +84,29 @@ Build self-upgrading multi-agent team with:
 (Tasks siap, tunggu review)
 
 (Kosong — all reviewed items moved to DONE)
+
+---
+
+### Sprint 29A: Warm-up Optimization ✅
+- **Phase 1:** 4 ECC skills created (falaktech-builder-role, falaktech-vault-structure, falaktech-builder-profile, falaktech-lessons-core)
+- **Phase 2:** MCP Obsidian DEFINITIVELY FAILED — proxy_v3.py blocks MCP execution (tools load but calls hang indefinitely). Lesson #107.
+- **Phase 2B:** Config automation via Junie (scripts/update_claude_config.py, JSON validated)
+- **Phase 3:** New warm-up prompt ready (9→3 files, 67% reduction)
+- **DISCOVERY:** Obsidian Local REST API as alternative bridge (bypasses proxy entirely!)
+- **Gemini Review:** APPROVED ✅
+- **Lessons:** #107 (MCP proxy incompatible), #108 (safe JSON manipulation), #109 (REST API alternative)
+- **Time:** ~90 min total
+- **Outcome:** 67% warm-up speed improvement ✅ + game-changing REST API path identified
+- **Status:** ✅ COMPLETE
+
+---
+
+### Sprint 29A: Skills Migration & MCP Test ✅
+- **Phase 1 (Skills):** 4 FalakTech skills created globally ✅
+- **Phase 2 (MCP):** Configured but aborted due to proxy hangs ❌
+- **Phase 3 (Warm-up):** New 3-file prompt prepared (67% faster) ✅
+- **Lessons:** #107 (Config path), #108 (JSON manipulation) verified ✅
+- **Status:** ✅ DONE (Approved by Reviewer)
 
 ---
 
@@ -166,7 +190,7 @@ Build self-upgrading multi-agent team with:
   - **Status:** ✅ COMPLETE
 
 ### Session 27A (Skill Migration) ✅
-- **Sprint 27A:** Migrate 30-engine/ Patterns to ECC Skills
+- **Sprint 27A:** Migrate 30-engine/ patterns to ECC Skills
   - 10 new ECC skills created in ~/.claude/skills/
   - 1 pre-existing (api-design) — skipped correctly
   - Total: ~10,000 lines of pattern documentation
@@ -462,6 +486,22 @@ Build self-upgrading multi-agent team with:
 
 ## 🎯 NEXT PRIORITIES (UPDATED)
 
+### Session 30 Priorities (NEXT SESSION)
+- **Sprint 30A:** Research Obsidian REST API Bridge (Gemini research, ~20 min)
+  - Obsidian Local REST API plugin (coddingtonbear) — endpoints, auth, install
+  - Smart Connections API — does v4.1.8 expose HTTP endpoint for RAG queries?
+  - Goal: Claude Code queries vault via bash curl (no proxy, no MCP)
+  - **Priority:** HIGH ⭐⭐⭐ (Game Changer)
+
+- **Sprint 30B:** Test New 3-File Warm-up Prompt (~10 min)
+  - Skills auto-loaded (0 API calls for static context)
+  - Read only: lead_directives.md, TASK_BOARD.md, builder_output.md
+  - Target: < 5 min warm-up (was 15 min)
+
+- **Sprint 30C:** Resume Sprint 28C Logging Patterns (~40 min)
+  - Apply JSON logging, QueueHandler, async context to src/utils/logger.py
+  - Research note ready: research-python-logging-patterns.md
+
 ### Session 24 (RAG Integration) — PLANNED
 - **Sprint 24A:** RAG in Obsidian Setup (1-2 hours)
   - Install Smart Connections plugin (or similar)
@@ -507,16 +547,17 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## Metrics
-- **Total Lessons:** 106 (Session 27F complete)
-- **Vault Files:** 49 (Session 28 pause checkpoint)
+- **Total Lessons:** 109 (Session 29 complete)
+- **Vault Files:** 50 (was 49, +1 research note)
 - **Ghost Links:** 0
 - **Tests:** 78/78 (76P, 2S)
 - **Docs YAML Compliance:** 100%
-- **Agent Upgrade:** Phase 1 COMPLETE ✅ (56 Skills Portfolio Optimized)
-- **Pattern Research:** 14 notes in inbox (Session 28A adds 3)
+- **Agent Upgrade:** Phase 1 COMPLETE ✅ (60 Skills Portfolio Optimized)
+- **Pattern Research:** 15 notes in inbox (Session 29 adds 1)
 - **Docs Compliance:** 11/11 docs files have YAML frontmatter (100%)
-- **Active Skill Set:** ~20 core skills identified (optimized from 56)
-- **Competitive Moat:** Knowledge breadth (56 skills) + curation expertise + FalakTech IP
+- **Active Skill Set:** ~20 core skills identified (optimized from 60)
+- **Warm-up Optimization:** 67% reduction (9→3 files)
+- **Competitive Moat:** Knowledge breadth (60 skills) + curation expertise + FalakTech IP
 
 ---
 

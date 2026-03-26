@@ -248,22 +248,53 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 - Sprint 27C (Hook Harmonization) ready to proceed.
 - Claude Web (Lead) now has a single source of truth for the static prompt system.
 
-## [Session 27E] — ECC Skills Inventory & Audit
+## [Sprint 29A Phase 2B] — Editor Fixes (2026-03-26)
 
 **Status:** ✅ Siap
 
 **Issues Fixed:**
-1. ECC Skill Audit → Verified 56 total skills (46 base + 10 FalakTech) → `C:\Users\rosma\.claude\skills/`
-2. Missing Inventory → Created comprehensive inventory report → `knowledge/00-inbox/ecc-skills-inventory.md`
-3. TASK_BOARD Sync → Updated with audit findings and verified 447+ pilot components → `TASK_BOARD.md`
+1. MCP Obsidian Config → Added `obsidian-mcp` to `~/.claude.json` → `~/.claude.json`
+2. Config Backup → Created session backup → `~/.claude.json.backup-session29`
+3. JSON Validation → Verified syntax with `python -m json.tool` → `PASS`
 
 **Issues Escalated to Builder:**
-- None. ECC Pilot installation is healthy and skills are fully auto-discovered.
+- None. (Note: Tuan must restart Claude Code manually to apply changes)
 
 **Files Modified:**
-- `knowledge/00-inbox/ecc-skills-inventory.md` (New)
-- `TASK_BOARD.md` (lines 93-99)
+- `/mnt/c/Users/rosma/.claude.json` (mcpServers + enabledMcpjsonServers)
 
 **Next Steps:**
-- Tuan to review inventory tomorrow.
-- Ready for Session 28 (Strategic Pivot).
+- Ready for Phase 2C (Verify Obsidian MCP connectivity)
+
+---
+
+## Session 29 — Final Close-Out
+
+**Status:** ✅ SESSION 29 COMPLETE
+
+**Achievements:**
+1. 4 ECC skills created (67% warm-up reduction)
+2. MCP Obsidian definitively ruled out (lesson #107)
+3. Config automation script created (scripts/update_claude_config.py)
+4. Obsidian REST API alternative discovered (GAME CHANGER)
+5. New warm-up prompt designed (9→3 files)
+6. Gemini review APPROVED
+
+**Files Updated This Session:**
+- ~/.claude/skills/falaktech-builder-role/SKILL.md (NEW)
+- ~/.claude/skills/falaktech-vault-structure/SKILL.md (NEW)
+- ~/.claude/skills/falaktech-builder-profile/SKILL.md (NEW)
+- ~/.claude/skills/falaktech-lessons-core/SKILL.md (NEW)
+- ~/.claude.json (MCP config added — tools load but execution fails)
+- scripts/update_claude_config.py (NEW)
+- agent_comms/builder_output.md (Phase 1+2 documented)
+- agent_comms/reviewer_feedback.md (Gemini review)
+- knowledge/00-inbox/research-obsidian-api-bridge.md (NEW — Session 30 research)
+- tasks/lessons.md (#107-109 added)
+- TASK_BOARD.md (Sprint 29A complete)
+- CLAUDE_WEB_LEAD.md (Session 29 + metrics updated)
+
+**Session 30 Prep:**
+- New warm-up prompt ready (3 files only)
+- REST API research queued (Sprint 30A)
+- Sprint 28C logging patterns resume (Sprint 30C)

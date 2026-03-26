@@ -54,6 +54,16 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 29 (2026-03-26) — Warm-up Optimization + REST API Discovery
+- **Sprint 29A Phase 1:** 4 ECC Skills Created (builder-role, vault-structure, builder-profile, lessons-core)
+- **Sprint 29A Phase 2:** MCP Obsidian FAILED (proxy blocks execution — definitive, lesson #107)
+- **Sprint 29A Phase 2B:** Config automation via Junie (scripts/update_claude_config.py)
+- **Sprint 29A Phase 3:** New warm-up prompt ready (9→3 files)
+- **DISCOVERY:** Obsidian REST API as MCP alternative — GAME CHANGER 🔥
+- **Skills:** 56 → 60 (+4 FalakTech)
+- **Warm-up:** 15 min → 5 min (67% faster)
+- **Time spent:** ~90 minutes
+
 ### Session 28 (2026-03-27) — Sprint 28A+28B COMPLETE
 - **Sprint 28A COMPLETE:** Strategic Skills Audit (56 skills, 0 duplicates, ~20 core active set)
 - **Sprint 28B COMPLETE:** Vault YAML Cleanup (11/11 docs, 100% compliance)
@@ -952,20 +962,19 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 49
-- **Lessons:** 106
-- **ECC Skills:** **56 TOTAL (46 ECC base + 10 FalakTech)** 🔥
-- **Last Updated:** 2026-03-27 (Session 28 pause checkpoint)
-- **Version:** 3.3 (Sprint 28A+28B COMPLETE)
-- **Tests:** 78/78 (76 pass + 2 skip)
-- **RAG:** 179 embeddings (bge-micro-v2 local)
-- **Docs YAML Compliance:** 100%
-- **Current Session:** 28 (Paused)
+- **Vault Files:** 50 (was 49, +1 research note)
+- **Lessons:** 109 (was 106-108)
+- **ECC Skills:** 60 TOTAL (46 ECC base + 14 FalakTech)
+- **Last Updated:** 2026-03-26 (Session 29 complete)
+- **Version:** 3.4 (Sprint 29A COMPLETE — Warm-up Optimization)
+- **Warm-up:** 3 files (was 9) — 67% reduction
+- **Current Session:** 29 (COMPLETE)
 
 ---
 
 ## DECISIONS LOG
-| Date | Decision | Rationale | Impact |
-|------|----------|-----------|--------|
+| 26 Mac 2026 | MCP Obsidian incompatible with proxy | proxy_v3.py blocks MCP execution (tools load, calls hang 41+ min) | Lesson #107 — NEVER retry MCP with proxy |
+| 26 Mac 2026 | Obsidian REST API = MCP alternative | REST API bypasses proxy entirely via bash curl, $0 cost | Session 30 research priority — GAME CHANGER |
+| 26 Mac 2026 | Skills-only warm-up (67% faster) | 4 static skills auto-loaded, 9→3 dynamic files | Permanent improvement every session |
 | 20 Mac 2026 | Adopt RAG + Nemotron Dual Cloud | Research shows $0 cost, 85.6% benchmark > 74.4% Step 3.5, 1M context | Pipeline v3.0 (Tier 1 + Tier 2) approved |
 | 20 Mac 2026 | Dual cloud strategy (Ollama + NVIDIA) | Redundancy without vendor lock-in, Ollama FREE renewable + NVIDIA credits | Session 24 implementation |

@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "mcpServers": {
+    "obsidian-mcp": {
+      "command": "npx",
+      "args": ["-y", "obsidian-mcp", "C:\\Users\\rosma\\era5-cuaca-malaysia\\knowledge"],
+      "env": {}
+    }
+  }
+}

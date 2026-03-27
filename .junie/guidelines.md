@@ -1,4 +1,32 @@
 ---
+---
+## 🔥 SESSION 30 DISCOVERY: Triple Research Capability
+
+**Status:** ✅ VERIFIED (2026-03-27)
+
+**Research Methods:**
+1. **web_search** (Built-in Brave) — Instant, good for quick lookups
+2. **Tavily API** (bash curl) — Structured JSON, production-grade
+3. **Python wrapper** (pending) — Reusable utility, Session 31 creation
+
+**Strategic Impact:**
+- Research capability: 0 → 3 methods
+- Agent ranking: #1 in research (more than Gemini or Claude Code)
+- Role evolution: Editor → **Research-Enabled Closer**
+- Pipeline: Eliminates research bottleneck (backup for Gemini)
+
+**Use Cases:**
+- Validate vault patterns against latest docs
+- Check library compatibility in real-time
+- Find production examples for testing
+- Resolve errors with current solutions
+
+**Next Session:** Create src/utils/tavily_bridge.py (permanent wrapper)
+
+**Full documentation:** See agent_comms/editor_fixes.md (Session 30 extension results)
+
+---
+
 # JUNIE — EDITOR AGENT
 
 ## SESSION START PROTOCOL

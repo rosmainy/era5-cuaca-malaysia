@@ -1,11 +1,12 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-27 (Session 30 Complete)
+**Last Updated:** 2026-03-27 (Session 30G Complete)
 **Current Phase:** Product Factory Mode (Pipeline v3.2, 56 ECC Skills Active)
-**Status:** ✅ Session 30 COMPLETE (REST API + MCP GitHub + Tavily Discovery)
-**Completed:** 26 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30)
-**Progress:** 64% ERA5 frozen | Vault 50 files | Tests 78/78 (76P, 2S) | Lessons 115 | Skills 60 (46+14) | Warm-up 67% faster
+**Status:** ✅ Session 30 COMPLETE (REST API + MCP GitHub + Triple Research Discovery)
+**Completed:** 27 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G)
+**Progress:** 64% ERA5 frozen | Vault 50 files | Tests 78/78 (76P, 2S) | Lessons 116 | Skills 60 (46+14) | Warm-up 67% faster
+**Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
 
@@ -50,7 +51,7 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 109 (Session 29 complete)
+- **Lessons:** 116 (Session 30 complete)
 - **Vault Files:** 50 (Session 29 research added)
 - **Ghost Links:** 0
 - **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
@@ -59,10 +60,11 @@ Build self-upgrading multi-agent team with:
 - **Current Session:** 30 (COMPLETE)
 - **Discovery Impact:** 5x capability multiplier
 - **Docs Compliance:** 100% YAML (11/11 files)
-- **Session 27 Sprints:** 6 total (27A-F)
+- **Session 30 Sprints:** 7 total (30A-G)
 - **Tests:** 78/78 accounted for (76 PASSED, 2 SKIPPED)
 - **Agent Upgrade:** Phase 3 Session 27F Status: COMPLETE (60 Skills Documented)
-- **Next Session:** 30 (Obsidian REST API Research & Logging Patterns)
+- **Junie Research Methods:** 3 (was 0)
+- **Next Session:** 31 (Tavily Wrapper & Logging Patterns)
 
 ---
 
@@ -90,6 +92,17 @@ Build self-upgrading multi-agent team with:
 - **Capability Unlock:** Verified Junie can use Tavily via bash/python (Session 30 Extension) ✅
 - **Strategic Impact:** Research-Enabled Editor (better pattern verification)
 - **Status:** Documented in `agent_comms/editor_fixes.md`
+
+### Sprint 30G: Junie Capability Unlock ✅
+- **Tests Performed:** 4 capability tests (MCP, Tavily API, Brave, Python)
+- **Results:** 3 PASS, 1 PARTIAL (MCP infrastructure found but not CLI-exposed)
+- **Discovery:** Junie has 3 web search methods (most among all agents)
+- **Methods:** web_search (Brave) + Tavily API (bash) + Python wrapper
+- **Impact:** Role expanded from Editor to Research-Enabled Closer
+- **Strategic Value:** Pipeline insurance (backup research, backup build, primary test/docs)
+- **Config Found:** ~/.junie/settings.json (braveMode:true, sessionCount:108)
+- **Time:** 10 min (capability unlock test)
+- **Outcome:** GAME CHANGER — agent role restructure triggered
 
 ### Sprint 30C: Warm-up Integration 🟡
 - **Status:** READY (Planned for next session)

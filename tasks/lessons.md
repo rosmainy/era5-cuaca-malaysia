@@ -54,6 +54,7 @@
 | 2026-03-26 | Missed 46 base skills in ECC install | #105: ECC pilot installation (Session 26) included FULL skill library (46 base skills), not just framework code. MANDATORY: Run comprehensive inventory audits immediately after installing ANY agent framework. |
 | 2026-03-26 | Config path confusion in WSL | #107: `~/.claude.json` in WSL points to `/home/user/.claude.json`, but Claude Code (Windows) uses `/mnt/c/Users/user/.claude.json`. ALWAYS verify the exact physical path before editing global configs in hybrid environments. |
 | 2026-03-26 | Manual JSON editing risk | #108: Editing `~/.claude.json` manually is prone to syntax errors. ALWAYS use Python `json` module or `jq` for safe manipulation, and validate with `python -m json.tool` before finalizing. |
+| 2026-03-27 | Agent Web Search Optimization | #115: Tavily = production-grade web search for agents. Tavily API designed for LLM agents (not humans). Returns structured JSON (not HTML links). Pre-filtered results (no ads/spam). 1,000 free credits/month sufficient for research tasks. Remote MCP available for Gemini CLI integration. Better than Google Search API for agent workflows - optimized output format, faster response, higher quality results. Use for: pattern research, latest docs, library compatibility, best practices discovery. |
 
 ## 📝 HOW TO ADD NEW RULES
 

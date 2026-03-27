@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-27 (Sprint 29A Final Review)
+**Last Updated:** 2026-03-27 (Session 30 Complete)
 **Current Phase:** Product Factory Mode (Pipeline v3.2, 56 ECC Skills Active)
-**Status:** ✅ Sprint 28A+28B+29A COMPLETE (Skills Audit + YAML Cleanup + Skills Migration)
-**Completed:** 25 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A)
-**Progress:** 64% ERA5 frozen | Vault 50 files | Tests 78/78 (76P, 2S) | Lessons 109 | Skills 60 (46+14) | Warm-up 67% faster
+**Status:** ✅ Session 30 COMPLETE (REST API + MCP GitHub + Tavily Discovery)
+**Completed:** 26 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30)
+**Progress:** 64% ERA5 frozen | Vault 50 files | Tests 78/78 (76P, 2S) | Lessons 115 | Skills 60 (46+14) | Warm-up 67% faster
 
 ---
 
@@ -56,7 +56,7 @@ Build self-upgrading multi-agent team with:
 - **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
 - **ECC Skills:** **60 TOTAL** (46 base + 14 custom) 🔥
 - **Docs YAML Compliance:** 100%
-- **Current Session:** 29 (COMPLETE)
+- **Current Session:** 30 (COMPLETE)
 - **Discovery Impact:** 5x capability multiplier
 - **Docs Compliance:** 100% YAML (11/11 files)
 - **Session 27 Sprints:** 6 total (27A-F)
@@ -84,6 +84,15 @@ Build self-upgrading multi-agent team with:
 - **Security:** Token in .env (gitignored), NOT in PowerShell env (volatile)
 - **Benefit:** Permanent research capability upgrade (code search > web search)
 - **Lessons:** #112 (MCP verification), #113 (GitHub setup)
+
+### Sprint 30F: Tavily Account Discovery ✅
+- **Discovery:** Active Tavily account (rosmainyenterprise@gmail.com)
+- **Plan:** Researcher plan, 1,000 free credits/month
+- **API Key:** Stored in .env (secure)
+- **MCP:** Remote server available for Gemini integration
+- **Status:** Documented, ready for Session 31 integration
+- **Strategic Value:** Complements MCP GitHub (web search + code search)
+- **Time:** 5 min (account verification + documentation)
 
 ### Sprint 30C: Warm-up Integration 🟡
 - **Status:** READY (Planned for next session)

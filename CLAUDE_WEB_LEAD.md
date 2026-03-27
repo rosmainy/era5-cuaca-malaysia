@@ -58,11 +58,12 @@
 - **Sprint 30A:** Gemini research (Obsidian REST API + Smart Connections)
 - **Sprint 30B:** REST API verified working (knowledge vault access confirmed)
 - **Sprint 30E:** MCP GitHub setup complete (26 tools verified working)
-- **Discovery:** HTTP server enabled, 50 vault files accessible via curl
+- **Sprint 30F:** Tavily account discovered (rosmainyenterprise@gmail.com), API key secured in .env
+- **Discovery:** HTTP server enabled, 50 vault files accessible via curl, Tavily Researcher plan active
 - **Architecture:** Hybrid access (project files via read_file, knowledge via REST)
 - **Outcome:** True 2nd Brain integration unlocked + GitHub Research capability upgrade 🔥
-- **Time:** 40 min total (20 research + 15 verification + 5 setup)
-- **Lessons:** #110 (REST API scope), #111 (HTTP toggle), #112 (MCP verification), #113 (GitHub setup)
+- **Time:** 45 min total (Discovery + Documentation included)
+- **Lessons:** #110 (REST API scope), #111 (HTTP toggle), #112 (MCP verification), #113 (GitHub setup), #115 (Tavily)
 
 ### Session 29 (2026-03-26) — Warm-up Optimization + REST API Discovery
 - **Sprint 29A Phase 1:** 4 ECC Skills Created (builder-role, vault-structure, builder-profile, lessons-core)
@@ -973,12 +974,12 @@ NEXT SESSION (20) PRIORITY:
 
 ## Metrics
 - **Vault Files:** 50 (was 49)
-- **Lessons:** 113 (add #110-113)
+- **Lessons:** 115 (was 113)
 - **ECC Skills:** 60 TOTAL (46 ECC base + 14 FalakTech)
 - **Last Updated:** 2026-03-27 (Session 30 complete)
 - **Version:** 3.6 (REST API + MCP GitHub verified)
 - **Warm-up:** 3 files (was 9) — 67% reduction
-- **Current Session:** 30 (COMPLETE - Sprint 30E)
+- **Current Session:** 30 (COMPLETE)
 
 ---
 

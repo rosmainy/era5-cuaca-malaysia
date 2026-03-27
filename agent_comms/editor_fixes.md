@@ -343,3 +343,31 @@ updated: 2026-03-19
 - Smart Connect testing (RAG semantic search)
 
 **Outcome:** GAME CHANGER VERIFIED 🔥
+
+---
+
+## Session 30F — Tavily Account Discovery (2026-03-27)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Tavily Account Info → Diperbetulkan email (rosmainyenterprise@gmail.com) dan pelan (Researcher) → `knowledge/00-inbox/jetbrains-invitations.md`
+2. API Key Security → `TAVILY_API_KEY` disimpan dalam `.env` (bukan dalam git) → `.env`
+3. Integration Plan → Fail pelan integrasi dicipta dengan rujukan kunci API yang selamat → `knowledge/00-inbox/tavily-integration-plan.md`
+4. Metrics & Lessons → Menambah Lesson #115 dan mengemas kini metrik sesi (Lessons: 115) → `tasks/lessons.md`, `TASK_BOARD.md`, `CLAUDE_WEB_LEAD.md`
+
+**Issues Escalated to Builder:**
+- Tiada (Integrasi teknikal dijadualkan untuk Sesi 31).
+
+**Files Modified:**
+- `knowledge/00-inbox/jetbrains-invitations.md` (NEW)
+- `knowledge/00-inbox/tavily-integration-plan.md` (NEW)
+- `.env` (Updated)
+- `tasks/lessons.md` (Updated)
+- `TASK_BOARD.md` (Updated)
+- `CLAUDE_WEB_LEAD.md` (Updated)
+
+**Next Steps:**
+- Sesi 31: Integrasi Tavily MCP ke dalam Gemini CLI.
+- Sesi 31: Kemas kini warm-up prompt dengan arahan REST API.
+- Sesi 31: Sambung Sesi 30C (Logging Patterns).

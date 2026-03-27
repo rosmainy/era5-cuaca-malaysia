@@ -16,7 +16,8 @@ from src.utils.constants import MALAYSIA_STATES
 
 
 # Minimal mock GeoJSON with all 16 states
-# Polygons are simple rectangles. Enclaves (KL, Putrajaya) are smaller than Selangor.
+# Polygons are simple rectangles. Enclaves (KL, Putrajaya) are smaller than their enclosing states.
+# Federal territories have smallest area to test sorted boundary order.
 MOCK_GEOJSON = {
     "type": "FeatureCollection",
     "features": [
@@ -35,6 +36,14 @@ MOCK_GEOJSON = {
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [[[101.65, 2.9], [101.75, 2.9], [101.75, 3.0], [101.65, 3.0], [101.65, 2.9]]]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {"name": "W.P. Labuan"},
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[115.0, 5.0], [115.5, 5.0], [115.5, 5.3], [115.0, 5.3], [115.0, 5.0]]]
             }
         },
         # States (larger polygons)
@@ -131,7 +140,7 @@ MOCK_GEOJSON = {
             "properties": {"name": "Sarawak"},
             "geometry": {
                 "type": "Polygon",
-                "coordinates": [[[110.0, 2.0], [113.0, 2.0], [113.0, 5.0], [110.0, 5.0], [110.0, 2.0]]]
+                "coordinates": [[[110.0, 2.0], [115.0, 2.0], [115.0, 6.0], [110.0, 6.0], [110.0, 2.0]]]
             }
         },
         {
@@ -140,14 +149,6 @@ MOCK_GEOJSON = {
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [[[102.5, 4.0], [103.5, 4.0], [103.5, 5.5], [102.5, 5.5], [102.5, 4.0]]]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {"name": "Kuala Lumpur"},  # Keep for compatibility if referenced
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [[[101.6, 3.1], [101.8, 3.1], [101.8, 3.3], [101.6, 3.3], [101.6, 3.1]]]
             }
         }
     ]

@@ -6,13 +6,13 @@ tags: [meta]
 Obsidian-powered knowledge base for FalakTech multi-agent team.
 
 ## Structure
-- **00-inbox/**: 13 files (research-ecc, ecc-pilot-results, ecc-skills-inventory, session-28-priority)
+- **00-inbox/**: 21 files (research-ecc, ecc-pilot-results, ecc-skills-inventory, session-28-priority)
 - **10-agents/**: 4 files (agent profiles)
 - **20-codex/**: 6 files (domain knowledge)
-- **30-engine/**: 17 files (production-ready patterns and SOPs)
+- **30-engine/**: 19 files (production-ready patterns and SOPs)
 - **40-projects/**: 2 files (active projects)
 - **README**: 1 file
-- **Total**: 45 files total (Session 27F: +1 inventory, +1 brief) ✅
+- **Total**: 53 files total (Session 31-Phase 0: +1 engine, 2 new inbox files accounted) ✅
 - **Ghost links**: 0
 
 ## ECC Skills

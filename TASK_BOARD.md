@@ -582,7 +582,7 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## Metrics
-- **Total Lessons:** 109 (Session 29 complete)
+- **Total Lessons:** 117 (Session 30 complete, Sprint 31-Phase 0)
 - **Vault Files:** 50 (was 49, +1 research note)
 - **Ghost Links:** 0
 - **Tests:** 78/78 (76P, 2S)

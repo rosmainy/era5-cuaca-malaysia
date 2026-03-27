@@ -5,7 +5,7 @@
 **Current Phase:** Product Factory Mode (Pipeline v3.7, 60 Skills Active)
 **Status:** ✅ Session 32 COMPLETE (Dual Builder Validated)
 **Completed:** 29 (MVP-01..03,05..11,13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA)
-**Progress:** 71% ERA5 (11/14 MVP done) | Vault 54 files | Tests 110/110 (108P, 2S) | Lessons 123 | Skills 60 (46+14) | Warm-up 67% faster
+**Progress:** 85% ERA5 (12/14 MVP done) | Vault 54 files | Tests 126/126 (124P, 2S) | Lessons 125 | Skills 60 (46+14) | Warm-up 67% faster
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
@@ -70,10 +70,11 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
-### Sprint 32C: MVP-12 — Processing Tests 🟡
+### Sprint 32C: MVP-12 — Processing Tests ✅
 - **Goal:** Unit tests for GeoJSON parsing, radar processor, and state boundaries.
 - **Assigned:** Builder B (Junie)
-- **Status:** ⏳ PLANNED
+- **Status:** ✅ COMPLETE
+- **Note:** Gemini review approved after Lead overruled mock isolation suggestion for static project files. Mocking applies to external APIs only.
 
 ### Sprint 32-EAP: Junie EAP Audit ✅ (Junie)
 - **Status:** ✅ COMPLETE
@@ -469,12 +470,11 @@ Build self-upgrading multi-agent team with:
     - **Dependencies:** MVP-03
     - **Assigned:** Builder
 
-12. **MVP-12:** Unit tests for processing
-    - Test GeoJSON parsing
-    - Test radar processor
-    - Verify state boundaries
-    - **Dependencies:** MVP-06
-    - **Assigned:** Builder
+12. **MVP-12:** Unit tests for processing ✅
+    - **Status:** REVIEW (NEEDS MINOR FIXES) — Logic passed, isolation needs work.
+    - **Tests added:** +16 new tests
+    - **Files:** `tests/test_geojson_handler.py`, `tests/test_radar_processor.py`
+    - **Assigned:** Builder (Claude Code)
 
 #### Documentation
 13. **MVP-13:** Update README.md

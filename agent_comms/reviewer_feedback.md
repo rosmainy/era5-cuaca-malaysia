@@ -95,16 +95,58 @@
 
 ---
 
-### Dual Builder Quality Report (Session 32)
-- **Consistency:** Both builders are now producing code/docs that feel unified. Builder B (Junie) has successfully moved beyond "editor" to "contributor".
-- **Efficiency:** Parallel reviews confirm that the pipeline can handle multiple complex updates across different file types (Logic vs. Docs) without quality degradation.
+## Sprint 32C — Dual Builder Review (MVP-12: Processing Tests)
+
+**Overall Status:** ✅ APPROVED (Lead Overruled Gemini Mock Suggestion)
+
+**Files Reviewed:**
+- `tests/test_geojson_handler.py` (Claude Code — Builder A)
+- `tests/test_radar_processor.py` (Claude Code — Builder A)
+
+---
+
+### 1. tests/test_geojson_handler.py
+**Builder Attribution:** Builder A (Senior Architect)
+
+**✅ GOOD PRACTICES:**
+- **Comprehensive Logic Testing:** Successfully tests enclave identification (KL inside Selangor), MultiPolygon handling (Sabah/Sarawak), and area-based sorting.
+- **State Validation:** Confirms all 16 states are loaded and match constants.
+- **Boundary Cases:** Correctly handles points in the sea (returning `None`).
+
+**⚠️ CORRECTION (2026-03-27):**
+- **Gemini mock isolation suggestion OVERRULED by Lead.**
+- **Verdict changed:** ⚠️ NEEDS FIX → ✅ APPROVED
+- **Reason:** Static project data files (like `malaysia_states.geojson`) are considered part of the codebase, not external dependencies. Mocking them is unnecessary and counter-productive for verifying actual functionality. Mock isolation remains strictly for EXTERNAL APIs (cdsapi, network).
+
+---
+
+### 2. tests/test_radar_processor.py
+**Builder Attribution:** Builder A (Senior Architect)
+
+**✅ GOOD PRACTICES:**
+- **Intensity Scale Coverage:** All 5 intensity levels (No Rain to Very Heavy) are tested with edge-case threshold checks.
+- **Dimension Handling:** `test_aggregate_by_state_time_dimension` correctly verifies that precipitation values are averaged across the time dimension.
+- **Xarray Mocking:** Good use of dummy `xarray.Dataset` objects for conversion and aggregation tests.
+- **Static Method Validation:** Tests that utility methods can be called as static methods.
+
+**⚠️ ISSUES FOUND:**
+
+#### Optional:
+- **Redundant Imports:** `RadarProcessor` is imported at the top level and again inside `test_import_radar_processor`.
+- **Initialization Overlap:** Many tests instantiate `GeoJSONHandler` and `RadarProcessor` repeatedly.
+  - *Suggestion:* Use a `@pytest.fixture` to provide a pre-configured processor instance.
+
+---
+
+### Overall Verdict: ✅ APPROVED
+The logic coverage is excellent. While Gemini suggested mocking project data files, the Lead has clarified that mock isolation applies only to external dependencies. Using real project GeoJSON data is the correct approach here.
 
 **Next Steps:**
-- Tuan to approve and merge.
-- Update TASK_BOARD.md status → DONE.
-- Resume Phase 2 (ERA5 64% → 100%).
+- Sprint 32C marked as COMPLETE.
+- Proceed to next MVP in TASK_BOARD.md.
 
 **Reviewer Signature:**
 *Gemini CLI (Reviewer Agent)*
 *2026-03-27*
+*Correction by Lead (2026-03-27)*
 

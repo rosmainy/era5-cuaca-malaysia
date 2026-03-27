@@ -455,21 +455,47 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 **Status:** ✅ SESSION 32 COMPLETE
 
 **Achievements:**
-1. **Dual Builder Pipeline (v3.7) Validated:** Claude Code (Builder A) and Junie (Builder B) successfully completed MVP-11 (tests) and MVP-13 (README) in parallel.
+1. **Dual Builder Pipeline (v3.7) Validated:** Claude Code (Builder A) and Junie (Builder B) successfully completed MVP-11 (tests), MVP-12 (processing), and MVP-13 (README) in parallel.
 2. **Junie EAP Audit:** Discovered internal configuration (Brave mode, session count) and environment state (OpenJDK 21).
 3. **Infrastructure Verification:** Confirmed file tree health (54 files) and lead directives synchronization.
 4. **WSL Firewall Discovery:** Identified why WSL cannot reach Windows localhost (27123); workaround established (agents use `read_file` for vault access).
-5. **ERA5 Progress:** 64% → 71% (11/14 MVPs completed).
-6. **Test Coverage:** 93 → 110 (+17 new unit tests for data sources).
+5. **ERA5 Progress:** 71% → 85% (12/14 MVPs completed).
+6. **Test Coverage:** 110 → 126 (+16 new unit tests for processing).
+
+**Correction Section (2026-03-27):**
+- **Lead Overrule:** Gemini review for MVP-12 suggested mocking GeoJSON data. This was **overruled** by Lead.
+- **Decision:** Static project files (GeoJSON, constants) are part of the codebase. Mocking is for EXTERNAL dependencies (APIs, network) only.
+- **Outcome:** `test_geojson_handler.py` approved without changes. MVP-12 marked COMPLETE.
 
 **Parallel Sprint Summary:**
-- **Builder A (Claude):** MVP-11 (Data Source Tests)
+- **Builder A (Claude):** MVP-11 (Data Source Tests) & MVP-12 (Processing Tests)
 - **Builder B (Junie):** MVP-13 (README Redesign)
-- **Reviewer (Gemini):** Approved both builds.
+- **Reviewer (Gemini):** Review for MVP-12 corrected by Lead.
 
 **Next Session (Sesi 33):**
-- Sprint 32C: MVP-12 (Processing Tests) — Assign to Builder B.
-- Resume ERA5 feature development (MVP-04 or MVP-12).
+- MVP-04 (Advanced Visualization) — High complexity.
+- MVP-14 (Export CLI) — Final component.
+- Progress: 85% → 100% (Goal: Session 34).
+
+---
+
+## [MVP-12] — Processing Tests Correction (2026-03-27)
+
+**Status:** ✅ Siap (Approved by Lead)
+
+**Issues Fixed:**
+1. Review Correction → Lead overruled Gemini's mock isolation suggestion → `agent_comms/reviewer_feedback.md`
+2. Tracking → Updated TASK_BOARD.md (Progress 85%) → `TASK_BOARD.md`
+3. Lessons → Added Lesson #125 (Mock isolation scope) → `tasks/lessons.md`
+
+**Files Modified:**
+- agent_comms/reviewer_feedback.md
+- TASK_BOARD.md
+- tasks/lessons.md
+- agent_comms/editor_fixes.md
+
+**Next Steps:**
+- Sprint 32C complete. Project ready for MVP-04.
 
 ---
 

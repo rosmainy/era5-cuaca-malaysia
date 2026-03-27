@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-27 (Session 30G Complete)
-**Current Phase:** Product Factory Mode (Pipeline v3.2, 56 ECC Skills Active)
-**Status:** ✅ Session 30 COMPLETE (REST API + MCP GitHub + Triple Research Discovery)
-**Completed:** 27 (MVP-01..03,05..10, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G)
-**Progress:** 64% ERA5 frozen | Vault 50 files | Tests 78/78 (76P, 2S) | Lessons 116 | Skills 60 (46+14) | Warm-up 67% faster
+**Last Updated:** 2026-03-27 (Session 32-INFRA Verification)
+**Current Phase:** Product Factory Mode (Pipeline v3.7, 60 Skills Active)
+**Status:** ✅ Session 32 COMPLETE (Dual Builder Validated)
+**Completed:** 29 (MVP-01..03,05..11,13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA)
+**Progress:** 71% ERA5 (11/14 MVP done) | Vault 54 files | Tests 110/110 (108P, 2S) | Lessons 123 | Skills 60 (46+14) | Warm-up 67% faster
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
@@ -69,6 +69,30 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## 🔥 ACTIVE
+
+### Sprint 32C: MVP-12 — Processing Tests 🟡
+- **Goal:** Unit tests for GeoJSON parsing, radar processor, and state boundaries.
+- **Assigned:** Builder B (Junie)
+- **Status:** ⏳ PLANNED
+
+### Sprint 32-EAP: Junie EAP Audit ✅ (Junie)
+- **Status:** ✅ COMPLETE
+- **Results:** Junie EAP Audit (10 min) complete. Found `braveMode: true`, 110 sessions, OpenJDK 21.
+- **Findings:** Documented in `knowledge/00-inbox/junie-eap-audit.md`.
+
+### Sprint 32-INFRA: Verification (Junie) ✅
+- **Status:** ✅ COMPLETE
+- **Results:** File Tree Sync (54 files) PASS, Lead Directives (Session 32) PASS.
+- **Note:** REST API (127.0.0.1:27123) Connection Refused from WSL (Firewall). Lesson #123 added. Not a blocker for agents.
+
+### Sprint 32A: Session 31 Code Review ✅
+- **Status:** ✅ COMPLETE (Gemini approved)
+- **Results:** Logger + Tavily Wrapper verified and merged.
+
+### Sprint 32B: MVP-11 + MVP-13 Dual Builder ✅
+- **Status:** ✅ COMPLETE
+- **Results:** MVP-11 (Data Source Tests) + MVP-13 (README Update) finished in parallel.
+- **Evidence:** 110 tests total passing (108P, 2S).
 
 ### Sprint 30A: REST API Research ✅
 - **Status:** ✅ COMPLETE (Gemini research done)

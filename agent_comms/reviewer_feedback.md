@@ -1,171 +1,110 @@
-# GHOST LINK AUDIT — Session 23
-
-## Summary
-- Total ghost links found: 15
-- CREATE (stub note needed): 10
-- REMOVE (delete link): 3
-- REDIRECT (rename link): 2
-
-## CREATE List (Junie will make these)
-| Ghost Link | Found In | Recommended Location | Stub Content |
-|------------|----------|---------------------|--------------|
-| [[folium-choropleth]] | weather-visualization.md | 20-codex/ | Overview of Folium choropleth maps for radar data |
-| [[matplotlib-static]] | weather-visualization.md | 20-codex/ | Overview of static map generation using Matplotlib |
-| [[map-generator]] | weather-visualization.md | 20-codex/ | Implementation stub pointing to src/visualization/map_generator.py |
-| [[static-exporter]] | weather-visualization.md | 20-codex/ | Implementation stub pointing to src/visualization/static_exporter.py |
-| [[weather-viz-patterns]] | weather-visualization.md, gemini-cli-researcher.md | 20-codex/ | Promote from references/research/ to core vault with YAML frontmatter |
-| [[vault-reader]] | youtube-agent-workflow-tbVtt2.md, file-tree-abstraction.md, pattern-injection.md | 30-engine/ | Implementation stub for src/utils/vault_reader.py |
-| [[retry-pattern]] | file-tree-abstraction.md | 30-engine/ | Description of 3-retry exponential backoff used in era5_api.py |
-| [[exp-10-gemini-mcp-github]] | gemini-cli-researcher.md | 30-engine/ | Documentation of the first successful GitHub pattern research experiment |
-| [[lessons-learned]] | claude-code-builder.md | 30-engine/ | Bridge note pointing to tasks/lessons.md (outside vault) |
-| [[junie-backup-builder]] | pipeline-v2-6.md | 30-engine/ | SOP for Junie taking over builder role when Claude Code stalls |
-
-## REMOVE List (Junie will delete these links)
-| Ghost Link | Found In | Reason |
-|------------|----------|--------|
-| [[bidirectional]] | README.md | Dictionary definition link, adds no value to vault structure |
-| [[links]] | file-tree-abstraction.md | Generic concept link, causes noise in Graph View |
-| [[lesson-58]], [[lesson-51]] | multiple files | External file references should point to [[lessons-learned]] bridge instead of individual ghost nodes |
-
-## REDIRECT List (Junie will rename these)
-| Ghost Link | Found In | Redirect To |
-|------------|----------|-------------|
-| [[patterns]] | claude-code-builder.md | [[pattern-injection]] or [[weather-viz-patterns]] |
-| [[lessons]] | claude-code-builder.md | [[lessons-learned]] |
-
-## Additional Findings
-- **YAML Frontmatter:** Missing in `knowledge/README.md` and `knowledge/00-inbox/README.md`. All other 13 files are compliant.
-- **Orphan Note Discovery:** `30-engine/file-tree-monitoring.md` has 0 incoming links. It should be linked from `10-agents/junie-editor.md` (which it is, but verified as orphan in Graph View if links are broken).
-- **Consistency:** Audit Session 21 findings (10 links) grew to 15 after Session 22A documentation expansion.
-- **Protocol Violation:** No current violations, but `weather-viz-patterns.md` needs to be moved to the vault to comply with the $0 cost, file-tree based architecture (Lesson #63).
-
-## Recommendation
-- ✅ Proceed with stub creation (Junie).
-- ✅ Move `references/research/weather-viz-patterns.md` to `knowledge/20-codex/`.
-- ✅ Standardize bridge nodes for external files (e.g., `lessons-learned.md`).
-
-# PATTERN RESEARCH — Session 23B
-
-## Summary
-- Research notes created: 4
-- Location: `knowledge/00-inbox/`
-- Categories: Error Handling, Testing, API Design, Logging
-
-## Files Created
-- `pattern-error-handling-research.md`
-- `pattern-testing-research.md`
-- `pattern-api-design-research.md`
-- `pattern-logging-research.md`
-
-## Next Steps for Builder (Claude Code)
-- Read these research notes before refactoring `src/` files in Session 25+.
-- Apply `urllib3.Retry` pattern to `era5_api.py`.
-- Apply `dictConfig` logging pattern to `src/utils/logger.py`.
-
-## Sprint 28A — Skills Audit Review
-
-**Overall Status:** ✅ APPROVED & STRATEGICALLY ALIGNED
-
-**Files Reviewed:**
-- `knowledge/00-inbox/session-28a-skill-audit-analysis.md`
-- `knowledge/00-inbox/session-28a-56-skills-overlap-matrix.md`
-- `knowledge/00-inbox/ecc-skills-inventory.md`
-
-**Categorization Accuracy:** [56/56 correct]
-The inventory and matrix accurately account for all 46 ECC base skills and 10 FalakTech custom skills. The separation of origin and purpose is clear.
-
-**Hidden Gems Identified:**
-1. **`strategic-compact` (ECC):** Rated LOW/Misc, but is a **CRITICAL GEM**. As context windows fill up, an agent's ability to compact context strategically is the difference between a successful session and a 429/Token-limit failure.
-2. **`eval-harness` (ECC):** Rated LOW/Niche, but is a **BATTLE GEM**. Since we are constantly benchmarking models (StepFun, Nemotron, GPT-4o), having a formal evaluation framework is essential for objective performance tracking.
-3. **`continuous-learning-v2` (ECC):** Rated HIGH but underutilized. This is the "brain" of the Product Factory, enabling agents to extract patterns from their own work automatically.
-4. **`plankton-code-quality` (ECC):** A community-driven gem for write-time enforcement that can act as a pre-reviewer for the Builder.
-
-**Overlap Confirmation:**
-I **AGREE** with the pivot from "MERGE/RETIRE" to **"KEEP ALL 10 FALAKTECH SKILLS"**. 
-While `error-handling`, `logging-standards`, and `retry-with-backoff` have conceptual duplicates in ECC, the FalakTech versions are **domain-specialized** for Python/ERA5/Vault. Replacing them with generic ECC versions would lose the "FalakTech Instinct" (e.g., our specific 3-retry/2s backoff parameters or circuit breaker patterns for weather APIs). 
-
-**Strategic Compound Combinations:**
-1. **The "Knowledge Loop" Trio:** `rag-query-usage` + `vault-reader-usage` + `pattern-injection`.
-   - *Advantage:* Semantic search -> Direct read -> Instinct injection. This creates an agent that "remembers" everything in the vault without high token overhead.
-2. **The "Resilient Builder" Quad:** `tdd-workflow` + `verification-loop` + `testing-strategy` + `error-handling`.
-   - *Advantage:* Ensures every line of code is born from a test, verified by a loop, and protected by project-specific error patterns.
-3. **The "Architectural Anchor" Duo:** `file-tree-abstraction` + `file-tree-monitoring`.
-   - *Advantage:* Protects our core IP (Lesson #63) and ensures the IDE and Obsidian Vault never drift.
-
-**Final Recommendation:**
-- **CONCUR** with Claude Code's **KEEP ALL** decision for FalakTech skills.
-- **ACTIVATE** the suggested **Core Set of ~17-20 skills** as the default for all agents.
-- **PROMOTE** `strategic-compact` and `eval-harness` to "High Priority" for strategic management.
-- **UPGRADE** `CLAUDE_WEB_LEAD.md` to reflect the 56-skill capability as our "Strategic Moat".
-
-**Next Steps:**
-- Tuan to approve the Core Active Set.
-- Resume ERA5 development (Phase 2) using this upgraded skill portfolio.
-
----
-
-## ECC SKILL MIGRATION & HOOK HARMONIZATION — Session 27
-
-
-**Overall Status:** ✅ APPROVED & VERIFIED
-
-**Files Created/Verified:**
-- .gemini/skills/ (Confirmed: 15 folders found, mystery resolved)
-- .gemini/hooks/session-end.js (Active)
-- .gemini/hooks/pre-tool-use.js (Active)
-- C:\Users\rosma\.gemini\settings.json (Global: autoApproveTools: true)
-- C:\Users\rosma\.claude\config.json (Global: autoApproveCommands: true)
-
-**✅ GOOD PRACTICES:**
-- Strategic use of global settings for tool permissions to maintain security.
-- Comprehensive skill inventory covering all FalakTech core capabilities.
-- Robust hook system for automated project management.
-
-**⚠️ ISSUES FOUND:**
-- None. Discrepancy in skill count was due to categorization (11 migrated vs 15 total).
-
-**RECOMMENDATION:**
-- ✅ Proceed to Session 28. Automated hooks and auto-approve are active.
-- ✅ Reviewer Agent ready for standby/rehat.
-
-## Sprint 29A Final Review
+## Sprint 32A — Dual Builder Review (Logger & Tavily Wrapper)
 
 **Overall Status:** ✅ APPROVED
 
-**Phase 1 (Skills):** ✅ PASS — 4 skills created (`falaktech-builder-role`, `falaktech-vault-structure`, `falaktech-builder-profile`, `falaktech-lessons-core`) successfully migrated to ECC SKILL.md format.
-**Phase 2 (MCP):** ❌ ABORTED — Proxy blocks MCP execution handshake. Bypassed via Pattern Injection (VaultReader) to maintain pipeline velocity. (Lesson #107)
-**Phase 3 (Warm-up):** ✅ READY — New prompt reduces 9→3 files (67% faster) by leveraging newly created global skills.
+**Files Reviewed:**
+- `src/utils/logger.py` (Claude Code — Builder A)
+- `src/utils/tavily_wrapper.py` (Junie — Builder B)
+- `tests/test_logger.py`
+- `tests/test_tavily_wrapper.py`
 
-**Skill Quality Sample:** 
-- `falaktech-builder-role`: Verified YAML frontmatter, strict role boundaries, and clear capabilities. Structure is compliant with ECC standards.
+---
 
-**Lesson Updates:** 
-- Verified: Lesson #107 (Config path handling) and #108 (JSON manipulation) correctly added to `tasks/lessons.md`.
+### 1. src/utils/logger.py (Claude Code)
+**Builder Attribution:** Builder A (Senior Architect)
 
-**Documentation:** 
-- Complete: Phase 2B (MCP Config attempt) documented in `agent_comms/editor_fixes.md` with backup locations and validation results.
+**✅ GOOD PRACTICES:**
+- **Asynchronous Design:** Implementation of `QueueHandler` + `QueueListener` correctly offloads I/O to a background thread.
+- **Flexible Context:** `add_context` via `LoggerAdapter` is an elegant way to handle per-request metadata.
+- **Seamless Integration:** Maintained 100% backward compatibility with existing `get_logger()` calls.
+- **Pattern Compliance:** Follows Lesson #52 (duplicate handler prevention) and Google docstring standards perfectly.
 
-**Session 29A Outcome:**
-- Net win: 67% warm-up reduction (Skills auto-load from global directory).
-- Learning: MCP native servers are incompatible with current custom proxy setup ($0 trade-off documented).
-- Ready for: Session 30 (test new warm-up + resume Sprint 28C).
+**⚠️ ISSUES FOUND:**
 
+#### Minor:
+- **JSON Serialization Robustness:** In `JSONFormatter.format`, if an object in `extra` is not JSON-serializable (e.g., a custom object or a raw `datetime`), `json.dumps` will fail.
+  - *Suggestion:* Use `json.dumps(..., default=str)` to ensure a fallback to string representation for non-serializable objects.
 
-## Sprint 31A: Tavily MCP Verification
+---
 
-- **Tavily MCP Status:** ✅ WORKING
-- **Tools Available:** 
-  - `mcp_tavily_tavily_search`
-  - `mcp_tavily_tavily_extract`
-  - `mcp_tavily_tavily_crawl`
-  - `mcp_tavily_tavily_map`
-  - `mcp_tavily_tavily_research`
-  - `mcp_tavily_tavily_skill`
-- **MCP Summary:**
-  - GitHub MCP: 26 tools available
-  - Tavily MCP: 6 tools available
-- **Search Quality Assessment:**
-  - **Tavily Result:** Highly structured JSON with relevance scores and direct snippets. Extremely fast (0.57s). Best for programmatic parsing by agents.
-  - **Google Result:** Comprehensive synthesized answer with citations and direct advice. Best for high-level architectural research and "human-style" summaries.
-  - **Winner:** **TIE**. Use Tavily for raw data/multi-source scanning and Google for synthesized best practices.
-- **Recommendation:** **KEEP**. The integration is successful and provides a necessary redundancy and structured research path for the team.
+### 2. src/utils/tavily_wrapper.py (Junie)
+**Builder Attribution:** Builder B (Robust Developer)
+
+**✅ GOOD PRACTICES:**
+- **Dependency-Free:** Brilliant use of `urllib.request` instead of adding `requests` or `httpx` to the project.
+- **Detailed Error Handling:** Captures and parses API-specific error details from `HTTPError` bodies.
+- **Clean Interface:** Clear separation of `search`, `extract`, and `research` methods.
+
+**⚠️ ISSUES FOUND:**
+
+#### Minor:
+- **Brittle .env Parsing:** The manual `.env` file reader in `__init__` is basic. It won't handle keys with quotes (`TAVILY_API_KEY="key"`) or inline comments.
+  - *Suggestion:* For a production-ready wrapper, consider this acceptable for now but keep it in mind if `.env` complexity grows.
+
+---
+
+### 3. Verification (Tests)
+
+**test_logger.py:**
+- 13/13 tests pass.
+- Excellent use of `monkeypatch` for environment variable testing.
+- Verified: `test_setup_logging_no_duplicate_handlers` ensures stability.
+
+**test_tavily_wrapper.py:**
+- Comprehensive unit tests using mocks.
+- Verified: Correctly asserts `RuntimeError` on network and API failures.
+- *Note:* Junie used `unittest` framework. While the project prefers `pytest`, `pytest` executes these tests natively. No action required.
+
+---
+
+## Sprint 32B — Dual Builder Review (ERA5 Tests & README)
+
+**Overall Status:** ✅ APPROVED
+
+**Files Reviewed:**
+- `tests/test_era5_api.py` (Claude Code — Builder A)
+- `README.md` (Junie — Builder B)
+
+---
+
+### 1. tests/test_era5_api.py (Claude Code)
+**Builder Attribution:** Builder A (Senior Architect)
+
+**✅ GOOD PRACTICES:**
+- **100% Mocked:** No real API calls are made. Successfully mocks `get_cds_client` and the client's `retrieve` method.
+- **Edge Case Coverage:** Includes tests for partial file cleanup on failure and handling of empty NetCDF files (RuntimeError).
+- **Clean Setup:** Uses `tmp_path` consistently for file system isolation.
+- **Structural Validation:** Checks that the CDS request dictionary contains all required keys (variable, year, month, day, area).
+
+**⚠️ ISSUES FOUND:**
+- None. The test suite is robust and follows project patterns.
+
+---
+
+### 2. README.md (Junie)
+**Builder Attribution:** Builder B (Product Liaison)
+
+**✅ GOOD PRACTICES:**
+- **Visual Appeal:** Good use of badges and clean formatting.
+- **Technical Accuracy:** Installation steps correctly distinguish between Windows and WSL/Linux.
+- **CLI Documentation:** All flags (`--date`, `--format`, `--states`, etc.) perfectly match the implementation in `app.py`.
+- **Domain Knowledge:** Correctly lists all 16 Malaysian states and territories.
+
+**⚠️ ISSUES FOUND:**
+- None. This is a significant upgrade over the previous documentation.
+
+---
+
+### Dual Builder Quality Report (Session 32)
+- **Consistency:** Both builders are now producing code/docs that feel unified. Builder B (Junie) has successfully moved beyond "editor" to "contributor".
+- **Efficiency:** Parallel reviews confirm that the pipeline can handle multiple complex updates across different file types (Logic vs. Docs) without quality degradation.
+
+**Next Steps:**
+- Tuan to approve and merge.
+- Update TASK_BOARD.md status → DONE.
+- Resume Phase 2 (ERA5 64% → 100%).
+
+**Reviewer Signature:**
+*Gemini CLI (Reviewer Agent)*
+*2026-03-27*
+

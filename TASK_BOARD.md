@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-27 (Session 32-INFRA Verification)
-**Current Phase:** Product Factory Mode (Pipeline v3.7, 60 Skills Active)
-**Status:** ✅ Session 32 COMPLETE (Dual Builder Validated)
-**Completed:** 29 (MVP-01..03,05..11,13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA)
-**Progress:** 85% ERA5 (12/14 MVP done) | Vault 54 files | Tests 126/126 (124P, 2S) | Lessons 125 | Skills 60 (46+14) | Warm-up 67% faster
+**Last Updated:** 2026-03-28 (Session 32 COMPLETE)
+**Current Phase:** Product Factory Mode (Pipeline v3.8, 60 Skills Active)
+**Status:** ✅ Session 32 COMPLETE (Pipeline v3.8 Upgrade)
+**Completed:** 34 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C)
+**Progress:** 85% ERA5 (12/14 MVP done) | Vault 55 files | Tests 124/124 (122P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
@@ -556,6 +556,7 @@ Build self-upgrading multi-agent team with:
 | 17 Mac 2026 | Qwen Code = backup chat only | CLI broken, chat works | Viable for simple tasks |
 | 19 Mac 2026 | Junie backup builder used twice (MVP-07, MVP-09+10) | Claude Code stalled on multi-file test loops | Pipeline v2.6 resilience confirmed |
 | 19 Mac 2026 | PyCharm inspection shows false positives | 45/45 tests pass but 7 "unresolved reference" errors | Tests are source of truth, not IDE inference |
+| 28 Mac 2026 | Pipeline v3.8 | Claude Code slow on heavy tasks | Junie = Heavy Lifter, Claude Code = Architect, max 1 file per command |
 
 ---
 

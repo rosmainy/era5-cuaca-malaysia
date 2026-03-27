@@ -472,6 +472,14 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 - **Builder B (Junie):** MVP-13 (README Redesign)
 - **Reviewer (Gemini):** Review for MVP-12 corrected by Lead.
 
+## Session 32 FINAL UPDATE — editor_fixes.md ✅
+- **Pipeline Upgraded:** v3.7 → v3.8.
+- **Architect/Heavy Lifter Split:** Claude Code (Architect) vs Junie (Heavy Lifter).
+- **Task Splitting Rule:** Max 1 file per command for complex tasks.
+- **Lessons Added:** #126 (Heavy tasks), #127 (Deliverable splitting).
+- **Files Updated:** TASK_BOARD.md, CLAUDE_WEB_LEAD.md, tasks/lessons.md, pipeline docs.
+- **Summary:** First parallel dual-builder session successfully closed with record progress (64% → 85%).
+
 **Next Session (Sesi 33):**
 - MVP-04 (Advanced Visualization) — High complexity.
 - MVP-14 (Export CLI) — Final component.

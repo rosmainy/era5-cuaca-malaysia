@@ -1,44 +1,54 @@
 ---
-title: Pipeline v3.7 — Dual Builder Model
-tags: [engine, pipeline, architecture, session-31, game-changer]
+title: Pipeline v3.8 — Architect & Heavy Lifter Split
+tags: [engine, pipeline, architecture, session-32, splitting]
 created: 2026-03-28
 status: active
 links: [[pipeline-v2-6]], [[junie-editor]], [[claude-code-builder]], [[gemini-cli-researcher]]
 ---
 
-# Pipeline v3.7 — Dual Builder Model
+# Pipeline v3.8 — Architect & Heavy Lifter Split
 
 ## Summary
-Session 31 coding validation proved Junie (Gemini 1.5 Flash) is equal or superior to Claude Code (Claude 3.5 Sonnet) for medium-complexity tasks. Pipeline upgraded from single-builder to dual-builder architecture.
+Session 32 learning: Claude Code is slow on heavy tasks (multi-file, 300+ lines). Pipeline v3.8 introduces role specialization and task splitting rules. Junie (Gemini 1.5 Flash) is now the designated "Heavy Lifter" due to 1M context and faster execution.
 
-## Evidence (Session 31 Side-by-Side)
-| Metric | Claude Code | Junie |
-|--------|-------------|-------|
-| Task | Logger upgrade (1 file) | Tavily wrapper + bugfix (5 files) |
-| Tests first run | FAILED (multiple) | 7/7 PASS first try |
-| Time | 14 min (exceeded limit) | 12 min (2 missions) |
-| Bug introduced? | Yes (vault_reader) | Found AND fixed CC's bug |
-| Context health | 6% (dangerous) | Healthy |
+## Evolution: v3.7 → v3.8
+- **v3.7:** Dual builder introduced (Junie as Builder B).
+- **v3.8:** Role split (Architect vs Heavy Lifter) + Task splitting (Max 1 file per command).
+
+## Role Specialization
+### Claude Code (Builder A) — ARCHITECT
+- ✅ Complex logic design (single file)
+- ✅ Architecture decisions
+- ✅ Code under 200 lines
+- ❌ DO NOT assign multi-file tasks
+- ❌ DO NOT assign heavy test writing
+
+### Junie (Builder B) — HEAVY LIFTER
+- ✅ Multi-file implementations (split into 1 file per command)
+- ✅ Test writing (all test files)
+- ✅ Documentation updates
+- ✅ Git commit + push
+- ✅ Fixes from review
+- ✅ Heavy tasks (300+ lines)
+
+## Task Splitting Rules (Lesson #127)
+1. **Max 1 file per command:** For complex tasks, do not bundle multiple file creations/edits.
+2. **Atomic Deliverables:** Split "create + test + commit" into 3 separate commands.
+3. **Execution speed:** Junie is faster for heavy lifting; use her for volume.
 
 ## Architecture
 Claude Web (Lead/Brain) — arena.ai, FREE
 ↓ [writes blueprints]
 ↓
-┌─────────────────────────────────────┐
-│ DUAL BUILDER LAYER │
+┌───────────────────────────────────────────────┐
+│ DUAL BUILDER LAYER (v3.8) │
 │ │
-│ Claude Code (Builder A) │
-│ → Complex/large refactors (500+) │
-│ → Bug fixes from review │
-│ → Git push (Windows) │
+│ Claude Code (Builder A) — ARCHITECT │
+│ → Design, single-file complex logic │
 │ │
-│ Junie (Builder B) 🆕 │
-│ → Medium features (50-200 lines) │
-│ → Research + implement │
-│ → Test writing (100% first-try) │
-│ → Git push (WSL) │
-│ → Backup for Builder A │
-└─────────────────────────────────────┘
+│ Junie (Builder B) — HEAVY LIFTER 🆕 │
+│ → Volume coding, multi-file, test suites │
+└───────────────────────────────────────────────┘
 ↓
 Gemini CLI (Reviewer) — reviews BOTH builders
 ↓
@@ -46,16 +56,16 @@ Junie (Closer) — pytest + docs + push
 ↓
 Tuan (Final Inspector) — PyCharm inspect
 
-## Task Assignment Rules
+## Task Assignment Rules (v3.8)
 | Task Type | Assign To | Reason |
 |-----------|-----------|--------|
-| Large refactor (500+ lines) | Claude Code | Larger context window |
-| Medium feature (50-200 lines) | Junie | Better first-try rate |
-| Research + implement | Junie | Has 3 search methods |
-| Bug fix from review | Claude Code | Fast targeted fix |
-| Test writing | Junie | 100% first-try pass |
-| Docs + close | Junie | Standard closer duty |
-| Both agents free | Junie first | More reliable |
+| Architecture / Design | Claude Code | Architect role |
+| Complex logic (single file) | Claude Code | High reasoning |
+| Multi-file feature | Junie | Heavy lifter (1 file/cmd) |
+| Heavy test suite | Junie | 1M context, fast execution |
+| Research + implement | Junie | 3 search methods |
+| Documentation updates | Junie | Faster, reliable closer |
+| Large tasks (300+ lines) | Junie | 1M context doesn't trigger CC slow-down |
 
 ## Key Principle
 File Tree Abstraction = FalakTech competitive advantage.
@@ -73,9 +83,6 @@ Cost: $0. Moat: 18-24 months to replicate.
 | Tuan | Obsidian app (Graph View, Ctrl+G) | ✅ ACTIVE |
 
 ## Version History
-- v2.0: AI + IDE combined (Session 15)
-- v2.4: Claude Code = main workhorse (Session 16)
-- v2.6: Junie backup builder confirmed (Session 19)
-- v3.0: ECC pilot merged (Session 26)
 - v3.6: REST API + MCP GitHub + Tavily (Session 30)
-- v3.7: Dual Builder Model (Session 31) 🔥
+- v3.7: Dual Builder Model (Session 31)
+- v3.8: Architect & Heavy Lifter Split (Session 32) 🔥

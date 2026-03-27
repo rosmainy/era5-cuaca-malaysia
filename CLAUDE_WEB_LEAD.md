@@ -54,6 +54,18 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 32 (2026-03-28) — Dual Builder Validated + Pipeline v3.8
+- Sprint 32-INFRA: Fixed stale lead_directives.md, REST API auth
+- Sprint 32-EAP: Quick Junie audit (OpenJDK 21, Brave mode, 110 sessions)
+- Sprint 32A: Gemini reviewed Session 31 code (APPROVED)
+- Sprint 32B: First parallel dual-builder sprint (MVP-11 + MVP-13)
+- Sprint 32C: MVP-12 processing tests (124 tests total)
+- Discovery: Claude Code slow on heavy tasks → Pipeline v3.8 created
+- Lessons: #123-127 added
+- ERA5: 64% → 85% (+21% in one session — RECORD)
+- Tests: 93 → 124 (+31 new tests)
+- Outcome: Pipeline v3.8, Junie = Heavy Lifter role
+
 ### Session 30 (2026-03-27) — REST API Verification + MCP GitHub + Triple Research Discovery ✅
 - **Sprint 30A:** Gemini research (Obsidian REST API + Smart Connections)
 - **Sprint 30B:** REST API verified working (knowledge vault access confirmed)
@@ -142,16 +154,21 @@ Junie (Editor)
 - Reads: `reviewer_feedback.md`
 - Output: `agent_comms/editor_fixes.md`
 
-### Agent Role Boundaries v2.5 (UPDATED)
-Claude Code (Step 3.5 Flash) — MAIN WORKHORSE:
-✅ Write NEW source code
-✅ Fix bugs from Gemini review
-✅ Fix PyCharm inspection issues
-✅ Write tests
-✅ Git add + commit + push
-✅ Quick verify imports
-❌ DO NOT review own code (Gemini does this)
-❌ DO NOT update doc files (Junie does this)
+### Agent Role Boundaries v3.8 (UPDATED)
+Claude Code (Builder A) — ARCHITECT:
+✅ Complex logic design (single file)
+✅ Architecture decisions
+✅ Code under 200 lines
+❌ DO NOT assign multi-file tasks
+❌ DO NOT assign heavy test writing
+
+Junie (Builder B) — HEAVY LIFTER:
+✅ Multi-file implementations (split into 1 file per command)
+✅ Test writing (all test files)
+✅ Documentation updates
+✅ Git commit + push
+✅ Fixes from review
+✅ Heavy tasks (300+ lines)
 
 Gemini CLI — SPECIALIST REVIEWER:
 ✅ Review code quality
@@ -161,15 +178,6 @@ Gemini CLI — SPECIALIST REVIEWER:
 ❌ DO NOT write code
 ❌ DO NOT fix issues (Claude Code does this now)
 ❌ DO NOT update TASK_BOARD
-
-Junie — TESTER + DOCS:
-✅ Run pytest in WSL (.venv-wsl)
-✅ Update ALL documentation files
-✅ Git add + commit (local only)
-✅ Git push ✅ (WSL network confirmed working)
-✅ Backup builder when Claude Code rate-limited (lesson #38)
-❌ DO NOT write new feature code
-❌ DO NOT fix bugs
 
 Claude Web (Lead) — BRAIN:
 ✅ Plan sprints, write blueprints
@@ -244,7 +252,12 @@ Claude Web (Lead) — BRAIN:
 
 ---
 
-## PIPELINE STRATEGY v2.0 — GABUNG AI + IDE
+## PIPELINE STRATEGY v3.8 — GABUNG AI + IDE
+Pipeline v3.8 (Session 32 learning):
+- Claude Code: Architect role, single-file tasks only
+- Junie: Heavy lifter, multi-file tasks split to 1 file per command
+- Max 1 file per command for complex tasks
+- Commit as separate command (not bundled)
 
 ---
 
@@ -974,17 +987,18 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 54 (was 50)
-- **Lessons:** 122 (was 116)
-- **Tests:** 93/93 (91P, 2S)
-- **ECC Skills:** 60 TOTAL (46 ECC base + 14 FalakTech)
-- **Pipeline:** v3.7 (Dual Builder Model)
-- **Builders:** 2 (Claude Code + Junie)
+- **Vault Files:** 55 (was 54)
+- **Lessons:** 127 (was 125)
+- **Tests:** 124/124 (122P, 2S)
+- **ECC Skills:** 60 TOTAL
+- **Pipeline:** v3.8 (Session 32 learning)
+- **ERA5 Progress:** 85% (12/14 MVP)
+- **Session:** 32 COMPLETE
+- **Builders:** 2 (Claude Code = Architect, Junie = Heavy Lifter)
 - **MCP Tools:** 32 (26 GitHub + 6 Tavily)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
-- **Last Updated:** 2026-03-28 (Session 31 complete, Session 32 active)
-- **Version:** 3.7 (Dual Builder + REST API + Tavily MCP)
-- **Current Session:** 32 (ACTIVE)
+- **Last Updated:** 2026-03-28 (Session 32 complete)
+- **Version:** 3.8 (Architect + Heavy Lifter splitting)
 
 ---
 

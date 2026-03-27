@@ -739,6 +739,74 @@ No regressions. Full test suite: 110P/2S.
 
 ---
 
+## Session 32 — Sprint 32C: MVP-12 Unit Tests for Processing Modules
+
+**Status:** ✅ Session 32C Complete — Comprehensive unit tests for geojson_handler + radar_processor
+
+**Tasks Completed:**
+- Sprint 32C: MVP-12 — Unit Tests for Processing Modules ✅
+  - Expanded tests/test_geojson_handler.py: 5 → 10 tests (+5 new)
+  - Expanded tests/test_radar_processor.py: 7 → 16 tests (+9 new)
+  - Total new tests: 14 (exceeds minimum 8 per file requirement)
+  - All tests mock external dependencies (no real file/API access)
+
+**Tests Added — test_geojson_handler.py:**
+- `test_geojson_handler_init_default_path` — Default path initialization
+- `test_geojson_handler_init_custom_path` — Custom path support
+- `test_load_geojson_missing_file_raises` — FileNotFoundError handling
+- `test_load_geojson_invalid_type_raises` — Invalid GeoJSON type validation
+- `test_load_geojson_wrong_feature_count_raises` — 16-state count validation
+- `test_get_all_geometries_returns_all_states` — Complete geometry retrieval
+- `test_point_in_selangor` — Additional state lookup
+- `test_point_outside_malaysia_returns_none` — Outside boundary handling
+- `test_get_state_boundaries_mutable_copy` — Defensive copying verification
+- `test_sorted_boundaries_are_ascending_by_area` — Enclave priority ordering
+- `test_get_state_names_sorted_correctly` — Federal territories smallest first
+
+**Tests Added — test_radar_processor.py:**
+- `test_radar_processor_init` — Initialization and geometry caching
+- `test_load_era5_data_missing_file_raises` — File validation
+- `test_load_era5_data_missing_tp_variable` — Variable presence check
+- `test_classify_intensity_edge_cases` — Boundary value testing
+- `test_get_color_returns_hex` — Hex color format validation
+- `test_get_color_matches_intensity` — Color mapping correctness
+- `test_static_classify_method` — Static method invocation
+- `test_static_get_color_method` — Static color method
+- `test_aggregate_by_state_time_dimension` — Time dimension averaging
+- All existing tests retained and passing
+
+**Coverage Highlights:**
+- GeoJSONHandler: initialization, file loading, validation, point-in-state, enclave handling, geometry sorting
+- RadarProcessor: initialization, NetCDF loading, intensity classification, color mapping, aggregation (spatial + temporal)
+
+**Test Results:**
+```bash
+$ python -m pytest tests/test_geojson_handler.py tests/test_radar_processor.py -v
+======================== 26 passed in 4.24s ==============================
+
+$ python -m pytest tests/ -v
+==================== 124 passed, 2 skipped in 12.37s ====================
+```
+All tests passing. No regressions.
+
+**Files Modified (this sprint):**
+- `tests/test_geojson_handler.py` — Expanded from 5 to 10 tests (+90 lines)
+- `tests/test_radar_processor.py` — Expanded from 7 to 16 tests (+90 lines)
+
+**Git Status:**
+- Modified: tests/test_geojson_handler.py, tests/test_radar_processor.py
+- Commit: `test: MVP-12 unit tests for processing modules`
+- Commit hash: `a4ec57d`
+- Pushed: origin/main ✅
+
+**Next Steps:**
+- Continue with MVP-13: README updates (Junie working in parallel)
+- Post-MVP: Resume ERA5 development with dual builder model (64% → 100%)
+
+**Time spent:** ~20 minutes (test expansion, verification, commit/push)
+
+---
+
 ## Session 32 — Sprint 32-INFRA: Infrastructure Housekeeping
 
 **Status:** ✅ Session 32-INFRA Complete — Infrastructure cleanup + REST API fix + directives update

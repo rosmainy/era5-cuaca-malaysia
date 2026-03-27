@@ -1,12 +1,19 @@
 ---
 tags: [agent, researcher, reviewer]
 role: Primary Researcher + Reviewer
-model: Gemini 3
-mcp: github (26 tools), obsidian (pending)
+model: Gemini 1.5 Flash
+mcp: github (26 tools), tavily (6 tools)
 ---
 
 # Gemini CLI — Researcher & Reviewer
-Primary research and code review agent.
+Primary research and code review agent for BOTH builders (Claude Code and Junie).
+
+## Pipeline v3.7 Update (Session 31)
+- **Role:** Reviewer for BOTH builders (Claude Code AND Junie).
+- **MCP Tools:** 32 total (26 GitHub + 6 Tavily).
+- **Warm-up:** 3 files only (static context in save_memory).
+- **Obsidian access:** read_file + REST API + MCP GitHub + Tavily MCP.
+- **Memory:** 6 persistent keys saved (Session 31 HOTFIX).
 
 ## Capabilities
 - MCP GitHub (26 tools) — [[exp-10-gemini-mcp-github]]

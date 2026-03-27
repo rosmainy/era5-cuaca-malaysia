@@ -31,3 +31,4 @@ __pycache__/
 
 # Obsidian
 .obsidian/
+.env

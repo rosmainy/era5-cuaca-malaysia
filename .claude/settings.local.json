@@ -10,7 +10,26 @@
       "Bash(npx --version)",
       "Bash(npx -y obsidian-mcp --help)",
       "Bash(npx -y obsidian-mcp)",
-      "mcp__obsidian__list-available-vaults"
+      "mcp__obsidian__list-available-vaults",
+      "Bash(curl -s http://localhost:27123/vault/)",
+      "Bash(echo:*)",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" http://localhost:27123/vault/)",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" \"http://localhost:27123/vault/knowledge/30-engine/pipeline-v2-6.md\")",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" \"http://localhost:27123/vault/30-engine/pipeline-v2-6.md\")",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" \"http://localhost:27123/search/simple/?query=logging+patterns\")",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" http://localhost:27123/)",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" \"http://localhost:27123/search/?query=logging+patterns\")",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" \"http://localhost:27123/vault/30-engine/\")",
+      "Bash(git push:*)",
+      "Read(//mnt/c/Users/rosma/**)",
+      "Bash(source .venv-wsl/bin/activate)",
+      "Bash(.cda\\\\\\\\.venv\\\\\\\\Scripts\\\\\\\\python.exe -m pytest tests/test_logger.py -v)",
+      "Bash(.cda/venv/Scripts/python.exe -m pytest tests/test_logger.py -v)",
+      "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m pytest tests/test_logger.py -v)",
+      "Bash(.cda/venv/Scripts/python.exe -m pytest tests/test_logger.py -v --tb=short)",
+      "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m pytest tests/test_logger.py -v --tb=short)",
+      "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m pytest tests/ -v --tb=short)",
+      "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m git status)"
     ]
   },
   "enabledMcpjsonServers": [

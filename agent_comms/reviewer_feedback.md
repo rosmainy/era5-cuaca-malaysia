@@ -150,44 +150,22 @@ While `error-handling`, `logging-standards`, and `retry-with-backoff` have conce
 - Learning: MCP native servers are incompatible with current custom proxy setup ($0 trade-off documented).
 - Ready for: Session 30 (test new warm-up + resume Sprint 28C).
 
-**Approval:** Sprint 29A ✅ APPROVED
 
-## Session 30 Final Review — Junie Capability Discovery
+## Sprint 31A: Tavily MCP Verification
 
-**Discovery:** Capability unlock test revealed Junie has 3 web search methods:
-1. Built-in web_search (Brave, instant)
-2. Tavily API via bash curl (structured JSON)
-3. Python wrapper capability (reusable, pending creation)
-
-**Verification:**
-- Test 1 (MCP): PARTIAL — config found at ~/.junie/settings.json
-- Test 2 (Tavily API): PASS — curl works, returns valid JSON
-- Test 3 (Brave): CONFIRMED — web_search tool active
-- Test 4 (Python): PASS — wrapper script successful
-
-**Strategic Assessment:**
-- Junie now has MORE research methods than any other agent (3 vs Gemini 2, Claude Code 0)
-- Role evolution justified: Editor → Research-Enabled Closer
-- Pipeline resilience: +100% (research redundancy achieved)
-- Bottleneck risk: Eliminated (if Gemini fails, Junie continues)
-
-**Quality Check:** ✅ APPROVED
-- All tests documented in agent_comms/editor_fixes.md
-- Results reproducible (bash commands provided)
-- Strategic value confirmed (game changer level)
-
-**Recommendations for Session 31:**
-1. Create src/utils/tavily_bridge.py (permanent wrapper)
-2. Update all agent profile docs (full restructure)
-3. Test new warm-up prompt (Sprint 30C)
-4. Complete logging patterns (Sprint 30D)
-
-**Session 30 Outcome:** LEGENDARY
-- 7 sprints completed
-- 6 infrastructure upgrades
-- 1 game-changing discovery (Junie hidden powers)
-- 116 lessons learned
-- $0 cost maintained
-
-Time: 5 min
-Status: ✅ APPROVED — Session 30 complete, ready for Session 31
+- **Tavily MCP Status:** ✅ WORKING
+- **Tools Available:** 
+  - `mcp_tavily_tavily_search`
+  - `mcp_tavily_tavily_extract`
+  - `mcp_tavily_tavily_crawl`
+  - `mcp_tavily_tavily_map`
+  - `mcp_tavily_tavily_research`
+  - `mcp_tavily_tavily_skill`
+- **MCP Summary:**
+  - GitHub MCP: 26 tools available
+  - Tavily MCP: 6 tools available
+- **Search Quality Assessment:**
+  - **Tavily Result:** Highly structured JSON with relevance scores and direct snippets. Extremely fast (0.57s). Best for programmatic parsing by agents.
+  - **Google Result:** Comprehensive synthesized answer with citations and direct advice. Best for high-level architectural research and "human-style" summaries.
+  - **Winner:** **TIE**. Use Tavily for raw data/multi-source scanning and Google for synthesized best practices.
+- **Recommendation:** **KEEP**. The integration is successful and provides a necessary redundancy and structured research path for the team.

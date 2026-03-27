@@ -62,6 +62,7 @@
 | 2026-03-28 | Fix UnboundLocalError in vault_reader.py | #119: Reading files without frontmatter or with YAML disabled was causing `UnboundLocalError: frontmatter`. Fixed by explicitly initializing `frontmatter = {}` in all code paths of `read_note`. Always initialize variables before conditional blocks. |
 | 2026-03-28 | Production Logging Upgrade | #120: Use JSON structured logging for production observability. QueueHandler + QueueListener ensures logging is non-blocking for main thread. Always include trace/context IDs for request correlation. stdlib `logging` is sufficient for robust JSON logging. |
 | 2026-03-28 | Enforce Time Limits | #121: Sprint time limits are honor system — agents cannot self-enforce. Tuan must set phone/watch timer. If agent exceeds stated time limit, switch to backup immediately. Claude Code at 6% auto-compact is dangerous — low context causes errors. Rescue commands should have shorter limits (5 min) than regular sprints (25 min). |
+| 2026-03-28 | Pipeline v3.7 Dual Builder | #122: Pipeline v3.7 Dual Builder = game changer. Session 31 proved Junie is equal/superior to Claude Code for medium tasks (50-200 lines). Evidence: 7/7 tests first try vs CC's multiple failures, found and fixed CC's vault_reader bug, 12 min vs 14 min. Assign by complexity: CC for large (500+), Junie for medium + research-required. Both builders reviewed by Gemini. File Tree Abstraction remains core advantage — all coordination through files and Obsidian vault, not code frameworks. $0 cost maintained. |
 
 ## 📝 HOW TO ADD NEW RULES
 

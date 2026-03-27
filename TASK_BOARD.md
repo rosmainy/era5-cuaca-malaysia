@@ -606,19 +606,32 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 
 ## Metrics
-- **Total Lessons:** 121 (Session 31C complete)
-- **Vault Files:** 53 (PyCharm = Obsidian)
-- **Ghost Links:** 0
-- **Tests:** 86/86 (84P, 2S)
-- **Sprints:** 26 (Session 31 active)
-- **Architecture:** Pipeline v2.6 (Active)
-- **API Keys secured:** 2 (GitHub, Tavily)
-- **Docs YAML Compliance:** 100%
-- **Agent Upgrade:** Phase 1 COMPLETE ✅ (60 Skills Portfolio Optimized)
-- **Pattern Research:** 15 notes in inbox (Session 29 adds 1)
-- **Active Skill Set:** ~20 core skills identified (optimized from 60)
-- **Warm-up Optimization:** 67% reduction (9→3 files)
-- **Competitive Moat:** Knowledge breadth (60 skills) + curation expertise + FalakTech IP
+- **Total Lessons:** 122 (Session 31 complete)
+- **Vault Files:** 54 (Session 31 documented)
+- **Tests:** 93/93 (91P, 2S)
+- **Pipeline:** v3.7 (Dual Builder Model 🔥)
+- **Builders:** 2 (Claude Code + Junie)
+- **MCP Tools:** 32 (26 GitHub + 6 Tavily)
+- **Gemini Warm-up:** 3 files / ~2 min
+- **Junie Research Methods:** 3 (Brave + Tavily + Python)
+
+### Session 31 COMPLETE ✅ 🔥
+- **Sprint 31-HOTFIX:** Gemini warm-up fixed (30 min → 2 min, 93% faster)
+- **Sprint 31A:** Tavily MCP integrated (6 tools, verified working)
+- **Sprint 31B:** REST API warm-up tested (vault listing + retrieval PASS)
+- **Sprint 31C:** Production logging upgrade (JSON + QueueHandler + context)
+- **Sprint 31D:** Tavily wrapper created by Junie (coding validation PASS)
+- **Bug Fix:** vault_reader.py UnboundLocalError (found by Junie during regression)
+- **GAME CHANGER:** Junie promoted to Builder B (Pipeline v3.7)
+- **Tests:** 78 → 93 (+15 new, 91P 2S)
+- **Lessons:** 116 → 122 (+6)
+- **Vault:** 50 → 54 (+4)
+- **Pipeline:** v3.6 → v3.7 (Dual Builder Model)
+
+### Session 32 Priorities
+- **Sprint 32A:** Gemini review of Session 31 code (logger + tavily wrapper)
+- **Sprint 32B:** Resume ERA5 (64% → test dual builder on real product)
+- **Sprint 32C:** First dual-builder sprint (assign by complexity rules)
 
 ---
 

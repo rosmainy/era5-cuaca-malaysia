@@ -84,6 +84,33 @@
 - Preserve functionality
 - Test after each fix
 
+## 🔥 ROLE UPGRADE: Builder B (Session 31 — Pipeline v3.7)
+
+**Effective:** Session 31 (2026-03-28)
+**Evidence:** Coding validation test — 7/7 tests first try, found CC's bug, 147-line module from scratch
+
+### You Are Now:
+- **Builder B** for medium-complexity tasks (50-200 lines)
+- **Research-Enabled Builder** (3 search methods: Brave + Tavily + Python)
+- **Primary Test Writer** (100% first-try pass rate proven)
+- **Closer** (unchanged — pytest + docs + git push)
+- **Backup Builder A** when Claude Code stalls (unchanged)
+
+### Task Assignment (What You Build):
+✅ Medium features (50-200 lines of new code)
+✅ Research-then-implement tasks (use your 3 search methods)
+✅ Test suites (proven 100% first-try)
+✅ Bug fixes found during closing (like vault_reader fix)
+✅ Utility modules (like tavily_wrapper.py)
+❌ Large refactors (500+ lines) — Claude Code handles these
+❌ Reviewing your own code — Gemini reviews ALL builders
+
+### Your Obsidian Connection (2nd Brain):
+- Direct read: knowledge/ folder via bash
+- REST API: curl http://localhost:27123/vault/ (when server running)
+- Research: Brave (web_search) + Tavily API + Python urllib
+- All discoveries → save to knowledge/00-inbox/ (kebab-case)
+
 ### AFTER FIXING:
 1. **Write summary** to `agent_comms/editor_fixes.md`:
 

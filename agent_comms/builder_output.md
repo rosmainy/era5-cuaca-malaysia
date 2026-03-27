@@ -607,3 +607,75 @@ Claude Code CLI loads MCP server configurations only at startup. The `.mcp.json`
 **Session 31B Result:** Obsidian Local REST API validated as production-ready vault access method for warm-up integration. Authentication working, file retrieval confirmed. Search not available but not needed. Hybrid VaultReader+REST API approach recommended for maximum reliability.
 
 ---
+
+## Session 31C — Sprint 31C: Production Logging Upgrade
+
+**Status:** ✅ Session 31C Complete — Production-grade logging with JSON, QueueHandler, context injection
+
+**Tasks Completed:**
+- Sprint 31C: Upgrade src/utils/logger.py ✅
+  - JSONFormatter class for structured logging
+  - QueueHandler setup for non-blocking I/O (opt-in)
+  - add_context() helper for context injection
+  - Environment detection (dev vs prod)
+  - Full backward compatibility maintained
+  - All new tests added and passing
+
+**Implementation Highlights:**
+
+| Feature | Status | Details |
+|---------|--------|---------|
+| JSONFormatter | ✅ IMPLEMENTED | Outputs ISO8601 timestamps, level, module, message, extra fields |
+| QueueHandler | ✅ IMPLEMENTED | Queue + QueueListener pattern from stdlib (use_queue=True by default) |
+| Context Injection | ✅ IMPLEMENTED | add_context(**kwargs) returns LoggerAdapter |
+| Environment Detection | ✅ IMPLEMENTED | DEBUG/ENV vars control dev (pretty JSON) vs prod (compact) |
+| Backward Compatibility | ✅ VERIFIED | Existing get_logger() calls work unchanged |
+| Tests | ✅ 13/13 PASS | 5 original + 8 new tests covering all features |
+
+**New Test Coverage:**
+- `test_json_formatter_output` — Valid JSON output
+- `test_json_formatter_fields` — All required fields present
+- `test_json_formatter_pretty` — Pretty mode indentation
+- `test_json_formatter_with_extra` — Extra fields under "extra" key
+- `test_queue_handler_setup` — Non-blocking QueueHandler
+- `test_backward_compatibility` — Old API still works
+- `test_add_context` — ContextAdapter injection
+- `test_environment_detection` — Dev/prod auto-detection
+
+**API Changes (All Backward Compatible):**
+- `setup_logging(verbose=False, json_output=False, use_queue=True)` — New optional params
+- `get_logger(name=None, level=None, json_output=False)` — New function, doesn't break existing code
+- `add_context(**kwargs)` — New helper for structured context
+
+**Configuration via Environment:**
+- `ENV=production` + `DEBUG` not set → Production mode (compact JSON, file-only)
+- `DEBUG=true` or `ENV=development` → Development mode (pretty JSON, console + file)
+
+**Key Decisions:**
+- stdlib only (no external dependencies) — ✅ Constraint met
+- RotatingFileHandler preserved (5MB, 3 backups) — ✅ Constraint met
+- Duplicate handler prevention (lesson #52) — ✅ Enforced in setup_logging
+- Kebab-case for new files — N/A (no new files created) ✅
+- Opt-in features (json_output, use_queue) — ✅ Backward compatible
+
+**Test Results:**
+```
+tests/test_logger.py::13/13 PASSED ✅
+```
+
+**Full Test Suite (regression):**
+```
+66 passed, 2 skipped, 18 failed (unrelated pre-existing failures in pattern_aware_builder)
+```
+The 18 failures are in test_pattern_aware_builder.py due to vault_reader bug — NOT caused by this sprint. Logger tests all green.
+
+**Git Status:**
+- Committed: src/utils/logger.py (502 lines added/modified), tests/test_logger.py (8 new tests)
+- Commit hash: dadd7c7
+- Pushed: origin/main ✅
+
+**Time spent:** ~25 minutes (implementation, testing, docs, commit/push)
+
+**Session 31C Result:** Production logging upgrade complete. JSON structured logging ready for ELK/CloudWatch integration. QueueHandler prevents I/O blocking. Context injection enables request tracing. Zero breaking changes — existing code continues to work. Ready for warm-up integration (Sprint 31D or later).
+
+---

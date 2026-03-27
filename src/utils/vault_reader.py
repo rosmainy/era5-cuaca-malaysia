@@ -65,12 +65,15 @@ class VaultReader:
                     body = parts[2].strip()
                 except yaml.YAMLError:
                     # Frontmatter parse failed, treat whole file as body
+                    frontmatter = {}
                     body = content.strip()
             else:
                 # Only one '---' or trailing '---', treat whole file as body
+                frontmatter = {}
                 body = content.strip()
         else:
             # No frontmatter or YAML disabled, treat whole file as body
+            frontmatter = {}
             body = content.strip()
 
         return {

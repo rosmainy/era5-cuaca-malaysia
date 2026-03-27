@@ -120,6 +120,14 @@ Build self-upgrading multi-agent team with:
 - **Status:** READY (Sprint 28C resume)
 - **Goal:** Apply JSON logging to src/utils/logger.py.
 
+### Sprint 31C: Production Logging Upgrade ✅
+- **Upgrade:** JSON structured logging + QueueHandler + context injection
+- **Backward Compatible:** Yes (old get_logger() still works)
+- **Tests:** 8 new tests added (13/13 total in test_logger.py)
+- **Dependencies:** stdlib only ($0)
+- **Time:** ~40 min (build + review + test)
+- **Status:** ✅ COMPLETE
+
 ---
 
 ## 👀 REVIEW
@@ -589,15 +597,25 @@ Build self-upgrading multi-agent team with:
 
 ---
 
+### Sprint 31C: Production Logging Upgrade ✅
+- **Upgrade:** JSON structured logging + QueueHandler + context injection
+- **Backward Compatible:** Yes (old get_logger() still works)
+- **Tests:** 13 logger tests (total 86: 84P, 2S)
+- **Dependencies:** stdlib only ($0)
+- **Builder:** Claude Code (14 min)
+- **Status:** ✅ COMPLETE
+
 ## Metrics
-- **Total Lessons:** 117 (Session 30 complete, Sprint 31-Phase 0)
-- **Vault Files:** 50 (was 49, +1 research note)
+- **Total Lessons:** 121 (Session 31C complete)
+- **Vault Files:** 53 (PyCharm = Obsidian)
 - **Ghost Links:** 0
-- **Tests:** 78/78 (76P, 2S)
+- **Tests:** 86/86 (84P, 2S)
+- **Sprints:** 26 (Session 31 active)
+- **Architecture:** Pipeline v2.6 (Active)
+- **API Keys secured:** 2 (GitHub, Tavily)
 - **Docs YAML Compliance:** 100%
 - **Agent Upgrade:** Phase 1 COMPLETE ✅ (60 Skills Portfolio Optimized)
 - **Pattern Research:** 15 notes in inbox (Session 29 adds 1)
-- **Docs Compliance:** 11/11 docs files have YAML frontmatter (100%)
 - **Active Skill Set:** ~20 core skills identified (optimized from 60)
 - **Warm-up Optimization:** 67% reduction (9→3 files)
 - **Competitive Moat:** Knowledge breadth (60 skills) + curation expertise + FalakTech IP

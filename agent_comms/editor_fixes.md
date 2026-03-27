@@ -370,4 +370,59 @@ updated: 2026-03-19
 **Next Steps:**
 - Sesi 31: Integrasi Tavily MCP ke dalam Gemini CLI.
 - Sesi 31: Kemas kini warm-up prompt dengan arahan REST API.
-- Sesi 31: Sambung Sesi 30C (Logging Patterns).
+
+---
+
+## Junie Capability Discovery — Tavily Integration Tests
+
+**Date:** 2026-03-27 (Session 30 extension)
+
+### Test Results:
+
+**Test 1 — MCP Support:**
+[PASS/PARTIAL]: Junie has hidden config directories at `~/.junie/` and `/mnt/c/Users/rosma/.junie/`.
+Details: `~/.junie/settings.json` confirms `braveMode: true`. There are `mcp` subdirectories, but `/mcp list` or `junie` CLI command is not available in the current bash environment. However, Junie's internal tools (`web_search`) work and are likely powered by these configs.
+
+**Test 2 — Tavily Direct API (curl):**
+[PASS]: Successfully called Tavily API via bash `curl`.
+Sample output: `{"query":"Python async logging best practices","results":[{"url":"...","title":"...","content":"..."}]...}`
+Conclusion: Junie can use Tavily for real-time structured research via bash.
+
+**Test 3 — Brave Search:**
+[AVAILABLE]: `web_search` tool is available and verified working.
+Method: Built-in tool call. Configured via `~/.junie/settings.json`.
+
+**Test 4 — Python Wrapper:**
+[PASS]: Created `/tmp/test_tavily.py` and successfully fetched search results.
+Proof: Received valid JSON with 3 results for "pytest async fixtures".
+
+### Discovered Capabilities:
+
+**Web Search Access:**
+- Tavily API: **YES** (via bash curl and Python)
+- Brave: **YES** (via built-in `web_search` tool)
+- Method: Hybrid (Internal tool for quick search, Bash/Python for deep research using Tavily)
+
+**Hidden Powers Unlocked:**
+- **Real-time Research:** Junie can now verify coding patterns and library documentation in real-time using Tavily's structured JSON output, which is superior to raw HTML search.
+- **Independence:** Junie can perform web research even if built-in tools were restricted, as long as network access and API keys exist.
+
+**Strategic Impact:**
+- Research capability: **ENHANCED** (Tavily provides better signal-to-noise for agents).
+- Independence from Gemini: **INCREASED** (Can fetch data without relying solely on Gemini's knowledge cut-off).
+- Backup builder strength: **ENHANCED** (Better error resolution by searching for latest fixes).
+
+### Recommendations:
+
+**Tavily Integration (Confirmed Working):**
+1. Create `src/utils/tavily_bridge.py` as a permanent research utility.
+2. Update `.junie/guidelines.md` to officially include "Real-time Research" as a capability.
+3. Use Tavily for complex architectural questions where `web_search` might be too shallow.
+
+### Next Actions (Session 31):
+- [ ] Implement `src/utils/tavily_bridge.py`.
+- [ ] Formalize research workflow in `guidelines.md`.
+- [ ] First use case: Search for "ERA5 API rate limits 2026" to update project knowledge.
+
+Time spent: 10 minutes
+Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".

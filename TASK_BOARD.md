@@ -87,12 +87,9 @@ Build self-upgrading multi-agent team with:
 
 ### Sprint 30F: Tavily Account Discovery ✅
 - **Discovery:** Active Tavily account (rosmainyenterprise@gmail.com)
-- **Plan:** Researcher plan, 1,000 free credits/month
-- **API Key:** Stored in .env (secure)
-- **MCP:** Remote server available for Gemini integration
-- **Status:** Documented, ready for Session 31 integration
-- **Strategic Value:** Complements MCP GitHub (web search + code search)
-- **Time:** 5 min (account verification + documentation)
+- **Capability Unlock:** Verified Junie can use Tavily via bash/python (Session 30 Extension) ✅
+- **Strategic Impact:** Research-Enabled Editor (better pattern verification)
+- **Status:** Documented in `agent_comms/editor_fixes.md`
 
 ### Sprint 30C: Warm-up Integration 🟡
 - **Status:** READY (Planned for next session)

@@ -29,7 +29,8 @@
       "Bash(.cda/venv/Scripts/python.exe -m pytest tests/test_logger.py -v --tb=short)",
       "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m pytest tests/test_logger.py -v --tb=short)",
       "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m pytest tests/ -v --tb=short)",
-      "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m git status)"
+      "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m git status)",
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" http://127.0.0.1:27123/vault/)"
     ]
   },
   "enabledMcpjsonServers": [

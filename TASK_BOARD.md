@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-28 (Session 33 START)
+**Last Updated:** 2026-03-28 (Session 33E)
 **Current Phase:** Product Factory Mode (Pipeline v3.8, 60 Skills Active)
-**Status:** 🟡 Sesi 33 ACTIVE (Junie Deep Dive)
-**Completed:** 35 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT)
-**Progress:** 85% ERA5 (12/14 MVP done) | Vault 56 files | Tests 124/124 (122P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
+**Status:** 🟢 Sesi 33 ACTIVE (Pipeline Hardening)
+**Completed:** 39 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault 57 files | Tests 124/124 (122P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
@@ -70,79 +70,17 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
+### Sprint 33E: Pipeline Hardening ✅
+- **Goal:** Cleanup metrics and fix tracking files.
+- **Assigned:** Builder B (Junie)
+- **Status:** ✅ COMPLETE
+
 ### Sprint 33-AUDIT: Full Junie Deep Dive ✅
 - **Goal:** Audit Junie's actual capabilities in PyCharm + WSL environment.
 - **Assigned:** Builder B (Junie)
 - **Status:** ✅ COMPLETE
 - **Outcome:** Terminal capabilities identified, risks documented, power-ups confirmed.
 - **Report:** `knowledge/00-inbox/junie-terminal-ide-capability-audit.md`.
-
-### Sprint 32C: MVP-12 — Processing Tests ✅
-- **Goal:** Unit tests for GeoJSON parsing, radar processor, and state boundaries.
-- **Assigned:** Builder B (Junie)
-- **Status:** ✅ COMPLETE
-- **Note:** Gemini review approved after Lead overruled mock isolation suggestion for static project files. Mocking applies to external APIs only.
-
-### Sprint 32-EAP: Junie EAP Audit ✅ (Junie)
-- **Status:** ✅ COMPLETE
-- **Results:** Junie EAP Audit (10 min) complete. Found `braveMode: true`, 110 sessions, OpenJDK 21.
-- **Findings:** Documented in `knowledge/00-inbox/junie-eap-audit.md`.
-
-### Sprint 32-INFRA: Verification (Junie) ✅
-- **Status:** ✅ COMPLETE
-- **Results:** File Tree Sync (54 files) PASS, Lead Directives (Session 32) PASS.
-- **Note:** REST API (127.0.0.1:27123) Connection Refused from WSL (Firewall). Lesson #123 added. Not a blocker for agents.
-
-### Sprint 32A: Session 31 Code Review ✅
-- **Status:** ✅ COMPLETE (Gemini approved)
-- **Results:** Logger + Tavily Wrapper verified and merged.
-
-### Sprint 32B: MVP-11 + MVP-13 Dual Builder ✅
-- **Status:** ✅ COMPLETE
-- **Results:** MVP-11 (Data Source Tests) + MVP-13 (README Update) finished in parallel.
-- **Evidence:** 110 tests total passing (108P, 2S).
-
-### Sprint 30A: REST API Research ✅
-- **Status:** ✅ COMPLETE (Gemini research done)
-- **Results:** Obsidian Local REST API verified as best path.
-
-### Sprint 30B: REST API Verification ✅
-- **Status:** ✅ COMPLETE (Success — Knowledge vault access confirmed)
-- **Outcome:** GAME CHANGER 🔥
-
-### Sprint 30E: MCP GitHub Setup ✅
-- **Time:** 5 min
-- **Status:** ✅ COMPLETE
-- **Setup:** GitHub PAT generated, stored in .env, .gemini/settings.json configured
-- **Verification:** 26 MCP GitHub tools available, connection tested (5 commits retrieved)
-- **Security:** Token in .env (gitignored), NOT in PowerShell env (volatile)
-- **Benefit:** Permanent research capability upgrade (code search > web search)
-- **Lessons:** #112 (MCP verification), #113 (GitHub setup)
-
-### Sprint 30F: Tavily Account Discovery ✅
-- **Discovery:** Active Tavily account (rosmainyenterprise@gmail.com)
-- **Capability Unlock:** Verified Junie can use Tavily via bash/python (Session 30 Extension) ✅
-- **Strategic Impact:** Research-Enabled Editor (better pattern verification)
-- **Status:** Documented in `agent_comms/editor_fixes.md`
-
-### Sprint 31A: Tavily MCP Integration ✅
-- **Setup:** Remote MCP server added to .gemini/settings.json
-- **Config:** Tavily URL with embedded API key
-- **Verification:** JSON validated, MCP servers: [tavily]
-- **Lesson:** #118 added
-- **Time:** ~10 min
-- **Status:** ✅ COMPLETE (pending Gemini restart verification)
-
-### Sprint 30G: Junie Capability Unlock ✅
-- **Tests Performed:** 4 capability tests (MCP, Tavily API, Brave, Python)
-- **Results:** 3 PASS, 1 PARTIAL (MCP infrastructure found but not CLI-exposed)
-- **Discovery:** Junie has 3 web search methods (most among all agents)
-- **Methods:** web_search (Brave) + Tavily API (bash) + Python wrapper
-- **Impact:** Role expanded from Editor to Research-Enabled Closer
-- **Strategic Value:** Pipeline insurance (backup research, backup build, primary test/docs)
-- **Config Found:** ~/.junie/settings.json (braveMode:true, sessionCount:108)
-- **Time:** 10 min (capability unlock test)
-- **Outcome:** GAME CHANGER — agent role restructure triggered
 
 ### Sprint 30C: Warm-up Integration 🟡
 - **Status:** READY (Planned for next session)
@@ -151,14 +89,6 @@ Build self-upgrading multi-agent team with:
 ### Sprint 30D: Logging Patterns 🟡
 - **Status:** READY (Sprint 28C resume)
 - **Goal:** Apply JSON logging to src/utils/logger.py.
-
-### Sprint 31C: Production Logging Upgrade ✅
-- **Upgrade:** JSON structured logging + QueueHandler + context injection
-- **Backward Compatible:** Yes (old get_logger() still works)
-- **Tests:** 8 new tests added (13/13 total in test_logger.py)
-- **Dependencies:** stdlib only ($0)
-- **Time:** ~40 min (build + review + test)
-- **Status:** ✅ COMPLETE
 
 ---
 
@@ -208,6 +138,17 @@ Build self-upgrading multi-agent team with:
 ## 📥 DONE
 
 (Tasks yang sudah siap dan di-review)
+
+### Sprint 32C: MVP-12 — Processing Tests ✅
+- **Goal:** Unit tests for GeoJSON parsing, radar processor, and state boundaries.
+- **Assigned:** Builder B (Junie)
+- **Status:** ✅ COMPLETE
+- **Note:** Gemini review approved after Lead overruled mock isolation suggestion for static project files. Mocking applies to external APIs only.
+
+### Sprint 32B: MVP-11 + MVP-13 Dual Builder ✅
+- **Status:** ✅ COMPLETE
+- **Results:** MVP-11 (Data Source Tests) + MVP-13 (README Update) finished in parallel.
+- **Evidence:** 110 tests total passing (108P, 2S).
 
 ### Sprint 28A: Strategic Skills Audit ✅
 - Analyzed all 56 skills (46 ECC base + 10 FalakTech)
@@ -569,46 +510,12 @@ Build self-upgrading multi-agent team with:
 
 ## 🎯 NEXT PRIORITIES (UPDATED)
 
-### Session 30 Priorities (NEXT SESSION)
-- **Sprint 30A:** Research Obsidian REST API Bridge (Gemini research, ~20 min)
-  - Obsidian Local REST API plugin (coddingtonbear) — endpoints, auth, install
-  - Smart Connections API — does v4.1.8 expose HTTP endpoint for RAG queries?
-  - Goal: Claude Code queries vault via bash curl (no proxy, no MCP)
-  - **Priority:** HIGH ⭐⭐⭐ (Game Changer)
-
-- **Sprint 30B:** Test New 3-File Warm-up Prompt (~10 min)
-  - Skills auto-loaded (0 API calls for static context)
-  - Read only: lead_directives.md, TASK_BOARD.md, builder_output.md
-  - Target: < 5 min warm-up (was 15 min)
-
-- **Sprint 30C:** Resume Sprint 28C Logging Patterns (~40 min)
-  - Apply JSON logging, QueueHandler, async context to src/utils/logger.py
-  - Research note ready: research-python-logging-patterns.md
-
-### Session 24 (RAG Integration) — PLANNED
-- **Sprint 24A:** RAG in Obsidian Setup (1-2 hours)
-  - Install Smart Connections plugin (or similar)
-  - Configure Google Gemini API for free embeddings
-  - Index vault (31 files)
-  - Test semantic search vs keyword search
-  - Document in knowledge/30-engine/rag-integration.md
-  - **Priority:** HIGH
-  - **Status:** ⏳ PENDING TUAN RESUME
-
-- **Sprint 24B:** Nemotron Integration Test (DEFERRED to after 24A)
-  - EXP-17: Benchmark Nemotron vs Step 3.5 Flash
-  - Dual cloud setup (Ollama + NVIDIA Build)
-  - **Status:** ⏳ PLANNED
-
-### Session 27 (Skill Migration & Hook Harmonization) — PLANNED
-- **Sprint 27A:** Migrate 30-engine/ patterns to ECC Skills
-  - Convert 15 curated patterns into SKILL.md format
-  - Verify skill health via `skill-health` command
-  - Document in knowledge/30-engine/ecc-skill-migration.md
-- **Sprint 27B:** Harmonize ECC Hooks with FalakTech Workflow
-  - Customize `session-end.js` to update TASK_BOARD.md automatically
-  - Integrate `vault_reader.py` logic into ECC `PreToolUse` hook
-  - Status: ⏳ PLANNED
+### Session 33+: Power-Up Implementation
+- **VaultBridge:** Automated knowledge sync (Vault → Project)
+- **Tavily Parser:** Structured research extraction
+- **Warm-up REST:** Integrate vault retrieval into agent boot
+- **CI Readiness:** Validate headless execution
+- **Priority:** HIGH ⭐⭐⭐ (Pipeline Hardening)
 
 ### Phase 1: Agent Upgrade (COMPLETE)
 1. **EXP-10..15:** Foundation delivered (GitHub MCP, Pattern Injection, Knowledge Vault)

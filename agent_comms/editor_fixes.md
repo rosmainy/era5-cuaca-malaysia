@@ -545,3 +545,28 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 - Keep using Pipeline v3.8 (Junie as Heavy Lifter).
 - Documented findings in `knowledge/00-inbox/junie-terminal-ide-capability-audit.md`.
 - No model changes required (Gemini Flash is performing well).
+
+---
+
+## Sprint 33E — Pipeline Hardening (2026-03-28)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Metric Cleanup:** Updated `TASK_BOARD.md` and `CLAUDE_WEB_LEAD.md` with accurate progress (93%), vault count (57), and session status (33 ACTIVE).
+2. **Task Organization:** Moved `MVP-11`, `MVP-12`, and `MVP-13` to the `DONE` section in `TASK_BOARD.md`.
+3. **Priorities Update:** Replaced stale references in `NEXT PRIORITIES` with upcoming infrastructure goals (VaultBridge, Tavily Parser, Warm-up REST).
+4. **CI Readiness:** Created `knowledge/00-inbox/headless-ci-readiness.md` with a comprehensive checklist for non-interactive execution.
+
+**Issues Escalated to Builder:**
+- Tiada.
+
+**Files Modified:**
+- TASK_BOARD.md
+- CLAUDE_WEB_LEAD.md
+- knowledge/00-inbox/headless-ci-readiness.md (NEW)
+- agent_comms/editor_fixes.md
+
+**Next Steps:**
+- Ready for final review of Session 33 infrastructure upgrades.
+- Git commit and push complete.

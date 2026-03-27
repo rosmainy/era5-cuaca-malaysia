@@ -426,3 +426,42 @@ Proof: Received valid JSON with 3 results for "pytest async fixtures".
 
 Time spent: 10 minutes
 Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
+
+---
+
+## Sprint 32-EAP — Junie EAP Audit (2026-03-27)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Junie EAP Audit → Audit complete, findings documented → `knowledge/00-inbox/junie-eap-audit.md`
+2. Config Verification → Verified `settings.json`, `config.json`, and environment variables → `PASS`
+3. Version Check → OpenJDK 21 detected, `junie` CLI not found in bash path → `INFO`
+
+**Issues Escalated to Builder:**
+- None.
+
+**Files Modified:**
+- `knowledge/00-inbox/junie-eap-audit.md` (NEW)
+- `agent_comms/editor_fixes.md` (Updated)
+
+**Next Steps:**
+- Sprint 32A can proceed with audit insights.
+
+---
+
+## [MVP-13] — Comprehensive README Update (2026-03-27)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Documentation → Rewrote README.md as proper project documentation → README.md
+
+**Issues Escalated to Builder:**
+- Tiada
+
+**Files Modified:**
+- README.md (lines 1-125)
+
+**Next Steps:**
+- Ready for final review by Tuan/Gemini.

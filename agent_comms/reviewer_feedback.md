@@ -152,6 +152,75 @@ The logic coverage is excellent. While Gemini suggested mocking project data fil
 
 ---
 
+## Sprint 33C Review — VaultBridge + Tavily Parser
+
+**Overall Status:** ✅ **APPROVED**
+
+**Files Reviewed:**
+- `src/utils/vault_reader.py` (Enhanced by Claude Code)
+- `src/utils/tavily_wrapper.py` (Enhanced by Junie)
+- `tests/test_vault_reader.py`
+- `tests/test_tavily_wrapper.py`
+
+---
+
+### 1. src/utils/vault_reader.py
+**Builder Attribution:** Builder A (Architect — Claude Code)
+
+**✅ GOOD PRACTICES:**
+- **Silent Fallback:** Implementasi `_rest_get` menggunakan `try...except Exception` dengan `timeout=3` memastikan sistem tidak "hang" atau "crash" jika plugin Obsidian REST API tidak aktif.
+- **Backward Compatibility:** Signature fungsi `read_note` dikekalkan dengan penambahan parameter opsional `prefer_rest=False`, membolehkan integrasi sedia ada berfungsi tanpa modifikasi.
+- **Hybrid Source Tracking:** Penambahan field `source` ("local" atau "rest") dalam return dict memudahkan debugging untuk mengetahui dari mana data diperolehi.
+
+**⚠️ ISSUES FOUND:**
+- **Optional (Nice to Have):** Logik pembahagian frontmatter `content.split('---', 2)` masih bersifat "greedy" terhadap pemisah `---`. Jika terdapat horizontal rule `---` dalam body teks, ia mungkin tersalah parse. Namun, ini konsisten dengan implementasi asal.
+
+---
+
+### 2. src/utils/tavily_wrapper.py
+**Builder Attribution:** Builder B (Heavy Lifter — Junie)
+
+**✅ GOOD PRACTICES:**
+- **Structured Data:** Penggunaan `dataclass` untuk `SearchResult` meningkatkan kejelasan struktur data berbanding raw dictionary.
+- **Defensive Parsing:** Fungsi `_parse_results` menggunakan `res.get()` dengan nilai default dan `try...except` blok untuk menangani data yang tidak lengkap atau malformed (cth: `score` bukan float) secara anggun.
+- **Zero-Dependency:** Mengekalkan integriti projek dengan menggunakan standard library sahaja (`urllib`, `dataclasses`).
+
+**⚠️ ISSUES FOUND:**
+- None. Implementasi sangat bersih dan profesional.
+
+---
+
+### 3. Verification (Tests)
+
+**test_vault_reader.py:**
+- **Mocking:** Menggunakan `@patch("urllib.request.urlopen")` dengan betul untuk mensimulasikan kegagalan dan kejayaan REST API tanpa melakukan network call sebenar.
+- **Coverage:** Meliputi senario kegagalan kunci API (`_rest_get_no_key`) dan kegagalan sambungan (`_rest_get_fallback`).
+
+**test_tavily_wrapper.py:**
+- **Robustness:** Ujian `test_parse_results_handles_malformed` membuktikan wrapper mampu mengendalikan JSON response yang kotor dari API.
+- **Integration:** Menambah ujian untuk `search_structured` bagi memastikan `dataclass` berfungsi seperti yang dijangka.
+
+---
+
+### Cross-Builder Quality Comparison
+- **Builder A (Claude):** Menunjukkan ketelitian dalam integrasi infrastruktur (REST API bridge).
+- **Builder B (Junie):** Menunjukkan kematangan dalam pemprosesan data berstruktur (SearchResult dataclass).
+- **Verdict:** Kedua-dua builder mematuhi Pipeline v3.8 dengan cemerlang. Kualiti kod Junie (Heavy Lifter) kini setanding dengan Architect dalam aspek kualiti gred-produksi.
+
+**RECOMMENDATION:**
+- ✅ **APPROVE** dan sedia untuk merge.
+- Kod ini menyediakan asas yang kukuh untuk **MVP-04** (Advanced Visualization) yang memerlukan carian data cuaca yang lebih mendalam dan pantas.
+
+**Next Steps:**
+- Update `TASK_BOARD.md` status → **DONE**.
+- Teruskan ke Sprint seterusnya bagi **MVP-04**.
+
+**Reviewer Signature:**
+*Gemini CLI (Reviewer Agent)*
+*2026-03-28*
+
+---
+
 ## Junie Terminal Capability Deep Dive — Curated Findings (Session 32)
 
 **Overall Status:** ✅ VALIDATED & STRATEGICALLY ALIGNED

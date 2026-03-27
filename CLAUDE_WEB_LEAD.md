@@ -54,6 +54,18 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 33 (2026-03-28) — Pipeline Hardening + Power-Ups
+- Sprint 33-AUDIT: Junie Deep Dive complete (terminal capabilities documented)
+- Sprint 33E: Metric cleanup (ERA5 85%→93%, stale refs removed, CI checklist created)
+- Sprint 32C-FIX: Mock isolation in test_geojson_handler.py (10→21 tests, bonus)
+- Sprint 33C-BUILD: VaultBridge REST fallback + Tavily structured parser
+- Sprint 33C-REVIEW: Gemini APPROVED (zero issues found)
+- Discovery: Junie code quality "setaraf Architect" (Gemini quote)
+- Tests: 124 → 144 (+20 new tests)
+- Vault: 56 → 57 (+1 headless checklist)
+- File Tree Abstraction validated: 5 coordination tasks, 0 frameworks, $0
+- Outcome: Power-ups delivered, foundation hardened, ready to ship
+
 ### Session 32 (2026-03-28) — Dual Builder Validated + Pipeline v3.8
 - Sprint 32-INFRA: Fixed stale lead_directives.md, REST API auth
 - Sprint 32-EAP: Quick Junie audit (OpenJDK 21, Brave mode, 110 sessions)
@@ -987,22 +999,25 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- **Vault Files:** 57 (was 55)
-- **Lessons:** 127
-- **Tests:** 124/124 (122P, 2S)
-- **ECC Skills:** 60 TOTAL
-- **Pipeline:** v3.8
-- **ERA5 Progress:** 93% (13/14 MVP)
-- **Session:** 33 ACTIVE
-- **Builders:** 2 (Claude Code = Architect, Junie = Heavy Lifter)
-- **MCP Tools:** 32 (26 GitHub + 6 Tavily)
-- **Junie Research Methods:** 3 (Brave + Tavily + Python)
-- **Last Updated:** 2026-03-28 (Session 33E)
-- **Version:** 3.8 (Architect + Heavy Lifter splitting)
+- Vault Files: 57
+- Lessons: 127
+- Tests: 144/144 (142P, 2S)
+- ECC Skills: 60 TOTAL
+- Pipeline: v3.8
+- ERA5 Progress: 93% (13/14 MVP)
+- Session: 33 COMPLETE
+- Builders: 2 (Claude Code = Architect, Junie = Heavy Lifter)
+- MCP Tools: 32 (26 GitHub + 6 Tavily)
+- Junie Research Methods: 3 (Brave + Tavily + Python)
+- Last Updated: 2026-03-28 (Session 33 complete)
+- Version: 3.8
 
 ---
 
 ## DECISIONS LOG
+| 28 Mac 2026 | VaultBridge REST fallback | REST-first file-fallback pattern in vault_reader.py | Agents read vault via HTTP when available, zero breaking changes |
+| 28 Mac 2026 | Tavily structured parser | SearchResult dataclass for consistent search parsing | Research quality improvement across all agents |
+| 28 Mac 2026 | ERA5 recount 85%→93% | 13/14 MVP verified complete, only MVP-04 (LOW) remaining | Accurate progress tracking restored |
 | 27 Mac 2026 | MCP GitHub setup complete | .gemini/settings.json + .env token configured | 26 research tools unlocked (search code, list commits, analyze issues) |
 | 27 Mac 2026 | REST API verified working | Obsidian Local REST API serves knowledge/ vault via HTTP localhost:27123 | Hybrid access pattern: project files (read_file) + knowledge (REST API) |
 | 26 Mac 2026 | MCP Obsidian incompatible with proxy | proxy_v3.py blocks MCP execution (tools load, calls hang 41+ min) | Lesson #107 — NEVER retry MCP with proxy |

@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-28 (Session 33E)
+**Last Updated:** 2026-03-28 (Session 33 COMPLETE)
 **Current Phase:** Product Factory Mode (Pipeline v3.8, 60 Skills Active)
-**Status:** 🟢 Sesi 33 ACTIVE (Pipeline Hardening)
+**Status:** 🟢 Session 33 COMPLETE
 **Completed:** 39 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault 57 files | Tests 124/124 (122P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault 57 files | Tests 144/144 (142P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
@@ -70,10 +70,39 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
-### Sprint 33E: Pipeline Hardening ✅
-- **Goal:** Cleanup metrics and fix tracking files.
+(Kosong — Sesi 33 selesai)
+
+---
+
+## 👀 REVIEW
+
+(Kosong — Sesi 33 selesai)
+
+---
+
+## 📥 DONE
+
+### Sprint 33E: Pipeline Hardening + Metric Cleanup ✅
+- **Goal:** Fix stale metrics, clean references, add CI checklist
 - **Assigned:** Builder B (Junie)
 - **Status:** ✅ COMPLETE
+- **Changes:** ERA5 85%→93%, vault count synced, MVP-11/12/13 moved to DONE, stale priorities cleaned
+- **New file:** knowledge/00-inbox/headless-ci-readiness.md
+
+### Sprint 33C: VaultBridge + Tavily Structured Parser ✅
+- **Goal:** Three infrastructure power-ups ($0 cost)
+- **Assigned:** Claude Code (architecture) + Junie (implementation) + Gemini (review)
+- **Status:** ✅ COMPLETE — APPROVED by Gemini
+- **Tests:** +20 new (124→144 total, 142P 2S)
+- **Files enhanced:** vault_reader.py, tavily_wrapper.py + tests
+- **Pattern:** REST-first, file-fallback (zero breaking changes)
+
+### Sprint 32C-FIX: Mock Isolation in test_geojson_handler.py ✅
+- **Goal:** Full mock isolation for GeoJSON tests
+- **Assigned:** Builder B (Junie, self-initiated)
+- **Status:** ✅ COMPLETE
+- **Tests:** 10→21 in test_geojson_handler.py
+- **Impact:** No real file I/O in processing tests
 
 ### Sprint 33-AUDIT: Full Junie Deep Dive ✅
 - **Goal:** Audit Junie's actual capabilities in PyCharm + WSL environment.
@@ -81,63 +110,6 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 - **Outcome:** Terminal capabilities identified, risks documented, power-ups confirmed.
 - **Report:** `knowledge/00-inbox/junie-terminal-ide-capability-audit.md`.
-
-### Sprint 30C: Warm-up Integration 🟡
-- **Status:** READY (Planned for next session)
-- **Goal:** Add REST API commands to warm-up prompt.
-
-### Sprint 30D: Logging Patterns 🟡
-- **Status:** READY (Sprint 28C resume)
-- **Goal:** Apply JSON logging to src/utils/logger.py.
-
----
-
-## 👀 REVIEW
-
-(Tasks siap, tunggu review)
-
-(Kosong — all reviewed items moved to DONE)
-
----
-
-### Sprint 29A: Warm-up Optimization ✅
-- **Phase 1:** 4 ECC skills created (falaktech-builder-role, falaktech-vault-structure, falaktech-builder-profile, falaktech-lessons-core)
-- **Phase 2:** MCP Obsidian DEFINITIVELY FAILED — proxy_v3.py blocks MCP execution (tools load but calls hang indefinitely). Lesson #107.
-- **Phase 2B:** Config automation via Junie (scripts/update_claude_config.py, JSON validated)
-- **Phase 3:** New warm-up prompt ready (9→3 files, 67% reduction)
-- **DISCOVERY:** Obsidian Local REST API as alternative bridge (bypasses proxy entirely!)
-- **Gemini Review:** APPROVED ✅
-- **Lessons:** #107 (MCP proxy incompatible), #108 (safe JSON manipulation), #109 (REST API alternative)
-- **Time:** ~90 min total
-- **Outcome:** 67% warm-up speed improvement ✅ + game-changing REST API path identified
-- **Status:** ✅ COMPLETE
-
----
-
-### Sprint 29A: Skills Migration & MCP Test ✅
-- **Phase 1 (Skills):** 4 FalakTech skills created globally ✅
-- **Phase 2 (MCP):** Configured but aborted due to proxy hangs ❌
-- **Phase 3 (Warm-up):** New 3-file prompt prepared (67% faster) ✅
-- **Lessons:** #107 (Config path), #108 (JSON manipulation) verified ✅
-- **Status:** ✅ DONE (Approved by Reviewer)
-
----
-
-### Session 22 (File Tree Abstraction Documentation)
-- **Sprint 22A:** Document file-tree abstraction pattern ✅
-  - Gemini: Created youtube-agent-workflow-tbVtt2.md (transcript)
-  - Gemini: Created file-tree-abstraction.md (core pattern)
-  - Junie: Updated pipeline-v2-6.md (abstraction section)
-  - Junie: Added lessons #69-75 (total: 75 lessons)
-  - Junie: Assigned File Tree Synchronization Monitor role
-  - Junie: Created file-tree-monitoring.md SOP
-  - Vault: 12 → 15 files (+3 new: transcript, pattern, SOP)
-  - Impact: Validated FalakTech architecture, documented competitive advantage
-  - **Status:** ✅ COMPLETE
-
-## 📥 DONE
-
-(Tasks yang sudah siap dan di-review)
 
 ### Sprint 32C: MVP-12 — Processing Tests ✅
 - **Goal:** Unit tests for GeoJSON parsing, radar processor, and state boundaries.
@@ -510,12 +482,12 @@ Build self-upgrading multi-agent team with:
 
 ## 🎯 NEXT PRIORITIES (UPDATED)
 
-### Session 33+: Power-Up Implementation
-- **VaultBridge:** Automated knowledge sync (Vault → Project)
-- **Tavily Parser:** Structured research extraction
-- **Warm-up REST:** Integrate vault retrieval into agent boot
-- **CI Readiness:** Validate headless execution
-- **Priority:** HIGH ⭐⭐⭐ (Pipeline Hardening)
+### Session 34 Priorities (NEXT SESSION)
+- **Option C Selected:** Pipeline v3.9 Upgrade
+- **Sprint 34A:** Test VaultBridge REST in live session (Claude Code reads vault via HTTP, ~15 min)
+- **Sprint 34B:** Warm-up REST integration — add REST API test to warm-up prompt (~10 min)  
+- **Sprint 34C:** Headless/CI readiness implementation (from checklist created in 33E, ~30 min)
+- **Stretch Goal:** If time permits, begin Streamlit MVP design (Option A for Session 35)
 
 ### Phase 1: Agent Upgrade (COMPLETE)
 1. **EXP-10..15:** Foundation delivered (GitHub MCP, Pattern Injection, Knowledge Vault)
@@ -545,14 +517,24 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 
 ## Metrics
-- **Total Lessons:** 122 (Session 31 complete)
-- **Vault Files:** 54 (Session 31 documented)
-- **Tests:** 93/93 (91P, 2S)
-- **Pipeline:** v3.7 (Dual Builder Model 🔥)
+- **Total Lessons:** 127
+- **Vault Files:** 57
+- **Tests:** 144/144 (142P, 2S)
+- **Pipeline:** v3.8 → targeting v3.9
 - **Builders:** 2 (Claude Code + Junie)
 - **MCP Tools:** 32 (26 GitHub + 6 Tavily)
-- **Gemini Warm-up:** 3 files / ~2 min
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
+
+### Session 33 COMPLETE ✅ 🔥
+- **Sprint 33-AUDIT:** Junie Deep Dive complete (terminal capabilities documented)
+- **Sprint 33E:** Metric cleanup (ERA5 85%→93%, stale refs removed, CI checklist created)
+- **Sprint 32C-FIX:** Mock isolation in test_geojson_handler.py (10→21 tests, bonus)
+- **Sprint 33C-BUILD:** VaultBridge REST fallback + Tavily structured parser
+- **Sprint 33C-REVIEW:** Gemini APPROVED (zero issues found)
+- **Discovery:** Junie code quality "setaraf Architect" (Gemini quote)
+- **Tests:** 124 → 144 (+20 new tests)
+- **Vault:** 56 → 57 (+1 headless checklist)
+- **Outcome:** Power-ups delivered, foundation hardened, ready to ship
 
 ### Session 31 COMPLETE ✅ 🔥
 - **Sprint 31-HOTFIX:** Gemini warm-up fixed (30 min → 2 min, 93% faster)

@@ -93,6 +93,14 @@ Build self-upgrading multi-agent team with:
 - **Strategic Impact:** Research-Enabled Editor (better pattern verification)
 - **Status:** Documented in `agent_comms/editor_fixes.md`
 
+### Sprint 31A: Tavily MCP Integration ✅
+- **Setup:** Remote MCP server added to .gemini/settings.json
+- **Config:** Tavily URL with embedded API key
+- **Verification:** JSON validated, MCP servers: [tavily]
+- **Lesson:** #118 added
+- **Time:** ~10 min
+- **Status:** ✅ COMPLETE (pending Gemini restart verification)
+
 ### Sprint 30G: Junie Capability Unlock ✅
 - **Tests Performed:** 4 capability tests (MCP, Tavily API, Brave, Python)
 - **Results:** 3 PASS, 1 PARTIAL (MCP infrastructure found but not CLI-exposed)

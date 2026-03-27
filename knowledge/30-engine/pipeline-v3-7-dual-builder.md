@@ -82,6 +82,25 @@ Cost: $0. Moat: 18-24 months to replicate.
 | Claude Web | Via Tuan paste (1st Brain) | ✅ ACTIVE |
 | Tuan | Obsidian app (Graph View, Ctrl+G) | ✅ ACTIVE |
 
+## Warm-up Patterns (Session 33 Update)
+
+### Warm-up Integration
+Agents should use the following methods for warm-up (pattern injection):
+1. **REST API (Preferred for Claude Code):** 
+   - Endpoint: `http://127.0.0.1:27123/vault/{path}`
+   - Auth: Bearer token from `.env`
+   - Advantage: Faster than direct file read for multiple patterns.
+   - Note: Requires Obsidian to be running on the host.
+
+2. **Direct File Read (Reliable Fallback):**
+   - `VaultReader.read_note(filename, prefer_rest=True)`
+   - Automatically falls back to local file if REST API is unavailable.
+
+### WSL Firewall Limitation (Lesson #123)
+- **Constraint:** WSL cannot reach Windows localhost (127.0.0.1) services by default due to Windows Firewall rules.
+- **Junie Impact:** Junie (running in WSL) will mostly rely on **Direct File Read** (local filesystem) as the REST API connection to the Windows host often fails/times out.
+- **Claude Code Impact:** Usually runs in a context where it can reach the REST API (if properly configured), but `VaultReader` ensures it never stalls.
+
 ## Version History
 - v3.6: REST API + MCP GitHub + Tavily (Session 30)
 - v3.7: Dual Builder Model (Session 31)

@@ -6,6 +6,7 @@ Tests: read_note, list_notes, search_notes, extract_links
 
 import pytest
 from pathlib import Path
+from unittest.mock import patch, MagicMock
 from src.utils.vault_reader import VaultReader
 
 
@@ -148,6 +149,60 @@ class TestVaultReader:
                 # Check if it's already a relative path
                 linked_note = VaultReader.read_note(link)
                 assert "error" not in linked_note, f"Broken vault link: [[{link}]]"
+
+    def test_read_note_source_local(self):
+        """Test that normal read_note returns local source"""
+        note = VaultReader.read_note("30-engine/pipeline-v2-6")
+        assert note["source"] == "local"
+
+    @patch("urllib.request.urlopen")
+    @patch("src.utils.vault_reader.VaultReader._get_api_key")
+    def test_read_note_rest_success(self, mock_get_key, mock_urlopen):
+        """Test reading a note via REST API success"""
+        mock_get_key.return_value = "fake_key"
+        
+        # Mock HTTP response
+        mock_response = MagicMock()
+        mock_response.read.return_value = b"---\ntitle: REST Note\n---\nBody from REST"
+        mock_response.__enter__.return_value = mock_response
+        mock_urlopen.return_value = mock_response
+
+        # Request with prefer_rest=True
+        note = VaultReader.read_note("30-engine/pipeline-v2-6", prefer_rest=True)
+
+        assert note["source"] == "rest"
+        assert note["frontmatter"]["title"] == "REST Note"
+        assert note["body"] == "Body from REST"
+        mock_urlopen.assert_called_once()
+
+    @patch("urllib.request.urlopen")
+    @patch("src.utils.vault_reader.VaultReader._get_api_key")
+    def test_read_note_rest_fallback(self, mock_get_key, mock_urlopen):
+        """Test fallback to local when REST API fails"""
+        mock_get_key.return_value = "fake_key"
+        
+        # Mock HTTP failure (exception)
+        mock_urlopen.side_effect = Exception("Connection refused")
+
+        # Request with prefer_rest=True
+        note = VaultReader.read_note("30-engine/pipeline-v2-6", prefer_rest=True)
+
+        # Should fallback to local
+        assert note["source"] == "local"
+        assert "Pipeline v2.6" in note["body"]
+
+    @patch("urllib.request.urlopen")
+    @patch("src.utils.vault_reader.VaultReader._get_api_key")
+    def test_read_note_rest_no_key(self, mock_get_key, mock_urlopen):
+        """Test fallback to local when no API key found"""
+        mock_get_key.return_value = None
+        
+        # Request with prefer_rest=True
+        note = VaultReader.read_note("30-engine/pipeline-v2-6", prefer_rest=True)
+
+        # Should fallback to local immediately
+        assert note["source"] == "local"
+        mock_urlopen.assert_not_called()
 
 
 if __name__ == "__main__":

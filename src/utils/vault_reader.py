@@ -8,9 +8,12 @@ Since: Session 20 (Pattern Injection workflow)
 """
 
 import os
+import urllib.request
+import urllib.error
+import json
 from pathlib import Path
 import re
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional
 
 try:
     import yaml
@@ -19,21 +22,66 @@ except ImportError:
     HAS_YAML = False
 
 VAULT_PATH = Path("knowledge")
+OBSIDIAN_REST_URL = "http://127.0.0.1:27123"
 
 
 class VaultReader:
-    """Read Obsidian vault files directly.
+    """Read Obsidian vault files directly or via REST API.
 
-    Provides static methods for accessing the knowledge vault without MCP.
-    Used in pattern injection workflow (see knowledge/30-engine/pattern-injection.md).
+    Provides static methods for accessing the knowledge vault.
+    Supports local file read with optional REST API fallback for warm-up.
     """
 
     @staticmethod
-    def read_note(filename: str) -> Dict[str, Any]:
+    def _get_api_key() -> Optional[str]:
+        """Get Obsidian API key from environment or .env file."""
+        api_key = os.environ.get("OBSIDIAN_API_KEY")
+        if not api_key:
+            try:
+                env_path = Path(".env")
+                if env_path.exists():
+                    with open(env_path, "r") as f:
+                        for line in f:
+                            if line.startswith("OBSIDIAN_API_KEY="):
+                                return line.strip().split("=", 1)[1]
+            except Exception:
+                pass
+        return api_key
+
+    @staticmethod
+    def _rest_get(path: str) -> Optional[str]:
+        """Internal helper for Obsidian REST API GET requests.
+        
+        Args:
+            path: Vault relative path (e.g., "30-engine/pipeline-v2-6.md")
+            
+        Returns:
+            File content as string, or None on failure (3s timeout).
+        """
+        api_key = VaultReader._get_api_key()
+        if not api_key:
+            return None
+
+        url = f"{OBSIDIAN_REST_URL}/vault/{path.lstrip('/')}"
+        req = urllib.request.Request(
+            url,
+            headers={"Authorization": f"Bearer {api_key}"}
+        )
+
+        try:
+            with urllib.request.urlopen(req, timeout=3) as response:
+                return response.read().decode("utf-8")
+        except Exception:
+            # Silent fallback per architecture
+            return None
+
+    @staticmethod
+    def read_note(filename: str, prefer_rest: bool = False) -> Dict[str, Any]:
         """Read a markdown note from vault.
 
         Args:
             filename: Note name without .md extension, can include folder prefix
+            prefer_rest: If True, attempts REST API before local file read
 
         Returns:
             Dictionary with keys:
@@ -41,21 +89,28 @@ class VaultReader:
             - frontmatter: dict (YAML parsed)
             - body: str (content after frontmatter)
             - links: list of [[bidirectional links]] found in body
-
-        Example:
-            >>> note = VaultReader.read_note("30-engine/pipeline-v2-6")
-            >>> print(note["frontmatter"]["version"])
+            - source: str ("local" or "rest")
         """
+        content = None
+        source = "local"
         file_path = VAULT_PATH / f"{filename}.md"
 
-        if not file_path.exists():
-            return {"error": f"Note not found: {filename}"}
+        # Try REST API if preferred
+        if prefer_rest:
+            content = VaultReader._rest_get(f"{filename}.md")
+            if content:
+                source = "rest"
 
-        try:
-            with open(file_path, 'r', encoding='utf-8') as f:
-                content = f.read()
-        except UnicodeDecodeError as e:
-            return {"error": f"Encoding error in {filename}: {str(e)}"}
+        # Fallback to local file if REST failed or not preferred
+        if content is None:
+            if not file_path.exists():
+                return {"error": f"Note not found: {filename}"}
+
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    content = f.read()
+            except Exception as e:
+                return {"error": f"Error reading {filename}: {str(e)}"}
 
         if HAS_YAML and content.startswith('---'):
             parts = content.split('---', 2)
@@ -80,7 +135,8 @@ class VaultReader:
             "filename": filename,
             "frontmatter": frontmatter,
             "body": body,
-            "links": VaultReader.extract_links(body)
+            "links": VaultReader.extract_links(body),
+            "source": source
         }
 
     @staticmethod

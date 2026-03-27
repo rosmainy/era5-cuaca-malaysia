@@ -14,6 +14,21 @@ import os
 import urllib.request
 import urllib.error
 from typing import Optional, Dict, Any, List
+from dataclasses import dataclass, asdict
+
+
+@dataclass
+class SearchResult:
+    """Structured search result from Tavily."""
+    title: str
+    url: str
+    content: str
+    score: float
+    raw_content: Optional[str] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Convert to dictionary."""
+        return asdict(self)
 
 
 class TavilySearch:
@@ -70,6 +85,43 @@ class TavilySearch:
             "search_depth": search_depth
         }
         return self._request("/search", payload)
+
+    def search_structured(self, query: str, **kwargs) -> List[SearchResult]:
+        """Perform search and return list of SearchResult objects.
+        
+        Args:
+            query: The search query.
+            **kwargs: Additional arguments for search() (max_results, search_depth).
+            
+        Returns:
+            List of SearchResult objects.
+        """
+        response = self.search(query, **kwargs)
+        return self._parse_results(response.get("results", []))
+
+    def _parse_results(self, results: List[Dict[str, Any]]) -> List[SearchResult]:
+        """Parse raw API results into SearchResult objects.
+        
+        Args:
+            results: List of raw result dictionaries from API.
+            
+        Returns:
+            List of SearchResult objects.
+        """
+        parsed = []
+        for res in results:
+            try:
+                parsed.append(SearchResult(
+                    title=res.get("title", "Untitled"),
+                    url=res.get("url", ""),
+                    content=res.get("content", ""),
+                    score=float(res.get("score", 0.0)),
+                    raw_content=res.get("raw_content")
+                ))
+            except (TypeError, ValueError):
+                # Handle malformed results gracefully
+                continue
+        return parsed
 
     def extract(self, url: str) -> Dict[str, Any]:
         """Extract content from a URL via Tavily.

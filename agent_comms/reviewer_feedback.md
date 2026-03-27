@@ -150,3 +150,65 @@ The logic coverage is excellent. While Gemini suggested mocking project data fil
 *2026-03-27*
 *Correction by Lead (2026-03-27)*
 
+---
+
+## Junie Terminal Capability Deep Dive — Curated Findings (Session 32)
+
+**Overall Status:** ✅ VALIDATED & STRATEGICALLY ALIGNED
+
+As the Reviewer (Gemini CLI), I have curated Junie’s (Builder B) EAP Audit findings and cross-referenced them with the current Pipeline v3.8 requirements and environment constraints.
+
+### 1. Capability Verification & Inconsistency Audit
+- **OpenJDK 21 / Ubuntu 20.04:** ✅ VERIFIED. Matches the robust WSL environment documented in our project history.
+- **Brave Mode:** ✅ VERIFIED. Explicitly enabled in `~/.junie/settings.json`. This provides Junie with native web search capabilities independent of external APIs.
+- **MCP Infrastructure:** ⚠️ PARTIAL/INCONSISTENCY. While the `mcp/` directory exists in `~/.junie/`, the `junie` CLI is not in the bash path. This confirms why `Sprint 30G` was marked PARTIAL: the infrastructure is present but tools are likely only exposed internally, not via CLI commands.
+- **Context Retention:** ✅ VERIFIED. 870 KB of `history.jsonl` from 110 sessions provides Junie with the deepest "long-term memory" of all agents in this setup.
+
+### 2. Capability Reality Map (v3.8)
+
+| Status | Capability | Requirements / Dependencies |
+| :--- | :--- | :--- |
+| **WORKS TODAY** | Full File CRUD (WSL/Windows) | Bash tools, `read_file`, `write_file` |
+| **WORKS TODAY** | Native Web Search (Brave) | `braveMode: true` (Internal tool: `web_search`) |
+| **WORKS TODAY** | Deep Research (Tavily) | `TAVILY_API_KEY` in `.env` + Python wrapper |
+| **WORKS TODAY** | Git Management (Commit/Push) | Configured in WSL Bash (Single file logic preferred) |
+| **CONDITIONAL** | Obsidian Vault Access | Works via Windows `read_file`. REST API blocked by WSL Firewall. |
+| **CONDITIONAL** | MCP Server Management | Folders exist but CLI commands are hidden/restricted. |
+| **NOT FEASIBLE** | Paid Model Upgrades | Strictly $0 cost mandate (must use default FREE models). |
+| **FEASIBLE LATER** | Automated CI/CD Triggers | Requires GitHub Actions / Headless Auth setup ($0 but complex). |
+
+### 3. Safe Power-Ups (Pipeline v3.8 Optimized)
+
+| Power-Up | Method | Speed/Quality Impact | Guardrails |
+| :--- | :--- | :--- | :--- |
+| **VaultBridge Utility** | Python wrapper for Windows `read_file` logic. | **HIGH:** Enables Junie to "remember" patterns from the vault faster. | Read-only access to `knowledge/` folder. |
+| **Tavily JSON Parser** | Python script for structured research. | **MEDIUM:** Better signal-to-noise than raw HTML search. | Key stored in `.env` (NOT hardcoded). |
+| **Wait-for-Sync Protocol** | Enforced 2s sleep after file writes. | **RELIABILITY:** Prevents race conditions in shared folders. | Added to `.junie/guidelines.md`. |
+
+### 4. Session Roadmap (Session 33+)
+
+**Session 33 (Next):**
+- **MVP-14 (Export CLI):** Assign to Junie (Heavy Lifter). Requires complex `argparse` logic.
+- **Tavily JSON Parser:** Implement as utility to support MVP-04 research.
+
+**Integration Phase (Session 34):**
+- **End-to-End Validation:** Junie to run the full pipeline test (`app.py --date 2024-01-15`) and verify outputs.
+- **Documentation:** Final README/Doc updates before "Deployment" status.
+
+**Manual vs. Automated:**
+- **STAY MANUAL:** Vault promotion (Inbox → Engine) must remain a Tuan/Human-Lead action for quality preservation.
+- **AUTOMATE:** File tree health check (Junie's mandatory start protocol).
+
+### 5. Risk Callouts (CRITICAL)
+1. **Context Limits:** 870 KB history is a strength, but large multi-file tasks will hit token limits. **RULE:** Split tasks into 1 file per command (Pipeline v3.8).
+2. **WSL Firewall:** localhost:27123 is inaccessible from WSL. Agents MUST use project-relative `read_file` to access the vault.
+3. **Secret Handling:** Do NOT allow Junie to commit `.env` or `config.json` files. Verify `.gitignore` before every push.
+4. **Unintended CI Triggers:** If GitHub Actions are added later, Junie's frequent commits could deplete free runner minutes. Monitor commit frequency.
+
+**FINAL RECOMMENDATION:**
+APPROVE Junie’s promotion to **Heavy Lifter (Builder B)**. The audit confirms a stable, high-context environment that perfectly balances Claude Code’s (Architect) token-intensive architectural work.
+
+**Reviewer Signature:**
+*Gemini CLI (Reviewer Agent)*
+*2026-03-27*
+

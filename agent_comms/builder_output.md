@@ -807,6 +807,54 @@ All tests passing. No regressions.
 
 ---
 
+## Session 32 — Sprint 32C-FIX: Mock Isolation in test_geojson_handler.py
+
+**Status:** ✅ Sprint 32C-FIX Complete — All tests now use complete mock isolation
+
+**Problem:**
+- Gemini review found: `test_geojson_handler.py` was reading the real `data/geojson/malaysia_states.geojson` file
+- This violates mock isolation principle — tests should not depend on external files
+
+**Fix Applied:**
+- Created complete `MOCK_GEOJSON` constant with all 16 Malaysian states
+- Refactored tests to use `@patch` with `mock_open()` and `Path.exists` mocking
+- Used pytest fixture `mock_geojson_handler` to provide fully mocked handler instance
+- Ensured mock structure matches exact `MALAYSIA_STATES` list (including W.P. Labuan)
+- Adjusted test coordinates to work with simplified rectangular polygons
+
+**Tests Validation:**
+```bash
+$ python -m pytest tests/test_geojson_handler.py -v
+======================== 21 passed in 1.18s ==============================
+
+$ python -m pytest tests/ -v
+==================== 135 passed, 2 skipped in 34.34s ====================
+```
+All tests pass. Mock isolation achieved — zero dependency on real GeoJSON file.
+
+**Files Modified:**
+- `tests/test_geojson_handler.py` — Complete rewrite with mocking (10 → 21 tests)
+
+**Key Improvements:**
+- Tests are now completely self-contained (no file I/O)
+- Faster execution (no disk reads)
+- More reliable (no environment dependencies)
+- Better coverage (21 tests vs original 5)
+
+**Git Status:**
+- Commit: `fix: mock isolation in test_geojson_handler`
+- Hash: `d0b96b3`
+- Pushed: origin/main ✅
+
+**Lesson Learned:**
+- Always mock file I/O in unit tests
+- Use fixtures for reusable mocked objects
+- Verify mock data matches production data structure exactly
+
+**Time spent:** ~15 minutes (refactor + verification)
+
+---
+
 ## Session 32 — Sprint 32-INFRA: Infrastructure Housekeeping
 
 **Status:** ✅ Session 32-INFRA Complete — Infrastructure cleanup + REST API fix + directives update

@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-28 (Session 32 COMPLETE)
+**Last Updated:** 2026-03-28 (Session 33 START)
 **Current Phase:** Product Factory Mode (Pipeline v3.8, 60 Skills Active)
-**Status:** ✅ Session 32 COMPLETE (Pipeline v3.8 Upgrade)
-**Completed:** 34 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C)
-**Progress:** 85% ERA5 (12/14 MVP done) | Vault 55 files | Tests 124/124 (122P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
+**Status:** 🟡 Sesi 33 ACTIVE (Junie Deep Dive)
+**Completed:** 35 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT)
+**Progress:** 85% ERA5 (12/14 MVP done) | Vault 56 files | Tests 124/124 (122P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
@@ -69,6 +69,13 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## 🔥 ACTIVE
+
+### Sprint 33-AUDIT: Full Junie Deep Dive ✅
+- **Goal:** Audit Junie's actual capabilities in PyCharm + WSL environment.
+- **Assigned:** Builder B (Junie)
+- **Status:** ✅ COMPLETE
+- **Outcome:** Terminal capabilities identified, risks documented, power-ups confirmed.
+- **Report:** `knowledge/00-inbox/junie-terminal-ide-capability-audit.md`.
 
 ### Sprint 32C: MVP-12 — Processing Tests ✅
 - **Goal:** Unit tests for GeoJSON parsing, radar processor, and state boundaries.

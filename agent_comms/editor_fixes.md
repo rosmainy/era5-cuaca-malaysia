@@ -522,3 +522,26 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 
 **Next Steps:**
 - Ready for final review by Tuan/Gemini.
+
+---
+
+## Junie Capability Audit — Findings (Session 33)
+
+**Status:** ✅ Audit Complete
+
+**Top 5 Safe Power-Ups:**
+1. **Brave Mode (Direct Search):** High-speed research via built-in `web_search` tool (Active).
+2. **MCP Extensibility:** Can plug in specialized servers (IDE, DB, Notion) to `~/.junie/mcp` for context-rich tasks.
+3. **Session Memory:** Extensive `history.jsonl` (890 KB) enables complex context retention across multiple interactions.
+4. **Tool Customization:** Ability to save intermediate results to `sessions/` for long-running architectural audits.
+5. **Headless Readiness:** Environment variables (`JUNIE_API_KEY`, `JUNIE_DATA`) permit non-interactive execution in CI/CD pipelines.
+
+**Top 3 Risks:**
+1. **Context/History Bloat:** Large history can lead to token inefficiency or performance stalls if not periodically pruned.
+2. **Network/Timeout Sensitivity:** Dependence on external APIs (Brave, MCP) makes the agent vulnerable to network fluctuations or rate limits.
+3. **Dumb Terminal Constraints:** Lack of `stdin` interaction means any command requiring manual confirmation (e.g., `git push` without auth cache) will hang/fail.
+
+**Next Steps:**
+- Keep using Pipeline v3.8 (Junie as Heavy Lifter).
+- Documented findings in `knowledge/00-inbox/junie-terminal-ide-capability-audit.md`.
+- No model changes required (Gemini Flash is performing well).

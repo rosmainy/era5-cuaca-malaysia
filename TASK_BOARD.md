@@ -122,6 +122,18 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 - **Results:** Lesson #132 added, total lessons: 132, commit: `1c4f8a3`.
 
+### Session 36 — Pattern Mining Round 2
+- **Goal:** Extract remaining 5 patterns from Gemini's Session 35 analysis
+- **Patterns to extract:**
+  - #3: VaultBridge Pattern (already in Lesson #129, formalize as SOP)
+  - #7: Idempotent Directory Setup (File Ops)
+  - #8: JSON Structured Logging (already in Lesson #119, formalize)
+  - #9: Mock Isolation External-Only (already in Lesson #125, formalize)
+  - #5: Polygon Enclave Sorting (already in Lesson #32, formalize)
+- **Strategy:** Convert proven lessons into 30-engine/ SOPs
+- **Time estimate:** 60 min (5 patterns × 12 min each)
+- **Vault:** 66 → 71 files (+5)
+
 (Kosong — Sesi 33 selesai)
 
 ---

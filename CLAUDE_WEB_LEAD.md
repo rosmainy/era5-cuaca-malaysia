@@ -1004,14 +1004,15 @@ NEXT SESSION (20) PRIORITY:
 59. Business model: Keep agent framework internal, sell products externally.
 60. Product portfolio approach beats single product focus for AI-assisted development.
 
-### Session 20 (18 Mac 2026) — Agent Upgrade Foundation
-61. Gemini CLI supports MCP via .gemini/settings.json — npx transport for local servers
-62. Claude Code (Step 3.5 Flash proxy) cannot support MCP — use Pattern Injection via files
-63. MCP Memory rejected — tasks/lessons.md superior (curated, git-tracked, universal access)
-64. Gemini CLI = Primary Researcher (26 MCP GitHub tools > Junie's remote mode)
-65. Pattern library: references/research/*.md (raw) + patterns/*.md (curated)
-66. Legacy audit template: docs/LEGACY_PROJECTS.md
-67. Obsidian Knowledge Vault at knowledge/ — linked brain for all agents, kebab-case mandatory
+### Session 35 (2026-03-28) — Pattern Mining Operation
+- Sprint 35-TAVILY-FIX: Corrected Tavily MCP package name (tavily-mcp)
+- Sprint 35A-ANALYSIS: Gemini mined 61 vault files, identified 10 patterns
+- Sprint 35B-EXTRACT: Claude Code extracted top 5 patterns (50 min)
+- Patterns: pytest-parametrize, pydantic-validation, cli-orchestration, dual-rendering, coordinate-order (CRITICAL)
+- Vault: 61 → 67 (+6 total including file-tree-workflow)
+- Tools installed: Omnisearch + Text Extractor (PDF/Image OCR)
+- Outcome: Knowledge base significantly expanded
+- Competitive Advantage: See `knowledge/30-engine/file-tree-workflow-pattern.md` for detailed workflow implementation.
 
 ### Session 23 (20 Mac 2026) — Vault Cleanup + Pattern Research
 76. Ghost links grow with vault expansion — re-audit after every major session
@@ -1034,7 +1035,7 @@ NEXT SESSION (20) PRIORITY:
 
 ## Metrics
 - Pipeline: v3.9.1
-- Vault Files: 66
+- Vault Files: 67
 - Lessons: 132
 - Session: 35 COMPLETE
 - Tests: 144/144 (142P, 2S)
@@ -1043,8 +1044,8 @@ NEXT SESSION (20) PRIORITY:
 - Builders: 2 (Claude Code = Architect, Junie = Heavy Lifter)
 - MCP Tools: 32 (26 GitHub + 6 Tavily)
 - Junie Research Methods: 3 (Brave + Tavily + Python)
-- Last Updated: 2026-03-28 (Session 35 complete)
-- Version: 3.8.1 (M2.5 engine upgrade)
+- Last Updated: 2026-03-28 (Session 35 final)
+- Version: 3.8.2 (File Tree Workflow documented)
 - Builder Engine: MiniMax M2.5 (was Step 3.5 Flash)
 - Lessons: 129
 - Vault Access: REST (2/3 agents) + File (3/3 agents)

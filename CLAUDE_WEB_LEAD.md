@@ -58,10 +58,19 @@
 - Sprint 35-TAVILY-FIX: Corrected Tavily MCP package name (tavily-mcp)
 - Sprint 35A-ANALYSIS: Gemini mined 61 vault files, identified 10 patterns
 - Sprint 35B-EXTRACT: Claude Code extracted top 5 patterns (50 min)
+- Sprint 35C-VALIDATE: Junie validated 5 pattern files (frontmatter, length, code)
 - Patterns: pytest-parametrize, pydantic-validation, cli-orchestration, dual-rendering, coordinate-order (CRITICAL)
-- Vault: 60 → 66 (+6 from Session 34 final + Session 35)
+- Vault: 61 → 66 (+5 production SOPs)
 - Tools installed: Omnisearch + Text Extractor (PDF/Image OCR)
 - Outcome: Knowledge base significantly expanded
+
+### Session 36 (2026-03-28) — File Tree = Workflow Formalization
+- Sprint 36-CONCEPT: Embedded "File Tree = Workflow" principle in all agent guidelines
+- Academic Citation: Integrated Van Clief & McDermott (arXiv:2603.16021) MWP reference
+- Workflow Map: Documented FalakTech's multi-agent knowledge & coordination workflows
+- Vault: 66 → 67 (+1 file-tree-workflow-pattern.md)
+- Lessons: 132 → 133
+- Outcome: Full concept integration, agents now view vault as workflow engine
 
 ### Session 34 (2026-03-28) — Pipeline v3.9 Hardening
 - Sprint 34-FIX: Gemini Tavily MCP config fixed (activation deferred)
@@ -392,6 +401,96 @@ Use python -m pip (NOT pip) — launcher bug (lesson #32)
 | Patterns | Production patterns (curated, proven, ECC-active) |
 | Lessons | Comprehensive lessons (empirical, not theoretical) |
 | Replication | 18-24 months for competitors to catch up |
+
+---
+
+## FILE TREE = WORKFLOW PRINCIPLE (Session 36 Formalization)
+
+### Core Discovery
+File Tree structure is NOT storage — it IS the workflow engine.
+
+Independently validated by:
+- **FalakTech** (Session 22, ~19 Mar 2026) — empirical discovery through 35 sessions
+- **Van Clief & McDermott** (arXiv:2603.16021, 17 Mar 2026) — academic formalization as "Model Workspace Protocol"
+
+### The Principle
+FOLDER = WORKFLOW STAGE (a phase of work)
+FILE = TASK CONTRACT (input → process → output)
+SUBFOLDER = SUBTASK SCOPE (scoped context)
+FILE PATH = ROUTING (which stage to execute next)
+
+### FalakTech Workflow Map
+era5-cuaca-malaysia/ ← MAIN WORKFLOW
+│
+├── knowledge/ ← KNOWLEDGE WORKFLOW
+│ ├── 00-inbox/ → DISCOVERY stage
+│ ├── 10-agents/ → CAPABILITY TRACKING stage
+│ ├── 20-codex/ → KNOWLEDGE MAPPING stage
+│ ├── 30-engine/ → PRODUCTION PATTERNS stage
+│ └── 40-projects/ → PROJECT MEMORY stage
+│
+├── agent_comms/ ← COORDINATION WORKFLOW
+│ ├── lead_directives.md → BRIEFING stage
+│ ├── builder_output.md → BUILD REPORT stage
+│ ├── reviewer_feedback.md → REVIEW REPORT stage
+│ └── editor_fixes.md → FIX REPORT stage
+│
+├── src/ ← BUILD WORKFLOW
+│ ├── data_sources/ → DATA ACQUISITION stage
+│ ├── processing/ → DATA PROCESSING stage
+│ ├── visualization/ → OUTPUT RENDERING stage
+│ └── utils/ → SHARED TOOLS
+│
+├── tasks/lessons.md ← SELF-IMPROVEMENT LOOP
+│
+└── Agent Identity Files ← Layer 0 (MWP equivalent)
+    ├── CLAUDE.md (Builder)
+    ├── GEMINI.md (Reviewer)
+    ├── .junie/guidelines.md (Editor)
+    └── CLAUDE_WEB_LEAD.md (Lead)
+
+### Self-Improvement Loop (FalakTech Unique — MWP lists as "future work")
+DISCOVER → Agent writes to 00-inbox/
+↓
+CURATE → Tuan promotes to 30-engine/
+↓
+APPLY → Agent reads from 30-engine/
+↓
+LEARN → New lesson in tasks/lessons.md
+↓
+COMPOUND → Next session agent is smarter
+↓
+REPEAT → Knowledge grows, competitors cannot replicate
+
+### FalakTech vs MWP (Competitive Position)
+| Dimension | MWP (Academic) | FalakTech (Production) |
+|-----------|---------------|----------------------|
+| Agents | 1 (context switch) | 3+ (distinct roles) |
+| Knowledge | Static workspace | Compounds (67 files, growing) |
+| Self-improvement | "Future direction" | Already implemented (132 lessons) |
+| Cost | Paid Claude Opus 4.6 | $0 (free agents) |
+| Search | None | RAG + Omnisearch + OCR |
+| Parallelism | Sequential only | Dual builders |
+| Model diversity | Claude only | MiniMax + Gemini + Gemini Flash |
+| Domain | Content production | Software development |
+| Evidence | 52 practitioners (informal) | 35 sessions (empirical) |
+
+### Why This Matters for Sprint Planning
+When writing sprint blueprints, the Lead should think:
+- Which WORKFLOW STAGE are we activating?
+- Which FOLDER will agents write to?
+- What is the INPUT (previous stage output)?
+- What is the OUTPUT (next stage input)?
+- Who REVIEWS at the stage boundary?
+
+Every sprint is a traversal of the file tree workflow.
+Every file operation is a workflow step.
+Every folder boundary is a quality gate.
+
+### Academic Reference
+Van Clief, J. & McDermott, D. (2026). "Interpretable Context Methodology:
+Folder Structure as Agent Architecture." arXiv:2603.16021v1.
+MIT License. GitHub: RinDig/Model-Workspace-Protocol-MWP
 
 ---
 
@@ -1034,20 +1133,19 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- Pipeline: v3.9.1
+- Pipeline: v3.9.2
 - Vault Files: 67
-- Lessons: 132
-- Session: 35 COMPLETE
+- Lessons: 133
+- Session: 36 WIP
 - Tests: 144/144 (142P, 2S)
 - ECC Skills: 60 TOTAL
 - ERA5 Progress: 93% (13/14 MVP)
 - Builders: 2 (Claude Code = Architect, Junie = Heavy Lifter)
 - MCP Tools: 32 (26 GitHub + 6 Tavily)
 - Junie Research Methods: 3 (Brave + Tavily + Python)
-- Last Updated: 2026-03-28 (Session 35 final)
-- Version: 3.8.2 (File Tree Workflow documented)
+- Last Updated: 2026-03-28 (Session 36 update)
+- Version: 3.9.0 (File Tree Workflow principle formalization)
 - Builder Engine: MiniMax M2.5 (was Step 3.5 Flash)
-- Lessons: 129
 - Vault Access: REST (2/3 agents) + File (3/3 agents)
 
 ---

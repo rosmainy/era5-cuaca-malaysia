@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 133)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -33,6 +33,7 @@
 130. Gemini CLI MCP does not automatically expand ${VAR} syntax from .env files. Tavily MCP config is correct but requires manual env passthrough or hardcoded value. Deferred — Gemini has google_web_search fallback; Junie has Tavily via Python wrapper.
 131. Junie (WSL) has FULL Obsidian vault access via direct file path /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge. No REST API needed. Read (cat, grep, find) and write (echo >, vim) both work. Git plugin auto-syncs changes. Use .gitattributes with * text=auto eol=lf to prevent Windows CRLF conflicts.
 132. Tavily MCP package name is 'tavily-mcp' (not '@tavily-ai/mcp-server'). Wrong package returns 404 from npm. Verified correct package via npx. MCP config changes require Gemini CLI session restart to take effect. Root cause of Session 34-35 failures documented in knowledge/00-inbox/tavily-mcp-fix-session-35.md.
+133. FILE TREE = WORKFLOW, not storage. Each FOLDER is a workflow STAGE. Each FILE is a TASK CONTRACT (input → process → output). Each SUBFOLDER is a SUBTASK SCOPE. File PATHS are routing (which stage to execute next). knowledge/00-inbox = DISCOVERY stage, knowledge/30-engine = PRODUCTION stage, agent_comms/ = COORDINATION workflow. Independently validated by Van Clief & McDermott (arXiv:2603.16021, 17 Mar 2026). FalakTech extends with multi-agent, knowledge compounding, and self-improvement loop.
 
 ## 🟡 STYLE RULES (should follow)
 

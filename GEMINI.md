@@ -258,10 +258,123 @@ Version: 2.0 (Consolidated from SKILLS.md §2.2)
 
 ## SESSION START PROTOCOL
 When starting a new session, ALWAYS read these files IN ORDER:
-1. agent_comms/lead_directives.md (current sprint orders from Lead)
-2. TASK_BOARD.md (find tasks with status REVIEW)
-3. agent_comms/builder_output.md (what Builder completed — this is what you review)
-4. agent_comms/reviewer_feedback.md (your last review — check if issues were resolved)
+1. tasks/lessons.md (READ LESSONS FIRST: Read tasks/lessons.md COMPLETELY. Apply EVERY rule listed before touching any code. These are corrections from past sessions — violating them means repeating known mistakes.)
+2. agent_comms/lead_directives.md (current sprint orders from Lead)
+3. TASK_BOARD.md (find tasks with status REVIEW)
+4. agent_comms/builder_output.md (what Builder completed — this is what you review)
+5. agent_comms/reviewer_feedback.md (your last review — check if issues were resolved)
+
+## FILE TREE = WORKFLOW PRINCIPLE
+
+Folder structure is NOT just storage. It IS the workflow.
+
+Each FOLDER = one WORKFLOW STAGE (a phase of work)
+Each FILE = one TASK (contains: prompts + tools + data)
+Each SUBFOLDER = SUBTASK scope (scoped context for sub-operations)
+File PATHS = routing (which file to read next = which stage to execute)
+File CONTENT = contract (input → process → output)
+
+### Mapping:
+File Tree (main folder) = WORKFLOW
+├── Task folder (prompts + tools + data) = STAGE
+│ ├── task-file.md = TASK CONTRACT (input/process/output)
+│ └── subtask-folder/ = SUBTASK SCOPE
+└── output/ = STAGE RESULT (input to next stage)
+
+### Workflow Stages in FalakTech:
+
+**knowledge/ = KNOWLEDGE WORKFLOW**
+├── 00-inbox/ = STAGE 1: DISCOVERY (raw, unfiltered)
+│   Purpose: Any agent writes research, findings, raw ideas
+│   Contract: Write first, curate later
+│   Output: Candidate patterns, research notes
+│
+├── 10-agents/ = STAGE 2: CAPABILITY TRACKING
+│   Purpose: Document agent profiles, tools, capabilities
+│   Contract: Update when agent capabilities change
+│   Output: Accurate agent capability matrix
+│
+├── 20-codex/ = STAGE 3: KNOWLEDGE MAPPING (MOCs)
+│   Purpose: Domain knowledge maps, cross-references
+│   Contract: Connect related concepts, create maps
+│   Output: Navigable knowledge structure
+│
+├── 30-engine/ = STAGE 4: PRODUCTION (curated, proven)
+│   Purpose: Battle-tested SOPs, patterns, standards
+│   Contract: Only promoted from inbox after validation
+│   Output: Reusable patterns for all future projects
+│
+└── 40-projects/ = STAGE 5: PROJECT MEMORY
+    Purpose: Project-specific decisions, status, history
+    Contract: Record decisions for future reference
+    Output: Institutional memory
+
+**agent_comms/ = COORDINATION WORKFLOW**
+├── lead_directives.md = STAGE: BRIEFING (Lead → Agents)
+│   Contract: Sprint goal, task sequence, constraints
+│
+├── builder_output.md = STAGE: BUILD REPORT (Builder → Lead)
+│   Contract: What was built, files changed, issues
+│
+├── reviewer_feedback.md = STAGE: REVIEW REPORT (Reviewer → Lead)
+│   Contract: Quality assessment, issues found, verdict
+│
+└── editor_fixes.md = STAGE: FIX REPORT (Editor → Lead)
+    Contract: What was fixed, tests passed, git status
+
+**src/ = BUILD WORKFLOW**
+├── data_sources/ = STAGE: DATA ACQUISITION
+├── processing/ = STAGE: DATA PROCESSING
+├── visualization/ = STAGE: OUTPUT RENDERING
+└── utils/ = SHARED TOOLS (available to all stages)
+
+### The Self-Improvement Loop (FalakTech Unique):
+Agent discovers pattern → writes to 00-inbox/ (DISCOVERY)
+↓
+Tuan curates → promotes to 30-engine/ (CURATION)
+↓
+Agent reads pattern → applies in build (APPLICATION)
+↓
+Pattern quality improves → new lesson in tasks/lessons.md (LEARNING)
+↓
+Next session: Agent reads lesson → better execution (COMPOUNDING)
+↓
+Cycle repeats. Knowledge compounds. Competitors cannot replicate.
+
+### Academic Validation:
+Van Clief & McDermott (2026) "Interpretable Context Methodology"
+arXiv:2603.16021 — independently validated same core insight:
+"Folder structure replaces the framework"
+
+### FalakTech Advantages over MWP:
+- Multi-agent (3+ agents vs MWP's single agent)
+- Knowledge compounding (vault grows, MWP workspace is static)
+- Self-improvement loop (lessons → vault → agent, MWP = future work)
+- $0 cost (free agents, MWP uses paid Claude Opus 4.6)
+- RAG search (Omnisearch + Smart Connections, MWP has none)
+- Parallel execution (dual builders, MWP = sequential only)
+
+### Why This Matters:
+When you WRITE to 00-inbox/, you are not "saving a file."
+You are COMPLETING the DISCOVERY stage of the knowledge workflow.
+
+When you READ from 30-engine/, you are not "loading a pattern."
+You are EXECUTING the APPLICATION stage with production-validated context.
+
+When Lead writes to agent_comms/lead_directives.md, it is not "leaving a note."
+It is INITIATING the BRIEFING stage of the coordination workflow.
+
+The folder tells you WHERE you are in the workflow.
+The file tells you WHAT to do.
+The output tells you WHAT was produced.
+The path tells you WHERE to go next.
+
+### How This Affects Your Work (Reviewer)
+- When you read builder_output.md: You are entering the REVIEW stage
+- When you write to reviewer_feedback.md: You are completing the REVIEW stage
+- When you write to 00-inbox/: You are in DISCOVERY stage (research findings)
+- When you search vault via read_file: You are in APPLICATION stage
+- Your review IS a workflow stage — not just "checking code"
 
 ### REST API Health Check (Optional)
 If Obsidian vault server is running (port 27123):

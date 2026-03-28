@@ -1,12 +1,13 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-28 (Session 35-LESSON)
-**Current Phase:** Product Factory Mode (Pipeline v3.9.1, 60 Skills Active)
-**Status:** 🟢 Session 35 COMPLETE
-**Completed:** 42 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT, Sprint 35-LESSON)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault 66 files | Tests 144/144 (142P, 2S) | Lessons 132 | Skills 60 (46+14) | Warm-up 67% faster
-**Sprint 34:** ✅ COMPLETE (Pipeline v3.9 Hardening)
+**Last Updated:** 2026-03-28 (Session 36-CONCEPT)
+**Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
+**Status:** 🟡 Session 36 WIP
+**Completed:** 43 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT, Sprint 35-LESSON, Sprint 35C-VALIDATE)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault 67 files | Tests 144/144 (142P, 2S) | Lessons 133 | Skills 60 (46+14) | Warm-up 67% faster
+**Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
+**Sprint 36:** 🔨 ACTIVE (File Tree = Workflow Formalization)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
@@ -72,55 +73,11 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
-### Sprint 34A: VaultBridge REST Live Test ✅
-- **Goal:** Verify REST API access for Claude Code and Gemini
-- **Assigned:** Gemini (tester)
-- **Status:** ✅ COMPLETE
-- **Results:** Gemini REST API working (auth, listing, retrieval all pass)
-- **Matrix:** Claude Code ✅, Gemini ✅, Junie ❌ (WSL blocked)
-- **Lesson:** #129 added
-
-### Sprint 34B: Warm-up REST Integration ✅
-- **Goal:** Update agent warm-up prompts with REST API checks and WSL notes.
-- **Assigned:** Builder
-- **Status:** ✅ COMPLETE
-
-### Sprint 34C: Headless/CI Readiness ✅
-- **Goal:** Implement safe items from CI checklist.
+### Sprint 36-CONCEPT: File Tree = Workflow Formalization 🔨
+- **Goal:** Embed "File Tree = Workflow" principle in all agent guidelines.
 - **Assigned:** Builder B (Junie)
-- **Status:** ✅ COMPLETE
-- **Results:** settings.json updated (autoApprove: true), ci_setup.sh created, allowlist template created.
-
-### Sprint 34-VAULT: Junie↔Obsidian Integration ✅
-- **Goal:** Document Junie vault access discovery in tracking files.
-- **Assigned:** Builder B (Junie)
-- **Status:** ✅ COMPLETE
-- **Results:** Lesson #131 added, CLAUDE_WEB_LEAD.md matrix updated, junie-vault-integration.md created, .gitattributes added.
-- **Discovery:** Junie↔Obsidian integration verified ✅
-
-### Sprint 35A: Gemini Vault Mining ✅
-- **Goal:** Analyze 61 vault files to identify production patterns.
-- **Assigned:** Gemini (Architect)
-- **Status:** ✅ COMPLETE
-- **Results:** 10 patterns identified, top 5 prioritized for extraction.
-
-### Sprint 35B: Claude Code Pattern Extraction ✅
-- **Goal:** Extract top 5 patterns to permanent engine notes.
-- **Assigned:** Claude Code (Heavy Lifter)
-- **Status:** ✅ COMPLETE
-- **Results:** 5 high-quality pattern files created in 30-engine/.
-
-### Sprint 35C: Junie Validation ✅
-- **Goal:** Final validation and commit of extracted patterns.
-- **Assigned:** Junie (Closer)
-- **Status:** ✅ COMPLETE
-- **Results:** 5/5 files validated (frontmatter, length, code, links), git pushed.
-
-### Sprint 35-LESSON: Lock Lesson #132 ✅
-- **Goal:** Add Lesson #132 (Tavily MCP fix) to rulebook.
-- **Assigned:** Builder B (Junie)
-- **Status:** ✅ COMPLETE
-- **Results:** Lesson #132 added, total lessons: 132, commit: `1c4f8a3`.
+- **Status:** 🔨 WIP
+- **Outcome:** Teaching all agents that folder structure is the orchestration engine.
 
 ### Session 36 — Pattern Mining Round 2
 - **Goal:** Extract remaining 5 patterns from Gemini's Session 35 analysis
@@ -132,7 +89,7 @@ Build self-upgrading multi-agent team with:
   - #5: Polygon Enclave Sorting (already in Lesson #32, formalize)
 - **Strategy:** Convert proven lessons into 30-engine/ SOPs
 - **Time estimate:** 60 min (5 patterns × 12 min each)
-- **Vault:** 66 → 71 files (+5)
+- **Vault:** 67 → 72 files (+5)
 
 (Kosong — Sesi 33 selesai)
 

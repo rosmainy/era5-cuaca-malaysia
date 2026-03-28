@@ -7,9 +7,76 @@ severity: foundational
 
 # File Tree = Workflow Pattern
 
+## Academic Validation
+
+This pattern was independently validated by Van Clief & McDermott (2026)
+in "Interpretable Context Methodology: Folder Structure as Agent Architecture"
+(arXiv:2603.16021, 17 Mar 2026). Their "Model Workspace Protocol" (MWP)
+formalizes the same core insight: folder structure replaces framework-level
+orchestration.
+
+FalakTech discovered this concept independently (Session 22, ~19 Mar 2026)
+and extends it with multi-agent orchestration, knowledge compounding,
+self-improvement loops, and $0 cost infrastructure.
+
+### MWP vs FalakTech Comparison
+
+| Dimension | MWP | FalakTech |
+|-----------|-----|-----------|
+| Agent count | 1 (context switching) | 3+ (distinct roles) |
+| Knowledge | Static workspace | Compounds each session |
+| Self-improvement | Future work | Already implemented |
+| Cost | Paid (Claude Opus 4.6) | $0 (free agents) |
+| Search | None | RAG + Omnisearch + OCR |
+| Parallelism | Sequential only | Dual builders |
+| Evidence | 52 practitioners | 35 sessions empirical |
+| Academic | arXiv paper, 54 citations | Internal documentation |
+
 ## FalakTech Competitive Advantage
 
 **Core Insight:** File paths ARE the API. Folder structure IS the coordination layer.
+
+## Tuan's File Tree = Workflow Mapping
+
+File Tree (main folder) = WORKFLOW
+├── Task folder (prompts + tools + data) = STAGE
+│ ├── task-file.md = TASK CONTRACT
+│ │ - Input: what to read
+│ │ - Process: what to do
+│ │ - Output: what to produce
+│ └── subtask-folder/ = SUBTASK SCOPE
+└── output/ = STAGE RESULT → input to next stage
+
+### Concrete Example: Pattern Mining Workflow (Session 35)
+
+WORKFLOW: Pattern Mining
+│
+├── STAGE 1: ANALYSIS (Gemini)
+│ ├── Input: knowledge/ (61 files) + tests/ (144 tests)
+│ ├── Process: Scan, identify patterns, rank by ROI
+│ ├── Output: 00-inbox/pattern-mining-session-35.md
+│ └── Tool: codebase_investigator + google_web_search
+│
+├── STAGE 2: EXTRACTION (Claude Code)
+│ ├── Input: 00-inbox/pattern-mining-session-35.md
+│ ├── Process: Convert top 5 patterns to SOPs
+│ ├── Output: 30-engine/pytest-parametrize-pattern.md (+ 4 more)
+│ └── Tool: read_file + write_file
+│
+├── STAGE 3: VALIDATION (Junie)
+│ ├── Input: 30-engine/*.md (5 new patterns)
+│ ├── Process: Check frontmatter, code examples, links
+│ ├── Output: agent_comms/editor_fixes.md (validation report)
+│ └── Tool: bash (find, grep) + git
+│
+└── STAGE 4: COMPOUNDING (Automatic)
+├── Input: 30-engine/ patterns now in vault
+├── Process: Next session, agents read these patterns
+├── Output: Better code quality in future builds
+└── Tool: Smart Connections RAG + Omnisearch
+
+Zero API calls. Zero databases. Zero subscriptions.
+The folder structure IS the orchestration logic.
 
 ## The Traditional Approach (Competitors)
 ```text

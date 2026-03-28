@@ -641,3 +641,21 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 **Next Steps:**
 - Session 34 CLOSED.
 - Ready for Session 35: Streamlit MVP Implementation.
+
+---
+
+## Obsidian Vault Access Test (2026-03-28)
+
+**Status:** ✅ FULL SUCCESS
+
+**Results:**
+1. **Vault Location:** `/mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge` (Accessible)
+2. **Folder Listing:** Successfully listed all project folders (`00-inbox`, `10-agents`, `20-codex`, `30-engine`, `40-projects`).
+3. **Read Access:** Verified by reading `README.md` (metadata and content retrieved).
+4. **Markdown Count:** Found **58** `.md` files in the vault.
+5. **Write Access:**
+   - Create: Created `00-inbox/junie-vault-test.md` (SUCCESS)
+   - Read: Verified content matches timestamp and "Access: SUCCESS" (SUCCESS)
+   - Delete: Removed test file (SUCCESS)
+
+**Conclusion:** Junie has **FULL vault access** (read + write) through the direct file system path. Restoring vault connection via file read is confirmed as the primary method for WSL agents.

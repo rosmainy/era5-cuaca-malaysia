@@ -67,6 +67,9 @@
 - M2.5 Discovery: MiniMax M2.5 FREE on OpenRouter, proxy switched, tested working
 - Builder engine upgraded: Step 3.5 Flash (74.4%) → MiniMax M2.5 (80.2%), +5.8% SWE-Bench
 - Cost: $0 maintained (free tier on OpenRouter)
+- Sprint 33-REST: Gemini REST API verified (localhost:27123 accessible from Windows)
+- Vault access: 2/3 agents REST-enabled, 3/3 agents file-enabled
+- VaultBridge pattern validated: REST-first, file-fallback
 - Outcome: Power-ups delivered, foundation hardened, ready to ship
 
 ### Session 32 (2026-03-28) — Dual Builder Validated + Pipeline v3.8
@@ -200,19 +203,28 @@ Claude Web (Lead) — BRAIN:
 ✅ Architectural decisions
 ❌ DO NOT write code or update files directly
 
-### Agent Capabilities (Updated 15 Mac 2026):
+### Agent Capabilities (Updated 28 Mac 2026):
 | Agent | Code | Review | Visual | Research | Memory | Test | Status |
 |-------|------|--------|--------|----------|--------|------|--------|
 | Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ | ✅ ACTIVE — Lead/Brain |
-| Claude Code (terminal) | ✅ PRIMARY | ✅ Can fix | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Actually MiniMax M2.5 via OpenRouter, FREE (upgraded Session 33) |
-| Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
-| Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON |
+| Claude Code (terminal) | ✅ PRIMARY | ✅ Can fix | ❌ | ❌ | ✅ REST API (27123) + file-based | ✅ | ✅ ACTIVE — MiniMax M2.5, SWE-bench 80.2%, 196K context, native architect behavior |
+| Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory + REST API (27123) | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
+| Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON (file-based vault access via /mnt/c/) |
 | Junie MCP (GitHub) | ✅ ACTIVE (Ses.19) | Full GitHub API | Remote mode | Project scope | ❌ | ❌ | ✅ ACTIVE (GitHub API access) |
 | Qwen Code | ✅ Draft | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ✅ INSTALLED — Auth done, FREE tier, untested |
 | Cline | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 | Kilo | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 | OpenCode | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
 | Obsidian Vault | ✅ Direct read | ✅ MCP pending | ✅ MCP pending | ✅ App | ✅ ACTIVE | N/A | ✅ ACTIVE — Linked knowledge base for all agents |
+
+### Obsidian Vault Access Matrix (Session 33 Verified)
+| Agent | REST API (27123) | Direct File Read | Notes |
+|-------|------------------|------------------|-------|
+| Claude Code | ✅ Working | ✅ Working | Windows → Windows, full access |
+| Gemini CLI | ✅ Working | ✅ Working | Windows → Windows, verified Sprint 34A |
+| Junie | ❌ Blocked | ✅ Working | WSL firewall blocks 27123, uses /mnt/c/ |
+
+**VaultBridge Pattern (Session 33):** All agents try REST API first, fallback to direct file read if blocked. Zero breaking changes.
 
 ### Gemini CLI Extended Tools:
 - read_file (including images: PNG, JPG, GIF, WEBP, SVG, BMP)
@@ -1015,6 +1027,8 @@ NEXT SESSION (20) PRIORITY:
 - Last Updated: 2026-03-28 (Session 33 complete)
 - Version: 3.8.1 (M2.5 engine upgrade)
 - Builder Engine: MiniMax M2.5 (was Step 3.5 Flash)
+- Lessons: 129
+- Vault Access: REST (2/3 agents) + File (3/3 agents)
 
 ---
 

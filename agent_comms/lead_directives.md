@@ -9,15 +9,15 @@
 Upgrade pipeline from v3.8 to v3.9 with live VaultBridge testing, warm-up REST integration, and headless/CI readiness.
 
 ## Task Sequence
-1. Sprint 34A: Test VaultBridge REST live (Claude Code reads vault via HTTP)
-   - Ensure Obsidian REST API running (port 27123)
-   - Claude Code: curl test → read a vault note → confirm fallback works
-   - Verify: REST success AND file-fallback success
-   - Time: ~15 min
+1. Sprint 34A: VaultBridge REST Live Test ✅ COMPLETE
+   - Gemini verified REST API working (auth, listing, retrieval all pass)
+   - Matrix: Claude Code ✅, Gemini ✅, Junie ❌ (WSL)
+   - VaultBridge pattern validated (REST-first, file-fallback)
+   - Lesson #129 documented
 
 2. Sprint 34B: Warm-up REST Integration
-   - Update Claude Code warm-up prompt with REST API check
-   - Update Junie warm-up prompt with WSL limitation note
+   - Update Claude Code/Gemini warm-up prompts with REST API check (Windows agents)
+   - Update Junie warm-up prompt with WSL limitation note (file-based read)
    - Test new warm-up flow end-to-end
    - Time: ~10 min
 

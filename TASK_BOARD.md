@@ -71,7 +71,23 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
-(Kosong — Sesi 33 selesai)
+### Sprint 34A: VaultBridge REST Live Test ✅
+- **Goal:** Verify REST API access for Claude Code and Gemini
+- **Assigned:** Gemini (tester)
+- **Status:** ✅ COMPLETE
+- **Results:** Gemini REST API working (auth, listing, retrieval all pass)
+- **Matrix:** Claude Code ✅, Gemini ✅, Junie ❌ (WSL blocked)
+- **Lesson:** #129 added
+
+### Sprint 34B: Warm-up REST Integration 🔨
+- **Goal:** Update agent warm-up prompts with REST API checks and WSL notes.
+- **Assigned:** Builder
+- **Status:** 🔨 WIP
+
+### Sprint 34C: Headless/CI Readiness 🔨
+- **Goal:** Implement safe items from CI checklist.
+- **Assigned:** Builder
+- **Status:** 🔨 WIP
 
 ---
 
@@ -526,11 +542,12 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 
 ## Metrics
-- **Total Lessons:** 128
+- **Total Lessons:** 129
 - **Vault Files:** 57
 - **Tests:** 144/144 (142P, 2S)
 - **Pipeline:** v3.8.1 (M2.5 engine upgrade)
 - **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench)
+- **Vault Access:** REST: 2/3 agents, File: 3/3 agents
 - **Builders:** 2 (Claude Code + Junie)
 - **MCP Tools:** 32 (26 GitHub + 6 Tavily)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)

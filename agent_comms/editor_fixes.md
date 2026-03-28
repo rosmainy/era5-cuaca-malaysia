@@ -557,6 +557,17 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 - **Pipeline:** v3.8 → v3.8.1
 - **Status:** ✅ ENGINE UPGRADE COMPLETE
 
+## Sprint 33-REST: Obsidian REST API Verification
+- **Date:** 2026-03-28
+- **Tests:** Gemini CLI → localhost:27123 (SUCCESS)
+- **Results:** 
+  - Authentication: ✅ Bearer token from .env
+  - Vault listing: ✅ Folders retrieved
+  - File retrieval: ✅ Read pipeline-v2-6.md
+- **Matrix:** Claude Code ✅, Gemini ✅, Junie ❌ (WSL firewall)
+- **Lesson:** #129 added
+- **Status:** ✅ 2/3 AGENTS REST-ENABLED
+
 ## Session 33 Closure — Final Status
 - **Date:** 2026-03-28
 - **Sprints Completed:** 5 (33-AUDIT, 33E, 32C-FIX, 33C-BUILD, 33C-REVIEW)

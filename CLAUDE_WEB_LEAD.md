@@ -54,6 +54,15 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 35 (2026-03-28) — Pattern Mining Operation
+- Sprint 35-TAVILY-FIX: Corrected Tavily MCP package name (tavily-mcp)
+- Sprint 35A-ANALYSIS: Gemini mined 61 vault files, identified 10 patterns
+- Sprint 35B-EXTRACT: Claude Code extracted top 5 patterns (50 min)
+- Patterns: pytest-parametrize, pydantic-validation, cli-orchestration, dual-rendering, coordinate-order (CRITICAL)
+- Vault: 60 → 66 (+6 from Session 34 final + Session 35)
+- Tools installed: Omnisearch + Text Extractor (PDF/Image OCR)
+- Outcome: Knowledge base significantly expanded
+
 ### Session 34 (2026-03-28) — Pipeline v3.9 Hardening
 - Sprint 34-FIX: Gemini Tavily MCP config fixed (activation deferred)
 - Sprint 34A: VaultBridge REST verified (Claude Code + Gemini working)
@@ -1024,19 +1033,17 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- Pipeline: v3.9.0
-- Vault Files: 59
-- Lessons: 130
-- Session: 34 COMPLETE
+- Pipeline: v3.9.1
+- Vault Files: 66
+- Lessons: 132
+- Session: 35 COMPLETE
 - Tests: 144/144 (142P, 2S)
 - ECC Skills: 60 TOTAL
-- Pipeline: v3.9.0
 - ERA5 Progress: 93% (13/14 MVP)
-- Session: 34 COMPLETE
 - Builders: 2 (Claude Code = Architect, Junie = Heavy Lifter)
 - MCP Tools: 32 (26 GitHub + 6 Tavily)
 - Junie Research Methods: 3 (Brave + Tavily + Python)
-- Last Updated: 2026-03-28 (Session 33 complete)
+- Last Updated: 2026-03-28 (Session 35 complete)
 - Version: 3.8.1 (M2.5 engine upgrade)
 - Builder Engine: MiniMax M2.5 (was Step 3.5 Flash)
 - Lessons: 129

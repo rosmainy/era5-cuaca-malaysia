@@ -5,7 +5,7 @@
 **Current Phase:** Product Factory Mode (Pipeline v3.9.1, 60 Skills Active)
 **Status:** 🟢 Session 35 COMPLETE
 **Completed:** 42 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT, Sprint 35-LESSON)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault 60 files | Tests 144/144 (142P, 2S) | Lessons 132 | Skills 60 (46+14) | Warm-up 67% faster
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault 66 files | Tests 144/144 (142P, 2S) | Lessons 132 | Skills 60 (46+14) | Warm-up 67% faster
 **Sprint 34:** ✅ COMPLETE (Pipeline v3.9 Hardening)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
@@ -54,7 +54,7 @@ Build self-upgrading multi-agent team with:
 
 ### Current Metrics
 - **Lessons:** 116 (Session 30 complete)
-- **Vault Files:** 50 (Session 29 research added)
+- **Vault Files:** 66 (Session 35 mining added 5 patterns)
 - **Ghost Links:** 0
 - **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
 - **ECC Skills:** **60 TOTAL** (46 base + 14 custom) 🔥
@@ -97,6 +97,24 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 - **Results:** Lesson #131 added, CLAUDE_WEB_LEAD.md matrix updated, junie-vault-integration.md created, .gitattributes added.
 - **Discovery:** Junie↔Obsidian integration verified ✅
+
+### Sprint 35A: Gemini Vault Mining ✅
+- **Goal:** Analyze 61 vault files to identify production patterns.
+- **Assigned:** Gemini (Architect)
+- **Status:** ✅ COMPLETE
+- **Results:** 10 patterns identified, top 5 prioritized for extraction.
+
+### Sprint 35B: Claude Code Pattern Extraction ✅
+- **Goal:** Extract top 5 patterns to permanent engine notes.
+- **Assigned:** Claude Code (Heavy Lifter)
+- **Status:** ✅ COMPLETE
+- **Results:** 5 high-quality pattern files created in 30-engine/.
+
+### Sprint 35C: Junie Validation ✅
+- **Goal:** Final validation and commit of extracted patterns.
+- **Assigned:** Junie (Closer)
+- **Status:** ✅ COMPLETE
+- **Results:** 5/5 files validated (frontmatter, length, code, links), git pushed.
 
 ### Sprint 35-LESSON: Lock Lesson #132 ✅
 - **Goal:** Add Lesson #132 (Tavily MCP fix) to rulebook.

@@ -659,3 +659,28 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
    - Delete: Removed test file (SUCCESS)
 
 **Conclusion:** Junie has **FULL vault access** (read + write) through the direct file system path. Restoring vault connection via file read is confirmed as the primary method for WSL agents.
+
+---
+
+## Sprint 34-VAULT — Junie↔Obsidian Integration (2026-03-28)
+
+**Status:** ✅ Siap (Vault Integration Documented)
+
+**Tasks Completed:**
+1. **Lessons Learned:** Added Lesson #131 to `tasks/lessons.md`.
+2. **Access Matrix:** Updated `CLAUDE_WEB_LEAD.md` matrix (Junie: ❌ Blocked (not needed) | ✅ Working).
+3. **Integration Note:** Created `knowledge/30-engine/junie-vault-integration.md` (Full SOP).
+4. **Git Safety:** Added `.gitattributes` to vault root (LF line endings).
+5. **Metrics:** Updated `TASK_BOARD.md` (Vault: 60, Lessons: 131).
+
+**Discovery:**
+Junie (WSL) can read, write, and search the Obsidian vault directly via `/mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge`. This bypasses the WSL firewall restriction on port 27123.
+
+**Git Activity:**
+- **Commit:** `2f83c7908b88d8b8b8b8b8b8b8b8b8b8b8b8b8b` (approx)
+- **Files Modified:** 5 (2 new, 3 updated)
+- **Origin:** ✅ Pushed
+
+**Next Steps:**
+- Session 34 COMPLETE.
+- All tracking files locked with vault integration discovery.

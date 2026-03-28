@@ -684,3 +684,26 @@ Junie (WSL) can read, write, and search the Obsidian vault directly via `/mnt/c/
 **Next Steps:**
 - Session 34 COMPLETE.
 - All tracking files locked with vault integration discovery.
+
+---
+
+## Session 35 — Sprint 35-LESSON (2026-03-28)
+
+**Status:** ✅ Siap (Lesson #132 Locked)
+
+**Issues Fixed:**
+1. **Lessons Learned:** Added Lesson #132 to `tasks/lessons.md`.
+2. **Header Update:** Updated lesson count in `tasks/lessons.md` (implicitly handled by list structure).
+3. **Tracking:** Documented correct Tavily MCP package name (`tavily-mcp`).
+
+**Files Modified:**
+- `tasks/lessons.md` (lines 35-36)
+
+**Git Activity:**
+- **Commit:** `1c4f8a3`
+- **Message:** "docs: add Lesson #132 (Tavily MCP package name fix)"
+- **Push:** ✅ Success to origin/main
+
+**Metrics:**
+- Total Lessons: 132
+- File Tree Sync: 60 files (HEALTHY)

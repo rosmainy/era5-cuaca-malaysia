@@ -64,6 +64,9 @@
 - Tests: 124 → 144 (+20 new tests)
 - Vault: 56 → 57 (+1 headless checklist)
 - File Tree Abstraction validated: 5 coordination tasks, 0 frameworks, $0
+- M2.5 Discovery: MiniMax M2.5 FREE on OpenRouter, proxy switched, tested working
+- Builder engine upgraded: Step 3.5 Flash (74.4%) → MiniMax M2.5 (80.2%), +5.8% SWE-Bench
+- Cost: $0 maintained (free tier on OpenRouter)
 - Outcome: Power-ups delivered, foundation hardened, ready to ship
 
 ### Session 32 (2026-03-28) — Dual Builder Validated + Pipeline v3.8
@@ -201,7 +204,7 @@ Claude Web (Lead) — BRAIN:
 | Agent | Code | Review | Visual | Research | Memory | Test | Status |
 |-------|------|--------|--------|----------|--------|------|--------|
 | Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ | ✅ ACTIVE — Lead/Brain |
-| Claude Code (terminal) | ✅ PRIMARY | ✅ Can fix | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Actually Step 3.5 Flash via OpenRouter, FREE |
+| Claude Code (terminal) | ✅ PRIMARY | ✅ Can fix | ❌ | ❌ | ❌ | ✅ | ✅ ACTIVE — Actually MiniMax M2.5 via OpenRouter, FREE (upgraded Session 33) |
 | Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
 | Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON |
 | Junie MCP (GitHub) | ✅ ACTIVE (Ses.19) | Full GitHub API | Remote mode | Project scope | ❌ | ❌ | ✅ ACTIVE (GitHub API access) |
@@ -418,7 +421,7 @@ Access: Tuan opens Obsidian app → Ctrl+G for Graph View
 ### Sprint Execution Flow v2.5 (Role Clarity)
 Claude Web (arena.ai) = Brain — Real Claude Anthropic, FREE
 |
-Claude Code (Builder+Fixer) = Step 3.5 Flash via proxy_v3.py, FREE
+Claude Code (Builder+Fixer) = MiniMax M2.5 via proxy_v3.py, FREE
 | Write code + fix bugs + write tests + git commit + push
 | Note: If Claude Code 429, Junie becomes backup builder. Pipeline continues.
 |
@@ -442,7 +445,7 @@ Tuan = Final Inspector
 | Who | Role | Superpower | Cost |
 |-----|------|------------|------|
 | Claude Web | Brain — plan & coordinate | Strategic thinking, real Claude | FREE (arena.ai) |
-| Claude Code | Builder+Fixer — code, fix, test, push | Step 3.5 Flash, SWE-bench 74.4%, 256K context | FREE (OpenRouter) |
+| Claude Code | Builder+Fixer — code, fix, test, push | MiniMax M2.5, SWE-bench 80.2%, 196K context, native architect behavior | FREE (OpenRouter) |
 | Gemini CLI | Reviewer — find bugs, research | Image reading, web search, persistent memory | FREE (daily cap) |
 | Junie | Tester+Docs — pytest, update docs | 1M tokens, WSL venv, Brave search | FREE (PyCharm) |
 | Tuan Rosmainy | Dispatcher + Final Inspector | Human judgment + PyCharm IDE | Priceless |
@@ -924,11 +927,11 @@ Different agents reported different counts:
 9. **PowerShell removed from pipeline:** Claude Code and Junie both have terminal access. Git, pytest, pip all handled by agents. PowerShell only needed to start Claude Code proxy (Start-Claudeproxy). Pipeline simplified from 6 steps to 4 steps.
 
 ### Session 2026-03-16 (continued)
-16. **Claude Code identity:** Claude Code claims to be "Claude Sonnet 4" but actually runs Step 3.5 Flash (StepFun) via proxy_v3.py → OpenRouter. TARGET_MODEL = "stepfun/step-3.5-flash:free" in proxy_v3.py.
-17. **All agents FREE:** Claude Web (arena.ai), Claude Code (StepFun free tier on OpenRouter), Gemini CLI (Google free daily cap), Junie (PyCharm included). Total cost = $0.
+16. **Claude Code identity:** Claude Code claims to be "Claude Sonnet 4" but actually runs MiniMax M2.5 (was Step 3.5 Flash) via proxy_v3.py → OpenRouter. TARGET_MODEL = "minimax/minimax-m2.5" in proxy_v3.py.
+17. **All agents FREE:** Claude Web (arena.ai), Claude Code (MiniMax M2.5 free tier on OpenRouter), Gemini CLI (Google free daily cap), Junie (PyCharm included). Total cost = $0.
 18. **Junie WSL network:** Initially reported as "no internet" (100% packet loss). Later confirmed WORKING — was likely temporary network drop. Junie CAN git push. DNS 10.255.255.254 is functional. Junie remains full closer agent (test + docs + push).
 19. **Junie WSL venv:** .venv-wsl created at /mnt/c/Users/rosma/era5-cuaca-malaysia/.venv-wsl (Python 3.12). All dependencies installed. pytest 12/12 pass. Use this venv for all Junie test tasks.
-20. **Pipeline v2.4 rationale:** Since Claude Code (Step 3.5 Flash) is FREE, no need to restrict its usage. Claude Code becomes main workhorse for code + fix + test + push. Gemini reverts to review-only. Role separation is for QUALITY CONTROL not cost control.
+20. **Pipeline v2.4 rationale:** Since Claude Code (MiniMax M2.5) is FREE, no need to restrict its usage. Claude Code becomes main workhorse for code + fix + test + push. Gemini reverts to review-only. Role separation is for QUALITY CONTROL not cost control.
 21. **StepFun weather showcase:** StepFun's official examples include "Tactical Weather Intelligence Dashboard" — direct proof their model can handle weather visualization projects like ours.
 22. **Persistent learning system:** tasks/lessons.md captures every correction as a permanent rule. Claude Code reads it at session start. After N sessions, the agent has a personalised rulebook built from real corrections — our standards, our patterns, our preferences. Better than AI memory because it's curated (only real corrections, no noise).
 
@@ -1010,11 +1013,13 @@ NEXT SESSION (20) PRIORITY:
 - MCP Tools: 32 (26 GitHub + 6 Tavily)
 - Junie Research Methods: 3 (Brave + Tavily + Python)
 - Last Updated: 2026-03-28 (Session 33 complete)
-- Version: 3.8
+- Version: 3.8.1 (M2.5 engine upgrade)
+- Builder Engine: MiniMax M2.5 (was Step 3.5 Flash)
 
 ---
 
 ## DECISIONS LOG
+| 28 Mac 2026 | Switch builder to MiniMax M2.5 | 80.2% SWE-Bench vs 74.4% Step 3.5 Flash, $0 on OpenRouter, native architect behavior | +5.8% coding quality, 20% fewer rounds expected, one-line proxy change |
 | 28 Mac 2026 | VaultBridge REST fallback | REST-first file-fallback pattern in vault_reader.py | Agents read vault via HTTP when available, zero breaking changes |
 | 28 Mac 2026 | Tavily structured parser | SearchResult dataclass for consistent search parsing | Research quality improvement across all agents |
 | 28 Mac 2026 | ERA5 recount 85%→93% | 13/14 MVP verified complete, only MVP-04 (LOW) remaining | Accurate progress tracking restored |

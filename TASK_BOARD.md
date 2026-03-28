@@ -1,11 +1,12 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-28 (Session 33 COMPLETE)
-**Current Phase:** Product Factory Mode (Pipeline v3.8, 60 Skills Active)
-**Status:** 🟢 Session 33 COMPLETE
-**Completed:** 39 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault 57 files | Tests 144/144 (142P, 2S) | Lessons 127 | Skills 60 (46+14) | Warm-up 67% faster
+**Last Updated:** 2026-03-28 (Session 33-FINAL)
+**Current Phase:** Product Factory Mode (Pipeline v3.8.1, 60 Skills Active)
+**Status:** 🟢 Session 33-FINAL COMPLETE
+**Completed:** 40 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault 57 files | Tests 144/144 (142P, 2S) | Lessons 128 | Skills 60 (46+14) | Warm-up 67% faster
+**Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
 ---
@@ -81,6 +82,14 @@ Build self-upgrading multi-agent team with:
 ---
 
 ## 📥 DONE
+
+### Sprint 33-FINAL: MiniMax M2.5 Engine Upgrade ✅
+- **Discovery:** MiniMax M2.5 FREE on OpenRouter (80.2% SWE-Bench)
+- **Action:** proxy_v3.py TARGET_MODEL changed by Tuan (one-line edit)
+- **Test:** Claude Code responded correctly, code quality validated
+- **Model string:** "minimax/minimax-m2.5" (without :free suffix — lesson #128)
+- **Impact:** +5.8% SWE-Bench, native architect behavior, $0 maintained
+- **Status:** ✅ COMPLETE
 
 ### Sprint 33E: Pipeline Hardening + Metric Cleanup ✅
 - **Goal:** Fix stale metrics, clean references, add CI checklist
@@ -517,10 +526,11 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 
 ## Metrics
-- **Total Lessons:** 127
+- **Total Lessons:** 128
 - **Vault Files:** 57
 - **Tests:** 144/144 (142P, 2S)
-- **Pipeline:** v3.8 → targeting v3.9
+- **Pipeline:** v3.8.1 (M2.5 engine upgrade)
+- **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench)
 - **Builders:** 2 (Claude Code + Junie)
 - **MCP Tools:** 32 (26 GitHub + 6 Tavily)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)

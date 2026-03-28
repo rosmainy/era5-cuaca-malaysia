@@ -548,6 +548,15 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 
 ---
 
+## Sprint 33-FINAL: M2.5 Engine Upgrade
+- **Date:** 2026-03-28
+- **Change:** proxy_v3.py TARGET_MODEL: stepfun/step-3.5-flash:free → minimax/minimax-m2.5
+- **Verified:** Claude Code responded, code quality tested (docstrings, type hints, edge cases)
+- **Lesson:** #128 added
+- **Files updated:** CLAUDE_WEB_LEAD.md, TASK_BOARD.md, tasks/lessons.md
+- **Pipeline:** v3.8 → v3.8.1
+- **Status:** ✅ ENGINE UPGRADE COMPLETE
+
 ## Session 33 Closure — Final Status
 - **Date:** 2026-03-28
 - **Sprints Completed:** 5 (33-AUDIT, 33E, 32C-FIX, 33C-BUILD, 33C-REVIEW)

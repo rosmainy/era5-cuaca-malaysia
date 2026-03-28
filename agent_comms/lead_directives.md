@@ -33,10 +33,17 @@ Upgrade pipeline from v3.8 to v3.9 with live VaultBridge testing, warm-up REST i
    - Prep for Session 35 shipping sprint
 
 ## Architecture Decisions
+- Builder engine: MiniMax M2.5 (upgraded from Step 3.5 Flash)
+- Revert command if issues: (Get-Content proxy_v3.py) -replace 'minimax/minimax-m2.5', 'stepfun/step-3.5-flash:free' | Set-Content proxy_v3.py
 - VaultBridge REST = optional, file fallback always works
 - Pipeline v3.9 = v3.8 + REST warm-up + CI readiness
 - $0 cost maintained — no new services or subscriptions
 - File Tree Abstraction remains core pattern
+
+## Sprint 34-TEST
+- NOTE: M2.5 already tested basic (Session 33). Session 34 tests on REAL sprint task.
+- Builder engine: MiniMax M2.5 (upgraded from Step 3.5 Flash)
+- Revert command if issues: (Get-Content proxy_v3.py) -replace 'minimax/minimax-m2.5', 'stepfun/step-3.5-flash:free' | Set-Content proxy_v3.py
 
 ## Constraints
 - DO NOT activate paid models

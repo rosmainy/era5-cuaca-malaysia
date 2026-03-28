@@ -32,6 +32,7 @@
 129. Gemini CLI boleh akses Obsidian REST API (localhost:27123) kerana run dalam Windows. Bearer token dari .env. VaultBridge pattern: REST-first, file-fallback. Junie (WSL) blocked by firewall — guna direct file read via /mnt/c/. Claude Code (Windows) boleh akses REST dan file. 2/3 agents REST-enabled, 3/3 agents file-enabled. Sprint 34A verified: Gemini authentication success, vault listing success, file retrieval success.
 130. Gemini CLI MCP does not automatically expand ${VAR} syntax from .env files. Tavily MCP config is correct but requires manual env passthrough or hardcoded value. Deferred — Gemini has google_web_search fallback; Junie has Tavily via Python wrapper.
 131. Junie (WSL) has FULL Obsidian vault access via direct file path /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge. No REST API needed. Read (cat, grep, find) and write (echo >, vim) both work. Git plugin auto-syncs changes. Use .gitattributes with * text=auto eol=lf to prevent Windows CRLF conflicts.
+132. Tavily MCP package name is 'tavily-mcp' (not '@tavily-ai/mcp-server'). Wrong package returns 404 from npm. Verified correct package via npx. MCP config changes require Gemini CLI session restart to take effect. Root cause of Session 34-35 failures documented in knowledge/00-inbox/tavily-mcp-fix-session-35.md.
 
 ## 🟡 STYLE RULES (should follow)
 

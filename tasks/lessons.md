@@ -31,6 +31,7 @@
 128. MiniMax M2.5 available FREE on OpenRouter. Model string: "minimax/minimax-m2.5" (without :free suffix — :free causes 404). SWE-Bench 80.2% vs Step 3.5 Flash 74.4%. One-line proxy_v3.py change. Self-identifies as Claude Sonnet 4 (inherits Claude Code shell identity — normal, proxy log is source of truth). Code quality: thorough docstrings, edge case handling, modern type hints. First-request latency ~40s (possible cold start). start-all-servers.bat needs no changes — reads TARGET_MODEL from file.
 129. Gemini CLI boleh akses Obsidian REST API (localhost:27123) kerana run dalam Windows. Bearer token dari .env. VaultBridge pattern: REST-first, file-fallback. Junie (WSL) blocked by firewall — guna direct file read via /mnt/c/. Claude Code (Windows) boleh akses REST dan file. 2/3 agents REST-enabled, 3/3 agents file-enabled. Sprint 34A verified: Gemini authentication success, vault listing success, file retrieval success.
 130. Gemini CLI MCP does not automatically expand ${VAR} syntax from .env files. Tavily MCP config is correct but requires manual env passthrough or hardcoded value. Deferred — Gemini has google_web_search fallback; Junie has Tavily via Python wrapper.
+131. Junie (WSL) has FULL Obsidian vault access via direct file path /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge. No REST API needed. Read (cat, grep, find) and write (echo >, vim) both work. Git plugin auto-syncs changes. Use .gitattributes with * text=auto eol=lf to prevent Windows CRLF conflicts.
 
 ## 🟡 STYLE RULES (should follow)
 

@@ -59,6 +59,7 @@
 - Sprint 34A: VaultBridge REST verified (Claude Code + Gemini working)
 - Sprint 34B: Warm-up REST integration (3 files: CLAUDE.md, GEMINI.md, .junie/guidelines.md)
 - Sprint 34C: Headless/CI readiness (autoApprove + scripts/ci_setup.sh + allowlist template)
+- Discovery: Junie vault access via direct file path (no REST needed)
 - Tests: 144/144 maintained (142P, 2S — zero regressions)
 - Vault: 57 → 59 (+2 CI files)
 - Outcome: Pipeline v3.9.0 shipped, production-ready
@@ -231,7 +232,7 @@ Claude Web (Lead) — BRAIN:
 |-------|------------------|------------------|-------|
 | Claude Code | ✅ Working | ✅ Working | Windows → Windows, full access |
 | Gemini CLI | ✅ Working | ✅ Working | Windows → Windows, verified Sprint 34A |
-| Junie | ❌ Blocked | ✅ Working | WSL firewall blocks 27123, uses /mnt/c/ |
+| Junie | ❌ Blocked (not needed) | ✅ Working | Direct file access via /mnt/c/, no REST needed |
 
 **VaultBridge Pattern (Session 33):** All agents try REST API first, fallback to direct file read if blocked. Zero breaking changes.
 

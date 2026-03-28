@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-28 (Session 34-FINAL)
+**Last Updated:** 2026-03-28 (Session 34-VAULT)
 **Current Phase:** Product Factory Mode (Pipeline v3.9.0, 60 Skills Active)
 **Status:** 🟢 Session 34-FINAL COMPLETE
-**Completed:** 41 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault 59 files | Tests 144/144 (142P, 2S) | Lessons 130 | Skills 60 (46+14) | Warm-up 67% faster
+**Completed:** 41 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault 60 files | Tests 144/144 (142P, 2S) | Lessons 131 | Skills 60 (46+14) | Warm-up 67% faster
 **Sprint 34:** ✅ COMPLETE (Pipeline v3.9 Hardening)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
@@ -90,6 +90,13 @@ Build self-upgrading multi-agent team with:
 - **Assigned:** Builder B (Junie)
 - **Status:** ✅ COMPLETE
 - **Results:** settings.json updated (autoApprove: true), ci_setup.sh created, allowlist template created.
+
+### Sprint 34-VAULT: Junie↔Obsidian Integration ✅
+- **Goal:** Document Junie vault access discovery in tracking files.
+- **Assigned:** Builder B (Junie)
+- **Status:** ✅ COMPLETE
+- **Results:** Lesson #131 added, CLAUDE_WEB_LEAD.md matrix updated, junie-vault-integration.md created, .gitattributes added.
+- **Discovery:** Junie↔Obsidian integration verified ✅
 
 ---
 

@@ -190,6 +190,16 @@ When starting a new session, ALWAYS read these files IN ORDER:
 3. agent_comms/editor_fixes.md (your last fixes — check what was already done)
 4. TASK_BOARD.md (overall progress)
 
+### Vault Access Note (WSL Limitation)
+REST API (port 27123) is BLOCKED from WSL due to Windows firewall.
+
+USE THIS INSTEAD:
+- Direct file read via `/mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge/`
+- Example: `cat /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge/README.md`
+
+This is expected behavior per Lesson #129 (VaultBridge pattern).
+You have FULL vault access via file path — no REST needed.
+
 ## SESSION END PROTOCOL
 Before session ends, ALWAYS:
 1. Update agent_comms/editor_fixes.md with what was fixed

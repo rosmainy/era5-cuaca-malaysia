@@ -907,3 +907,71 @@ $ curl -s -H "Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a71
 **Time spent:** ~15 minutes (5 tasks completed, verified, committed)
 
 ---
+
+## Sprint 34-FIX: Add Tavily MCP to Gemini Config
+
+**Status:** ✅ Sprint 34-FIX Complete — Tavily MCP added alongside GitHub MCP
+
+**Tasks Completed:**
+- Sprint 34-FIX: Add Tavily MCP to .gemini/settings.json ✅
+  - Read existing config structure (GitHub MCP preserved)
+  - Confirmed TAVILY_API_KEY exists in .env
+  - Added tavily entry to mcpServers section
+  - Verified all existing config preserved
+
+**Files Modified:**
+- `.gemini/settings.json` — Added Tavily MCP entry alongside GitHub MCP
+
+**Config Added:**
+```json
+"tavily": {
+  "command": "npx",
+  "args": ["-y", "@tavily-ai/mcp-server"],
+  "env": {
+    "TAVILY_API_KEY": "${TAVILY_API_KEY}"
+  }
+}
+```
+
+**Key Decisions:**
+- GitHub MCP preserved (no modification to existing entry)
+- Tavily added alongside, not replacing anything
+- Uses ${TAVILY_API_KEY} env var placeholder (Gemini auto-expands)
+- API key source confirmed: .env has `TAVILY_API_KEY=tvly-dev-...`
+
+**Git Status:** Not committed (awaiting Gemini restart to verify MCP loads)
+
+**Time spent:** 2 minutes
+
+---
+
+## Sprint 34B: Warm-up REST Integration
+
+**Status:** ✅ Sprint 34B Complete — REST API health check added to all 3 agent configs
+
+**Tasks Completed:**
+- Sprint 34B: Add REST API health check to warm-up prompts ✅
+  - CLAUDE.md: Added "REST API Health Check (Optional)" section
+  - GEMINI.md: Added same section with DUAL access note
+  - .junie/guidelines.md: Added "Vault Access Note (WSL Limitation)" with file-path alternative
+  - Placed after file read list, before SESSION END PROTOCOL
+  - References Lesson #129 (VaultBridge pattern)
+
+**Files Modified:**
+- `CLAUDE.md` — Added REST API health check section
+- `GEMINI.md` — Added REST API health check section with dual access note
+- `.junie/guidelines.md` — Added WSL vault access note (file path alternative)
+
+**Key Decisions:**
+- Claude Code/Gemini: Optional REST API check with file fallback
+- Junie (WSL): Direct file path only (REST blocked by Windows firewall)
+- All agents documented with appropriate access method
+- No modification to existing warm-up steps (preserved file read order)
+
+**Reference:** Lesson #129 — VaultBridge REST-first, file-fallback pattern
+
+**Git Status:** Ready to commit
+
+**Time spent:** 5 minutes
+
+---

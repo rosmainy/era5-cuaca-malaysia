@@ -191,6 +191,16 @@ When starting a new session, ALWAYS read these files IN ORDER:
 4. agent_comms/builder_output.md (your last output)
 5. agent_comms/reviewer_feedback.md (any pending fixes)
 
+### REST API Health Check (Optional)
+If Obsidian vault server is running (port 27123):
+```
+curl -H "Authorization: Bearer <token>" http://localhost:27123/vault/
+```
+
+Expected: JSON listing of vault files
+Fallback: Direct file read from knowledge/ folder (always works)
+Reference: Lesson #129 (VaultBridge pattern)
+
 ## SESSION END PROTOCOL
 Before session ends, ALWAYS:
 1. Update TASK_BOARD.md with current status

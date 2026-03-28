@@ -577,3 +577,32 @@ Outcome: **Game changer.** Junie is now a "Research-Enabled Editor".
 - **Power-ups delivered:** VaultBridge REST fallback, Tavily structured parser
 - **Session 34 prep:** lead_directives.md ready, TASK_BOARD priorities set
 - **Status:** ✅ SESSION 33 CLOSED — Ready for Session 34
+
+---
+
+## Sprint 34C: Headless/CI Readiness Implementation (2026-03-28)
+
+**Status:** ✅ Siap
+
+**Items Implemented (SAFE):**
+1. **Auto-Approve Mode:** Updated `~/.junie/settings.json` to include `"autoApprove": "true"`. This prevents interactive tool approval prompts in headless environments.
+2. **CI Environment Script:** Created `scripts/ci_setup.sh`. It handles `TERM=dumb` export, `LANG=C.UTF-8` setting, project root verification, and basic checks for Java and `JUNIE_API_KEY`.
+3. **Allowlist Template:** Created `knowledge/00-inbox/allowlist-ci-template.json`. This provides a baseline configuration for `allowlist.json` to permit common development tools (python3, pytest, git) without prompts.
+
+**Items Skipped (RISKY/EXTERNAL):**
+- **Java 21 Installation:** Skipped as it requires system-level changes (SUDO/Apt) not suitable for an editor agent. The CI script includes a check instead.
+- **Secret Injection:** `JUNIE_API_KEY` injection must be handled by the CI provider (GitHub Actions secrets, etc.). The script verifies its presence.
+
+**pytest Results:**
+- **Total:** 144 items
+- **Passed:** 142
+- **Skipped:** 2 (`test_nemotron_api.py` cases due to missing NVIDIA API Key)
+- **Status:** ✅ Zero regressions (Matches baseline 142P/2S)
+
+**Files Modified:**
+- `~/.junie/settings.json` (lines 3-4)
+- `scripts/ci_setup.sh` (NEW)
+- `knowledge/00-inbox/allowlist-ci-template.json` (NEW)
+
+**Next Steps:**
+- Sprint 34C marked as DONE in TASK_BOARD.md.

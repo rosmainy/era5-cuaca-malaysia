@@ -1,0 +1,38 @@
+{
+    "defaultBehavior": "ask",
+    "allowReadonlyCommands": true,
+    "rules": {
+        "fileEditing": {
+            "rules": [
+                {
+                    "path": "/mnt/c/Users/rosma/era5-cuaca-malaysia/",
+                    "action": "allow"
+                }
+            ]
+        },
+        "executables": {
+            "rules": [
+                {
+                    "command": "python3",
+                    "action": "allow"
+                },
+                {
+                    "command": "pytest",
+                    "action": "allow"
+                },
+                {
+                    "command": "git",
+                    "action": "allow"
+                }
+            ]
+        },
+        "mcpTools": {
+            "rules": [
+                {
+                    "server": "*",
+                    "action": "allow"
+                }
+            ]
+        }
+    }
+}

@@ -54,6 +54,15 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 34 (2026-03-28) — Pipeline v3.9 Hardening
+- Sprint 34-FIX: Gemini Tavily MCP config fixed (activation deferred)
+- Sprint 34A: VaultBridge REST verified (Claude Code + Gemini working)
+- Sprint 34B: Warm-up REST integration (3 files: CLAUDE.md, GEMINI.md, .junie/guidelines.md)
+- Sprint 34C: Headless/CI readiness (autoApprove + scripts/ci_setup.sh + allowlist template)
+- Tests: 144/144 maintained (142P, 2S — zero regressions)
+- Vault: 57 → 59 (+2 CI files)
+- Outcome: Pipeline v3.9.0 shipped, production-ready
+
 ### Session 33 (2026-03-28) — Pipeline Hardening + Power-Ups
 - Sprint 33-AUDIT: Junie Deep Dive complete (terminal capabilities documented)
 - Sprint 33E: Metric cleanup (ERA5 85%→93%, stale refs removed, CI checklist created)
@@ -1014,13 +1023,15 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## Metrics
-- Vault Files: 57
-- Lessons: 127
+- Pipeline: v3.9.0
+- Vault Files: 59
+- Lessons: 130
+- Session: 34 COMPLETE
 - Tests: 144/144 (142P, 2S)
 - ECC Skills: 60 TOTAL
-- Pipeline: v3.8
+- Pipeline: v3.9.0
 - ERA5 Progress: 93% (13/14 MVP)
-- Session: 33 COMPLETE
+- Session: 34 COMPLETE
 - Builders: 2 (Claude Code = Architect, Junie = Heavy Lifter)
 - MCP Tools: 32 (26 GitHub + 6 Tavily)
 - Junie Research Methods: 3 (Brave + Tavily + Python)

@@ -35,6 +35,18 @@
 132. Tavily MCP package name is 'tavily-mcp' (not '@tavily-ai/mcp-server'). Wrong package returns 404 from npm. Verified correct package via npx. MCP config changes require Gemini CLI session restart to take effect. Root cause of Session 34-35 failures documented in knowledge/00-inbox/tavily-mcp-fix-session-35.md.
 133. FILE TREE = WORKFLOW, not storage. Each FOLDER is a workflow STAGE. Each FILE is a TASK CONTRACT (input → process → output). Each SUBFOLDER is a SUBTASK SCOPE. File PATHS are routing (which stage to execute next). knowledge/00-inbox = DISCOVERY stage, knowledge/30-engine = PRODUCTION stage, agent_comms/ = COORDINATION workflow. Independently validated by Van Clief & McDermott (arXiv:2603.16021, 17 Mar 2026). FalakTech extends with multi-agent, knowledge compounding, and self-improvement loop.
 136. Idempotent directory setup using `pathlib.Path.mkdir(parents=True, exist_ok=True)` is the production standard for the ERA5 project. This approach prevents fragile scripts that crash when directories already exist and ensures the environment is correctly initialized on any machine, including headless CI/CD pipelines.
+139. OpenCode + GLM-5 pilot result (Session 38):
+     - Auto-reads codebase (16 files) before every task — eliminates manual warm-up
+     - Code quality GOOD (correct structure, type hints, docstring) but missed existing INTENSITY_SCALE constant
+     - Speed: 12+ minutes per task — too slow for sprint work
+     - LSP Pyright integration = unique advantage (live type checking)
+     - Bahasa Melayu native communication
+     - Best role: Pre-sprint analyst / background architecture review
+     - NOT suitable as primary builder (speed is blocker)
+     - Decision: KEEP installed as specialist tool, DO NOT replace any current agent
+     - Cost: $0 (Z.AI free tier via OpenCode TUI)
+     - Installation: npm install -g opencode-ai (PowerShell, NOT WSL)
+     - Package name: opencode-ai (NOT @opencode/cli — lesson from failed attempt)
 
 ## 🟡 STYLE RULES (should follow)
 

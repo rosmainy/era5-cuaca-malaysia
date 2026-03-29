@@ -144,7 +144,31 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 
 ---
 
-## Sprint 37B-FIX: Lesson Reference Cleanup ✅ (Junie)
+## Session 37-38 Complete — 2026-03-30
+
+### Sprint 37-PATTERNS ✅
+- 5 SOPs created in knowledge/30-engine/
+- Vault: 67 → 72 files
+
+### Sprint 37B-FIX ✅  
+- 3 lesson references corrected
+- Lessons: 136 → 139 (after today's additions)
+- tasks/lessons.md updated
+
+### Session 38-OPENCODE-PILOT ✅
+- OpenCode v1.3.6 installed (PowerShell)
+- GLM-5 tested: GOOD quality, SLOW speed (12 min)
+- Decision: Specialist tool only
+- Lesson #139 added
+
+### Vault Status: HEALTHY ✅
+- 72 files confirmed
+- All SOPs linked to lessons
+- Git committed and pushed
+
+---
+
+## Session 37B-FIX: Lesson Reference Cleanup ✅ (Junie)
 
 **Status:** ✅ Siap
 

@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-30 (Session 37 COMPLETE)
+**Last Updated:** 2026-03-30 (Session 38 COMPLETE)
 **Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
-**Status:** ✅ Session 37B COMPLETE
-**Completed:** 44 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT, Sprint 35-LESSON, Sprint 35C-VALIDATE, Session 36, Session 37, Sprint 37B)
-**Progress:** 94% ERA5 (13/14 MVP done) | Vault 72 files | Tests 144/144 (142P, 2S) | Lessons 136 | Skills 60 (46+14) | Warm-up 67% faster
+**Status:** ✅ Session 38 COMPLETE
+**Completed:** 46 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT, Sprint 35-LESSON, Sprint 35C-VALIDATE, Session 36, Session 37, Sprint 37B, Session 38)
+**Progress:** 94% ERA5 (13/14 MVP done) | Vault 72 files | Tests 144/144 (142P, 2S) | Lessons 139 | Skills 60 (46+14) | Warm-up 67% faster
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -54,35 +54,51 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 134 (Session 36 complete)
-- **Vault Files:** 66 (Session 35 mining added 5 patterns)
+- **Lessons:** 139 (Session 38 update)
+- **Vault Files:** 72 (Session 37 mining added 5 SOPs)
 - **Ghost Links:** 0
-- **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
+- **30-engine/:** 23 files (Added 5 SOPs Sprint 37)
 - **ECC Skills:** **60 TOTAL** (46 base + 14 custom) 🔥
 - **Docs YAML Compliance:** 100%
-- **Current Session:** 30 (COMPLETE)
+- **Current Session:** 38 (COMPLETE)
 - **Discovery Impact:** 5x capability multiplier
 - **Docs Compliance:** 100% YAML (11/11 files)
 - **Session 30 Sprints:** 7 total (30A-G)
-- **Tests:** 78/78 accounted for (76 PASSED, 2 SKIPPED)
+- **Tests:** 144/144 accounted for (142 PASSED, 2 SKIPPED)
 - **Agent Upgrade:** Phase 3 Session 27F Status: COMPLETE (60 Skills Documented)
-- **Junie Research Methods:** 3 (was 0)
-- **Next Session:** 31 (Tavily Wrapper & Logging Patterns)
+- **Junie Research Methods:** 3 (Brave + Tavily + Python)
+- **Next Session:** 39 (MVP-04 MET scraper + deployment prep)
 
 ---
 
 ## 🔥 ACTIVE
 
-### Session 38 Phase 1: OpenCode Installation ❌
-- **Goal:** Install OpenCode CLI and configure authentication.
-- **Assigned:** Builder B (Junie)
-- **Status:** ❌ BLOCKED
-- **Reason:** `npm EACCES`, timeout, and missing `OPENROUTER_API_KEY` in `.env`.
-- **Outcome:** Escalated to Lead.
+### Session 39 Options (PENDING Tuan's decision):
+- Option A: Resume ERA5 to 100% (MVP-04 MET scraper + deployment prep)
+- Option B: Streamlit Web UI (ERA5 Phase 2, SaaS product)
+- Status: Awaiting Tuan's decision after rest
 
 ---
 
 ## 📥 DONE
+
+### Session 38-OPENCODE-PILOT: OpenCode CLI Evaluation ✅
+- **Goal:** Evaluate OpenCode as potential Agent #4
+- **Method:** Manual test by Tuan in PowerShell terminal
+- **Installation:** npm install -g opencode-ai (v1.3.6, SUCCESS)
+- **Provider:** Z.AI (GLM-5, 744B MoE, SWE-bench 77.8%)
+- **Test:** "Write Python function for rainfall intensity with type hints"
+- **Result:**
+  * Auto-read 16 project files before responding ✅
+  * Auto-loaded tasks/lessons.md ✅
+  * LSP Pyright active ✅
+  * Code quality: GOOD (correct structure, missed INTENSITY_SCALE)
+  * Speed: 12 min 14 sec ⚠️ (too slow for sprint work)
+  * Cost: $0.00 ✅
+  * Bahasa Melayu native ✅
+- **Decision:** KEEP as specialist tool, NOT primary agent
+- **Lesson:** #139 added
+- **Status:** ✅ COMPLETE (DEFERRED as primary agent)
 
 ### Sprint 37B-FIX: Lesson Reference Cleanup ✅
 - **Goal:** Correct lesson reference mismatches in 3 SOP files.
@@ -111,7 +127,19 @@ Build self-upgrading multi-agent team with:
 - **Status:** ✅ COMPLETE
 - **Outcome:** Cross-platform REST tests now reliable across all agents.
 
-### Session 36 — Pattern Mining Round 2
+### Sprint 37-PATTERNS: Pattern Mining Round 2 ✅
+- **Goal:** Extract 5 patterns from Session 35 analysis to 30-engine/
+- **Assigned:** Junie (Builder B) + Gemini (Reviewer)
+- **Files created:**
+  * knowledge/30-engine/vaultbridge-pattern.md
+  * knowledge/30-engine/idempotent-directory-setup.md
+  * knowledge/30-engine/json-structured-logging.md
+  * knowledge/30-engine/mock-isolation-external-only.md
+  * knowledge/30-engine/polygon-enclave-sorting.md
+- **Vault:** 67 → 72 files (+5 SOPs)
+- **Status:** ✅ COMPLETE
+
+### Session 36 — Pattern Mining Round 2 (Archived)
 - **Goal:** Extract remaining 5 patterns from Gemini's Session 35 analysis
 - **Patterns to extract:**
   - #3: VaultBridge Pattern (already in Lesson #129, formalize as SOP)
@@ -123,11 +151,25 @@ Build self-upgrading multi-agent team with:
 - **Time estimate:** 60 min (5 patterns × 12 min each)
 - **Vault:** 67 → 72 files (+5)
 
-(Kosong — Sesi 33 selesai)
+### Sprint 36-CONCEPT: File Tree = Workflow Formalization ✅
+- **Goal:** Embed "File Tree = Workflow" principle in all agent guidelines.
+- **Assigned:** Builder B (Junie)
+- **Status:** ✅ COMPLETE
+- **Outcome:** Teaching all agents that folder structure is the orchestration engine.
+
+### Sprint 36-FIX: Obsidian REST API Auth Fix ✅
+- **Goal:** Fix 401 Unauthorized errors in REST API warm-up tests.
+- **Action:** Switched from `curl` to Python `urllib` with explicit `Authorization` header.
+- **Status:** ✅ COMPLETE
+- **Outcome:** Cross-platform REST tests now reliable across all agents.
+
+### Session 36 COMPLETE ✅
+
+(6 lines more)
 
 ---
 
-## 📥 DONE
+## 📥 DONE (ARCHIVE)
 
 ### Sprint 33-FINAL: MiniMax M2.5 Engine Upgrade ✅
 - **Discovery:** MiniMax M2.5 FREE on OpenRouter (80.2% SWE-Bench)

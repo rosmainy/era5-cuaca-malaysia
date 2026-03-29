@@ -54,6 +54,19 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 38 (2026-03-30) — OpenCode CLI Pilot + Pattern Mining Complete
+- Sprint 37-PATTERNS: 5 production SOPs extracted to knowledge/30-engine/
+- Sprint 37B-FIX: 3 lesson reference corrections (lessons #135, #136, #137)
+- Sprint 38-OPENCODE-PILOT: OpenCode CLI evaluated (GLM-5 via Z.AI)
+- Discovery: OpenCode auto-reads codebase (16 files) before every task
+- Discovery: GLM-5 SWE-bench 77.8%, 744B MoE, 205K context, $0 free tier
+- Discovery: OpenCode speed 12+ min/task — too slow for sprint work
+- Decision: OpenCode = specialist tool (pre-sprint analyst), NOT primary agent
+- Installation: opencode-ai v1.3.6 via npm (PowerShell only, NOT WSL)
+- Vault: 67 → 72 files (+5 SOPs)
+- Lessons: 136 → 139 (+3)
+- Outcome: Pipeline v3.9.2 unchanged, OpenCode installed as optional tool
+
 ### Session 35 (2026-03-28) — Pattern Mining Operation
 - Sprint 35-TAVILY-FIX: Corrected Tavily MCP package name (tavily-mcp)
 - Sprint 35A-ANALYSIS: Gemini mined 61 vault files, identified 10 patterns
@@ -315,6 +328,14 @@ Pipeline v3.8 (Session 32 learning):
 - Junie: Heavy lifter, multi-file tasks split to 1 file per command
 - Max 1 file per command for complex tasks
 - Commit as separate command (not bundled)
+### OpenCode (Installed, Specialist Tool)
+- Version: 1.3.6
+- Install: npm install -g opencode-ai (PowerShell)
+- Provider: Z.AI (GLM-5) or OpenRouter
+- Strengths: Auto-reads codebase, LSP Pyright, Bahasa Melayu, $0
+- Weakness: 12+ min/task (too slow for sprints)
+- Best use: Pre-sprint analysis, architecture review (background)
+- NOT in main pipeline (specialist only)
 
 ---
 
@@ -1153,16 +1174,14 @@ NEXT SESSION (20) PRIORITY:
 
 ## Metrics
 - Pipeline: v3.9.2
-- Vault Files: 67
-- Lessons: 134
-- Session: 36 COMPLETE
-- Tests: 144/144 (142P, 2S)
-- ECC Skills: 60 TOTAL
-- ERA5 Progress: 93% (13/14 MVP)
-- Builders: 2 (Claude Code = Architect, Junie = Heavy Lifter)
-- MCP Tools: 32 (26 GitHub + 6 Tavily)
-- Junie Research Methods: 3 (Brave + Tavily + Python)
-- Last Updated: 2026-03-28 (Session 36 update)
+- Vault Files: 72
+- Lessons: 139
+- Session: 38 COMPLETE
+- Tests: 144/144 (142P, 2S) — unchanged
+- ECC Skills: 60 TOTAL — unchanged
+- ERA5 Progress: 93% (13/14 MVP) — unchanged
+- OpenCode: INSTALLED v1.3.6 (specialist tool, Z.AI GLM-5)
+- Last Updated: 2026-03-30 (Session 38 update)
 - Version: 3.9.0 (File Tree Workflow principle formalization)
 - Builder Engine: MiniMax M2.5 (was Step 3.5 Flash)
 - Vault Access: REST (2/3 agents) + File (3/3 agents)
@@ -1170,6 +1189,9 @@ NEXT SESSION (20) PRIORITY:
 ---
 
 ## DECISIONS LOG
+| 2026-03-30 | OpenCode DEFER as primary agent | Speed 12+ min/task too slow for sprints | Keep installed as specialist tool |
+| 2026-03-30 | OpenCode role = Pre-sprint analyst | Auto-reads codebase, LSP Pyright, Bahasa Melayu | Run in background for architecture review |
+| 2026-03-30 | npm package = opencode-ai (not @opencode/cli) | @opencode/cli returns 404, opencode-ai is correct | Lesson #139 |
 | 28 Mac 2026 | Switch builder to MiniMax M2.5 | 80.2% SWE-Bench vs 74.4% Step 3.5 Flash, $0 on OpenRouter, native architect behavior | +5.8% coding quality, 20% fewer rounds expected, one-line proxy change |
 | 28 Mac 2026 | VaultBridge REST fallback | REST-first file-fallback pattern in vault_reader.py | Agents read vault via HTTP when available, zero breaking changes |
 | 28 Mac 2026 | Tavily structured parser | SearchResult dataclass for consistent search parsing | Research quality improvement across all agents |
@@ -1179,5 +1201,5 @@ NEXT SESSION (20) PRIORITY:
 | 26 Mac 2026 | MCP Obsidian incompatible with proxy | proxy_v3.py blocks MCP execution (tools load, calls hang 41+ min) | Lesson #107 — NEVER retry MCP with proxy |
 | 26 Mac 2026 | Obsidian REST API = MCP alternative | REST API bypasses proxy entirely via bash curl, $0 cost | Session 30 research priority — GAME CHANGER |
 | 26 Mac 2026 | Skills-only warm-up (67% faster) | 4 static skills auto-loaded, 9→3 dynamic files | Permanent improvement every session |
-| 20 Mac 2026 | Adopt RAG + Nemotron Dual Cloud | Research shows $0 cost, 85.6% benchmark > 74.4% Step 3.5, 1M context | Pipeline v3.0 (Tier 1 + Tier 2) approved |
+| 20 Mac 2026 | Adopt RAG + Nemotron Dual cloud | Research shows $0 cost, 85.6% benchmark > 74.4% Step 3.5, 1M context | Pipeline v3.0 (Tier 1 + Tier 2) approved |
 | 20 Mac 2026 | Dual cloud strategy (Ollama + NVIDIA) | Redundancy without vendor lock-in, Ollama FREE renewable + NVIDIA credits | Session 24 implementation |

@@ -110,6 +110,65 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 **Next Steps:**
 - Sprint 28A+28B complete. Ready for final review.
 
+---
+
+## Sprint 37-PATTERNS: Extract 5 Patterns ✅ (Junie)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Created `knowledge/30-engine/vaultbridge-pattern.md` (Lesson #129)
+2. Created `knowledge/30-engine/idempotent-directory-setup.md` (General File Ops)
+3. Created `knowledge/30-engine/json-structured-logging.md` (Lesson #119)
+4. Created `knowledge/30-engine/mock-isolation-external-only.md` (Lesson #125)
+5. Created `knowledge/30-engine/polygon-enclave-sorting.md` (Lesson #135)
+
+**Issues Escalated to Builder:**
+- Tiada. Semua pola berjaya diekstrak sebagai SOP.
+
+**Files Created:**
+- knowledge/30-engine/vaultbridge-pattern.md
+- knowledge/30-engine/idempotent-directory-setup.md
+- knowledge/30-engine/json-structured-logging.md
+- knowledge/30-engine/mock-isolation-external-only.md
+- knowledge/30-engine/polygon-enclave-sorting.md
+
+**Vault State:**
+- Files: 67 → 72 (+5 new SOPs)
+- All patterns linked to original lessons.
+- Bidirectional links added to related vault files.
+- YAML frontmatter included in all new files.
+
+**Git Status:**
+- Committed: `feat(vault): Add 5 production SOPs from Session 35 patterns`
+
+---
+
+## Sprint 37B-FIX: Lesson Reference Cleanup ✅ (Junie)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Lesson #135 Assigned**: Formally numbered the "Polygon Enclave Sorting" rule (Critical Rule) in `tasks/lessons.md`.
+2. **Lesson #136 Created**: Documented "Idempotent Directory Setup" standard in `tasks/lessons.md`.
+3. **Lesson #119 Collision Resolved**: Renumbered duplicate "UnboundLocalError" lesson in `tasks/lessons.md` to **#137**.
+4. `idempotent-directory-setup.md`: Corrected reference to #136 and expanded content (200+ words).
+5. `polygon-enclave-sorting.md`: Corrected reference to #135.
+6. `json-structured-logging.md`: Verified reference to logging lesson #119.
+
+**Files Modified:**
+- `tasks/lessons.md`
+- `knowledge/30-engine/idempotent-directory-setup.md`
+- `knowledge/30-engine/polygon-enclave-sorting.md`
+
+**Vault Integrity:** ✅ HEALTHY
+
+---
+- Pushed: ✅ Success to main branch.
+
+**Next Steps:**
+- Sedia untuk review akhir oleh Tuan.
+
 ## [Session 34-FIX] — Claude Code Warm-up Update
 
 **Status:** ✅ Siap

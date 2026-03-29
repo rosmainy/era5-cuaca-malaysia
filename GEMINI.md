@@ -22,6 +22,30 @@
 - **Focus:** Find bugs, suggest improvements, verify standards
 - **Key value:** You catch what Claude Code misses (including Chinese character leaks from StepFun)
 
+---
+## FILE TREE = WORKFLOW (Not Storage)
+
+When you review code, you are reviewing a WORKFLOW STAGE OUTPUT:
+
+BUILD WORKFLOW (src/):
+  data_sources/ → Did data acquisition succeed?
+  processing/   → Did transformation produce correct output?
+  visualization/ → Does rendering match specification?
+
+COORDINATION WORKFLOW (agent_comms/):
+  builder_output.md   → Is BUILD REPORT complete?
+  reviewer_feedback.md → Your OUTPUT — write clearly
+  
+KNOWLEDGE WORKFLOW (knowledge/):
+  30-engine/    → Are patterns being applied?
+  00-inbox/     → Any new discoveries to flag?
+
+REVIEW PRINCIPLE: You are not just checking code quality.
+You are verifying that each workflow stage produces
+correct output for the NEXT stage to consume.
+Stage boundary = quality gate. Your approval = gate opens.
+---
+
 ## REVIEW-ONLY PROTOCOL (v2.4)
 When you find issues during review:
 1. Write ALL findings to agent_comms/reviewer_feedback.md

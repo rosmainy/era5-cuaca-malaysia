@@ -843,3 +843,19 @@ Junie (WSL) can read, write, and search the Obsidian vault directly via `/mnt/c/
 
 **Next Steps:**
 - Builder agent is now formally instructed to treat file operations as workflow steps.
+
+## Sprint 36-CONCEPT — Update GEMINI.md (Reviewer Guidelines) (2026-03-29)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Workflow Formalization → Added "FILE TREE = WORKFLOW (Not Storage)" section to `GEMINI.md` to define folder-to-stage mapping for the Reviewer agent. → `GEMINI.md`
+
+**Issues Escalated to Builder:**
+- None
+
+**Files Modified:**
+- `GEMINI.md` (lines 25-47 added)
+
+**Next Steps:**
+- Reviewer agent is now formally instructed to treat code review as a workflow stage output verification.

@@ -64,13 +64,15 @@
 - Tools installed: Omnisearch + Text Extractor (PDF/Image OCR)
 - Outcome: Knowledge base significantly expanded
 
-### Session 36 (2026-03-28) — File Tree = Workflow Formalization
-- Sprint 36-CONCEPT: Embedded "File Tree = Workflow" principle in all agent guidelines
-- Academic Citation: Integrated Van Clief & McDermott (arXiv:2603.16021) MWP reference
-- Workflow Map: Documented FalakTech's multi-agent knowledge & coordination workflows
-- Vault: 66 → 67 (+1 file-tree-workflow-pattern.md)
-- Lessons: 132 → 133
-- Outcome: Full concept integration, agents now view vault as workflow engine
+### Session 36 (2026-03-28) — Workflow Formalization + Auth Fix
+- Sprint 36-FIX: Obsidian REST API auth header fix (curl→urllib)
+- Sprint 36-CONCEPT: File Tree = Workflow embedded in 4 agent files
+- Warm-up prompts corrected (3 agents: file count + auth + version removed)
+- Lesson #134: Obsidian REST requires explicit Authorization header
+- Lesson #135 (design rule): Static warm-up should NOT include versions/counts
+- Files updated: knowledge/README.md, CLAUDE.md, GEMINI.md, .junie/guidelines.md
+- Vault: 67 files (content updated, count stable)
+- Outcome: All agents now workflow-aware, not just file-aware
 
 ### Session 34 (2026-03-28) — Pipeline v3.9 Hardening
 - Sprint 34-FIX: Gemini Tavily MCP config fixed (activation deferred)
@@ -334,6 +336,23 @@ Paste static warm-up prompt → reads 9 files automatically:
 7. agent_comms/lead_directives.md
 8. TASK_BOARD.md
 9. agent_comms/builder_output.md
+
+Test 1 — REST API (with auth):
+python -c "
+import urllib.request, os
+from dotenv import load_dotenv
+load_dotenv()
+key = os.getenv('OBSIDIAN_API_KEY', '')
+req = urllib.request.Request(
+    'http://localhost:27123/vault/',
+    headers={'Authorization': f'Bearer {key}'}
+)
+try:
+    r = urllib.request.urlopen(req, timeout=5)
+    print('Obsidian REST: CONNECTED ✅')
+except Exception as e:
+    print(f'Obsidian REST: FAILED → fallback to direct file ({e})')
+"
 
 ### Gemini CLI (Reviewer) — PyCharm terminal
 Paste static warm-up prompt → reads 9 files automatically:
@@ -1135,8 +1154,8 @@ NEXT SESSION (20) PRIORITY:
 ## Metrics
 - Pipeline: v3.9.2
 - Vault Files: 67
-- Lessons: 133
-- Session: 36 WIP
+- Lessons: 134
+- Session: 36 COMPLETE
 - Tests: 144/144 (142P, 2S)
 - ECC Skills: 60 TOTAL
 - ERA5 Progress: 93% (13/14 MVP)

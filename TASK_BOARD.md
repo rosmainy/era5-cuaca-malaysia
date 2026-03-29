@@ -1,13 +1,13 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-28 (Session 36-CONCEPT)
+**Last Updated:** 2026-03-28 (Session 36 COMPLETE)
 **Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
-**Status:** 🟡 Session 36 WIP
-**Completed:** 43 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT, Sprint 35-LESSON, Sprint 35C-VALIDATE)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault 67 files | Tests 144/144 (142P, 2S) | Lessons 133 | Skills 60 (46+14) | Warm-up 67% faster
+**Status:** ✅ Session 36 COMPLETE
+**Completed:** 43 (MVP-01..03,05..13, Session 22A, Sprint 23A..C, 24A..C, Session 25, Session 26, Session 27A..F, Sprint 28A, Sprint 28B, Sprint 29A, Session 30G, Session 32-INFRA, 32-EAP, 32A, 32B, 32C, Sprint 33-AUDIT, Sprint 33E, Sprint 33-FINAL, Session 34, Sprint 34-VAULT, Sprint 35-LESSON, Sprint 35C-VALIDATE, Session 36)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault 67 files | Tests 144/144 (142P, 2S) | Lessons 134 | Skills 60 (46+14) | Warm-up 67% faster
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
-**Sprint 36:** 🔨 ACTIVE (File Tree = Workflow Formalization)
+**Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
 
@@ -54,7 +54,7 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 116 (Session 30 complete)
+- **Lessons:** 134 (Session 36 complete)
 - **Vault Files:** 66 (Session 35 mining added 5 patterns)
 - **Ghost Links:** 0
 - **30-engine/:** 18 files (Added: ecc-skills-strategic-map.md)
@@ -73,11 +73,23 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
-### Sprint 36-CONCEPT: File Tree = Workflow Formalization 🔨
+(Kosong — Sesi 36 selesai)
+
+---
+
+## 📥 DONE
+
+### Sprint 36-CONCEPT: File Tree = Workflow Formalization ✅
 - **Goal:** Embed "File Tree = Workflow" principle in all agent guidelines.
 - **Assigned:** Builder B (Junie)
-- **Status:** 🔨 WIP
+- **Status:** ✅ COMPLETE
 - **Outcome:** Teaching all agents that folder structure is the orchestration engine.
+
+### Sprint 36-FIX: Obsidian REST API Auth Fix ✅
+- **Goal:** Fix 401 Unauthorized errors in REST API warm-up tests.
+- **Action:** Switched from `curl` to Python `urllib` with explicit `Authorization` header.
+- **Status:** ✅ COMPLETE
+- **Outcome:** Cross-platform REST tests now reliable across all agents.
 
 ### Session 36 — Pattern Mining Round 2
 - **Goal:** Extract remaining 5 patterns from Gemini's Session 35 analysis

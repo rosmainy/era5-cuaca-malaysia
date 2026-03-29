@@ -73,6 +73,17 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 ACTIVE
 
+### Session 38 Phase 1: OpenCode Installation ❌
+- **Goal:** Install OpenCode CLI and configure authentication.
+- **Assigned:** Builder B (Junie)
+- **Status:** ❌ BLOCKED
+- **Reason:** `npm EACCES`, timeout, and missing `OPENROUTER_API_KEY` in `.env`.
+- **Outcome:** Escalated to Lead.
+
+---
+
+## 📥 DONE
+
 ### Sprint 37B-FIX: Lesson Reference Cleanup ✅
 - **Goal:** Correct lesson reference mismatches in 3 SOP files.
 - **Assigned:** Builder B (Junie)
@@ -80,9 +91,6 @@ Build self-upgrading multi-agent team with:
 - **Outcome:** References corrected in `tasks/lessons.md` and 3 SOP files. Vault integrity restored.
 
 ---
-
-## 📥 DONE
-
 
 ### Sprint 37-PATTERNS: Extract 5 Patterns ✅
 - **Goal:** Create 5 production SOPs from proven lessons in `knowledge/30-engine/`.

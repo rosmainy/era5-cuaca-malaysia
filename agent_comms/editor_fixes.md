@@ -934,3 +934,24 @@ Junie (WSL) can read, write, and search the Obsidian vault directly via `/mnt/c/
 
 **Next Steps:**
 - Editor/Builder B agent is now formally instructed to treat all operations as workflow stage advancements.
+
+---
+
+## Session 38 Phase 1: OpenCode Installation (2026-03-30)
+
+**Status:** ❌ BLOCKED
+
+**Installation:**
+- OpenCode version: N/A
+- Location: N/A
+- Auth providers: N/A
+- Models available: N/A
+
+**Issues & Blockers:**
+1. **npm Permission Denied (EACCES):** Pemasangan global (`npm install -g`) gagal kerana ketiadaan akses `sudo` dalam persekitaran WSL.
+2. **Timeout pada Local Prefix:** Percubaan menukar prefix npm ke direktori lokal (`~/.npm-global`) juga gagal/timeout, berkemungkinan besar disebabkan saiz pakej atau prestasi rangkaian.
+3. **Punca Rasmi 404:** Skrip pemasangan rasmi (`curl -fsSL https://opencode.ai/install.sh | bash`) mengembalikan ralat 404.
+4. **Missing API Keys:** `OPENROUTER_API_KEY` tidak dijumpai dalam fail `.env`. Pavej `proxy_v3.py` menggunakan `REAL_API_KEY` tetapi kunci ini juga tidak kelihatan dalam `.env`.
+
+**Next Steps:**
+- Escalate to Lead: Memerlukan bantuan Tuan untuk pemasangan manual OpenCode CLI (mungkin via binary) dan penyediaan kunci API OpenRouter yang betul dalam `.env`.

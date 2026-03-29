@@ -48,6 +48,14 @@
      - Installation: npm install -g opencode-ai (PowerShell, NOT WSL)
      - Package name: opencode-ai (NOT @opencode/cli — lesson from failed attempt)
 
+#140: OpenCode/GLM-5 CANNOT replace Claude Code because:
+     - ECC Skills (60 skills in ~/.claude/skills/) are Claude Code-exclusive — cannot transfer
+     - Speed: 12+ min vs 30 sec = 24x slower
+     - CLAUDE.md integration lost
+     - proxy_v3.py flexibility lost
+     - Correct role: Pre-sprint analyst (background), NOT primary builder
+     - Key insight: Agent replacement decisions must account for framework features (ECC, CLAUDE.md), not just LLM benchmark scores.
+
 ## 🟡 STYLE RULES (should follow)
 
 | Date | What Went Wrong | Rule |

@@ -64,7 +64,7 @@
 - Decision: OpenCode = specialist tool (pre-sprint analyst), NOT primary agent
 - Installation: opencode-ai v1.3.6 via npm (PowerShell only, NOT WSL)
 - Vault: 67 → 72 files (+5 SOPs)
-- Lessons: 136 → 139 (+3)
+- Lessons: 136 → 140 (+4)
 - Outcome: Pipeline v3.9.2 unchanged, OpenCode installed as optional tool
 
 ### Session 35 (2026-03-28) — Pattern Mining Operation
@@ -1175,7 +1175,7 @@ NEXT SESSION (20) PRIORITY:
 ## Metrics
 - Pipeline: v3.9.2
 - Vault Files: 72
-- Lessons: 139
+- Lessons: 140
 - Session: 38 COMPLETE
 - Tests: 144/144 (142P, 2S) — unchanged
 - ECC Skills: 60 TOTAL — unchanged

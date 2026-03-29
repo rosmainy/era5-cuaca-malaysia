@@ -109,6 +109,22 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 
 **Next Steps:**
 - Sprint 28A+28B complete. Ready for final review.
+
+## [Session 34-FIX] — Claude Code Warm-up Update
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Missing REST API check in CLAUDE_WEB_LEAD.md → Added "Test 1 — REST API (with auth)" block to Claude Code start protocol. → CLAUDE_WEB_LEAD.md
+
+**Issues Escalated to Builder:**
+- None
+
+**Files Modified:**
+- CLAUDE_WEB_LEAD.md (lines 338-354 added)
+
+**Next Steps:**
+- Ready for final review of Session 34 pipeline upgrade.
 - All metrics updated in TASK_BOARD.md.
 
 **Files Modified:**
@@ -754,3 +770,60 @@ Junie (WSL) can read, write, and search the Obsidian vault directly via `/mnt/c/
   - Session 36 Prep: ✅ Ready
 - **Next Steps:**
   - Start Session 36: Pattern Mining Round 2.
+
+## Sprint 36-CONCEPT — File Tree = Workflow Integration
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Concept Integration → Embedded "File Tree = Workflow" principle → CLAUDE.md, GEMINI.md, .junie/guidelines.md, file-tree-workflow-pattern.md, CLAUDE_WEB_LEAD.md
+2. Academic Context → Added MWP citation (arXiv:2603.16021) and comparison → file-tree-workflow-pattern.md, CLAUDE_WEB_LEAD.md
+3. Learning Loop → Added Lesson #133 → tasks/lessons.md
+4. Metrics → Updated Vault count (67) and Lessons (133) → TASK_BOARD.md, CLAUDE_WEB_LEAD.md
+
+**Files Modified:**
+- CLAUDE.md
+- GEMINI.md
+- .junie/guidelines.md
+- knowledge/30-engine/file-tree-workflow-pattern.md
+- CLAUDE_WEB_LEAD.md
+- tasks/lessons.md
+- TASK_BOARD.md
+
+**Git Commit:** af16775
+
+**Next Steps:**
+- Agents are now fully aware of the File Tree = Workflow engine.
+- Ready for Pattern Mining Round 2 in Session 36.
+
+## Session 36 — Lesson #134 Add (2026-03-29)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Documentation Gap → Added Lesson #134 regarding Obsidian REST API Authorization header and cross-platform testing with Python `urllib`. → tasks/lessons.md
+
+**Issues Escalated to Builder:**
+- None
+
+**Files Modified:**
+- tasks/lessons.md (lines 250-258 added)
+
+**Next Steps:**
+- Lesson #134 is now available for all agents to prevent 401 Unauthorized errors during warm-up.
+
+## Sprint 36-CONCEPT — File Tree = Workflow Formalization (2026-03-29)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Missing Workflow Formalization → Added "Vault = Workflow Engine" section to `knowledge/README.md` to define folder-to-stage mapping and the self-improvement loop. → `knowledge/README.md`
+
+**Issues Escalated to Builder:**
+- None
+
+**Files Modified:**
+- `knowledge/README.md` (lines 8-35 added)
+
+**Next Steps:**
+- All agents must now treat the folder structure as a workflow engine (DISCOVERY, CAPABILITY TRACKING, etc.).

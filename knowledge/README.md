@@ -5,6 +5,34 @@ tags: [meta]
 # FalakTech Knowledge Vault
 Obsidian-powered knowledge base for FalakTech multi-agent team.
 
+---
+## 🔄 Vault = Workflow Engine (NOT Storage)
+
+This vault is the **orchestration engine** for FalakTech
+multi-agent development. Every folder is a workflow stage:
+
+| Folder | Workflow Stage | Input | Output |
+|--------|---------------|-------|--------|
+| 00-inbox/ | DISCOVERY | Raw research | Curated candidates |
+| 10-agents/ | CAPABILITY TRACKING | Agent updates | Capability matrix |
+| 20-codex/ | KNOWLEDGE MAPPING | Domain research | MOC files |
+| 30-engine/ | PRODUCTION PATTERNS | Curated patterns | Active SOPs |
+| 40-projects/ | PROJECT MEMORY | Session notes | Decision log |
+
+### Self-Improvement Loop
+DISCOVER → Agent writes to 00-inbox/
+↓
+CURATE → Tuan promotes to 30-engine/
+↓
+APPLY → Agent reads from 30-engine/
+↓
+LEARN → New lesson in tasks/lessons.md
+↓
+COMPOUND → Next session agent is smarter
+↓
+REPEAT → Knowledge grows, competitors cannot replicate
+---
+
 ## Structure
 - **00-inbox/**: 21 files (research-ecc, ecc-pilot-results, ecc-skills-inventory, session-28-priority)
 - **10-agents/**: 4 files (agent profiles)

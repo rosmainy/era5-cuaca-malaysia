@@ -859,3 +859,19 @@ Junie (WSL) can read, write, and search the Obsidian vault directly via `/mnt/c/
 
 **Next Steps:**
 - Reviewer agent is now formally instructed to treat code review as a workflow stage output verification.
+
+## Sprint 36-CONCEPT — Update .junie/guidelines.md (Editor Guidelines) (2026-03-29)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Workflow Formalization → Added "FILE TREE = WORKFLOW (Not Storage)" section to `.junie/guidelines.md` to define role-specific workflow stages for the Editor/Builder B. → `.junie/guidelines.md`
+
+**Issues Escalated to Builder:**
+- None
+
+**Files Modified:**
+- `.junie/guidelines.md` (lines 215-243 added)
+
+**Next Steps:**
+- Editor/Builder B agent is now formally instructed to treat all operations as workflow stage advancements.

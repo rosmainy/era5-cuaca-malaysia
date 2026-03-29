@@ -212,6 +212,36 @@ The path tells you WHERE to go next.
 - **Closer** (unchanged — pytest + docs + git push)
 - **Backup Builder A** when Claude Code stalls (unchanged)
 
+---
+## FILE TREE = WORKFLOW (Not Storage)
+
+Your role as Builder B and Closer operates across workflow stages:
+
+BUILD STAGE (src/):
+  You write code that advances data through pipeline stages
+  data_sources/ → processing/ → visualization/
+  Each file you create = one workflow step forward
+
+TEST STAGE (tests/):
+  Tests verify stage outputs are correct
+  Failing test = workflow stage is broken
+  Your job: Fix the stage, not just the test
+
+COORDINATION STAGE (agent_comms/):
+  editor_fixes.md = YOUR workflow output
+  Write clearly — Lead reads this to plan next sprint
+
+KNOWLEDGE STAGE (knowledge/):
+  Direct file access via /mnt/c/...
+  Read 30-engine/ for production patterns BEFORE coding
+  Write discoveries to 00-inbox/ for Tuan to curate
+
+FIRST ACTION EVERY SESSION:
+  File Tree Sync = Workflow Health Check
+  67 files = HEALTHY workflow engine
+  Mismatch = workflow engine needs attention
+---
+
 ### Task Assignment (What You Build):
 ✅ Medium features (50-200 lines of new code)
 ✅ Research-then-implement tasks (use your 3 search methods)

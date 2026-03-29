@@ -827,3 +827,19 @@ Junie (WSL) can read, write, and search the Obsidian vault directly via `/mnt/c/
 
 **Next Steps:**
 - All agents must now treat the folder structure as a workflow engine (DISCOVERY, CAPABILITY TRACKING, etc.).
+
+## Sprint 36-CONCEPT — Update CLAUDE.md (Builder Guidelines) (2026-03-29)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Workflow Formalization → Added "FILE TREE = WORKFLOW (Not Storage)" section to `CLAUDE.md` to define folder-to-stage mapping for the Builder agent. → `CLAUDE.md`
+
+**Issues Escalated to Builder:**
+- None
+
+**Files Modified:**
+- `CLAUDE.md` (lines 18-40 added)
+
+**Next Steps:**
+- Builder agent is now formally instructed to treat file operations as workflow steps.

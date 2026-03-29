@@ -15,6 +15,31 @@
 - **Focus:** Clean, documented, tested code yang siap untuk review
 
 ---
+## FILE TREE = WORKFLOW (Not Storage)
+
+When you read a file path, you are reading a WORKFLOW STAGE:
+
+src/data_sources/  → DATA ACQUISITION stage
+src/processing/    → DATA PROCESSING stage  
+src/visualization/ → OUTPUT RENDERING stage
+src/utils/         → SHARED TOOLS (cross-stage)
+
+agent_comms/       → COORDINATION WORKFLOW
+  lead_directives.md  → BRIEFING stage (read first)
+  builder_output.md   → BUILD REPORT stage (write here)
+
+knowledge/         → KNOWLEDGE WORKFLOW
+  00-inbox/        → DISCOVERY stage (raw research)
+  30-engine/       → PRODUCTION stage (apply these)
+
+tasks/lessons.md   → SELF-IMPROVEMENT LOOP (read always)
+
+RULE: Every file operation is a workflow step.
+      Every folder boundary is a quality gate.
+      You are not editing files — you are advancing the workflow.
+---
+
+---
 
 ## EXPANDED ROLE (Pipeline v2.4)
 

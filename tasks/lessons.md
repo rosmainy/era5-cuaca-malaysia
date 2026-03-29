@@ -12,7 +12,7 @@
 |------|----------------|------|
 | 2026-03-15 | Assumed proxy_v3.py was ERA5 proxy | ALWAYS verify file purpose before referencing. proxy_v3.py = AI API proxy (StepFun/OpenRouter), NOT data proxy |
 | 2026-03-16 | Variable name mismatch: assigned `dataset`, used `ds` | ALWAYS use consistent variable names. Pick ONE name, use it everywhere in the function |
-| 2026-03-16 | point_in_state() returned Selangor for KL coordinates | Federal territories (KL/PJY/LBN) are enclaves. ALWAYS sort polygons by area ascending before checking |
+| 2026-03-16 | point_in_state() returned Selangor for KL coordinates | #135: Federal territories (KL/PJY/LBN) are enclaves. ALWAYS sort polygons by area ascending before checking |
 | 2026-03-16 | shapely Point(lat, lon) wrong order | shapely Point takes (lon, lat) NOT (lat, lon). ALWAYS explicit: Point(longitude, latitude) |
 | 2026-03-16 | Test coordinates outside actual polygon | ALWAYS use representative_point() or verify coordinates against actual GeoJSON polygon before writing tests |
 | 2026-03-16 | requirements.txt had UTF-16LE BOM encoding | ALWAYS save text files as UTF-8 without BOM |
@@ -34,6 +34,7 @@
 131. Junie (WSL) has FULL Obsidian vault access via direct file path /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge. No REST API needed. Read (cat, grep, find) and write (echo >, vim) both work. Git plugin auto-syncs changes. Use .gitattributes with * text=auto eol=lf to prevent Windows CRLF conflicts.
 132. Tavily MCP package name is 'tavily-mcp' (not '@tavily-ai/mcp-server'). Wrong package returns 404 from npm. Verified correct package via npx. MCP config changes require Gemini CLI session restart to take effect. Root cause of Session 34-35 failures documented in knowledge/00-inbox/tavily-mcp-fix-session-35.md.
 133. FILE TREE = WORKFLOW, not storage. Each FOLDER is a workflow STAGE. Each FILE is a TASK CONTRACT (input → process → output). Each SUBFOLDER is a SUBTASK SCOPE. File PATHS are routing (which stage to execute next). knowledge/00-inbox = DISCOVERY stage, knowledge/30-engine = PRODUCTION stage, agent_comms/ = COORDINATION workflow. Independently validated by Van Clief & McDermott (arXiv:2603.16021, 17 Mar 2026). FalakTech extends with multi-agent, knowledge compounding, and self-improvement loop.
+136. Idempotent directory setup using `pathlib.Path.mkdir(parents=True, exist_ok=True)` is the production standard for the ERA5 project. This approach prevents fragile scripts that crash when directories already exist and ensures the environment is correctly initialized on any machine, including headless CI/CD pipelines.
 
 ## 🟡 STYLE RULES (should follow)
 
@@ -65,7 +66,7 @@
 | 2026-03-27 | Agent Capability Discovery | #116: Junie triple research capability discovered. Session 30 capability unlock test revealed Junie has 3 web search methods: (1) Built-in web_search (Brave, instant), (2) Tavily API via bash curl (structured JSON), (3) Python wrapper (reusable, pending Session 31). Config: ~/.junie/settings.json (braveMode:true). MORE research methods than any other agent (3 vs Gemini 2, Claude Code 0). Role evolution: Editor → Research-Enabled Closer. Strategic: eliminates research bottleneck, provides pipeline insurance (backup research + backup build + test + docs). Use for: pattern validation, library compatibility, latest docs, error resolution. |
 | 2026-03-28 | Gemini Warm-up Optimization | #117: Gemini warm-up must mirror Claude Code optimization. Static context belongs in save_memory (Gemini) or ECC Skills (Claude Code), NOT in session startup reads. Reading 9 files when 6 are static wastes tokens and triggers throttling. Pattern: save static once, read dynamic only. Gemini v0.35.1 traffic prioritization makes this critical — large multi-file reads get throttled. Also: never run /mcp list at startup (causes 3-min timeout via cli_help sub-agent). |
 | 2026-03-28 | Tavily MCP Configuration | #118: Tavily MCP = remote server (no npx needed). Unlike GitHub MCP which uses npx transport, Tavily provides a remote MCP URL (https://mcp.tavily.com/mcp/). API key embedded in URL query param. Simpler setup — just add URL to settings.json mcpServers. Always backup settings.json before modifying. Validate JSON after edit. |
-| 2026-03-28 | Fix UnboundLocalError in vault_reader.py | #119: Reading files without frontmatter or with YAML disabled was causing `UnboundLocalError: frontmatter`. Fixed by explicitly initializing `frontmatter = {}` in all code paths of `read_note`. Always initialize variables before conditional blocks. |
+| 2026-03-28 | Fix UnboundLocalError in vault_reader.py | #137: Reading files without frontmatter or with YAML disabled was causing `UnboundLocalError: frontmatter`. Fixed by explicitly initializing `frontmatter = {}` in all code paths of `read_note`. Always initialize variables before conditional blocks. |
 | 2026-03-28 | Production Logging Upgrade | #120: Use JSON structured logging for production observability. QueueHandler + QueueListener ensures logging is non-blocking for main thread. Always include trace/context IDs for request correlation. stdlib `logging` is sufficient for robust JSON logging. |
 | 2026-03-27 | WSL Firewall Restriction | #123: WSL cannot reach Windows localhost services (e.g. Obsidian REST API on port 27123) by default due to Windows Firewall/WSL networking design. Not worth the troubleshooting overhead as agents can access the knowledge vault directly via `read_file()`. Vault access remains 100% available without the API. |
 | 2026-03-27 | Dual Builder Model Validated | #124: Pipeline v3.7 Dual Builder model (Claude Code + Junie) allows parallel execution on separate features (e.g. tests vs documentation). Co-author trailers and clear branch management prevent conflicts. Junie's 100% first-pass test rate (MVP-09, MVP-10, MVP-13) confirms she is a reliable Closer and Builder B for medium complexity tasks. |
@@ -246,3 +247,13 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 - Solution: Create test branch, install there, evaluate, then decide merge/abandon
 - Command: `git checkout -b test-ecc-pilot`
 - Impact: Zero risk to main pipeline, easy rollback
+
+### Session 36 (2026-03-28)
+134. **Obsidian REST API requires Authorization header explicitly:**
+     PowerShell curl alias (Invoke-WebRequest) has different syntax
+     from Linux curl. Always use Python urllib for cross-platform
+     REST tests. Warm-up prompt must include Bearer token in test
+     command. vault_reader.py must auto-load OBSIDIAN_API_KEY from
+     .env for every REST call. Symptom: "40101 Authorization required"
+     despite server running and key existing in .env.
+     Fix: Python urllib with explicit header > curl in any shell.

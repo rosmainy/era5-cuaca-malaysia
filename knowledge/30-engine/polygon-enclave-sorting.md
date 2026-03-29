@@ -2,7 +2,7 @@
 tags: [sop, pattern, production, 30-engine]
 created: 2026-03-28
 status: active
-lesson: [#32]
+lesson: [#135]
 ---
 
 # Polygon Enclave Sorting
@@ -52,6 +52,6 @@ for poly, name, area in shapes_with_area:
 - **Assuming no overlap**: Ignoring the fact that administrative boundaries often overlap or nest.
 
 ## References
-- Lesson #32 (point_in_state() returned Selangor for KL)
+- Lesson #135 (point_in_state() returned Selangor for KL)
 - [[knowledge/30-engine/coordinate-order-standard.md]]
 - [[src/processing/map_generator.py]]

@@ -39,3 +39,5 @@ pytest
 folium
 PyYAML
 python-dotenv
+streamlit
+streamlit-folium

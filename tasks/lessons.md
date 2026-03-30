@@ -615,5 +615,85 @@ GSD pilot on NEW project (not disrupting working code)
 
 ---
 
+### Lesson #147: Reddit Access — Tavily Already Covers It!
+**Context:** Session 39 — Reddit API investigation
+
+**Discovery Journey:**
+1. Tried Reddit API registration → reCAPTCHA blocked
+2. Tried web_fetch JSON → BLOCKED (2026 policy)
+3. Found Reddit policy → incompatible for our use case
+4. Tested Tavily → ALREADY indexes Reddit! ✅
+5. Found PullPush.io → backup option (no auth needed)
+
+**Resolution:**
+NO Reddit API needed!
+Tavily MCP already retrieves r/ClaudeCode + r/ClaudeAI posts
+Proven: 5 relevant posts found in single Tavily search
+
+**PullPush.io (Backup):**
+URL: https://pullpush.io/
+Auth: None required (public API)
+web_fetch: Returns structured JSON
+Use: Only if Tavily misses specific Reddit content
+
+**Rule:**
+Before adding new research tool, TEST if existing
+tools already cover the use case.
+Tavily = default Reddit coverage (no extra setup!)
+
+**Evidence:**
+- Tavily test: 5 Reddit posts (r/ClaudeCode, r/ClaudeAI)
+- Topics covered: context rot, agent tips, Claude bugs
+- Date: 2026-03-30
+
+---
+
+### Lesson #148: Context Rot — More Serious Than Expected
+**Context:** Reddit r/ClaudeCode community findings
+
+**Discovery:**
+Reddit post: "35% of context window gone before you type"
+
+**What This Means for FalakTech:**
+Claude Code warm-up reads 9 files = ~35% context used
+BEFORE any sprint work begins!
+
+Remaining context: 65%
+Sprint fills: most of remaining 65%
+End of session: ~90-100% context full
+Result: Quality degrades significantly in long sessions!
+
+**Evidence from Reddit:**
+- "35% context gone before typing" (r/ClaudeCode)
+- "context rot = less accurate Claude" (r/ClaudeAI)
+- "I keep context usage low due to rot" (r/ClaudeAI)
+- "2000 hours: Orchestrator + Subagents >> vanilla" (r/ClaudeCode)
+
+**FalakTech Impact:**
+Session 39 (75 min sprint) = likely 80-90% context
+= Quality may have degraded without us noticing!
+Gemini review catches issues BUT root cause = context rot
+
+**Solution: GSD (Session 42)**
+Fresh 200k tokens per subagent
+Main context stays 30-40%
+= Zero quality degradation regardless of session length
+
+**Why GSD Priority Upgraded:**
+From: "Nice to have" (Session 42)
+To: "Critical infrastructure" (consider Session 40!)
+
+**Rule:**
+Monitor context usage in long sprints.
+If sprint >45 min → consider splitting into 2 sessions
+Until GSD installed: keep sprints SHORT and FOCUSED
+
+**Evidence:**
+- Reddit r/ClaudeCode community (2026)
+- Gemini Tavily research: 2026-03-30
+- GSD Score: 9.1/10 (Gemini evaluation)
+
+---
+
 **LAST UPDATED:** 2026-03-30 (Session 39)
-**TOTAL LESSONS:** 146 (+6 new)
+**TOTAL LESSONS:** 148 (+8 new)

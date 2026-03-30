@@ -5,7 +5,7 @@
 **Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
 **Status:** ✅ Session 39 COMPLETE (Pattern Mining + Vault Reconciliation)
 **Completed:** 48 (all previous + Sprint 39A-AUDIT + Sprint 39B-MINING)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **146** | Skills 60 (46+14) | SOPs **37** (30-engine/)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **148** | Skills 60 (46+14) | SOPs **37** (30-engine/)
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -54,7 +54,7 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 146 (Session 39 addendum: +3)
+- **Lessons:** 148 (Session 39 addendum: +5)
 - **Vault Files:** **78** (Session 39: +6)
 - **Ghost Links:** 0
 - **30-engine/:** **37 files** (Session 39: +5 SOPs)
@@ -78,6 +78,12 @@ Build self-upgrading multi-agent team with:
 - **Branch:** feat/gsd-pilot (isolated test)
 - **Install:** npx get-shit-done-cc@latest --local
 - **Test Project:** ERA5 Streamlit UI (Phase 2)
+
+**⚠️ PRIORITY UPGRADE:** Context rot confirmed serious
+Reddit: "35% context gone before first keystroke"
+GSD = Critical infrastructure (not just nice-to-have)
+Consider: Move GSD pilot to Session 40 or 41?
+Decision: Lead Agent (Claude Web) to decide Session 40
 
 **Pilot Tasks:**
 1. Install GSD locally (--local flag, not global)
@@ -105,6 +111,16 @@ Build self-upgrading multi-agent team with:
 **Assigned:** Tuan (install) + All agents (test)
 **Status:** 📋 PLANNED (Session 42)
 **Reference:** Lesson #146, reviewer_feedback.md
+
+### Reddit Research — RESOLVED ✅
+**Date:** 2026-03-30
+**Status:** No action needed
+**Resolution:**
+- Tavily already indexes r/ClaudeCode + r/ClaudeAI
+- 5 Reddit posts found in single Tavily search
+- PullPush.io available as backup (no auth needed)
+- Reddit API registration = incompatible policy
+**Lesson:** #147
 
 ---
 

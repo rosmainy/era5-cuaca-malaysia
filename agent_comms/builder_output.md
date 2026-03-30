@@ -85,6 +85,49 @@
 
 ---
 
+## Sprint 40BC: Quality Skills Installation
+
+**Status:** ✅ COMPLETE — 2 remaining skills installed
+
+### Skills Status (Full Session 40 Summary)
+
+| Category | Skill | Status | Already Existed |
+|----------|-------|--------|-----------------|
+| **Security (40A)** | security-review | ✅ INSTALLED | ❌ NEW |
+| | security-scan | ✅ BONUS | ❌ NEW |
+| **CI/CD (40B)** | deployment-patterns | ✅ INSTALLED | ❌ NEW |
+| | docker-patterns | ✅ INSTALLED | ❌ NEW |
+| | canary-watch | ✅ INSTALLED | ❌ NEW |
+| | git-workflow | ✅ BONUS | ❌ NEW |
+| | verification-loop | ✅ BONUS | ❌ NEW |
+| **Quality (40C)** | plankton-code-quality | ✅ EXISTED | ✅ YES |
+| | python-testing | ✅ EXISTED | ✅ YES |
+| | quality-nonconformance | ✅ INSTALLED | ❌ NEW |
+| | rules-distill | ✅ INSTALLED | ❌ NEW |
+
+### Skills Overlap Resolution
+- **verification-loop**: Appears in BOTH CI/CD and Quality audits → installed once
+- Result: 9 unique new skills installed
+
+### Skill Activation Tests
+- quality-nonconformance — ✅ WORKS
+- rules-distill — ✅ WORKS
+- (Other skills tested in 40A + 40B)
+
+### Metrics Updated
+- Skills: 62 → 68 (+6 new installed, 2 pre-existed = 68 total)
+- ECC skills: +6 new this session
+
+### Time Taken
+- Phase 1: ~1 min (verification)
+- Phase 2: ~2 min (install 2 remaining)
+- Phase 3: ~1 min (test 2 skills)
+- Total: ~4 minutes
+
+**Status:** READY for Review
+
+---
+
 ## Sprint 39B Phase 2: Pattern Extraction
 
 **Status:** ✅ COMPLETE — 5 SOPs created

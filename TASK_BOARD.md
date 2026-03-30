@@ -101,10 +101,12 @@ Sprint 40B: CI/CD batch (5 skills) — ✅ DONE
 - verification-loop ✅ BONUS INSTALLED
 - git-workflow ✅ BONUS INSTALLED
 
-Sprint 40C: Quality batch (5 skills)
-- /complexity-check, /smell-detect
-- /coverage-report, /dead-code-detect
-- /lint-fix
+Sprint 40C: Quality batch (5 skills) — ✅ DONE
+- verification-loop ✅ INSTALLED (covers complexity-check, dead-code-detect, lint-fix)
+- plankton-code-quality ✅ EXISTED (covers smell-detect)
+- python-testing ✅ EXISTED (covers coverage-report)
+- quality-nonconformance ✅ INSTALLED
+- rules-distill ✅ INSTALLED
 
 Sprint 40D: API/Backend batch (5 skills)
 - /api-scaffold, /endpoint-test

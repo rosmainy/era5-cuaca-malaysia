@@ -54,6 +54,40 @@ npx get-shit-done-cc@latest --local
 - `agent_comms/` = Coordination (unchanged)
 - GSD ADDS to file tree, never replaces it
 
+## Execution Method (Lead Blueprint Standard)
+
+### Task Size Decision Matrix
+| Task Size | Duration | ECC | GSD | Command |
+|-----------|----------|-----|-----|---------|
+| SMALL | < 30 min | ✅ Direct | ❌ Skip | Use ECC skill directly |
+| MEDIUM | 30-60 min | ✅ Direct | ⚠️ Optional | Check context % first |
+| LARGE | > 60 min | ✅ Inside GSD | ✅ Required | /gsd:plan-phase first |
+| MARATHON | 90+ min | ✅ Inside GSD | ✅ Critical | GSD from beginning |
+
+### ECC Skills Always Available
+- /security-review — any task touching auth/API/data
+- /mcp-server-patterns — if MCP development involved
+- /setup-ci — if deployment or GitHub Actions work
+- /verification-loop — after any build task
+- /git-workflow — before any commit sequence
+
+### GSD Trigger Conditions
+Activate GSD when ANY of these are true:
+1. Session context > 60% at task start
+2. Task has 3+ distinct phases
+3. Task duration estimated > 60 min
+4. Multiple files across different folders
+5. Previous sprint already ran > 40 min
+
+### How They Work Together
+ECC = Toolbox (69 skills, always loaded)
+GSD = Orchestrator (fresh context per phase)
+
+GSD subagents INHERIT all 69 ECC skills automatically
+via "inherit" profile → proxy_v3.py → MiniMax M2.5
+
+Result: Fresh context + Full skill library = No degradation
+
 ## Proven Results (Session 41)
 - Sprint 41A: GSD installed (33 min)
 - Sprint 41B: Prayer Time MCP created (24 min, fresh context)

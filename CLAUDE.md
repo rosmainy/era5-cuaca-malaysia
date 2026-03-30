@@ -345,9 +345,25 @@ Before session ends, ALWAYS:
 3. Ensure all code changes are saved
 4. Note any incomplete work in builder_output.md under "## INCOMPLETE"
 ## GSD Integration Rules (Active Session 41+)
-- For tasks >30 min: Use /gsd:plan-phase before /gsd:execute-phase
-- Monitor context % — report at each phase boundary
-- When context approaches 75%: Trigger /gsd:plan-phase for fresh context
-- .planning/ files are session artifacts — do NOT commit them
-- GSD commands available: /gsd:quick, /gsd:map-codebase, /gsd:verify-work
-- All 69 skills remain accessible within GSD subagents
+### GSD Trigger Conditions (Activate when ANY is true)
+- Session context > 60% at task start → activate GSD
+- Task has 3+ distinct phases → activate GSD from beginning
+- Estimated duration > 60 min → use /gsd:plan-phase first
+- Multiple files across different src/ folders → consider GSD
+- Previous sprint already ran > 40 min → mandatory GSD
+
+### ECC Skills Priority List
+Always check these first when given a task:
+- /security-review → any API, auth, or data handling code
+- /mcp-server-patterns → MCP server development
+- /setup-ci → GitHub Actions, Docker, deployment
+- /verification-loop → after completing any build
+- /git-workflow → before commit sequence
+- /quality-nonconformance → if tests failing
+
+### Decision Flow (Read before every task)
+1. Check: What is the task size? (< 30 / 30-60 / > 60 min)
+2. Check: What is current context %? (see statusline)
+3. If SMALL + context < 60%: Use ECC directly
+4. If LARGE or context > 60%: /gsd:plan-phase first
+5. Always: ECC skills available inside GSD subagents

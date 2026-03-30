@@ -351,3 +351,23 @@ Before session ends, ALWAYS:
 1. Update agent_comms/editor_fixes.md with what was fixed
 2. Update TASK_BOARD.md if task status changed
 3. Note any issues escalated to Builder in editor_fixes.md under "## ESCALATED"
+## Session 42 Principles (From Lead — Persist Permanently)
+
+### File Tree Abstraction (NON-NEGOTIABLE)
+1. All agent coordination via agent_comms/ files
+2. All knowledge via knowledge/ vault (82+ files)
+3. VaultBridge = urllib/filesystem only (no SDK, no framework)
+4. Zero frameworks, $0 cost maintained always
+
+### GSD Integration (Active from Session 41)
+5. Use GSD for tasks >30 min: /gsd:plan-phase then /gsd:execute-phase
+6. Monitor context % at each phase boundary
+7. Trigger fresh context when approaching 75%
+8. .planning/ = session artifacts (already in .gitignore)
+9. GSD hooks active: gsd-context-monitor, gsd-prompt-guard, gsd-statusline
+
+### Quality Gates (Every Session)
+10. Tests must stay 142/144+ (zero regressions = non-negotiable)
+11. Vault count must stay 82+ (knowledge only grows, never shrinks)
+12. All vault filenames kebab-case.md (Lesson #63)
+13. YAML frontmatter required in all knowledge/ files

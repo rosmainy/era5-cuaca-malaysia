@@ -783,3 +783,10 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 
 **LAST UPDATED:** 2026-03-30 (Session 40 COMPLETE)
 **TOTAL LESSONS:** 158
+
+| 2026-03-31 | #159: GSD installs at project level (.claude/gsd/) — NOT global. | Command: npx get-shit-done-cc@latest --local. Verified: Session 41A, commit d146ebf |
+| 2026-03-31 | #160: GSD "inherit" profile respects proxy_v3.py routing. | Subagents inherit ANTHROPIC_BASE_URL automatically. MiniMax M2.5 accessible via GSD at $0 cost. |
+| 2026-03-31 | #161: Context monitoring data — GSD proven effective. | Manual sessions: 68% → 85-95% (quality degrades). GSD sessions: 68% → 78% (quality maintained). Target threshold: Keep below 80% per session. |
+| 2026-03-31 | #162: mcp-server-patterns skill validated with real deliverable. | Prayer Time MCP created in Sprint 41B (68 lines, 3 tools). Pattern: package.json + src/index.js + README.md structure. Reusable for all FalakTech Islamic tech products. |
+| 2026-03-31 | #163: Long sessions (70+ min) sustainable with GSD. | Fresh context per plan = no degradation. Monitor at phase boundaries, refresh when approaching 75%. .planning/ folder = session artifacts (add to .gitignore). |
+| 2026-03-31 | #164: File Tree Abstraction principle — NON-NEGOTIABLE. | All agent coordination via agent_comms/ files only. VaultBridge = urllib/filesystem only (zero SDK imports). Zero frameworks, $0 cost — this is the FalakTech moat. |

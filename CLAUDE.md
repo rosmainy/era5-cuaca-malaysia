@@ -344,3 +344,10 @@ Before session ends, ALWAYS:
 2. Update agent_comms/builder_output.md with what was done
 3. Ensure all code changes are saved
 4. Note any incomplete work in builder_output.md under "## INCOMPLETE"
+## GSD Integration Rules (Active Session 41+)
+- For tasks >30 min: Use /gsd:plan-phase before /gsd:execute-phase
+- Monitor context % — report at each phase boundary
+- When context approaches 75%: Trigger /gsd:plan-phase for fresh context
+- .planning/ files are session artifacts — do NOT commit them
+- GSD commands available: /gsd:quick, /gsd:map-codebase, /gsd:verify-work
+- All 69 skills remain accessible within GSD subagents

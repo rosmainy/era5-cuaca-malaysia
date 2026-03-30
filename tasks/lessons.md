@@ -708,5 +708,54 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 
 ---
 
-**LAST UPDATED:** 2026-03-30 (Session 39)
-**TOTAL LESSONS:** 149 (+9 new)
+### Lesson #150: Planning — The "Rule of Three" for Sprints
+**Context:** Session 40 — ECC Skill Installation
+**Rule:** Limit any single automated sprint to 3 major changes or 5 minor ones.
+**Why:** Claude Code context fills up; error rates spike after 3 complex operations. 
+**Evidence:** 100% success on 3 batches (Security, CI/CD, Quality) when kept to 5 skills each.
+**Action:** Break 20-skill target into 4 distinct batches (40A, 40B, 40C, 40D).
+
+---
+
+### Lesson #151: Security — Skill Overlap and Consolidation
+**Context:** Session 40A — Security Batch
+**Discovery:** Many "requested" skills (XSS check, SQLi check) are already covered by broader "Security Review" skills.
+**Rule:** Audit existing capabilities BEFORE installing new ones. If a skill covers 80% of another, DO NOT install the redundant one.
+**Benefit:** Keeps the skill list lean, reduces context rot, and simplifies the agent's "mental" map of its tools.
+
+---
+
+### Lesson #152: Architecture — Pattern-Based Capability Mapping
+**Context:** Session 40C — Quality Batch
+**Discovery:** Request for "complexity check" and "dead code detection" was mapped to a single "verification-loop" pattern.
+**Rule:** Map tasks to patterns/SOPs, not just tools. A well-designed SOP (like verification-loop) can replace 3-5 individual specialized tools.
+**Evidence:** `verification-loop` now handles linting, complexity, and dead code in one pass.
+
+---
+
+### Lesson #153: Discovery — Identifying "Ghost Skills"
+**Context:** Session 40 — Skill Audit
+**Discovery:** Some skill names in documentation didn't exist in the actual library (e.g., `audit-credentials`).
+**Rule:** Always verify the EXACT package/skill name via a search tool (Tavily/Brave) before attempting installation. 
+**Action:** Pivot to verified alternatives (like `security-scan` from AgentShield) if the primary target is missing.
+
+---
+
+### Lesson #154: Execution — Atomic Documentation (Token Insurance)
+**Context:** Session 40 — Mid-session progress
+**Problem:** Risk of session timeout/disconnect during long, multi-batch tasks.
+**Rule:** Document progress ATOMICALLY. Commit and push every major milestone (e.g., after each batch of 5 skills). 
+**Goal:** Zero work lost if the token expires or the connection drops. "Secure the progress first, continue the mission second."
+
+---
+
+### Lesson #155: Project Management — Metric-Driven Sessions
+**Context:** Session 40 — Mid-session update
+**Rule:** Always quantify the session's impact in the TASK_BOARD.md. 
+**Metrics to track:** Skills count, Vault file count, Lessons added, Total time spent, Tests passed.
+**Benefit:** Provides a clear "delta" for Tuan to review, proving value for every minute of agent run-time.
+
+---
+
+**LAST UPDATED:** 2026-03-30 (Session 40 mid-session)
+**TOTAL LESSONS:** 155

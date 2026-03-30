@@ -54,18 +54,24 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 40 (2026-03-30) — ECC +20 Skills 🤖 (IN PROGRESS)
+- Sprint 40-SECURE: Documentation and progress insurance (Tuan precaution)
+- Sprint 40A-SECURITY: Claude Code 62 → 64 skills (Security batch)
+- Sprint 40B-CICD: Claude Code 64 → 66 skills (CI/CD batch)
+- Sprint 40C-QUALITY: Claude Code 66 → 68 skills (Quality batch)
+- Discovery: Skill overlap discovered (3 pre-existing quality skills), net +6 skills total
+- Discovery: Pattern consolidation (Complexity/Dead-code detect → verification-loop)
+- Metrics: 68 skills, 155 lessons, 81 vault files
+- Tests: 144/144 maintained (142 PASSED, 2 SKIPPED)
+- Outcome: Claude Code significantly more capable in security, deployment, and testing
+
+### Session 39 (2026-03-30) — Pattern Mining + Vault Reconciliation
+- Sprint 39A-AUDIT: Vault file tree audit (Obsidian vs PyCharm vs Task Board)
+- Sprint 39B-MINING: Multi-modal pattern extraction (Vault + Claude Code + Gemini)
+- Metrics: 62 skills, 149 lessons, 79 vault files
+- Outcome: Vault 100% synchronized, 7 new patterns extracted, GSD System Discovery
+
 ### Session 38 (2026-03-30) — OpenCode CLI Pilot + Pattern Mining Complete
-- Sprint 37-PATTERNS: 5 production SOPs extracted to knowledge/30-engine/
-- Sprint 37B-FIX: 3 lesson reference corrections (lessons #135, #136, #137)
-- Sprint 38-OPENCODE-PILOT: OpenCode CLI evaluated (GLM-5 via Z.AI)
-- Discovery: OpenCode auto-reads codebase (16 files) before every task
-- Discovery: GLM-5 SWE-bench 77.8%, 744B MoE, 205K context, $0 free tier
-- Discovery: OpenCode speed 12+ min/task — too slow for sprint work
-- Decision: OpenCode = specialist tool (pre-sprint analyst), NOT primary agent
-- Installation: opencode-ai v1.3.6 via npm (PowerShell only, NOT WSL)
-- Vault: 67 → 72 files (+5 SOPs)
-- Lessons: 136 → 140 (+4)
-- Outcome: Pipeline v3.9.2 unchanged, OpenCode installed as optional tool
 
 ### Session 35 (2026-03-28) — Pattern Mining Operation
 - Sprint 35-TAVILY-FIX: Corrected Tavily MCP package name (tavily-mcp)

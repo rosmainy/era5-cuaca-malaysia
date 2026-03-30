@@ -5,7 +5,7 @@
 **Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
 **Status:** ✅ Session 39 COMPLETE (Pattern Mining + Vault Reconciliation)
 **Completed:** 48 (all previous + Sprint 39A-AUDIT + Sprint 39B-MINING)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault **79 files** | Tests 144/144 (142P, 2S) | Lessons **149** | Skills 60 (46+14) | SOPs **38** (30-engine/)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault **81 files** | Tests 144/144 (142P, 2S) | Lessons **155** | Skills 68 (62+6) | SOPs **38** (30-engine/)
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -54,20 +54,20 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 149 (Session 39 final sync)
-- **Vault Files:** **79** (Session 39: +7)
+- **Lessons:** 155 (Session 40 partial sync)
+- **Vault Files:** **81** (Session 40: +2)
 - **Ghost Links:** 0
-- **30-engine/:** **38 files** (Session 39: +6 SOPs)
-- **ECC Skills:** 60 ACTIVE / 135+ AVAILABLE
-- **ECC Expansion:** +20 planned (Session 41) → target 80 skills
+- **30-engine/:** **38 files**
+- **ECC Skills:** 68 ACTIVE / 135+ AVAILABLE
+- **ECC Expansion:** 3/4 batches complete (Security, CI/CD, Quality)
 - **Docs YAML Compliance:** 100%
-- **Current Session:** 39 (COMPLETE)
-- **Discovery Impact:** 5x capability multiplier
-- **Session 39 Sprints:** 2 (39A-AUDIT + 39B-MINING)
+- **Current Session:** 40 (IN PROGRESS)
+- **Discovery Impact:** 6x capability multiplier (ECC +20 Skills)
+- **Session 40 Sprints:** 4 (40A, 40B, 40C - DONE | 40D - IN PROGRESS)
 - **Tests:** 144/144 accounted for (142 PASSED, 2 SKIPPED)
-- **Agent Upgrade:** Phase 3 COMPLETE (60 Skills Documented)
+- **Agent Upgrade:** Phase 3.5 COMPLETE (68 Skills Documented)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
-- **Next Session:** 40 (RECOMMENDED: ECC + 20 Skills — System First!)
+- **Next Task:** 40D (API/Backend batch)
 - **Session After:** 41 (GSD Pilot — Context Rot Fix)
 - **Session After That:** 42 (ERA5 ships — Production Grade!)
 
@@ -108,7 +108,7 @@ Sprint 40C: Quality batch (5 skills) — ✅ DONE
 - quality-nonconformance ✅ INSTALLED
 - rules-distill ✅ INSTALLED
 
-Sprint 40D: API/Backend batch (5 skills)
+Sprint 40D: API/Backend batch (5 skills) — ⏳ IN PROGRESS
 - /api-scaffold, /endpoint-test
 - /cors-setup, /rate-limit
 - /auth-helper

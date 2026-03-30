@@ -1,3 +1,10 @@
+---
+title: Agent Auto-Approve Setup
+tags: [pipeline, automation, claude-code, gemini, configuration]
+status: production
+session: 27
+lessons: [100]
+---
 # Agent Auto-Approve Setup
 
 tags: #sop #configuration #automation

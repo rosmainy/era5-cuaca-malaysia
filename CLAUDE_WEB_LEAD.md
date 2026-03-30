@@ -457,18 +457,14 @@ Static prompt + paste 2 files:
 2. TASK_BOARD.md (current priorities)
 
 ### Claude Code (Builder) — PyCharm terminal
-Paste static warm-up prompt → reads 9 files automatically:
-1. tasks/lessons.md
-2. CLAUDE.md
-3. knowledge/README.md
-4. knowledge/30-engine/pipeline-v2-6.md
-5. knowledge/30-engine/file-tree-abstraction.md
-6. knowledge/10-agents/claude-code-builder.md
-7. agent_comms/lead_directives.md
-8. TASK_BOARD.md
-9. agent_comms/builder_output.md
+Paste static warm-up prompt → reads 3 files only (Lesson #166):
+1. agent_comms/lead_directives.md
+2. TASK_BOARD.md
+3. agent_comms/builder_output.md
 
-Test 1 — REST API (with auth):
+FIRST ACTION: Obsidian Link Check
+
+Test 1 — REST API:
 python -c "
 import urllib.request, os
 from dotenv import load_dotenv
@@ -480,35 +476,84 @@ req = urllib.request.Request(
 )
 try:
     r = urllib.request.urlopen(req, timeout=5)
-    print('Obsidian REST: CONNECTED ✅')
+    print('Obsidian REST: CONNECTED')
 except Exception as e:
-    print(f'Obsidian REST: FAILED → fallback to direct file ({e})')
+    print(f'Obsidian REST: FAILED - use direct file ({e})')
 "
 
-### Gemini CLI (Reviewer) — PyCharm terminal
-Paste static warm-up prompt → reads 9 files automatically:
-1. tasks/lessons.md
-2. GEMINI.md
-3. knowledge/README.md
-4. knowledge/10-agents/gemini-cli-researcher.md
-5. knowledge/20-codex/weather-visualization.md
-6. knowledge/30-engine/file-tree-abstraction.md
-7. agent_comms/lead_directives.md
-8. TASK_BOARD.md
-9. agent_comms/reviewer_feedback.md
+Test 2 — Direct vault read:
+Read first 20 lines: knowledge/30-engine/gsd-context-management.md
 
-### Junie (Closer) — PyCharm terminal
-Paste static warm-up prompt → reads 9 files automatically:
-1. tasks/lessons.md
-2. .junie/guidelines.md
-3. knowledge/README.md
-4. knowledge/10-agents/junie-editor.md
-5. knowledge/30-engine/file-tree-monitoring.md
-6. knowledge/30-engine/junie-backup-builder.md
-7. agent_comms/lead_directives.md
-8. TASK_BOARD.md
-9. agent_comms/editor_fixes.md
-FIRST ACTION: File tree sync check (MANDATORY)
+Reply with:
+- Role: Builder A (complex/large tasks, 500+ lines)
+- Sprint status: [from TASK_BOARD.md]
+- Obsidian REST: [CONNECTED/FAILED]
+- Vault direct read: [CONNECTED/FAILED]
+- GSD status: [from lead_directives.md]
+- Context %: [check statusline]
+- Ready: YES/NO
+
+Note: ECC skills + CLAUDE.md = auto-loaded by IDE. No manual reading needed.
+
+### Gemini CLI (Reviewer) — PyCharm terminal
+Paste static warm-up prompt → reads 3 files only (Lesson #166):
+1. agent_comms/lead_directives.md
+2. TASK_BOARD.md
+3. agent_comms/reviewer_feedback.md
+
+FIRST ACTION: Obsidian Link Check
+python -c "
+import urllib.request, os
+from dotenv import load_dotenv
+load_dotenv()
+key = os.getenv('OBSIDIAN_API_KEY', '')
+req = urllib.request.Request(
+    'http://localhost:27123/vault/',
+    headers={'Authorization': f'Bearer {key}'}
+)
+try:
+    r = urllib.request.urlopen(req, timeout=5)
+    print('Obsidian REST: CONNECTED')
+except Exception as e:
+    print(f'Obsidian REST: FAILED - use direct file ({e})')
+"
+
+Reply with:
+- Role: Reviewer (code review + research)
+- Sprint status: [from TASK_BOARD.md]
+- Obsidian REST: [CONNECTED/FAILED]
+- Ready: YES/NO
+
+Note: ECC skills + GEMINI.md = auto-loaded by IDE. No manual reading needed.
+
+### Junie (Closer/Builder B) — PyCharm terminal
+Paste static warm-up prompt → reads 3 files only (Lesson #166):
+1. agent_comms/lead_directives.md
+2. TASK_BOARD.md
+3. agent_comms/editor_fixes.md
+
+FIRST ACTION (MANDATORY): File tree sync check
+python -c "
+import os
+project_root = '/mnt/c/Users/rosma/era5-cuaca-malaysia'
+knowledge_root = os.path.join(project_root, 'knowledge')
+all_md = []
+for root, dirs, files in os.walk(knowledge_root):
+    dirs[:] = [d for d in dirs if not d.startswith('.')]
+    for f in files:
+        if f.endswith('.md'):
+            all_md.append(f)
+print(f'File Tree Sync: {len(all_md)} files → Expected: 83')
+print(f'Status: {\"HEALTHY\" if len(all_md) == 83 else \"CHECK\"}')
+"
+
+Reply with:
+- Role: Builder B + Closer (medium tasks, docs, git push)
+- File tree sync: [X files → HEALTHY/CHECK]
+- Sprint status: [from TASK_BOARD.md]
+- Ready: YES/NO
+
+Note: ECC skills + .junie/guidelines.md = auto-loaded by IDE. No manual reading needed.
 
 ### Verification Checklist
 After all agents loaded, confirm:

@@ -1337,19 +1337,46 @@ Namespaced command regression (workaround available)
 Executor edge-case bugs (v1.27)
 Warm-up adaptation needed (feed vault → PROJECT.md)
 
+## STRATEGIC DECISION: SYSTEM-FIRST (2026-03-30)
+
+**Decision:** Prioritize pipeline upgrade over ERA5 completion
+**Owner:** Tuan Rosmainy al Falaki
+**Philosophy:** Quality System → Reusable → Scale → Revenue
+
+### Revised Execution Order
+1. Session 40: ECC +20 skills (60→80)
+2. Session 41: GSD Pilot (context rot fix)
+3. Session 42: ERA5 ships (with upgraded pipeline)
+4. Session 43+: Product Factory (2-3/month)
+
+### Why System-First Wins
+- ERA5 with old pipeline: Good product, manual deploy
+- ERA5 with new pipeline: EXCELLENT product, auto-deploy
+- Each subsequent product: 2-3x faster than previous
+- 10 products: 50 sessions (old) → 25 sessions (new)
+- ROI: 2 sessions investment → 25 sessions saved
+
+### Compound Effect
+Session 40-41: Build the factory (2 sessions)
+Session 42+: Factory produces products
+Each product: Better + faster than previous
+Month 6: 8 products vs 3 products (old way)
+
 ## Metrics
 - Pipeline: v3.9.2
 - Vault Files: 78
 - 30-engine/ SOPs: 37
-- Lessons: **146** (was 145)
-- Session: 39 COMPLETE + Addenda
+- Lessons: **148** (was 146)
+- Session: 39 COMPLETE + Strategy Update
 - Tests: 144/144 (142P, 2S) — unchanged
-- ECC Skills: **60 ACTIVE / 135+ AVAILABLE** (was just "60 TOTAL")
-- ECC Expansion Plan: +20 skills in Session 41 ← NEW
+- ECC Skills: **60 ACTIVE / 135+ AVAILABLE**
+- ECC Expansion Plan: +20 skills in Session 40 ← NEXT
 - ERA5 Progress: 93% (13/14 MVP) — unchanged
 - OpenCode: INSTALLED v1.3.6 (specialist tool)
-- Last Updated: 2026-03-30 (Session 39 addendum)
+- Last Updated: 2026-03-30 (Session 39 strategy update)
+- Next Session: 40 (ECC +20 Skills — System First!)
 - Builder Engine: MiniMax M2.5 (80.2% SWE-Bench)
+- Vault Access: REST (2/3 agents) + File (3/3 agents)
 
 ---
 

@@ -67,50 +67,127 @@ Build self-upgrading multi-agent team with:
 - **Tests:** 144/144 accounted for (142 PASSED, 2 SKIPPED)
 - **Agent Upgrade:** Phase 3 COMPLETE (60 Skills Documented)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
-- **Next Session:** 40 (RECOMMENDED: Resume ERA5 → 100%)
-- **Session After:** 41 (ECC Strategic Expansion +20 skills)
+- **Next Session:** 40 (RECOMMENDED: ECC + 20 Skills — System First!)
+- **Session After:** 41 (GSD Pilot — Context Rot Fix)
+- **Session After That:** 42 (ERA5 ships — Production Grade!)
 
 ---
 
-### Session 42-GSD: GSD Pilot Test 📋 PLANNED
-- **Trigger:** After Session 41 (ECC expansion done)
-- **Goal:** Evaluate GSD as pipeline upgrade
-- **Branch:** feat/gsd-pilot (isolated test)
-- **Install:** npx get-shit-done-cc@latest --local
-- **Test Project:** ERA5 Streamlit UI (Phase 2)
+## 🔥 NEXT SESSIONS — SYSTEM-FIRST STRATEGY
 
-**⚠️ PRIORITY UPGRADE:** Context rot confirmed serious
-Reddit: "35% context gone before first keystroke"
-GSD = Critical infrastructure (not just nice-to-have)
-Consider: Move GSD pilot to Session 40 or 41?
-Decision: Lead Agent (Claude Web) to decide Session 40
+### ⚡ STRATEGIC DECISION (2026-03-30)
+**Owner:** Tuan Rosmainy al Falaki
+**Decision:** System-First before Product completion
+**Rationale:** Optimum pipeline = reusable across ALL products
+**Philosophy:** Quality System > Single Product
+Quality System → Reusable → Scale → Revenue
 
-**Pilot Tasks:**
-1. Install GSD locally (--local flag, not global)
-2. Run /gsd:new-project for Streamlit UI
-3. Compare: GSD output vs manual lead_directives.md
-4. Test: /gsd:execute-phase with proxy_v3.py
-5. Verify: $0 cost maintained (MiniMax M2.5)
-6. Measure: Context usage vs without GSD
-7. Decision: Adopt / Modify / Skip
+### Session 40: ECC +20 Skills 🤖 ← NEXT
+**Goal:** Claude Code 60 → 80 skills (59% of full ECC)
+**Why first:** Skills needed for ERA5 deployment quality
 
-**Success Criteria:**
-- ✅ GSD installs without breaking warm-up
-- ✅ proxy_v3.py works with GSD subagents
-- ✅ $0 cost maintained
-- ✅ Code quality ≥ current pipeline
-- ✅ Context stays <50% in long sprint
+Sprint 40A: Security batch (5 skills)
+- /security-review, /audit-credentials
+- /xss-check, /sql-injection-check
+- /encryption-helper
 
-**Fallback:** If fails → delete branch, continue manual pipeline
+Sprint 40B: CI/CD batch (5 skills)
+- /setup-ci, /dockerize
+- /deploy-streamlit, /env-setup
+- /health-check
 
-**Dependencies:**
-- Session 40: ERA5 ships
-- Session 41: ECC 80 skills ready
-- Node.js: Already installed (OpenCode uses it)
+Sprint 40C: Quality batch (5 skills)
+- /complexity-check, /smell-detect
+- /coverage-report, /dead-code-detect
+- /lint-fix
 
-**Assigned:** Tuan (install) + All agents (test)
-**Status:** 📋 PLANNED (Session 42)
-**Reference:** Lesson #146, reviewer_feedback.md
+Sprint 40D: API/Backend batch (5 skills)
+- /api-scaffold, /endpoint-test
+- /cors-setup, /rate-limit
+- /auth-helper
+
+Sprint 40E: Validate all 20 skills
+- Claude Code tests each skill
+- Gemini reviews results
+- Confirm: 80 skills active
+
+**Expected:** ~90 min
+**Result:** Production-grade Claude Code ✅
+**Reference:** Lesson #144
+
+---
+
+### Session 41: GSD Pilot 🔥
+**Goal:** Solve context rot, upgrade orchestration
+**Why second:** Context rot = serious (Lesson #148)
+**Reddit confirmed:** "35% context gone before typing!"
+
+Sprint 41A: Install GSD (~15 min)
+- npx get-shit-done-cc@latest --local
+- Configure for MiniMax M2.5 (inherit profile)
+- Verify proxy_v3.py compatible
+
+Sprint 41B: Map ERA5 codebase (~20 min)
+- /gsd:map-codebase
+- Analyze: stack, patterns, conventions
+- Output: codebase understanding
+
+Sprint 41C: New project for Streamlit UI (~30 min)
+- /gsd:new-project
+- Questions → Research → Roadmap
+- Compare vs manual lead_directives.md
+
+Sprint 41D: Execute one phase (~30 min)
+- /gsd:plan-phase 1
+- /gsd:execute-phase 1
+- Measure: Context usage %
+
+Sprint 41E: Decision (~15 min)
+- Gemini: GSD vs manual pipeline
+- Decision: ADOPT / MODIFY / SKIP
+- If adopt: Pipeline v4.0 🚀
+
+**Expected:** ~110 min
+**Result:** Context rot solved ✅ (or skip GSD)
+**Reference:** Lesson #146
+
+---
+
+### Session 42: ERA5 → 100% + SHIP! 🚀
+**Goal:** Complete ERA5 using UPGRADED pipeline
+**Why third:** Ship with 80 skills + GSD = production-grade
+
+Tools available:
+- 80 ECC skills (security + CI/CD + quality)
+- GSD orchestration (fresh context per plan)
+- Gemini: Google + Tavily + GitHub + PullPush
+
+Sprint 42A: /security-review ERA5
+Sprint 42B: MVP-04 MET scraper
+Sprint 42C: /setup-ci (GitHub Actions)
+Sprint 42D: /dockerize ERA5
+Sprint 42E: Deploy + /gsd:verify-work
+
+**Expected:** ~90 min
+**Result:** ERA5 SHIPS — Production-grade! 💰
+**Quality:** EXCELLENT (vs Good with old pipeline)
+
+---
+
+### Session 43+: Product Factory Mode 🏭
+**Goal:** 2-3 products per month
+**Pipeline:** 80 skills + GSD = 2-3x faster
+**Products:**
+- Streamlit Web UI (ERA5 Phase 2)
+- Legacy FalakTech upgrades
+- New Islamic tech products
+- Client work (custom development)
+
+**Revenue target:** $750K ARR Year 1
+**Products needed:** 60-120 products
+**Sessions per product:** ~2-3 (with optimized pipeline)
+
+---
 
 ### Reddit Research — RESOLVED ✅
 **Date:** 2026-03-30
@@ -121,63 +198,6 @@ Decision: Lead Agent (Claude Web) to decide Session 40
 - PullPush.io available as backup (no auth needed)
 - Reddit API registration = incompatible policy
 **Lesson:** #147
-
----
-
----
-
----
-
-## 🔥 ACTIVE
-
-### Session 41-ECC: Strategic Skills Expansion (+20 skills) 📋 PLANNED
-- **Trigger:** After Session 40 (ERA5 ships)
-- **Goal:** Expand Claude Code from 60 → 80 skills (59% of full ECC)
-- **Method:** Install 4 targeted batches of 5 skills each
-
-**Batch 1 — Security (5 skills):**
-- /security-review (auto security audit)
-- /audit-credentials (find hardcoded secrets)
-- /xss-check (XSS vulnerability scan)
-- /sql-injection-check (SQL injection detection)
-- /encryption-helper (encryption patterns)
-
-**Batch 2 — CI/CD Deployment (5 skills):**
-- /setup-ci (GitHub Actions pipeline)
-- /dockerize (Dockerfile generation)
-- /deploy-streamlit (Streamlit Cloud deploy)
-- /env-setup (environment configuration)
-- /health-check (production monitoring)
-
-**Batch 3 — Code Quality (5 skills):**
-- /complexity-check (cyclomatic complexity)
-- /smell-detect (code smell detection)
-- /coverage-report (test coverage analysis)
-- /dead-code-detect (unused code finder)
-- /lint-fix (auto linting and formatting)
-
-**Batch 4 — API/Backend (5 skills):**
-- /api-scaffold (REST API boilerplate)
-- /endpoint-test (API endpoint testing)
-- /cors-setup (CORS configuration)
-- /rate-limit (rate limiting patterns)
-- /auth-helper (authentication helpers)
-
-**Expected Outcome:**
-- ECC Skills: 60 → 80 (+20, 33% boost)
-- Claude Code: More capable for deployment phase
-- Security: Production-ready (protect public ERA5 app)
-- Automation: One-command deployment pipeline
-
-**Dependencies:** Session 40 (ERA5 ships first)
-**Assigned:** Junie (install) + Gemini (verify) + Claude Code (test)
-**Status:** 📋 PLANNED (Session 41)
-**Reference:** Lesson #144 (ECC Selective vs Full Strategy)
-
-### Session 39 Options (PENDING Tuan's decision):
-- Option A: Resume ERA5 to 100% (MVP-04 MET scraper + deployment prep)
-- Option B: Streamlit Web UI (ERA5 Phase 2, SaaS product)
-- Status: Awaiting Tuan's decision after rest
 
 ---
 

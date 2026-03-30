@@ -56,7 +56,11 @@
       "Bash(mkdir -p ~/.claude/skills/quality-nonconformance)",
       "Bash(cp -r /tmp/everything-claude-code/skills/quality-nonconformance/* ~/.claude/skills/quality-nonconformance/)",
       "Bash(mkdir -p ~/.claude/skills/rules-distill)",
-      "Bash(cp -r /tmp/everything-claude-code/skills/rules-distill/* ~/.claude/skills/rules-distill/)"
+      "Bash(cp -r /tmp/everything-claude-code/skills/rules-distill/* ~/.claude/skills/rules-distill/)",
+      "Bash(grep -E \"^api-design$|^backend-patterns$|^mcp-server-patterns$|^x-api$\")",
+      "Bash(grep -E \"^x-api$\")",
+      "Bash(mkdir -p ~/.claude/skills/x-api)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/x-api/* ~/.claude/skills/x-api/)"
     ]
   },
   "enabledMcpjsonServers": [

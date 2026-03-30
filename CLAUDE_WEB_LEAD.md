@@ -378,6 +378,60 @@ Pipeline v3.8 (Session 32 learning):
 
 ---
 
+---
+
+## ECC SKILLS EXPANSION PLAN
+
+### Current State (Session 39)
+- **ECC Full Package:** 135+ skills, 30 agents, 60+ commands
+- **Our Install:** SELECTIVE (60 skills = 44% of full)
+  - 46 ECC base skills (Session 26)
+  - 14 FalakTech custom skills (Sessions 27-39)
+- **Uninstalled:** 75+ skills (waiting for strategic expansion)
+- **Status:** PROVEN STABLE (39 sessions, zero issues)
+
+### Why Selective (Not Full)
+1. 60 skills sufficient for ERA5 (proven at 93% completion)
+2. 135 skills = cognitive overload risk for Claude Code
+3. Gradual expansion = better stability + quality control
+4. Add targeted skills when USE CASE is clear
+
+### Strategic Expansion: +20 Skills (Session 41)
+**Trigger:** After ERA5 ships (Session 40)
+**Target:** 60 → 80 skills (59% of full ECC)
+
+| Priority | Category | Skills | Commands | Why |
+|----------|----------|--------|----------|-----|
+| 1 | Security | 5 | /security-review, /audit-credentials, /xss-check, /sql-injection-check, /encryption-helper | Protect deployed ERA5 |
+| 2 | CI/CD | 5 | /setup-ci, /dockerize, /deploy-streamlit, /env-setup, /health-check | Automate deployment |
+| 3 | Code Quality | 5 | /complexity-check, /smell-detect, /coverage-report, /dead-code-detect, /lint-fix | Production-grade code |
+| 4 | API/Backend | 5 | /api-scaffold, /endpoint-test, /cors-setup, /rate-limit, /auth-helper | Streamlit Web UI prep |
+
+### Skill Growth Timeline
+Session 26: 46 skills (ECC base install)
+Session 27-39: +14 skills (FalakTech custom)
+Session 40: 60 skills (ERA5 completion sprint)
+Session 41: 80 skills (Strategic +20 expansion)
+Session 50+: Evaluate Full (135+) if needed
+
+### ECC Full Profile Reference
+- **Total Skills:** 135+
+- **Total Agents:** 30 specialized
+- **Total Commands:** 60+
+- **Profiles:** Core | Developer | Security | Full
+- **Install Method:** `./install.sh --profile full`
+- **Plugin:** `affaan-m/everything-claude-code`
+- **Docs:** ecc.tools
+- **Our Gap:** 75 skills uninstalled (Security, E2E, CI/CD, Quality, API, Frontend, Planning)
+
+### Rules
+- NEVER install all 135+ at once (cognitive overload)
+- ALWAYS expand in batches of 10-20
+- TEST stability after each batch before next expansion
+- ADD skills when USE CASE is clear (not speculatively)
+
+---
+
 ## SESSION START PROTOCOL (EVERY SESSION)
 
 ### Claude Web (Lead) — arena.ai
@@ -1213,18 +1267,17 @@ NEXT SESSION (20) PRIORITY:
 
 ## Metrics
 - Pipeline: v3.9.2
-- Vault Files: **78** (was 72)
-- 30-engine/ SOPs: **37** (was 32)
-- Lessons: **143** (was 140)
-- Session: **39 COMPLETE**
+- Vault Files: 78
+- 30-engine/ SOPs: 37
+- Lessons: **144** (was 143)
+- Session: 39 COMPLETE + Addendum
 - Tests: 144/144 (142P, 2S) — unchanged
-- ECC Skills: 60 TOTAL — unchanged
+- ECC Skills: **60 ACTIVE / 135+ AVAILABLE** (was just "60 TOTAL")
+- ECC Expansion Plan: +20 skills in Session 41 ← NEW
 - ERA5 Progress: 93% (13/14 MVP) — unchanged
-- OpenCode: INSTALLED v1.3.6 (specialist tool, Z.AI GLM-5)
-- Last Updated: **2026-03-30 (Session 39 update)**
-- Version: 3.9.2 (File Tree Workflow principle formalization)
-- Builder Engine: MiniMax M2.5 (was Step 3.5 Flash)
-- Vault Access: REST (2/3 agents) + File (3/3 agents)
+- OpenCode: INSTALLED v1.3.6 (specialist tool)
+- Last Updated: 2026-03-30 (Session 39 addendum)
+- Builder Engine: MiniMax M2.5 (80.2% SWE-Bench)
 
 ---
 

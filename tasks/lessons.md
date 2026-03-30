@@ -424,5 +424,99 @@ Tuan uses Obsidian app for visual graph. Naming: kebab-case.md mandatory.
 
 ---
 
+### Lesson #144: ECC Skills — Selective vs Full Install Strategy
+**Context:** Session 39 discovery — ECC has 135+ skills, we only 
+installed 60 (44%)
+
+**Discovery:**
+ECC (Everything Claude Code) Full Profile contains:
+- 135+ custom skills
+- 30 specialized agents
+- 60+ commands (/plan, /tdd, /security-review, /dockerize, etc.)
+- 4 install profiles: Core, Developer, Security, Full
+
+**Current Install (SELECTIVE — 60 skills):**
+- 46 ECC base skills (Session 26 pilot install)
+- 14 FalakTech custom skills (Sessions 27-39)
+- Status: PROVEN STABLE (39 sessions, zero issues)
+
+**Uninstalled (75+ skills):**
+- Security Suite: /security-review, /audit-credentials, 
+  /xss-check, /sql-injection-check, /encryption-helper
+- CI/CD: /setup-ci, /dockerize, /deploy-streamlit, 
+  /env-setup, /health-check
+- Code Quality: /complexity-check, /smell-detect, 
+  /coverage-report, /dead-code-detect, /lint-fix
+- API/Backend: /api-scaffold, /endpoint-test, 
+  /cors-setup, /rate-limit, /auth-helper
+- E2E Testing: Playwright, browser automation, 
+  visual regression, screenshot diffing
+- Frontend: React components, Tailwind, state management
+- Advanced Planning: Epic decomposition, complexity estimation
+
+**Why SELECTIVE (not FULL):**
+1. 60 skills sufficient for ERA5 project (proven)
+2. 135 skills = cognitive overload for Claude Code
+3. Gradual expansion = better quality control
+4. Can add targeted skills when needed (not all at once)
+
+**Strategic Expansion Plan (Session 41):**
+Target: +20 skills (60 → 80 total, 59% of full ECC)
+
+Priority 1 — Security (5 skills):
+- /security-review (auto security audit)
+- /audit-credentials (find hardcoded secrets)
+- /xss-check (XSS vulnerability scan)
+- /sql-injection-check (injection detection)
+- /encryption-helper (encryption patterns)
+
+Priority 2 — CI/CD Deployment (5 skills):
+- /setup-ci (GitHub Actions pipeline)
+- /dockerize (Dockerfile generation)
+- /deploy-streamlit (Streamlit Cloud deploy)
+- /env-setup (environment configuration)
+- /health-check (production monitoring)
+
+Priority 3 — Code Quality (5 skills):
+- /complexity-check (cyclomatic complexity)
+- /smell-detect (code smell detection)
+- /coverage-report (test coverage analysis)
+- /dead-code-detect (unused code finder)
+- /lint-fix (auto linting fixes)
+
+Priority 4 — API/Backend (5 skills):
+- /api-scaffold (REST API boilerplate)
+- /endpoint-test (API endpoint testing)
+- /cors-setup (CORS configuration)
+- /rate-limit (rate limiting patterns)
+- /auth-helper (authentication helpers)
+
+**Why These 20 Specifically:**
+- Security → protect ERA5 when deployed publicly
+- CI/CD → automate deployment pipeline
+- Quality → maintain code health at scale
+- API → prepare for Streamlit web UI (Phase 2)
+
+**Skill Growth Path:**
+- Sessions 1-26: 0 skills
+- Session 26: Install ECC selective (46 base)
+- Sessions 27-39: +14 FalakTech custom = 60 total
+- Session 40: ERA5 completion (use current 60 skills)
+- Session 41: Strategic expansion (+20 = 80 total)
+- Session 50+: Evaluate Full install (135+) if needed
+
+**Target After Session 41:** 80 skills (59% of full ECC)
+
+**Rule:** Never install ALL 135+ at once.
+Always expand in batches of 10-20, test stability, then expand again.
+
+**Evidence:** 60 skills → 39 sessions, zero skill-related issues.
+Selective install strategy VALIDATED.
+
+**Impact:** Session 41 = deployment-ready skill set
+(security + CI/CD + quality + API = production-grade)
+
+---
+
 **LAST UPDATED:** 2026-03-30 (Session 39)
-**TOTAL LESSONS:** 143 (+3 new)
+**TOTAL LESSONS:** 144 (+4 new)

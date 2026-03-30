@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-30 (Session 39 COMPLETE)
+**Last Updated:** 2026-03-30 (Session 39 COMPLETE + Addendum)
 **Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
 **Status:** ✅ Session 39 COMPLETE (Pattern Mining + Vault Reconciliation)
 **Completed:** 48 (all previous + Sprint 39A-AUDIT + Sprint 39B-MINING)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **143** | Skills 60 (46+14) | SOPs **37** (30-engine/)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **144** | Skills 60 (46+14) | SOPs **37** (30-engine/)
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -54,11 +54,12 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 143 (Session 39 update: +3)
+- **Lessons:** 144 (Session 39 addendum: +1)
 - **Vault Files:** **78** (Session 39: +6)
 - **Ghost Links:** 0
 - **30-engine/:** **37 files** (Session 39: +5 SOPs)
-- **ECC Skills:** **60 TOTAL** (46 base + 14 custom) 🔥
+- **ECC Skills:** 60 ACTIVE / 135+ AVAILABLE
+- **ECC Expansion:** +20 planned (Session 41) → target 80 skills
 - **Docs YAML Compliance:** 100%
 - **Current Session:** 39 (COMPLETE)
 - **Discovery Impact:** 5x capability multiplier
@@ -67,12 +68,57 @@ Build self-upgrading multi-agent team with:
 - **Agent Upgrade:** Phase 3 COMPLETE (60 Skills Documented)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
 - **Next Session:** 40 (RECOMMENDED: Resume ERA5 → 100%)
+- **Session After:** 41 (ECC Strategic Expansion +20 skills)
 
 ---
 
 ---
 
 ## 🔥 ACTIVE
+
+### Session 41-ECC: Strategic Skills Expansion (+20 skills) 📋 PLANNED
+- **Trigger:** After Session 40 (ERA5 ships)
+- **Goal:** Expand Claude Code from 60 → 80 skills (59% of full ECC)
+- **Method:** Install 4 targeted batches of 5 skills each
+
+**Batch 1 — Security (5 skills):**
+- /security-review (auto security audit)
+- /audit-credentials (find hardcoded secrets)
+- /xss-check (XSS vulnerability scan)
+- /sql-injection-check (SQL injection detection)
+- /encryption-helper (encryption patterns)
+
+**Batch 2 — CI/CD Deployment (5 skills):**
+- /setup-ci (GitHub Actions pipeline)
+- /dockerize (Dockerfile generation)
+- /deploy-streamlit (Streamlit Cloud deploy)
+- /env-setup (environment configuration)
+- /health-check (production monitoring)
+
+**Batch 3 — Code Quality (5 skills):**
+- /complexity-check (cyclomatic complexity)
+- /smell-detect (code smell detection)
+- /coverage-report (test coverage analysis)
+- /dead-code-detect (unused code finder)
+- /lint-fix (auto linting and formatting)
+
+**Batch 4 — API/Backend (5 skills):**
+- /api-scaffold (REST API boilerplate)
+- /endpoint-test (API endpoint testing)
+- /cors-setup (CORS configuration)
+- /rate-limit (rate limiting patterns)
+- /auth-helper (authentication helpers)
+
+**Expected Outcome:**
+- ECC Skills: 60 → 80 (+20, 33% boost)
+- Claude Code: More capable for deployment phase
+- Security: Production-ready (protect public ERA5 app)
+- Automation: One-command deployment pipeline
+
+**Dependencies:** Session 40 (ERA5 ships first)
+**Assigned:** Junie (install) + Gemini (verify) + Claude Code (test)
+**Status:** 📋 PLANNED (Session 41)
+**Reference:** Lesson #144 (ECC Selective vs Full Strategy)
 
 ### Session 39 Options (PENDING Tuan's decision):
 - Option A: Resume ERA5 to 100% (MVP-04 MET scraper + deployment prep)

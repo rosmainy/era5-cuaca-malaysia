@@ -1279,6 +1279,49 @@ File tree is NOT storage — it IS the workflow engine.
 
 ---
 
+## Session 39 Addendum — ECC Skills Expansion Plan ✅
+**Trigger:** Tuan discovered ECC has 135+ skills, we only have 60 (44%)  
+**Action:** Document expansion plan for Session 41
+
+**Files Updated:**
+
+✅ **tasks/lessons.md**
+- Added Lesson #144: ECC Selective vs Full Install Strategy
+- Total lessons: 143 → 144
+
+✅ **CLAUDE_WEB_LEAD.md**
+- Added new section: ECC SKILLS EXPANSION PLAN
+- Updated Metrics: ECC Skills = 60 ACTIVE / 135+ AVAILABLE
+- Added: ECC Expansion Plan note
+
+✅ **TASK_BOARD.md**
+- Added: Session 41-ECC task (PLANNED)
+- Updated: Current Metrics (144 lessons, expansion plan noted)
+
+✅ **knowledge/30-engine/ecc-selective-install-strategy.md**
+- NEW SOP file (38th in 30-engine/)
+- Covers: Why selective, expansion criteria, phases, anti-patterns
+- Vault: 78 → 79 files
+
+**Key Decision Documented:**
+- ECC Full = 135+ skills (we have 60 = 44%)
+- Strategy: Add +20 targeted skills in Session 41
+- AFTER: ERA5 ships (Session 40)
+- Target: 80 skills (59% of ECC full)
+- Rule: NEVER install all 135+ at once
+
+**Why This Matters:**
+Next session (new chat) Claude Web will see:
+- Metrics: "60 ACTIVE / 135+ AVAILABLE"
+- Task Board: "Session 41-ECC: +20 skills PLANNED"
+- Lesson #144: Full strategy documented
+- SOP: Step-by-step expansion guide
+- No knowledge lost between sessions! ✅
+
+Session 39 Addendum by Junie — 2026-03-30
+
+---
+
 *Last updated: 2026-03-30 23:59 (Session 39 wrap-up by Junie)*
 
 ---

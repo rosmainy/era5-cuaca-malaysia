@@ -1265,11 +1265,21 @@ NEXT SESSION (20) PRIORITY:
 
 ---
 
+## GEMINI INTEL SYSTEM
+- **Design:** Offer model (not forced daily)
+- **Trigger:** Tuan commands "Gemini, run intel sprint"
+- **Output:** knowledge/00-inbox/intel-[date].md
+- **Frequency:** On-demand (when session has spare time)
+- **Warm-up impact:** ZERO (1 line offer only)
+- **Token impact:** ZERO (only runs when commanded)
+- **Self-learning:** Already active (144 lessons, 38 SOPs)
+- **Intel = Bonus** power-up on top of existing system
+
 ## Metrics
 - Pipeline: v3.9.2
 - Vault Files: 78
 - 30-engine/ SOPs: 37
-- Lessons: **144** (was 143)
+- Lessons: **145** (was 144)
 - Session: 39 COMPLETE + Addendum
 - Tests: 144/144 (142P, 2S) — unchanged
 - ECC Skills: **60 ACTIVE / 135+ AVAILABLE** (was just "60 TOTAL")

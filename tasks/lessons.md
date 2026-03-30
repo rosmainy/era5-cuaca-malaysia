@@ -518,5 +518,36 @@ Selective install strategy VALIDATED.
 
 ---
 
+### Lesson #145: Gemini Intel — Offer, Don't Force
+**Context:** Session 39 — Daily research design decision
+
+**Decision:**
+Gemini offers intel at end of warm-up respond.
+Tuan commands when ready. NOT automatic.
+
+**Why:**
+- Warm-up stays fast (Lesson #135 preserved)
+- Token saved for review work (primary role)
+- Self-learning already works (144 lessons auto-loaded)
+- Intel = bonus power-up, not daily requirement
+
+**Implementation:**
+Add ONE line to Gemini warm-up reply:
+"💡 Intel: Available on request"
+
+**Trigger command (Tuan):**
+"Gemini, run intel sprint" → 3-4 searches → inbox/
+
+**Rule:**
+NEVER add research to warm-up prompt itself.
+Offer only. Execute on-demand.
+
+**Evidence:**
+Session 36: Warm-up fixed (15min → 5min, Lesson #135)
+Adding research = undo this improvement.
+Offer model = preserves speed + adds capability.
+
+---
+
 **LAST UPDATED:** 2026-03-30 (Session 39)
-**TOTAL LESSONS:** 144 (+4 new)
+**TOTAL LESSONS:** 145 (+5 new)

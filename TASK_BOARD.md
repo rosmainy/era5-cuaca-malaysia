@@ -5,7 +5,7 @@
 **Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
 **Status:** ✅ Session 39 COMPLETE (Pattern Mining + Vault Reconciliation)
 **Completed:** 48 (all previous + Sprint 39A-AUDIT + Sprint 39B-MINING)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **144** | Skills 60 (46+14) | SOPs **37** (30-engine/)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **145** | Skills 60 (46+14) | SOPs **37** (30-engine/)
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -54,7 +54,7 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 144 (Session 39 addendum: +1)
+- **Lessons:** 145 (Session 39 addendum: +2)
 - **Vault Files:** **78** (Session 39: +6)
 - **Ghost Links:** 0
 - **30-engine/:** **37 files** (Session 39: +5 SOPs)

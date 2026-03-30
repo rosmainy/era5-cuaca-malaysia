@@ -42,3 +42,8 @@
 "event_logs:sources:modified": {"key":"sources:modified","ct":49,"first_at":1774102337366,"last_at":1774631718396,"class_name":"EventLog","event_sources":{"obsidian:vault.modify":48,"obsidian:workspace.editor-change":1}},
 "event_logs:sources:imported": {"key":"sources:imported","ct":543,"first_at":1774099769969,"last_at":1774631732438,"class_name":"EventLog"},
 "event_logs:item:embedded": {"key":"item:embedded","ct":619,"first_at":1774099823564,"last_at":1774631734022,"class_name":"EventLog"},
+"event_logs:sources:modified": {"key":"sources:modified","ct":178,"first_at":1774102337366,"last_at":1774849575167,"class_name":"EventLog","event_sources":{"obsidian:vault.modify":177,"obsidian:workspace.editor-change":1}},
+"event_logs:sources:imported": {"key":"sources:imported","ct":1028,"first_at":1774099769969,"last_at":1774849589774,"class_name":"EventLog"},
+"event_logs:embedding:progress_reported": {"key":"embedding:progress_reported","ct":25,"first_at":1774099821854,"last_at":1774849598553,"class_name":"EventLog"},
+"event_logs:item:embedded": {"key":"item:embedded","ct":3022,"first_at":1774099823564,"last_at":1774849602489,"class_name":"EventLog"},
+"event_logs:embedding:completed": {"key":"embedding:completed","ct":5,"first_at":1774099831135,"last_at":1774849602492,"class_name":"EventLog"},

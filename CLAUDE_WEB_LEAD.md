@@ -365,9 +365,9 @@ Pipeline v3.8 (Session 32 learning):
 - Agents: Flawless execution (Junie + Gemini + Claude Code)
 
 **Metrics Updated:**
-- Vault: 72 → 78 files (+6)
-- 30-engine/: 32 → 37 SOPs (+5)
-- Lessons: 146 (+6 since start of session)
+- Vault: 72 → 79 files (+7)
+- 30-engine/: 32 → 38 SOPs (+6)
+- Lessons: 149 (+9 since start of session)
 - Tests: 144/144 (unchanged, no regressions)
 
 **Competitive Advantage Reinforced:**
@@ -1364,9 +1364,9 @@ Month 6: 8 products vs 3 products (old way)
 
 ## Metrics
 - Pipeline: v3.9.2
-- Vault Files: 78
-- 30-engine/ SOPs: 37
-- Lessons: **148** (was 146)
+- Vault Files: 79
+- 30-engine/ SOPs: 38
+- Lessons: **149** (was 146)
 - Session: 39 COMPLETE + Strategy Update
 - Tests: 144/144 (142P, 2S) — unchanged
 - ECC Skills: **60 ACTIVE / 135+ AVAILABLE**

@@ -1,59 +1,54 @@
-# LEAD DIRECTIVES — Session 40 READY
+# LEAD DIRECTIVES — Session 41 READY 🚀
 
 ## Meta
-- Sprint: Session 40 — ECC +20 Skills
-- Status: PENDING (awaiting session start)
-- Strategy: System-First (Quality → Reusable → Scale)
+- Sprint: Session 41 — GSD Pilot (Context Rot Fix)
+- Status: READY TO START (awaiting session start)
+- Strategy: System-First (Execution Layer Upgrade)
+- Reference: Lesson #144 (GSD System Discovery), Lesson #148 (Context Rot)
 
-## Next Session Goal
-Upgrade Claude Code from 60 → 80 skills (59% of full ECC)
-Install 4 batches × 5 skills = 20 new capabilities
+## Session 41 Goal
+Install and pilot Ghost Subagent Deployment (GSD) to fix the context rot problem.
+Target GSD Score: 9.5+
 
-## Sprint Sequence (Session 40)
-40A: Security batch (5 skills)
-     /security-review, /audit-credentials,
-     /xss-check, /sql-injection-check,
-     /encryption-helper
+## Sprint Sequence (Session 41)
+41A: GSD Core Installation
+     - Install `get-shit-done-cc` locally
+     - Commands: /gsd:new-project, /gsd:execute-phase
+     - Verify executable availability
 
-40B: CI/CD batch (5 skills)
-     /setup-ci, /dockerize,
-     /deploy-streamlit, /env-setup,
-     /health-check
+41B: Orchestrator Tuning
+     - Update settings.local.json for subagent routing
+     - Test 1: Subagent delegated code generation for a small utility
+     - Verify PLAN.md generation process
 
-40C: Quality batch (5 skills)
-     /complexity-check, /smell-detect,
-     /coverage-report, /dead-code-detect,
-     /lint-fix
-
-40D: API/Backend batch (5 skills)
-     /api-scaffold, /endpoint-test,
-     /cors-setup, /rate-limit,
-     /auth-helper
-
-40E: Validate all 20 skills
-     Claude Code tests each skill
-     Gemini reviews + approves
+41C: Context Rot Stress Test
+     - Run 2-hour simulated sprint using subagents
+     - Monitor main context usage (Target: < 40%)
+     - Evaluate GSD Score (Target: 9.5+)
 
 ## Architecture Decisions
-- Install method: ECC installer (Session 26 pattern)
-- Test each batch before next (stability first)
-- Commit after each batch (atomic changes)
-- Reference: Lesson #144 (selective install strategy)
+- Branch: `feat/gsd-pilot` (isolated for safety)
+- Model: MiniMax M2.5 (inherits proxy settings)
+- Planning: Use `.planning/` folder for session state
+- Storage: Vault remains the long-term 2nd brain
 
-## Current State (Session 39 Final)
-- Vault: 79 files
-- Lessons: 149
+## Current State (Session 40 Final)
+- Vault: 83 files
+- Lessons: 158
 - SOPs: 38
-- Skills: 60 (target: 80 after Session 40)
-- Tests: 144/144
-- Cost: $0.00
+- Skills: 69
+- Tests: 144/144 (zero regressions)
+- Cost: $0.00 (all free tier)
 
 ## Constraints
-- DO NOT install all 20 at once (batch of 5!)
-- DO NOT skip validation between batches
-- MAINTAIN $0 cost (all free tier)
-- COMMIT after each batch
+- DO NOT merge to main until GSD Score > 9.0
+- MAINTAIN $0 cost (all subagents on free tier)
+- MONITOR token usage daily
+- ENSURE PLAN.md is reviewed before execution
 
-## After Session 40
-→ Session 41: GSD Pilot (context rot fix)
-→ Session 42: ERA5 ships (production-grade)
+## After Session 41
+→ Session 42: ERA5 ships (Production Grade!)
+→ Session 43: FalakTech Portfolio (Rapid MVP Expansion)
+
+---
+*Prepared by Claude Web (Lead) — 2026-03-30 (Session 40 Completion)*

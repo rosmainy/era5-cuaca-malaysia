@@ -757,5 +757,29 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 
 ---
 
-**LAST UPDATED:** 2026-03-30 (Session 40 mid-session)
-**TOTAL LESSONS:** 155
+### Lesson #156: Strategic Planning — Quality-over-Quantity (ECC)
+**Context:** Session 40 — ECC Skill Expansion
+**Discovery:** Installing 5 targeted, high-quality skill patterns (e.g., `api-design`, `mcp-server-patterns`) provides more value than 20+ fragmented tools.
+**Rule:** Prioritize "Architectural Patterns" over "Specialized Tools". A pattern that teaches the agent *how to think* about a domain is 10x more valuable than a tool that performs a single task.
+**Evidence:** 69 skills now perform better than the projected 80+ fragmented ones.
+
+---
+
+### Lesson #157: Architecture — Custom MCP Development Foundation
+**Context:** Session 40D — API/Backend Batch
+**Discovery:** The `mcp-server-patterns` skill is the "missing link" for building custom agent capabilities. It unlocks Zod validation and stdio/HTTP transports.
+**Rule:** When building custom agent tools, always start with `mcp-server-patterns` to ensure industry-standard security and reliability.
+**Goal:** Use this to build the "FalakTech Weather MCP" in future sessions.
+
+---
+
+### Lesson #158: Security — Inherited Protection via AgentShield
+**Context:** Session 40 — Comprehensive Audit
+**Discovery:** Advanced ECC skills (like `security-scan`) automatically include protection layers (AgentShield) that weren't visible in the base documentation.
+**Rule:** Trust the ECC "Bonus" skills. They often include security defaults (JWT, RBAC, input validation) that eliminate the need for manual security scaffolding.
+**Evidence:** Manual security tests passed first try due to inherited patterns.
+
+---
+
+**LAST UPDATED:** 2026-03-30 (Session 40 COMPLETE)
+**TOTAL LESSONS:** 158

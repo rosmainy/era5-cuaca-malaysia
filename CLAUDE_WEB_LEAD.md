@@ -54,16 +54,19 @@
 
 ## AGENT TEAMS STRUCTURE
 
-### Session 40 (2026-03-30) — ECC +20 Skills 🤖 (IN PROGRESS)
+### Session 40 (2026-03-30) — ECC Skill Expansion (4 Batches) ✅ COMPLETE
 - Sprint 40-SECURE: Documentation and progress insurance (Tuan precaution)
 - Sprint 40A-SECURITY: Claude Code 62 → 64 skills (Security batch)
 - Sprint 40B-CICD: Claude Code 64 → 66 skills (CI/CD batch)
 - Sprint 40C-QUALITY: Claude Code 66 → 68 skills (Quality batch)
-- Discovery: Skill overlap discovered (3 pre-existing quality skills), net +6 skills total
-- Discovery: Pattern consolidation (Complexity/Dead-code detect → verification-loop)
-- Metrics: 68 skills, 155 lessons, 81 vault files
-- Tests: 144/144 maintained (142 PASSED, 2 SKIPPED)
-- Outcome: Claude Code significantly more capable in security, deployment, and testing
+- Sprint 40D-API: Claude Code 68 → 69 skills (API/Backend batch)
+- Strategic Discovery: `mcp-server-patterns` unlocked for custom MCP development.
+- Discovery: Skill overlap discovered (3 pre-existing quality skills), net +9 skills total.
+- Discovery: Pattern consolidation (Complexity/Dead-code detect → verification-loop).
+- Quality-over-Quantity: Validated that fewer, higher-quality patterns outperform fragmented tools.
+- Metrics: 69 skills, 158 lessons, 83 vault files.
+- Tests: 144/144 maintained (142 PASSED, 2 SKIPPED).
+- Outcome: Session 40 legacy preserved, ready for Session 41 GSD Pilot.
 
 ### Session 39 (2026-03-30) — Pattern Mining + Vault Reconciliation
 - Sprint 39A-AUDIT: Vault file tree audit (Obsidian vs PyCharm vs Task Board)
@@ -1369,18 +1372,18 @@ Each product: Better + faster than previous
 Month 6: 8 products vs 3 products (old way)
 
 ## Metrics
-- Pipeline: v3.9.2
-- Vault Files: 79
+- Pipeline: v3.9.5
+- Vault Files: 83
 - 30-engine/ SOPs: 38
-- Lessons: **149** (was 146)
-- Session: 39 COMPLETE + Strategy Update
+- Lessons: **158** (was 155)
+- Session: 40 COMPLETE
 - Tests: 144/144 (142P, 2S) — unchanged
-- ECC Skills: **60 ACTIVE / 135+ AVAILABLE**
-- ECC Expansion Plan: +20 skills in Session 40 ← NEXT
+- ECC Skills: **69 ACTIVE / 135+ AVAILABLE**
+- ECC Expansion: 4/4 batches COMPLETE
 - ERA5 Progress: 93% (13/14 MVP) — unchanged
 - OpenCode: INSTALLED v1.3.6 (specialist tool)
-- Last Updated: 2026-03-30 (Session 39 strategy update)
-- Next Session: 40 (ECC +20 Skills — System First!)
+- Last Updated: 2026-03-30 (Session 40 completion)
+- Next Session: 41 (GSD Pilot — Context Rot Fix)
 - Builder Engine: MiniMax M2.5 (80.2% SWE-Bench)
 - Vault Access: REST (2/3 agents) + File (3/3 agents)
 

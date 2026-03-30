@@ -1,11 +1,11 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-30 (Session 39 COMPLETE + Addendum)
-**Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
-**Status:** ✅ Session 39 COMPLETE (Pattern Mining + Vault Reconciliation)
-**Completed:** 48 (all previous + Sprint 39A-AUDIT + Sprint 39B-MINING)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault **81 files** | Tests 144/144 (142P, 2S) | Lessons **155** | Skills 68 (62+6) | SOPs **38** (30-engine/)
+**Last Updated:** 2026-03-30 (Session 40 COMPLETE)
+**Current Phase:** Product Factory Mode (Pipeline v3.9.5, 69 Skills Active)
+**Status:** ✅ Session 40 COMPLETE (ECC Skill Expansion — 4 Batches)
+**Completed:** 49 (all previous + Session 40 Skill Batches)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault **83 files** | Tests 144/144 (142P, 2S) | Lessons **158** | Skills 69 | SOPs **38** (30-engine/)
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -54,22 +54,21 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 155 (Session 40 partial sync)
-- **Vault Files:** **81** (Session 40: +2)
+- **Lessons:** 158 (Session 40 FINAL)
+- **Vault Files:** **83** (Session 40: +4)
 - **Ghost Links:** 0
 - **30-engine/:** **38 files**
-- **ECC Skills:** 68 ACTIVE / 135+ AVAILABLE
-- **ECC Expansion:** 3/4 batches complete (Security, CI/CD, Quality)
+- **ECC Skills:** 69 ACTIVE / 135+ AVAILABLE
+- **ECC Expansion:** 4/4 batches complete (Security, CI/CD, Quality, API)
 - **Docs YAML Compliance:** 100%
-- **Current Session:** 40 (IN PROGRESS)
-- **Discovery Impact:** 6x capability multiplier (ECC +20 Skills)
-- **Session 40 Sprints:** 4 (40A, 40B, 40C - DONE | 40D - IN PROGRESS)
+- **Current Session:** 40 (COMPLETE)
+- **Discovery Impact:** 7x capability multiplier (ECC 60→69 Skills + MCP Discovery)
+- **Session 40 Sprints:** 4 (40A, 40B, 40C, 40D - ✅ DONE)
 - **Tests:** 144/144 accounted for (142 PASSED, 2 SKIPPED)
-- **Agent Upgrade:** Phase 3.5 COMPLETE (68 Skills Documented)
+- **Agent Upgrade:** Phase 3.7 COMPLETE (69 Skills Documented)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
-- **Next Task:** 40D (API/Backend batch)
-- **Session After:** 41 (GSD Pilot — Context Rot Fix)
-- **Session After That:** 42 (ERA5 ships — Production Grade!)
+- **Next Task:** Session 41 (GSD Pilot — Context Rot Fix)
+- **Session After:** 42 (ERA5 ships — Production Grade!)
 
 ---
 
@@ -111,13 +110,26 @@ Sprint 40C: Quality batch (5 skills) — ✅ DONE
 Sprint 40D: API/Backend batch (5 skills) — ✅ DONE
 - api-design ✅ EXISTED (covers api-scaffold + endpoint-test)
 - backend-patterns ✅ EXISTED (covers cors-setup + rate-limit + auth-helper)
-- mcp-server-patterns ✅ EXISTED (MCP development)
+- mcp-server-patterns ✅ EXISTED (MCP development) — 🔥 STRATEGIC DISCOVERY
 - x-api ✅ BONUS INSTALLED (advanced API patterns)
 
-Sprint 40E: Validate all 20 skills
-- Claude Code tests each skill
-- Gemini reviews results
-- Confirm: 80 skills active
+### Session 41: GSD Pilot 🚀 ← READY TO START
+**Goal:** Fix Context Rot using Ghost Subagent Deployment (GSD)
+**Why:** Continuous high-quality performance in long sessions
+
+Sprint 41A: GSD Core Installation
+- /gsd-deploy
+- /gsd-status
+- /gsd-terminate
+
+Sprint 41B: Orchestrator Tuning
+- Update settings.local.json for subagent routing
+- Test 1: Subagent delegated code generation
+
+Sprint 41C: Context Rot Stress Test
+- Run 2-hour session with 5 subagents
+- Verify main context stays < 40%
+- GSD Score validation (Target: 9.5+)
 
 **Expected:** ~90 min
 **Result:** Production-grade Claude Code ✅

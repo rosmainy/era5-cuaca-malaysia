@@ -5,7 +5,7 @@
 **Current Phase:** Product Factory Mode (Pipeline v3.9.2, 60 Skills Active)
 **Status:** ✅ Session 39 COMPLETE (Pattern Mining + Vault Reconciliation)
 **Completed:** 48 (all previous + Sprint 39A-AUDIT + Sprint 39B-MINING)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **145** | Skills 60 (46+14) | SOPs **37** (30-engine/)
+**Progress:** 93% ERA5 (13/14 MVP done) | Vault **78 files** | Tests 144/144 (142P, 2S) | Lessons **146** | Skills 60 (46+14) | SOPs **37** (30-engine/)
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -54,7 +54,7 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 145 (Session 39 addendum: +2)
+- **Lessons:** 146 (Session 39 addendum: +3)
 - **Vault Files:** **78** (Session 39: +6)
 - **Ghost Links:** 0
 - **30-engine/:** **37 files** (Session 39: +5 SOPs)
@@ -69,6 +69,44 @@ Build self-upgrading multi-agent team with:
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
 - **Next Session:** 40 (RECOMMENDED: Resume ERA5 → 100%)
 - **Session After:** 41 (ECC Strategic Expansion +20 skills)
+
+---
+
+### Session 42-GSD: GSD Pilot Test 📋 PLANNED
+- **Trigger:** After Session 41 (ECC expansion done)
+- **Goal:** Evaluate GSD as pipeline upgrade
+- **Branch:** feat/gsd-pilot (isolated test)
+- **Install:** npx get-shit-done-cc@latest --local
+- **Test Project:** ERA5 Streamlit UI (Phase 2)
+
+**Pilot Tasks:**
+1. Install GSD locally (--local flag, not global)
+2. Run /gsd:new-project for Streamlit UI
+3. Compare: GSD output vs manual lead_directives.md
+4. Test: /gsd:execute-phase with proxy_v3.py
+5. Verify: $0 cost maintained (MiniMax M2.5)
+6. Measure: Context usage vs without GSD
+7. Decision: Adopt / Modify / Skip
+
+**Success Criteria:**
+- ✅ GSD installs without breaking warm-up
+- ✅ proxy_v3.py works with GSD subagents
+- ✅ $0 cost maintained
+- ✅ Code quality ≥ current pipeline
+- ✅ Context stays <50% in long sprint
+
+**Fallback:** If fails → delete branch, continue manual pipeline
+
+**Dependencies:**
+- Session 40: ERA5 ships
+- Session 41: ECC 80 skills ready
+- Node.js: Already installed (OpenCode uses it)
+
+**Assigned:** Tuan (install) + All agents (test)
+**Status:** 📋 PLANNED (Session 42)
+**Reference:** Lesson #146, reviewer_feedback.md
+
+---
 
 ---
 

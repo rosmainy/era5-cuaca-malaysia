@@ -549,5 +549,71 @@ Offer model = preserves speed + adds capability.
 
 ---
 
+### Lesson #146: GSD (Get Shit Done) — Context Rot Solution
+**Context:** Session 39 Intel Sprint — Gemini deep research
+
+**Discovery:**
+GSD = meta-prompting + context engineering system
+GitHub: gsd-build/get-shit-done
+Install: npx get-shit-done-cc@latest
+Supports: Claude Code, Gemini CLI, OpenCode, Codex
+
+**What It Solves:**
+Context Rot = quality degradation as context fills
+GSD fix: Fresh 200k tokens per executor (subagent)
+Main context stays 30-40% (zero degradation)
+
+**Compatibility (Verified by Gemini):**
+- proxy_v3.py: ✅ COMPATIBLE
+  (Subagents inherit ANTHROPIC_BASE_URL)
+- MiniMax M2.5: ✅ COMPATIBLE ("inherit" profile)
+- $0 cost: ✅ MAINTAINED (inherit + proxy = free)
+- ECC (60 skills): ✅ COMPATIBLE (designed together)
+  ECC = Infrastructure layer
+  GSD = Project/Execution layer
+- WSL/Windows: ✅ COMPATIBLE
+
+**Gemini Score: 9.1/10** (highest ever)
+
+**Key Features:**
+- /gsd:new-project → Questions → Research → Roadmap
+- /gsd:plan-phase → Creates atomic PLAN.md files
+- /gsd:execute-phase → Parallel wave execution
+- /gsd:verify-work → Automated UAT
+- /gsd:quick → Ad-hoc tasks (like our Sprint X-FIX)
+- STATE.md → Session state (complements Obsidian)
+- .planning/ → Project artifacts folder
+
+**FalakTech Impact:**
+- Solves context rot (kita tak sedar ada masalah ini!)
+- Automates wave execution (currently manual dual builder)
+- Reduces Lead Agent manual orchestration work
+- .planning/ + knowledge/ = complement, not conflict
+
+**Known Issues:**
+- Namespaced command regression (/gsd: prefix)
+  Workaround: Move commands to root commands/ folder
+- Executor edge-case bugs (v1.27)
+- Medium learning curve (new file types)
+
+**Decision: PILOT TEST (Session 42)**
+- Session 40: ERA5 ships first
+- Session 41: ECC +20 skills
+- Session 42: GSD pilot on feat/gsd-pilot branch
+- Test with: ERA5 Streamlit UI (Phase 2)
+
+**Why Session 42 (not sooner):**
+ERA5 must ship first (proof of current pipeline)
+ECC expansion before adding new system
+GSD pilot on NEW project (not disrupting working code)
+
+**Evidence:**
+- Gemini research: reviewer_feedback.md (2026-03-30)
+- Community: Amazon, Google, Shopify engineers use it
+- Context rot: #1 reason for adoption
+- Score: 9.1/10 (highest tool evaluation ever)
+
+---
+
 **LAST UPDATED:** 2026-03-30 (Session 39)
-**TOTAL LESSONS:** 145 (+5 new)
+**TOTAL LESSONS:** 146 (+6 new)

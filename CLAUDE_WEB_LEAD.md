@@ -367,7 +367,7 @@ Pipeline v3.8 (Session 32 learning):
 **Metrics Updated:**
 - Vault: 72 → 78 files (+6)
 - 30-engine/: 32 → 37 SOPs (+5)
-- Lessons: 140 → 143 (+3)
+- Lessons: 146 (+6 since start of session)
 - Tests: 144/144 (unchanged, no regressions)
 
 **Competitive Advantage Reinforced:**
@@ -1275,12 +1275,74 @@ NEXT SESSION (20) PRIORITY:
 - **Self-learning:** Already active (144 lessons, 38 SOPs)
 - **Intel = Bonus** power-up on top of existing system
 
+## GSD (GET SHIT DONE) — PIPELINE UPGRADE CANDIDATE
+
+### Discovery (Session 39 Intel Sprint)
+- **Tool:** GSD by gsd-build (github.com/gsd-build/get-shit-done)
+- **Purpose:** Meta-prompting + context engineering system
+- **Solves:** Context rot (quality degradation in long sessions)
+- **Gemini Score:** 9.1/10 (highest ever)
+
+### Why It Matters
+Problem we didn't know we had:
+Long sprints (75 min) → context fills → quality drops
+Claude Code gets "stupid" after 1 hour of work
+
+GSD solution:
+Each plan = fresh 200k context (subagent)
+Main context stays 30-40% (zero degradation)
+
+text
+
+
+### Compatibility (Verified)
+| Component | Status | Notes |
+|-----------|--------|-------|
+| proxy_v3.py | ✅ Compatible | Subagents inherit ANTHROPIC_BASE_URL |
+| MiniMax M2.5 | ✅ Compatible | "inherit" profile respects proxy |
+| $0 cost | ✅ Maintained | inherit + OpenRouter free tier |
+| ECC (60 skills) | ✅ Compatible | ECC=infra, GSD=execution layers |
+| WSL/Windows | ✅ Compatible | All platforms supported |
+| Obsidian vault | ✅ Additive | .planning/ ≠ knowledge/ (different purpose) |
+
+### Key Commands
+```bash
+/gsd:new-project    # Questions → Research → Roadmap
+/gsd:discuss-phase  # Capture decisions before planning
+/gsd:plan-phase     # Research + atomic PLAN.md files
+/gsd:execute-phase  # Parallel wave execution
+/gsd:verify-work    # Automated UAT
+/gsd:quick          # Ad-hoc tasks (our Sprint X-FIX)
+/gsd:next           # Auto-detect next step
+Decision: PILOT TEST (Session 42)
+Timing: After ERA5 ships + ECC expansion
+Branch: feat/gsd-pilot (isolated)
+Test case: ERA5 Streamlit UI (Phase 2)
+Install: npx get-shit-done-cc@latest --local
+
+Integration Vision (If Pilot Succeeds)
+text
+
+Current Pipeline:
+Lead → lead_directives.md → Builders → Review → Close
+
+GSD-Enhanced Pipeline:
+Lead → /gsd:new-project → GSD orchestrates waves
+→ Builders get fresh context per plan
+→ /gsd:verify-work automated
+→ Obsidian vault = long-term memory
+→ .planning/ = session-level state
+Known Risks
+Namespaced command regression (workaround available)
+Executor edge-case bugs (v1.27)
+Warm-up adaptation needed (feed vault → PROJECT.md)
+
 ## Metrics
 - Pipeline: v3.9.2
 - Vault Files: 78
 - 30-engine/ SOPs: 37
-- Lessons: **145** (was 144)
-- Session: 39 COMPLETE + Addendum
+- Lessons: **146** (was 145)
+- Session: 39 COMPLETE + Addenda
 - Tests: 144/144 (142P, 2S) — unchanged
 - ECC Skills: **60 ACTIVE / 135+ AVAILABLE** (was just "60 TOTAL")
 - ECC Expansion Plan: +20 skills in Session 41 ← NEW

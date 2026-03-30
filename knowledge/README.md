@@ -33,15 +33,16 @@ COMPOUND → Next session agent is smarter
 REPEAT → Knowledge grows, competitors cannot replicate
 ---
 
-## Structure
-- **00-inbox/**: 21 files (research-ecc, ecc-pilot-results, ecc-skills-inventory, session-28-priority)
-- **10-agents/**: 4 files (agent profiles)
-- **20-codex/**: 6 files (domain knowledge)
-- **30-engine/**: 21 files (production-ready patterns and SOPs)
-- **40-projects/**: 2 files (active projects)
-- **README**: 1 file
-- **Total**: 54 files total (Session 31-Close: +2 engine, 2 new inbox files accounted) ✅
+## Structure (Session 39 COMPLETE)
+- **00-inbox/**: 28 files (Discovery, research, pilot logs)
+- **10-agents/**: 4 files (Agent profiles, tool configs)
+- **20-codex/**: 6 files (Domain maps, MOCs)
+- **30-engine/**: 37 files (Production patterns and SOPs)
+- **40-projects/**: 2 files (Project history, memory)
+- **README**: 1 file (this file)
+- **Total**: **78 files total** (Session 39 reconciliation + Round 3 mining) ✅
 - **Ghost links**: 0
+- **Vault Status**: 100% HEALTHY (filesystem = git = Obsidian)
 
 ## ECC Skills
 - **Total Active Skills**: 56 (46 ECC base, 10 FalakTech) 🔥
@@ -53,14 +54,15 @@ REPEAT → Knowledge grows, competitors cannot replicate
 - Links: bidirectional always
 - Frontmatter: YAML tags on every note
 - Updates: Junie pushes, agents read
+- **Source of Truth:** Obsidian Vault Statistics (Plugin)
 
 ## Access
-- Claude Code: Direct file read/write
-- Gemini CLI: MCP Obsidian (pending setup)
-- Junie: MCP Obsidian (pending setup)
-- Tuan: Obsidian app (visual graph)
+- Claude Code: Direct file read/write (Windows)
+- Gemini CLI: Obsidian REST API (Windows) + File read (WSL)
+- Junie (Builder B): Direct file path /mnt/c/... (WSL)
+- Tuan: Obsidian app (visual graph, Smart Connections RAG)
 
-**Session 23 Update:** Vault doubled from 15 to 29 files. Ghost links resolved. 4 pattern research notes in inbox awaiting Tuan curation.
+**Session 39 Update:** Vault reconciled from 72 to 78 files via filesystem audit. Obsidian Vault Statistics confirmed as the source of truth for file counts. Pattern Mining Round 3 added 5 production SOPs (total 37). File Tree Abstraction validated as the core framework-less competitive advantage.
 
 **Session 27 Strategy:** Transitioning from manual pattern injection (`vault_reader.py`) to automated "ECC Instincts". Migration of 15 curated patterns to `.md` skills for Pipeline v3.0 🔥. Initial hook harmonization for automated session summaries and context-aware tool use.
 

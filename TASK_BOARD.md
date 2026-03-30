@@ -108,10 +108,11 @@ Sprint 40C: Quality batch (5 skills) — ✅ DONE
 - quality-nonconformance ✅ INSTALLED
 - rules-distill ✅ INSTALLED
 
-Sprint 40D: API/Backend batch (5 skills) — ⏳ IN PROGRESS
-- /api-scaffold, /endpoint-test
-- /cors-setup, /rate-limit
-- /auth-helper
+Sprint 40D: API/Backend batch (5 skills) — ✅ DONE
+- api-design ✅ EXISTED (covers api-scaffold + endpoint-test)
+- backend-patterns ✅ EXISTED (covers cors-setup + rate-limit + auth-helper)
+- mcp-server-patterns ✅ EXISTED (MCP development)
+- x-api ✅ BONUS INSTALLED (advanced API patterns)
 
 Sprint 40E: Validate all 20 skills
 - Claude Code tests each skill

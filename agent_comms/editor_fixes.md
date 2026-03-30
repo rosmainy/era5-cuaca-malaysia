@@ -1512,3 +1512,13 @@ Session 39 Addendum by Junie — 2026-03-30
 
 **Next Steps:**
 - **Session 42:** Ship ERA5 production features with GSD quality.
+
+## Session 41 Cleanup (Post-Disconnect Recovery)
+- streamlit_app.py: Committed (ERA5 Streamlit UI, 280+ lines)
+- mcp-servers/prayer-time/: Committed (Prayer Time MCP Server)
+- .planning/: Added to .gitignore (GSD session artifacts)
+- .gitignore: Updated
+- Git status: CLEAN (Production files staged/committed)
+- Vault: 82 files (verified)
+- Tests: 142/144 PASSED
+- Pipeline: v4.0 READY

@@ -117,10 +117,11 @@ Sprint 40D: API/Backend batch (5 skills) — ✅ DONE
 **Goal:** Fix Context Rot using Ghost Subagent Deployment (GSD)
 **Why:** Continuous high-quality performance in long sessions
 
-Sprint 41A: GSD Core Installation
-- /gsd-deploy
-- /gsd-status
-- /gsd-terminate
+Sprint 41A: GSD Core Installation — ✅ DONE
+- ✅ GSD v1.30.0 installed (.claude/)
+- ✅ 57 commands available
+- ✅ Hooks configured (context-monitor, prompt-guard)
+- ✅ Ready for orchestration
 
 Sprint 41B: Orchestrator Tuning
 - Update settings.local.json for subagent routing

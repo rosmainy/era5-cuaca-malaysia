@@ -10,7 +10,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Dict, List
 
-TARGET_MODEL = "stepfun/step-3.5-flash:free"
+TARGET_MODEL = "minimax/minimax-m2.5"
 
 
 class ProxyHandler(BaseHTTPRequestHandler):

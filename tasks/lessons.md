@@ -695,5 +695,18 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 
 ---
 
+### Lesson #149: Jules (Google) — Monitor List
+**Context:** Session 39 discovery
+**What:** Google's autonomous cloud coding agent (jules.google.com)
+**Model:** Gemini 3.1 Pro V
+**Claim:** "Software builds itself, continuous improvement"
+**Status:** MONITOR (do not install yet)
+**Concerns:** Cost unknown, privacy risk, control risk
+**Potential:** Post-launch maintenance agent
+**Decision:** Research in Session 43+ (after ERA5 ships)
+**Reference:** Evaluate after GSD pilot (Session 41)
+
+---
+
 **LAST UPDATED:** 2026-03-30 (Session 39)
-**TOTAL LESSONS:** 148 (+8 new)
+**TOTAL LESSONS:** 149 (+9 new)

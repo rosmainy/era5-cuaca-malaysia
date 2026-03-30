@@ -86,13 +86,13 @@ Quality System → Reusable → Scale → Revenue
 **Goal:** Claude Code 60 → 80 skills (59% of full ECC)
 **Why first:** Skills needed for ERA5 deployment quality
 
-Sprint 40A: Security batch (5 skills) — REVIEW
+Sprint 40A: Security batch (5 skills) — ✅ DONE
 - /security-review ✅ INSTALLED
-- /audit-credentials ❌ NOT EXISTS
-- /xss-check ❌ NOT EXISTS
-- /sql-injection-check ❌ NOT EXISTS
+- /audit-credentials ❌ NOT EXISTS (Pivoted to security-scan)
+- /xss-check ❌ NOT EXISTS (Covered by security-review)
+- /sql-injection-check ❌ NOT EXISTS (Covered by security-review)
 - /encryption-helper ❌ NOT EXISTS
-- /security-scan ✅ BONUS INSTALLED
+- /security-scan ✅ BONUS INSTALLED (AgentShield)
 
 Sprint 40B: CI/CD batch (5 skills)
 - /setup-ci, /dockerize

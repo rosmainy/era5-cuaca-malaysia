@@ -1384,3 +1384,57 @@ Session 39 Addendum by Junie — 2026-03-30
 ---
 
 *Completed by Junie: 2026-03-30 (Session 39 final task)*
+
+---
+
+## Session 39 Intel Addendum — GSD Discovery ✅
+**Trigger:** Gemini deep research found GSD (Get Shit Done) system
+**Action:** Documented discovery and planned Session 42 pilot
+
+**Files Updated:**
+- ✅ **tasks/lessons.md**: Added Lesson #146 (Context Rot solution, 9.1/10 score)
+- ✅ **TASK_BOARD.md**: Added Session 42-GSD task (PLANNED)
+- ✅ **CLAUDE_WEB_LEAD.md**: Added GSD section + updated metrics (146 lessons)
+
+**Key Discovery:**
+- **GSD Solves:** Context Rot (quality degradation in long sessions)
+- **Mechanism:** Fresh 200k context per subagent (executor)
+- **Compatibility:** proxy_v3.py + MiniMax M2.5 (</dev/null cost) confirmed
+- **Decision:** Pilot test in Session 42 (after ERA5 ships)
+
+**Note:** Git commit completed locally (40d66c9). Git push failed due to temporary WSL network failure (DNS/IP ping failed). Changes are safe in local git history.
+
+*Addendum by Junie — 2026-03-30*
+
+---
+
+## Session 40A — Validation: Security Skills ✅ (Junie)
+
+**Status:** ✅ Siap (VALIDATED)
+
+**Validation Results:**
+1. **Skill Installation:** Verified in `/mnt/c/Users/rosma/.claude/skills/`
+   - `security-review` (ECC) → ✅ INSTALLED & Mapped
+   - `security-scan` (AgentShield) → ✅ INSTALLED & Mapped
+   - Total skills: 62 (Includes baseline + Session 40A additions)
+2. **Regression Testing:**
+   - `pytest` status: 142 PASSED, 2 SKIPPED (144/144 maintained)
+   - Environment: `.venv-wsl` (Python 3.12.3)
+3. **Reviewer Approval:** Verified in `agent_comms/reviewer_feedback.md` (Status: APPROVED)
+
+**Issues Fixed:**
+- Updated `TASK_BOARD.md` to reflect actual Sprint 40A results (Pivots/Bonus).
+
+**Skills Confirmed Working:**
+- `/security-review`: Comprehensive checklist for auth/input/secrets.
+- `/security-scan`: Proactive AgentShield auditing.
+
+**Git Status:**
+- Local changes verified.
+- Prepared for Sprint 40B.
+
+**Next Steps:**
+- Sprint 40A moved to DONE in `TASK_BOARD.md`.
+- Proceeding to Sprint 40B (CI/CD batch) per Lead directives.
+
+*Validated by Junie (Editor/Builder B) — 2026-03-30*

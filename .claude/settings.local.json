@@ -30,7 +30,17 @@
       "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m pytest tests/test_logger.py -v --tb=short)",
       "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m pytest tests/ -v --tb=short)",
       "Bash(/c/Users/rosma/era5-cuaca-malaysia/.venv/Scripts/python.exe -m git status)",
-      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" http://127.0.0.1:27123/vault/)"
+      "Bash(curl -s -H \"Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a714e62f3a57987edcde33e\" http://127.0.0.1:27123/vault/)",
+      "Bash(ls knowledge/30-engine/*.md)",
+      "Bash(gh search:*)",
+      "WebSearch",
+      "Bash(rm -rf /tmp/everything-claude-code)",
+      "Bash(git clone:*)",
+      "Bash(mkdir -p ~/.claude/skills/security-review)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/security-review/* ~/.claude/skills/security-review/)",
+      "Bash(mkdir -p ~/.claude/skills/security-scan)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/security-scan/* ~/.claude/skills/security-scan/)",
+      "Bash(ls:*)"
     ]
   },
   "enabledMcpjsonServers": [

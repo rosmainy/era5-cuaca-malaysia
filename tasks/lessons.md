@@ -792,3 +792,10 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 | 2026-03-31 | #164: File Tree Abstraction principle — NON-NEGOTIABLE. | All agent coordination via agent_comms/ files only. VaultBridge = urllib/filesystem only (zero SDK imports). Zero frameworks, $0 cost — this is the FalakTech moat. |
 | 2026-03-31 | #165: ECC + GSD are complementary layers, not alternatives. | ECC = Toolbox (69 skills, always loaded). GSD = Orchestrator (fresh context). GSD subagents inherit all 69 ECC skills. Rule: Task < 30 min = ECC only. Task > 60 min = GSD + ECC. Context trigger: Activate GSD when session > 60% used. |
 | 2026-03-31 | #166: Warm-up protocol is 3 files ONLY (not 9). | Supersedes any 9-file warm-up found in old blueprints. 3 files: lead_directives.md + TASK_BOARD.md + [agent]_output.md. Violation = wasted 10-15 min per session start. Ref: Lessons #99, #135. Static warm-up prompts in CLAUDE_WEB_LEAD.md are LOCKED. Agents must NOT modify warm-up content — only Tuan updates them. |
+
+#168: autoresearch = PRIMARY mission (2026-03-30, Tuan decision).
+      All other pipeline additions ON HOLD until pattern proven.
+      Session 43 = pilot. Session 44+ = production standard.
+      Key role shift: Tuan designs metrics, agents optimize autonomously.
+      Good metric = measurable + reproducible + binary possible.
+      Bad metric = subjective terms (quality, elegant, readable).

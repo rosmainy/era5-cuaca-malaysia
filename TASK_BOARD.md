@@ -212,7 +212,32 @@ Sprint 42E: Deploy + /gsd:verify-work
 
 ---
 
-### Session 43+: Product Factory Mode 🏭
+### 🎯 PRIMARY MISSION: autoresearch Pattern (Karpathy)
+**Owner:** Tuan Rosmainy al Falaki
+**Decision date:** 2026-03-30
+**Priority:** HIGHEST — holds all other sessions
+
+**Goal:** Implement autonomous optimization loop across FalakTech pipeline
+**Pattern:** Define metric → Agent iterates N times → Keep best result
+**Philosophy:** Tuan = metric designer. Agents = autonomous optimizers.
+
+**Execution Order:**
+1. Session 42: ERA5 → 100% + SHIP (in progress)
+2. Session 43: autoresearch pilot (map_generator.py)
+3. Session 44+: autoresearch applied to ALL new products
+
+**Why PRIMARY:**
+- Paradigm shift from subjective to metric-driven quality
+- Every future product benefits from autonomous optimization
+- Compounds with ECC (69 skills) + GSD (context management)
+- $0 cost — pure pattern, no new tool
+
+**Reference:** knowledge/00-inbox/autoresearch-evaluation.md
+**Status:** ⏳ ACTIVE MISSION (Session 43 start)
+
+---
+
+### Session 43+: Product Factory Mode 🏭 (DEFERRED — after autoresearch)
 **Goal:** 2-3 products per month
 **Pipeline:** 80 skills + GSD = 2-3x faster
 **Products:**

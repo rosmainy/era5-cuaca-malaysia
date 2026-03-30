@@ -1,3 +1,43 @@
+## Sprint 39B Phase 2: Pattern Extraction
+
+**Status:** ✅ COMPLETE — 5 SOPs created
+
+### Files Created (5 SOPs)
+1. knowledge/30-engine/pre-sprint-analyst-pattern.md (312 words)
+2. knowledge/30-engine/cost-effective-model-switching.md (298 words)
+3. knowledge/30-engine/agent-session-timekeeping.md (285 words)
+4. knowledge/30-engine/robust-variable-initialization.md (382 words)
+5. knowledge/30-engine/tavily-mcp-configuration-lifecycle.md (356 words)
+
+### Metrics Updated
+- Vault: 54 → 59 files (+5)
+- 30-engine/: 32 → 37 files (+5)
+- knowledge/README.md updated (total: 59)
+
+### Code Examples Sources
+- Pattern 1 (Pre-sprint Analyst): tasks/lessons.md #139-140
+- Pattern 2 (Model Switching): proxy_v3.py lines 12-26
+- Pattern 3 (Timekeeping): tasks/lessons.md #121
+- Pattern 4 (Variable Init): src/utils/vault_reader.py lines 114-132
+- Pattern 5 (Tavily MCP): .gemini/settings.json, lessons #132/#118/#130
+
+**Status:** READY for Phase 3 (Gemini review)
+
+---
+
+## Session 36 — VaultReader REST Authentication Fix
+
+**Status:** ✅ COMPLETE — AUTH HEADER VERIFIED
+
+**Verification:**
+- `_rest_get()` line 68: `headers={"Authorization": f"Bearer {api_key}"}` ✅
+- Test: `read_note('30-engine/pipeline-v2-6', prefer_rest=True)` → source="rest" ✅
+- VaultReader.list_notes(): PASS (local fallback works)
+
+**Result:** REST API authentication working correctly
+
+---
+
 ## Session 20 — Agent Upgrade Foundation (Final Summary)
 
 **Status:** ✅ Sesi 20 Complete — All deliverables ready
@@ -973,5 +1013,161 @@ $ curl -s -H "Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a71
 **Git Status:** Ready to commit
 
 **Time spent:** 5 minutes
+
+---
+
+## Sprint 35B-EXTRACT: Pattern Mining — Pattern #1: Pytest Parametrize
+
+**Status:** ✅ Pattern #1 Complete — pytest-parametrize-pattern.md created
+
+**Tasks Completed:**
+- Sprint 35B-EXTRACT: Pattern #1 (Pytest Parametrize) ✅
+  - Read Gemini's pattern-mining report (knowledge/00-inbox/pattern-mining-session-35.md)
+  - Verified pattern not already in 30-engine/
+  - Created knowledge/30-engine/pytest-parametrize-pattern.md
+  - Includes: Before/After code examples, Benefits table, When to Use/Not Use, Real project example
+
+**Files Created:**
+- `knowledge/30-engine/pytest-parametrize-pattern.md` (new)
+
+**Content Summary:**
+- Problem: Manual loops in tests (144 tests)
+- Solution: @pytest.mark.parametrize decorator
+- Example: State mapping test conversion
+- Benefits: 40% LOC reduction, isolated failures
+- Related: [[mock-isolation-pattern]], [[testing-patterns]]
+
+**Reference:** Lesson #16, Lesson #125
+
+**Time spent:** 10 minutes
+
+---
+
+## Sprint 35B-EXTRACT: Pattern Mining — Pattern #2: Pydantic Schema Validation
+
+**Status:** ✅ Pattern #2 Complete — pydantic-validation-pattern.md created
+
+**Tasks Completed:**
+- Sprint 35B-EXTRACT: Pattern #2 (Pydantic Schema Validation) ✅
+  - Created knowledge/30-engine/pydantic-validation-pattern.md
+  - Includes: Before/After code examples, Benefits table, Integration points
+  - Real examples from geojson_handler.py (manual validation)
+
+**Files Created:**
+- `knowledge/30-engine/pydantic-validation-pattern.md` (new)
+
+**Content Summary:**
+- Problem: Manual dict validation (if key in data, try/except casting)
+- Solution: Pydantic BaseModel with Field validators
+- Examples: WeatherData, ERA5Config, StateGeometry models
+- Benefits: Type safety, IDE autocomplete, centralized validation
+- Related: [[error-handling-patterns]], [[api-design-patterns]]
+
+**Reference:** Lesson #89 (Pattern curation for API design)
+
+**Time spent:** 10 minutes
+
+---
+
+## Sprint 35B-EXTRACT: Pattern Mining — Pattern #4: CLI Step-Orchestration
+
+**Status:** ✅ Pattern #4 Complete — cli-orchestration-pattern.md created
+
+**Tasks Completed:**
+- Sprint 35B-EXTRACT: Pattern #4 (CLI Step-Orchestration) ✅
+  - Created knowledge/30-engine/cli-orchestration-pattern.md
+  - Includes: Full app.py code examples, Key Principles, CLI UX Patterns
+  - Before/After comparison, Benefits table
+
+**Files Created:**
+- `knowledge/30-engine/cli-orchestration-pattern.md` (new)
+
+**Content Summary:**
+- Problem: Monolithic CLI with unclear failure points
+- Solution: Step-orchestration with progress logging
+- Examples: Real ERA5 app.py with 6 steps
+- Benefits: Testable steps, clear error messages, progress indication
+- Related: error-handling-patterns, logging-patterns, pytest-parametrize-pattern
+
+**Reference:** Lesson #127 (Max 1 file per command)
+
+**Time spent:** 10 minutes
+
+---
+
+## Sprint 35B-EXTRACT: Pattern Mining — Pattern #6: Dual-Source Rendering
+
+**Status:** ✅ Pattern #6 Complete — dual-rendering-pattern.md created
+
+**Tasks Completed:**
+- Sprint 35B-EXTRACT: Pattern #6 (Dual-Source Rendering) ✅
+  - Created knowledge/30-engine/dual-rendering-pattern.md
+  - Includes: Real code from map_generator.py + static_exporter.py
+  - Shared COLOR_MAP from constants.py, RadarProcessor.get_color()
+  - Emphasized plt.close() memory leak prevention
+
+**Files Created:**
+- `knowledge/30-engine/dual-rendering-pattern.md` (new)
+
+**Content Summary:**
+- Problem: Tight coupling between renderers, color drift
+- Solution: Single data pipeline + parallel renderers + shared constants
+- Examples: Real ERA5 code (map_generator.py, static_exporter.py)
+- Benefits: 100% color consistency, single data processing
+- Related: coordinate-order-standard, cli-orchestration-pattern
+
+**Reference:** Lesson learned from ERA5 (plt.close() required)
+
+**Time spent:** 10 minutes
+
+---
+
+## Sprint 35B-EXTRACT: Pattern Mining — Pattern #10: Coordinate Order Standard (FINAL)
+
+**Status:** ✅ Pattern #10 Complete — coordinate-order-standard.md created
+
+**Tasks Completed:**
+- Sprint 35B-EXTRACT: Pattern #10 (Coordinate Order Standard) ✅
+  - Created knowledge/30-engine/coordinate-order-standard.md
+  - Marked CRITICAL severity (causes silent bugs)
+  - Real examples: geojson_handler.py line 147 (Point(lon, lat)), KL coordinates
+  - Quick reference card for fast lookup
+  - Full comparison table: GeoJSON vs Folium vs Matplotlib vs Shapely
+
+**Files Created:**
+- `knowledge/30-engine/coordinate-order-standard.md` (new)
+
+**Content Summary:**
+- Problem: Different libraries use different coordinate orders (Lon/Lat vs Lat/Lon)
+- Solution: Follow GeoJSON everywhere, convert ONLY at library boundaries
+- Examples: geojson_handler.py Point(lon, lat), map_generator.py Folium flip
+- Benefits: Prevents silent map-in-wrong-location bugs
+- Related: dual-rendering-pattern, geojson-handler
+
+**Reference:** Lesson #16 (Critical coordinate order rule), RFC 7946
+
+**Time spent:** 10 minutes
+
+---
+
+## Sprint 35B-EXTRACT: COMPLETE — 5/5 Patterns Extracted
+
+**Status:** ✅ Session 35B-EXTRACT COMPLETE
+
+**Patterns Extracted (5 total):**
+1. pytest-parametrize-pattern.md ✅
+2. pydantic-validation-pattern.md ✅
+3. cli-orchestration-pattern.md ✅
+4. dual-rendering-pattern.md ✅
+5. coordinate-order-standard.md ✅ (CRITICAL)
+
+**Vault Metrics:**
+- Before: 61 files
+- After: 66 files
+- New: +5 files in knowledge/30-engine/
+
+**Time Total:** ~50 minutes (10 min × 5 patterns)
+
+**Git Status:** Not committed (ready for commit)
 
 ---

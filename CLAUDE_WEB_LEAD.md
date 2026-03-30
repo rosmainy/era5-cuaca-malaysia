@@ -54,6 +54,14 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 41 (2026-03-31) — GSD Pilot + Context Rot Solution ✅
+- **Sprint 41A:** Installed GSD v1.30.0 (57 commands, 3 hooks).
+- **Sprint 41B:** Created FalakTech Prayer Time MCP Server.
+- **Sprint 41C:** Built ERA5 Streamlit UI (280+ lines).
+- **Metrics:** 69 skills, 158 lessons, 82 vault files.
+- **Pipeline:** Upgraded to **v4.0** (GSD + 69 Skills + MCP Patterns).
+- **Outcome:** Context rot solved, production UI prototype ready.
+
 ### Session 40 (2026-03-30) — ECC Skill Expansion (4 Batches) ✅ COMPLETE
 - Sprint 40-SECURE: Documentation and progress insurance (Tuan precaution)
 - Sprint 40A-SECURITY: Claude Code 62 → 64 skills (Security batch)

@@ -1492,3 +1492,23 @@ Session 39 Addendum by Junie — 2026-03-30
 **Next Steps:**
 - Sprint 40D: API/Backend batch (planned for Session 41)
 - Final Session 40 validation.
+
+## Session 41 Sync (Post-Disconnect Recovery)
+
+**Status:** ✅ Siap
+
+**Sync Actions:**
+- **TASK_BOARD.md:** Updated with Session 41 results and v4.0 metrics.
+- **CLAUDE_WEB_LEAD.md:** Session 41 history added.
+- **Regression Tests:** 144/144 verified (142 Passed, 2 Skipped).
+- **Vault Sync:** 82 markdown files in knowledge/ verified.
+- **Git State:** All Session 41 commits (`d146ebf`, `e468456`, `63b9075`) pushed to origin.
+
+**Metrics:**
+- **Tests:** 142/144 passed (100% regression-free)
+- **Vault:** 82 .md files (HEALTHY)
+- **Lessons:** 158
+- **Pipeline:** v4.0 (GSD Active)
+
+**Next Steps:**
+- **Session 42:** Ship ERA5 production features with GSD quality.

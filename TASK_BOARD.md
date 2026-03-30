@@ -1,15 +1,29 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-30 (Session 40 COMPLETE)
-**Current Phase:** Product Factory Mode (Pipeline v3.9.5, 69 Skills Active)
-**Status:** ✅ Session 40 COMPLETE (ECC Skill Expansion — 4 Batches)
-**Completed:** 49 (all previous + Session 40 Skill Batches)
-**Progress:** 93% ERA5 (13/14 MVP done) | Vault **83 files** | Tests 144/144 (142P, 2S) | Lessons **158** | Skills 69 | SOPs **38** (30-engine/)
+**Last Updated:** 2026-03-31 (Session 41 COMPLETE)
+**Current Phase:** Pipeline v4.0 (GSD + 69 Skills + MCP Patterns)
+**Status:** ✅ Session 41 COMPLETE (GSD Pilot + Context Rot Solution)
+**Completed:** 52 (all previous + Session 41 GSD Sprints)
+**Progress:** 95% ERA5 (Streamlit UI 41C added) | Vault **82 files** | Tests 144/144 (142P, 2S) | Lessons **158** | Skills 69 | SOPs **38** (30-engine/)
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
 **Junie Research Methods:** 3 (Brave + Tavily + Python) 🔥
+
+---
+
+## ✅ DONE SECTION
+
+### Session 41: GSD Pilot + Context Rot Solution ✅
+- **Sprint 41A:** GSD v1.30.0 installed (57 commands, 3 hooks)
+- **Sprint 41B:** Prayer Time MCP Server created (mcp-server-patterns validated)
+- **Sprint 41C:** ERA5 Streamlit UI (280+ lines, context 68%→78%)
+- **Context Rot Solution:** PROVEN ✅ (stayed <80% vs manual 90%+)
+- **Pipeline:** v3.9.5 → v4.0 READY
+- **Commits:** `d146ebf`, `e468456`, `63b9075`
+- **Time:** ~70 min total
+- **Deliverables:** 2 production-ready (MCP server + Streamlit UI)
 
 ---
 

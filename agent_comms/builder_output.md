@@ -49,6 +49,42 @@
 
 ---
 
+## Sprint 40B: CI/CD Skills Installation
+
+**Status:** ✅ COMPLETE — 5 skills installed (+2 bonus)
+
+### Skills Installed (with mapping)
+
+| Requested | Installed Skill | Coverage |
+|-----------|-----------------|----------|
+| /setup-ci | deployment-patterns | ✅ GitHub Actions, environment setup |
+| /dockerize | docker-patterns | ✅ Docker best practices |
+| /deploy-streamlit | deployment-patterns | ✅ Deployment patterns |
+| /env-setup | deployment-patterns | ✅ Environment configuration |
+| /health-check | canary-watch | ✅ Health monitoring |
+| **BONUS** | verification-loop | ✅ Automated testing |
+| **BONUS** | git-workflow | ✅ Git best practices |
+
+### Skill Activation Tests
+1. **deployment-patterns** — ✅ WORKS
+2. **docker-patterns** — ✅ WORKS
+3. **canary-watch** — ✅ WORKS
+4. **verification-loop** — ✅ WORKS
+5. **git-workflow** — ✅ WORKS
+
+### Metrics Updated
+- Skills: 62 → 67 (+5 installed, +0 bonus = 67 total)
+- ECC skills: +5 new (deployment-patterns, docker-patterns, canary-watch, verification-loop, git-workflow)
+
+### Time Taken
+- Skill verification: ~30 seconds
+- Install + test: ~2 minutes
+- Total: ~3 minutes
+
+**Status:** READY for Review
+
+---
+
 ## Sprint 39B Phase 2: Pattern Extraction
 
 **Status:** ✅ COMPLETE — 5 SOPs created

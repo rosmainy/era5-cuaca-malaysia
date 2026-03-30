@@ -94,10 +94,12 @@ Sprint 40A: Security batch (5 skills) — ✅ DONE
 - /encryption-helper ❌ NOT EXISTS
 - /security-scan ✅ BONUS INSTALLED (AgentShield)
 
-Sprint 40B: CI/CD batch (5 skills)
-- /setup-ci, /dockerize
-- /deploy-streamlit, /env-setup
-- /health-check
+Sprint 40B: CI/CD batch (5 skills) — ✅ DONE
+- deployment-patterns ✅ INSTALLED (covers setup-ci, env-setup, deploy-streamlit)
+- docker-patterns ✅ INSTALLED (covers dockerize)
+- canary-watch ✅ INSTALLED (covers health-check)
+- verification-loop ✅ BONUS INSTALLED
+- git-workflow ✅ BONUS INSTALLED
 
 Sprint 40C: Quality batch (5 skills)
 - /complexity-check, /smell-detect

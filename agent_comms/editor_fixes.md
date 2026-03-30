@@ -1522,3 +1522,14 @@ Session 39 Addendum by Junie — 2026-03-30
 - Vault: 82 files (verified)
 - Tests: 142/144 PASSED
 - Pipeline: v4.0 READY
+
+## Session 41 Knowledge Persistence (Pre-Session 42)
+Files updated:
+- tasks/lessons.md: +6 lessons (#159-164)
+- .junie/guidelines.md: +Session 42 Principles section
+- knowledge/30-engine/gsd-context-management.md: NEW SOP created
+- CLAUDE.md: +GSD Integration Rules section
+- Vault count: 83 files (verified)
+- Tests: Not run (docs-only changes, no code touched)
+- Status: READY for Session 42 launch
+- Git: Committed + pushed (Hash: 05e254a)

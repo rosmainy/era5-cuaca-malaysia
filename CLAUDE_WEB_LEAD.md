@@ -1426,21 +1426,60 @@ Session 42+: Factory produces products
 Each product: Better + faster than previous
 Month 6: 8 products vs 3 products (old way)
 
-## Metrics
-- Pipeline: v3.9.5
-- Vault Files: 83
-- 30-engine/ SOPs: 38
-- Lessons: **158** (was 155)
-- Session: 40 COMPLETE
-- Tests: 144/144 (142P, 2S) — unchanged
-- ECC Skills: **69 ACTIVE / 135+ AVAILABLE**
-- ECC Expansion: 4/4 batches COMPLETE
-- ERA5 Progress: 93% (13/14 MVP) — unchanged
-- OpenCode: INSTALLED v1.3.6 (specialist tool)
-- Last Updated: 2026-03-30 (Session 40 completion)
-- Next Session: 41 (GSD Pilot — Context Rot Fix)
+## Metrics (Session 42 Pre-Rest)
+- Pipeline: v4.0 (GSD + 69 Skills + MCP Patterns)
+- Vault Files: 86 files
+- 30-engine/ SOPs: 39
+- Lessons: 170
+- Session: 42 (in progress)
+- Tests: 144/144 accounted (142P, 2S)
+- ECC Skills: 69 ACTIVE / 135+ AVAILABLE
+- GSD Version: v1.30.0 (57 commands, 4 hooks)
+- ERA5 Progress: 93% + Streamlit UI ready
 - Builder Engine: MiniMax M2.5 (80.2% SWE-Bench)
-- Vault Access: REST (2/3 agents) + File (3/3 agents)
+- Cost: $0 MAINTAINED
+- Last Updated: 2026-03-30 (Session 42 Pre-Rest)
+- Next Session: 42 resume (ERA5 ship) OR 43 (autoresearch pilot)
+- Primary Mission: autoresearch Pattern → Session 43
+
+## PRIMARY MISSION — autoresearch Pattern (2026-03-30)
+
+### Decision
+- Owner: Tuan Rosmainy al Falaki
+- Date: 2026-03-30
+- Philosophy: "Adopt the PATTERN, not the application"
+
+### Research Pipeline
+| Session | Tool | Action | Agent |
+|---------|------|--------|-------|
+| 43 | autoresearch (Karpathy) | PILOT map_generator.py | Junie (engine) + Claude Code (brain) |
+| 44 | OpenSpace pattern | EXTRACT FIX/CAPTURED | Junie (triggers) |
+| 45 | ClawTeam | EVALUATE only | Gemini (research) |
+
+### Why Junie = Pattern Engine
+- 1M token context (vs Claude Code 196K)
+- WSL bash = native loop execution
+- pytest measurement = primary role
+- git commit per iteration = proven capability
+- Both autoresearch + OpenSpace = Junie implements
+
+### Pattern Descriptions
+autoresearch:
+  Define metric → Loop N times → Keep best result
+  Junie runs bash loop, Claude Code writes each iteration
+
+OpenSpace (FIX/DERIVED/CAPTURED):
+  FIX: Junie detects test failure → Claude Code patches skill
+  CAPTURED: Sprint success → Junie saves pattern to 30-engine/
+  DERIVED: Gemini combines SOPs → new derived pattern
+
+### Sessions On Hold
+All non-ERA5, non-autoresearch deferred:
+- New MCP servers: HOLD
+- Legacy upgrades: HOLD  
+- GSD expansion: HOLD
+- New products: HOLD
+Until autoresearch pattern proven in Session 43.
 
 ---
 

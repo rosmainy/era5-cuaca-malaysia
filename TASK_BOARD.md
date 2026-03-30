@@ -1,11 +1,15 @@
 ---
 # 📋 TASK BOARD — ERA5 Cuaca Malaysia
 
-**Last Updated:** 2026-03-31 (Session 41 COMPLETE)
-**Current Phase:** Pipeline v4.0 (GSD + 69 Skills + MCP Patterns)
-**Status:** ✅ Session 41 COMPLETE (GSD Pilot + Context Rot Solution)
-**Completed:** 52 (all previous + Session 41 GSD Sprints)
-**Progress:** 95% ERA5 (Streamlit UI 41C added) | Vault **82 files** | Tests 144/144 (142P, 2S) | Lessons **158** | Skills 69 | SOPs **38** (30-engine/)
+**Last Updated:** 2026-03-30 (Session 42 Pre-Rest)
+**Pipeline:** v4.0 (GSD + 69 Skills + MCP Patterns)
+**Vault Files:** 86 files
+**Lessons:** 170
+**Tests:** 142/144 (142P, 2S)
+**ECC Skills:** 69 ACTIVE
+**GSD:** v1.30.0 (57 commands, 4 hooks)
+**ERA5:** 93% + Streamlit UI ready
+**Primary Mission:** autoresearch Pattern (Karpathy) — Session 43
 **Sprint 35:** ✅ COMPLETE (Pattern Mining Round 1)
 **Sprint 36:** ✅ COMPLETE (Workflow Formalization + Auth Fix)
 **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench) 🔥
@@ -88,11 +92,15 @@ Build self-upgrading multi-agent team with:
 
 ## 🔥 NEXT SESSIONS — SYSTEM-FIRST STRATEGY
 
-### ⚡ STRATEGIC DECISION (2026-03-30)
-**Owner:** Tuan Rosmainy al Falaki
-**Decision:** System-First before Product completion
-**Rationale:** Optimum pipeline = reusable across ALL products
-**Philosophy:** Quality System > Single Product
+### ⚡ STRATEGIC DECISIONS LOG
+
+| Date | Decision | Rationale | Note |
+|------|----------|-----------|------|
+| 2026-03-30 | autoresearch = PRIMARY MISSION | Paradigm shift: metric-driven autonomous optimization | All other additions on hold until Session 43 proven |
+| 2026-03-30 | OpenSpace pattern = Session 44 | Extract FIX/DERIVED/CAPTURED triggers only | No install — Junie implements as bash triggers |
+| 2026-03-30 | ClawTeam = OBSERVE only | HIGH overlap with File Tree Abstraction | Revisit Session 45+ |
+| 2026-03-30 | Both patterns = Junie engine | Junie: 1M context + bash + pytest + git = natural fit | Claude Code writes per iteration, Junie runs loop |
+| 2026-03-30 | System-First before Product completion | Optimum pipeline = reusable across ALL products | Quality System > Single Product |
 Quality System → Reusable → Scale → Revenue
 
 ### Session 40: ECC +20 Skills 🤖 ← NEXT

@@ -799,3 +799,17 @@ Until GSD installed: keep sprints SHORT and FOCUSED
       Key role shift: Tuan designs metrics, agents optimize autonomously.
       Good metric = measurable + reproducible + binary possible.
       Bad metric = subjective terms (quality, elegant, readable).
+
+#169: Strategic decisions must be codified in multiple artifacts.
+      Codify in: TASK_BOARD.md, CLAUDE_WEB_LEAD.md, and vault.
+      This ensures all agents (Lead/Builder/Closer) share same context.
+      Manual chat memory is ephemeral; file tree is permanent.
+
+#170: End-of-session sync mandatory before Tuan rests.
+      All strategic decisions must persist in:
+      1. TASK_BOARD.md (status + decisions log)
+      2. CLAUDE_WEB_LEAD.md (metrics + mission)
+      3. knowledge/40-projects/ (project memory)
+      4. tasks/lessons.md (permanent lessons)
+      Without sync: next session starts blind.
+      File Tree Abstraction: knowledge lives in files, not chat.

@@ -75,3 +75,44 @@ All non-ERA5, non-autoresearch sessions deferred:
 - [[autoresearch-evaluation]] — Full Gemini research note
 - [[gsd-context-management]] — Complementary pattern
 - [[pipeline-v2-6]] — Pipeline architecture
+
+## Tomorrow's Plan (Session 43)
+
+### Junie Role (Confirmed)
+Junie = PRIMARY engine for both patterns:
+- autoresearch: bash loop controller
+- OpenSpace: trigger detector
+
+### Session 43 Sprint Plan
+Sprint 43A: Define metric for map_generator.py
+- Metric 1: Render time (ms) via pytest --durations
+- Metric 2: Test coverage %
+- Baseline: Run once, record current score
+
+Sprint 43B: Build autoresearch loop script
+- File: scripts/autoresearch_loop.sh
+- Junie writes bash loop (20 iterations)
+- Claude Code writes code improvements per iteration
+- Git commit if metric improves
+
+Sprint 43C: Run pilot (10 iterations)
+- Junie executes loop autonomously
+- Record metric per iteration
+- Best result: auto-committed
+
+Sprint 43D: Results analysis
+- Gemini reviews: best vs baseline
+- Decision: ADOPT full 20 iterations / MODIFY / STOP
+
+Sprint 43E: OpenSpace triggers (if time permits)
+- Junie implements FIX/CAPTURED triggers
+- Test on one skill file in 30-engine/
+
+### Tuan's Role Tomorrow
+Design these metrics before session:
+1. What is "good" for map_generator.py?
+   - Render time < X ms?
+   - Coverage > X%?
+   - Both?
+2. How many iterations? (suggest: 10 for pilot)
+3. Which file first? (suggest: map_generator.py)

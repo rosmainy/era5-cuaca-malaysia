@@ -40,7 +40,23 @@
       "Bash(cp -r /tmp/everything-claude-code/skills/security-review/* ~/.claude/skills/security-review/)",
       "Bash(mkdir -p ~/.claude/skills/security-scan)",
       "Bash(cp -r /tmp/everything-claude-code/skills/security-scan/* ~/.claude/skills/security-scan/)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(grep -E \"^deployment-patterns$|^docker-patterns$|^canary-watch$|^verification-loop$|^git-workflow$\")",
+      "Bash(mkdir -p ~/.claude/skills/deployment-patterns)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/deployment-patterns/* ~/.claude/skills/deployment-patterns/)",
+      "Bash(mkdir -p ~/.claude/skills/docker-patterns)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/docker-patterns/* ~/.claude/skills/docker-patterns/)",
+      "Bash(mkdir -p ~/.claude/skills/canary-watch)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/canary-watch/* ~/.claude/skills/canary-watch/)",
+      "Bash(mkdir -p ~/.claude/skills/verification-loop)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/verification-loop/* ~/.claude/skills/verification-loop/)",
+      "Bash(mkdir -p ~/.claude/skills/git-workflow)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/git-workflow/* ~/.claude/skills/git-workflow/)",
+      "Bash(grep -E \"^quality-nonconformance$|^rules-distill$\")",
+      "Bash(mkdir -p ~/.claude/skills/quality-nonconformance)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/quality-nonconformance/* ~/.claude/skills/quality-nonconformance/)",
+      "Bash(mkdir -p ~/.claude/skills/rules-distill)",
+      "Bash(cp -r /tmp/everything-claude-code/skills/rules-distill/* ~/.claude/skills/rules-distill/)"
     ]
   },
   "enabledMcpjsonServers": [

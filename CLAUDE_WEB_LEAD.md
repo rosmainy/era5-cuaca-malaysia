@@ -457,23 +457,22 @@ Static prompt + paste 2 files:
 2. TASK_BOARD.md (current priorities)
 
 ### Claude Code (Builder) — PyCharm terminal
-Paste static warm-up prompt → reads 3 files only (Lesson #166):
+Paste this prompt manually (DO NOT MODIFY — Lesson #166):
+
+Just read these 3 files:
 1. agent_comms/lead_directives.md
 2. TASK_BOARD.md
 3. agent_comms/builder_output.md
 
 FIRST ACTION: Obsidian Link Check
 
-Test 1 — REST API:
+Test 1 — REST API (with auth):
 python -c "
 import urllib.request, os
 from dotenv import load_dotenv
 load_dotenv()
 key = os.getenv('OBSIDIAN_API_KEY', '')
-req = urllib.request.Request(
-    'http://localhost:27123/vault/',
-    headers={'Authorization': f'Bearer {key}'}
-)
+req = urllib.request.Request('http://localhost:27123/vault/', headers={'Authorization': f'Bearer {key}'})
 try:
     r = urllib.request.urlopen(req, timeout=5)
     print('Obsidian REST: CONNECTED')
@@ -482,78 +481,81 @@ except Exception as e:
 "
 
 Test 2 — Direct vault read:
-Read first 20 lines: knowledge/30-engine/gsd-context-management.md
+Read file: knowledge/30-engine/pipeline-v3-7-dual-builder.md (first 20 lines)
 
 Reply with:
-- Role: Builder A (complex/large tasks, 500+ lines)
+- Role: Builder A — complex/large tasks (Pipeline v3.9.2)
 - Sprint status: [from TASK_BOARD.md]
-- Obsidian REST: [CONNECTED/FAILED]
+- Obsidian REST API: [CONNECTED/FAILED]
 - Vault direct read: [CONNECTED/FAILED]
-- GSD status: [from lead_directives.md]
-- Context %: [check statusline]
+- Tests last run: [from builder_output.md]
 - Ready: YES/NO
 
-Note: ECC skills + CLAUDE.md = auto-loaded by IDE. No manual reading needed.
+Note: Junie is now Builder B (medium tasks). You handle 500+ line tasks.
+Gemini reviews BOTH your code and Junie's code.
 
 ### Gemini CLI (Reviewer) — PyCharm terminal
-Paste static warm-up prompt → reads 3 files only (Lesson #166):
+Paste this prompt manually (DO NOT MODIFY — Lesson #166):
+
+Your static context is in save_memory.
+Read these 3 files ONLY:
+
 1. agent_comms/lead_directives.md
 2. TASK_BOARD.md
 3. agent_comms/reviewer_feedback.md
 
 FIRST ACTION: Obsidian Link Check
-python -c "
-import urllib.request, os
-from dotenv import load_dotenv
-load_dotenv()
-key = os.getenv('OBSIDIAN_API_KEY', '')
-req = urllib.request.Request(
-    'http://localhost:27123/vault/',
-    headers={'Authorization': f'Bearer {key}'}
-)
-try:
-    r = urllib.request.urlopen(req, timeout=5)
-    print('Obsidian REST: CONNECTED')
-except Exception as e:
-    print(f'Obsidian REST: FAILED - use direct file ({e})')
-"
+
+Test 1 — Vault file read:
+Read file: knowledge/README.md (first 10 lines)
+
+Test 2 — MCP GitHub:
+Confirm MCP GitHub tools available (DO NOT run /mcp list — just state from memory)
+
+Test 3 — MCP Tavily:
+Run one quick search: tavily_search with query "test connection"
 
 Reply with:
-- Role: Reviewer (code review + research)
+- Role: Dual Reviewer for Claude Code + Junie
 - Sprint status: [from TASK_BOARD.md]
-- Obsidian REST: [CONNECTED/FAILED]
+- Obsidian Link: [CONNECTED via read_file / FAILED]
+- MCP GitHub: [26 tools / FAILED]
+- MCP Tavily: [6 tools / FAILED]
+- Total MCP Tools: [count]
+- Memory Keys: [count loaded from save_memory]
 - Ready: YES/NO
 
-Note: ECC skills + GEMINI.md = auto-loaded by IDE. No manual reading needed.
+DO NOT run /mcp list (causes timeout — lesson #117).
+DO NOT read static files (already in save_memory).
 
-### Junie (Closer/Builder B) — PyCharm terminal
-Paste static warm-up prompt → reads 3 files only (Lesson #166):
+### Junie (Builder B + Closer) — PyCharm terminal
+Paste this prompt manually (DO NOT MODIFY — Lesson #166):
+
+Read these 3 files ONLY:
 1. agent_comms/lead_directives.md
 2. TASK_BOARD.md
 3. agent_comms/editor_fixes.md
 
-FIRST ACTION (MANDATORY): File tree sync check
-python -c "
-import os
-project_root = '/mnt/c/Users/rosma/era5-cuaca-malaysia'
-knowledge_root = os.path.join(project_root, 'knowledge')
-all_md = []
-for root, dirs, files in os.walk(knowledge_root):
-    dirs[:] = [d for d in dirs if not d.startswith('.')]
-    for f in files:
-        if f.endswith('.md'):
-            all_md.append(f)
-print(f'File Tree Sync: {len(all_md)} files → Expected: 83')
-print(f'Status: {\"HEALTHY\" if len(all_md) == 83 else \"CHECK\"}')
-"
+FIRST ACTION (MANDATORY): File Tree Sync + Connectivity Checks
+
+Step 1 — File Tree Sync:
+! find /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge -name "*.md" | wc -l
+Expected: 83 files
+
+Step 2 — Obsidian REST API Link (optional, may fail from WSL):
+! curl -s -H "Authorization: Bearer $(grep OBSIDIAN_API_KEY /mnt/c/Users/rosma/era5-cuaca-malaysia/.env | cut -d= -f2)" http://localhost:27123/vault/ | head -5
+Note: From WSL this can correctly return CONNECTION REFUSED due to firewall — valid. File read is still primary method.
+
+Step 3 — Tavily API Link:
+! python3 -c "from src.utils.tavily_wrapper import TavilySearch; t=TavilySearch(); print(f'Tavily OK: key={t.api_key[:8]}...')"
 
 Reply with:
-- Role: Builder B + Closer (medium tasks, docs, git push)
-- File tree sync: [X files → HEALTHY/CHECK]
+- Role: Builder B (Heavy Lifter) & Research-Enabled Closer
 - Sprint status: [from TASK_BOARD.md]
+- File Tree Sync: [X] files → HEALTHY/MISMATCH
+- Tavily Link: [CONNECTED/FAILED]
+- Research Methods: 3 (Brave + Tavily + Python)
 - Ready: YES/NO
-
-Note: ECC skills + .junie/guidelines.md = auto-loaded by IDE. No manual reading needed.
 
 ### Verification Checklist
 After all agents loaded, confirm:

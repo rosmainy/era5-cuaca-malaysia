@@ -60,7 +60,11 @@
       "Bash(grep -E \"^api-design$|^backend-patterns$|^mcp-server-patterns$|^x-api$\")",
       "Bash(grep -E \"^x-api$\")",
       "Bash(mkdir -p ~/.claude/skills/x-api)",
-      "Bash(cp -r /tmp/everything-claude-code/skills/x-api/* ~/.claude/skills/x-api/)"
+      "Bash(cp -r /tmp/everything-claude-code/skills/x-api/* ~/.claude/skills/x-api/)",
+      "Bash(npx:*)",
+      "Read(//c/Users/rosma/.claude/**)",
+      "Bash(gsd --version)",
+      "Bash(node get-shit-done/index.mjs --version)"
     ]
   },
   "enabledMcpjsonServers": [

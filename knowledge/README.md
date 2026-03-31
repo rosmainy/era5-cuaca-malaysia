@@ -33,16 +33,24 @@ COMPOUND → Next session agent is smarter
 REPEAT → Knowledge grows, competitors cannot replicate
 ---
 
-## Structure (Session 39 COMPLETE)
-- **00-inbox/**: 28 files (Discovery, research, pilot logs)
+## Structure (Session 43A COMPLETE)
+- **00-inbox/**: 42 files (Discovery, research, pilot logs)
 - **10-agents/**: 4 files (Agent profiles, tool configs)
 - **20-codex/**: 6 files (Domain maps, MOCs)
-- **30-engine/**: 37 files (Production patterns and SOPs)
-- **40-projects/**: 2 files (Project history, memory)
+- **30-engine/**: 39 files (Production patterns and SOPs)
+- **40-projects/**: 3 files (Project history, memory)
 - **README**: 1 file (this file)
-- **Total**: **78 files total** (Session 39 reconciliation + Round 3 mining) ✅
-- **Ghost links**: 0
+- **Total**: **95 files total** (Session 43A research + Junie CLI audit) ✅
 - **Vault Status**: 100% HEALTHY (filesystem = git = Obsidian)
+
+## Recent Updates
+- **Session 43A (2026-03-31):** +17 new files in total (94 unique .md + README)
+  - junie-cli-deep-research.md (Strategic discovery)
+  - junie-cli-complete-skill-inventory.md (180+ skills)
+  - junie-cli-skill-usage-guide.md
+  - map-generator-optimization-analysis.md (Claude Code)
+  - map-generator-research.md (Gemini)
+  - autoresearch measurement infrastructure (scripts/)
 
 ## ECC Skills
 - **Total Active Skills**: 56 (46 ECC base, 10 FalakTech) 🔥

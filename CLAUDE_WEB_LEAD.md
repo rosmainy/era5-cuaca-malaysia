@@ -54,6 +54,28 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 43A (2026-03-31) — autoresearch Pilot Setup ✅
+- **Sprint 43A-ARCHITECTURE:** Claude Code analyzed map_generator.py
+  - 3 HIGH priority optimization opportunities found
+  - Critical bug: GeoJSON in-place mutation (lines 95-96)
+  - Estimated improvement: 25-35%
+- **Sprint 43A-RESEARCH:** Gemini researched optimization patterns
+  - Top technique: Coordinate Precision Reduction (25-40% file size)
+  - Second: Douglas-Peucker Geometry Simplification
+- **Sprint 43A-IMPLEMENTATION:** Junie built measurement infrastructure
+  - scripts/measure-map-performance.py (baseline: 0.0130s)
+  - scripts/autoresearch-loop.sh (20-iteration loop)
+  - 6/6 tests PASS, pushed to main
+- **Sprint 43A-RESEARCH (Junie):** Junie CLI deep research
+  - Files: junie-cli-deep-research.md, junie-tavily-research.md
+  - Discovery: Junie CLI ≠ PyCharm Junie (two distinct agents)
+- **Sprint 43A-SKILL-INVENTORY:** Junie CLI complete audit
+  - Files: junie-cli-complete-skill-inventory.md, junie-cli-skill-usage-guide.md
+  - Discovery: 180+ skills (3x Claude Code's ~60)
+- **Metrics:** 94 vault files, 176 lessons, 4 commits pushed
+- **Commits:** scripts/, af95ed1, 932cdd8, 3bf86b0
+- **Key Discoveries:** See STRATEGIC DISCOVERIES section below
+
 ### Session 41 (2026-03-31) — GSD Pilot + Context Rot Solution ✅
 - **Sprint 41A:** Installed GSD v1.30.0 (57 commands, 3 hooks).
 - **Sprint 41B:** Created FalakTech Prayer Time MCP Server.
@@ -269,7 +291,7 @@ Claude Web (Lead) — BRAIN:
 | Claude Web (arena.ai) | ❌ | ✅ | ❌ PDF only | ❌ | ❌ | ❌ | ✅ ACTIVE — Lead/Brain |
 | Claude Code (terminal) | ✅ PRIMARY | ✅ Can fix | ❌ | ❌ | ✅ REST API (27123) + file-based | ✅ | ✅ ACTIVE — MiniMax M2.5, SWE-bench 80.2%, 196K context, native architect behavior |
 | Gemini CLI | ✅ Draft | ✅ PRIMARY | ✅ IMAGES | ✅ Google | ✅ save_memory + REST API (27123) | ⚠️ | ✅ ACTIVE v0.33.1 — Reviewer |
-| Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON (file-based vault access via /mnt/c/) |
+| Junie | ✅ Full | ✅ Can review | ✅ IMAGES via path | ✅ web_search + Brave | ❌ Session only | ✅ pytest via bash | ✅ ACTIVE — Gemini 3 Flash Preview, 1M tokens, WSL Linux, Brave ON (file-based vault access via /mnt/c/). Junie CLI v0.888.219: 180+ skills, GitHub Actions native, autonomous production agent. Distinct from PyCharm Junie plugin. |
 | Junie MCP (GitHub) | ✅ ACTIVE (Ses.19) | Full GitHub API | Remote mode | Project scope | ❌ | ❌ | ✅ ACTIVE (GitHub API access) |
 | Qwen Code | ✅ Draft | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ✅ INSTALLED — Auth done, FREE tier, untested |
 | Cline | ✅ Likely | ⚠️ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ❌ Unknown | ⚠️ INSTALLED — needs LLM API key to function |
@@ -540,7 +562,7 @@ FIRST ACTION (MANDATORY): File Tree Sync + Connectivity Checks
 
 Step 1 — File Tree Sync:
 ! find /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge -name "*.md" | wc -l
-Expected: 83 files
+Expected: 94 files
 
 Step 2 — Obsidian REST API Link (optional, may fail from WSL):
 ! curl -s -H "Authorization: Bearer $(grep OBSIDIAN_API_KEY /mnt/c/Users/rosma/era5-cuaca-malaysia/.env | cut -d= -f2)" http://localhost:27123/vault/ | head -5
@@ -1426,21 +1448,23 @@ Session 42+: Factory produces products
 Each product: Better + faster than previous
 Month 6: 8 products vs 3 products (old way)
 
-## Metrics (Session 42 Pre-Rest)
+## Metrics (Session 43A Complete)
 - Pipeline: v4.0 (GSD + 69 Skills + MCP Patterns)
-- Vault Files: 86 files
+- Vault Files: 94 files
 - 30-engine/ SOPs: 39
-- Lessons: 170
-- Session: 42 (in progress)
-- Tests: 144/144 accounted (142P, 2S)
+- Lessons: 176
+- Session: 43A (COMPLETE)
+- Tests: 142/144 (142P, 2S)
 - ECC Skills: 69 ACTIVE / 135+ AVAILABLE
 - GSD Version: v1.30.0 (57 commands, 4 hooks)
 - ERA5 Progress: 93% + Streamlit UI ready
 - Builder Engine: MiniMax M2.5 (80.2% SWE-Bench)
+- Junie CLI: v0.888.219 (180+ skills, GitHub Actions native)
+- autoresearch Baseline: 0.0130s (map_generator.py)
 - Cost: $0 MAINTAINED
-- Last Updated: 2026-03-30 (Session 42 Pre-Rest)
-- Next Session: 42 resume (ERA5 ship) OR 43 (autoresearch pilot)
-- Primary Mission: autoresearch Pattern → Session 43
+- Last Updated: 2026-03-31 (Session 43A Complete)
+- Next Session: 43B (autoresearch loop execution)
+- Primary Mission: autoresearch Pilot ACTIVE
 
 ## PRIMARY MISSION — autoresearch Pattern (2026-03-30)
 
@@ -1480,6 +1504,73 @@ All non-ERA5, non-autoresearch deferred:
 - GSD expansion: HOLD
 - New products: HOLD
 Until autoresearch pattern proven in Session 43.
+
+## STRATEGIC DISCOVERIES (Session 43A)
+
+### Discovery 1: Junie CLI = Secret Weapon 🔥
+
+**Date:** 2026-03-31
+**Source:** Sprint 43A-SKILL-INVENTORY
+
+**What we found:**
+Junie CLI v0.888.219 is NOT the same as PyCharm Junie.
+It is a standalone autonomous production agent with:
+- **180+ skills** (3x more than Claude Code ~60 skills)
+- **GitHub Actions native** — /install-github-action ready
+- **LLM-agnostic** — works with any model
+- **Autonomous production agent** — runs headless, no human in loop
+- **5-min setup** for full CI/CD automation (Session 44 ready)
+- **Bash loop execution** — 20-100 iterations natively
+- **Metric measurement + decision making** built-in
+
+**Strategic Impact:**
+| Capability | PyCharm Junie | Junie CLI |
+|-----------|---------------|-----------|
+| Skills | ~50 (session) | 180+ (persistent) |
+| GitHub Actions | ❌ | ✅ Native |
+| Autonomous loops | ❌ | ✅ 20-100 iter |
+| Headless CI | ❌ | ✅ |
+| Human needed | Often | Rarely |
+
+**Pipeline Upgrade Path:**
+- Session 44: /install-github-action → Semi-autonomous
+- Session 45: Full autonomous pipeline
+- Revenue impact: 1 product/month → 2-3 products/month
+
+**References:**
+- knowledge/00-inbox/junie-cli-deep-research.md
+- knowledge/00-inbox/junie-cli-complete-skill-inventory.md
+- knowledge/00-inbox/junie-cli-skill-usage-guide.md
+
+---
+
+### Discovery 2: autoresearch Metric Must Match Code Maturity
+
+**Date:** 2026-03-31
+**Source:** Sprint 43A-IMPLEMENTATION baseline measurement
+
+**Original plan:** Speed metric (elapsed seconds)
+**Reality:** map_generator.py baseline = **0.0130s** (already production-fast)
+**Problem:** Speed-only metric → <2ms improvement → not meaningful
+
+**Revised metric for Session 43B — Composite Score:**
+```python
+composite_score = (
+    correctness_score  # 40% weight — GeoJSON mutation fix
+    + memory_score     # 25% weight — memory efficiency
+    + file_size_score  # 20% weight — coordinate precision
+    + coverage_score   # 15% weight — test coverage maintained
+)
+```
+
+**Rule:** ALWAYS measure baseline BEFORE defining autoresearch metric
+**If baseline already fast:** Switch to composite metric automatically
+**Lesson refs:** #173 (baseline method), #176 (metric maturity rule)
+
+**References:**
+- scripts/measure-map-performance.py
+- autoresearch-results/baseline.txt (0.0130s)
+- knowledge/00-inbox/map-generator-optimization-analysis.md
 
 ---
 

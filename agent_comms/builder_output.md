@@ -1546,3 +1546,30 @@ $ curl -s -H "Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a71
 **Git Status:** Not committed (ready for commit)
 
 ---
+
+## Session 43A — RECOVERY UPDATE (2026-03-31)
+**Agent:** Junie (Builder B)
+**Status:** Sprint 43A COMPLETE
+
+### Files Created/Modified
+- knowledge/00-inbox/map-generator-optimization-analysis.md (Claude Code)
+- knowledge/00-inbox/map-generator-research.md (Gemini)
+- scripts/measure-map-performance.py (Junie) ✅
+- scripts/autoresearch-loop.sh (Junie) ✅
+
+### Git Status
+- Commit: scripts/measure-map-performance.py + scripts/autoresearch-loop.sh
+- Branch: main
+- Push: SUCCESS
+
+### Baseline Metric
+- Elapsed: 0.0130 seconds
+- Method: perf_counter, MapGenerator.create_precipitation_map
+- Test data: sample_radar_data + sample_geojson (16 states)
+- Status: CAPTURED in autoresearch-results/baseline.txt
+
+### Tests
+- tests/test_map_generator.py: 6/6 PASSED
+- Full suite: Not re-run (no code changes, stable)
+
+### Ready for 43B: YES

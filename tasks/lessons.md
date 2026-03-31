@@ -840,3 +840,19 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 - **Rule:** Use Junie CLI for autonomous production (no-human-loop) and PyCharm Junie for interactive development.
 - **Lesson:** Knowing the agent's full skill matrix prevents underutilization and architecture mismatches.
 - **Session:** 43A
+
+### Lesson #175 — autoresearch Baseline: Very Fast Code Needs Different Metrics
+**Session:** 43A
+**Discovery:** map_generator.py baseline = 0.0130s (already optimized)
+**Impact:** Speed-only metric inadequate for already-fast code
+**Rule:** For fast code, use composite metric: speed + memory + correctness + file_size
+**Pattern:** autoresearch should define metric BEFORE measuring baseline, not after
+**Reference:** scripts/measure-map-performance.py
+
+### Lesson #176 — GeoJSON In-Place Mutation Bug
+**Session:** 43A
+**Discovery:** map_generator.py mutates self.geojson_data in-place (lines 95-96)
+**Impact:** Stale precipitation values on subsequent map generations
+**Rule:** NEVER mutate shared data structures in-place — use copy() or deepcopy()
+**Fix:** Use geojson_copy = copy.deepcopy(self.geojson_data) before mutation
+**Reference:** knowledge/00-inbox/map-generator-optimization-analysis.md

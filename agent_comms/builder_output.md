@@ -1573,3 +1573,48 @@ $ curl -s -H "Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a71
 - Full suite: Not re-run (no code changes, stable)
 
 ### Ready for 43B: YES
+
+---
+## Session 43A — COMPLETE RECORD (2026-03-31)
+**Agent:** Junie (Builder B) — Recovery Update
+**Sprint:** 43A ALL SUB-SPRINTS COMPLETE
+
+### All Files Created This Session
+
+**43A-ARCHITECTURE (Claude Code):**
+- knowledge/00-inbox/map-generator-optimization-analysis.md ✅
+
+**43A-RESEARCH (Gemini):**
+- knowledge/00-inbox/map-generator-research.md ✅
+
+**43A-IMPLEMENTATION (Junie):**
+- scripts/measure-map-performance.py ✅ (baseline: 0.0130s)
+- scripts/autoresearch-loop.sh ✅ (20-iteration loop)
+
+**43A-JUNIE-RESEARCH (Junie):**
+- knowledge/00-inbox/junie-cli-deep-research.md ✅
+- knowledge/00-inbox/junie-tavily-research.md ✅
+
+**43A-SKILL-INVENTORY (Junie):**
+- knowledge/00-inbox/junie-cli-complete-skill-inventory.md ✅
+- knowledge/00-inbox/junie-cli-skill-usage-guide.md ✅
+- tasks/lessons.md updated (Lesson #174) ✅
+
+### Git Commits (Session 43A)
+- Commit 1: scripts/ (measure + loop scripts)
+- Commit af95ed1: Junie CLI deep research
+- Commit 932cdd8: Junie CLI skill inventory + lessons
+
+### Key Discoveries
+1. Baseline performance: 0.0130s (already very fast)
+2. Junie CLI = 180+ skills (vs Claude Code ~60)
+3. Junie CLI ≠ PyCharm Junie (autonomous production agent)
+4. GeoJSON in-place mutation bug found (lines 95-96)
+5. Session 44 ready: /install-github-action confirmed available
+
+### Tests
+- tests/test_map_generator.py: 6/6 PASSED
+- Full suite: 142P/2S (unchanged)
+
+### Ready for 43B: YES
+---

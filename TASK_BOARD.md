@@ -1,6 +1,8 @@
 ---
-**Last Updated:** 2026-04-01 (Session 43B Complete)
-**Lessons:** 183
+**Last Updated:** 2026-04-01 (Session 43B FULLY COMPLETE)
+**Lessons:** 185
+**AI OS Version:** v1.0 (conceptual)
+**Vision:** FalakTech AI OS — 7-layer architecture
 **Junie Capability:** 65% overall (target 76% by S50)
 **Junie Acting Lead:** 97% verified → target 98% by S53
 **Training Mode:** ACTIVE — "Train Junie sentiasa upgrading"
@@ -17,6 +19,22 @@
 
 **Next eval:** Session 53
 **Philosophy:** DISCOVER→CAPTURE→CURATE→APPLY→MEASURE→UPGRADE
+
+🖥️ FALAKTECH AI OS — UPGRADE QUEUE
+Vision confirmed: 2026-04-01
+Status: DOCUMENTED — implement Session 44-45
+
+| Upgrade | Impact | Session | Status |
+| :--- | :--- | :--- | :--- |
+| GitHub Actions | Orchestration +20% | 44A | READY |
+| Git hooks | Orchestration +5% | 44B | PLANNED |
+| pytest watcher | Orchestration +5% | 44C | PLANNED |
+| FAISS RAG | RAG +25% | 45A | PLANNED |
+| Eval framework | Measurement | 45B | PLANNED |
+| Inbox watcher | Automation | 46A | PLANNED |
+| Obsidian API | RAG +10% | 47A | PLANNED |
+
+**Overall target:** 65% → 74% by Session 55
 
 ## 🎯 ACTIVE SESSIONS (43-44)
 

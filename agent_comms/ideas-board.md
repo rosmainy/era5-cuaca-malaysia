@@ -183,3 +183,22 @@ Setiap agent boleh tambah idea dalam format ini:
 **Status:** NEW — Session 53 next eval
 **Notes:** Current score: 97% (Session 43B). Target Session 53: 98%+.
   Format: Same blind test, 5 questions.
+
+### IDEA-009
+**Agent:** Lead (Claude Web) + Tuan vision
+**Date:** 2026-04-01
+**Session:** 43B
+**Category:** Architecture
+**Idea:** FalakTech AI OS as future product/revenue
+**Why useful:** Pipeline kita bukan sekadar
+internal tool — ia boleh dijual sebagai:
+Option A: Open source + consulting
+Option B: SaaS "Build your AI OS"
+Option C: White-label untuk agencies
+**Effort:** Large (Session 60+ discussion)
+**Priority:** LOW (focus: build first, sell later)
+**Status:** NEW — defer to Session 60+
+**Notes:** Prove internally first.
+ERA5 as proof of concept.
+Then package and sell the OS.
+**Reference:** knowledge/00-inbox/falaktech-ai-os-vision.md

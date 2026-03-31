@@ -30,3 +30,11 @@
     "NEW INSTRUCTION": "WHEN changing vault access or editor workflows THEN update editor_fixes.md and push to origin"
 }
 
+[2026-04-01 01:08] - Updated by Junie
+{
+    "TYPE": "correction",
+    "CATEGORY": "agent_comms end protocol",
+    "EXPECTATION": "User wanted all 4 agent_comms files appended with Session 43A closing blocks, Lesson #178 added, and changes committed/pushed at session end.",
+    "NEW INSTRUCTION": "WHEN a session ends THEN append updates to all 4 agent_comms files, add lesson, commit and push"
+}
+

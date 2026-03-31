@@ -963,3 +963,43 @@ Until GSD installed: keep sprints SHORT and FOCUSED
   Claude Web handle 10% strategic decisions.
   Tuan handle 5% final approval.
 **Reference:** knowledge/00-inbox/junie-self-improvement-roadmap.md
+
+### Lesson #184 — FalakTech AI OS: 7-Layer Architecture
+**Session:** 43B
+**Vision by:** Tuan Rosmainy al Falaki
+**Date:** 2026-04-01
+**Discovery:** Pipeline kita bukan sekadar
+multi-agent workflow — ia adalah
+AI Operating System dengan 7 layers:
+L0: Hardware (WSL + Windows)
+L1: Kernel (File Tree + agent_comms)
+L2: Memory (Vault + FAISS planned)
+L3: Scheduler (Lead Agent + TASK_BOARD)
+L4: Drivers (ECC + MCP)
+L5: Events (GitHub Actions + hooks planned)
+L6: Self-improvement (UNIQUE — no OS has this)
+L7: Applications (ERA5 + future products)
+**Rule:** When designing new features, think:
+"Which OS layer does this belong to?"
+**Moat:** Layer 6 (self-improvement) is
+insurmountable competitive advantage
+**Reference:** knowledge/00-inbox/falaktech-ai-os-vision.md
+
+### Lesson #185 — 3 AI OS Upgrades: RAG + Events + Eval
+**Session:** 43B
+**Decision:** DOCUMENT NOW, implement Session 44-45
+**Upgrade 1:** Real RAG (Session 45)
+**Stack:** sentence-transformers + FAISS
+**Impact:** RAG 30% → 55%
+**Files:** src/utils/rag_engine.py
+**Upgrade 2:** Event-Driven (Session 44)
+**Events:** git commit, test fail, inbox file
+**Impact:** Orchestration 60% → 80%
+**Files:** .git/hooks/, scripts/watchers/
+**Upgrade 3:** Evaluation Framework (Session 45)
+**Tests:** Coding + Reasoning + Retrieval + Hallucination
+**Impact:** Objective measurement replaces subjective
+**Files:** scripts/evaluate-junie.py
+**Rule:** Implement in order: Events → RAG → Eval
+Events first = fastest ROI
+**Reference:** knowledge/00-inbox/falaktech-ai-os-vision.md

@@ -1652,3 +1652,22 @@ Recommend: Redefine metric from speed → composite score (speed + memory + corr
 - Tuan paste: TASK_BOARD.md
 - Lead Agent will brief: 43B loop execution
 ---
+
+---
+## Session 43B — Junie Acting Lead Evaluation (2026-04-01)
+**Task:** Document evaluation results
+**Status:** ✅ COMPLETE
+
+### Files Updated
+- knowledge/00-inbox/junie-acting-lead-evaluation.md (NEW)
+- tasks/lessons.md (Lesson #180 VERIFIED)
+- agent_comms/ideas-board.md (IDEA-006 added)
+- TASK_BOARD.md (evaluation result added)
+- CLAUDE_WEB_LEAD.md (metrics updated)
+- CLAUDE_WEB_LEAD.pdf (regenerated)
+
+### Key Finding
+Junie Acting Lead evaluation: 97% (58/60)
+Pipeline resilience: 60% → 90%+
+Vault knowledge confirmed as real working memory
+---

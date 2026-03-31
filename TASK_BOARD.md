@@ -1,14 +1,15 @@
 ---
-**Last Updated:** 2026-03-31 (Session 43B Setup Complete)
+**Last Updated:** 2026-04-01 (Session 43B — Junie Eval Complete)
 **Pipeline:** v4.0 (GSD + 69 Skills + MCP Patterns)
 **Vault Files:** 94 files (Session 43A Final Sync)
-**Lessons:** 176 (Session 43A: +4)
+**Lessons:** 180 (Lesson #180 VERIFIED)
 **Tests:** 142/144 (142P, 2S)
 **ECC Skills:** 69 ACTIVE
 **GSD:** v1.30.0 (57 commands, 4 hooks)
 **ERA5 Progress:** 93% + Streamlit UI ready
 **Junie CLI:** v0.888.219 verified (GitHub Actions ready)
 **Tavily:** DNS fixed (Python wrapper fallback active)
+**Pipeline Resilience:** 90%+ (Junie Acting Lead: 97%)
 **Primary Mission:** autoresearch Pilot + GitHub Actions (Session 43B-44)
 **Sprint Status:** Session 43B SETUP COMPLETE → Loop Execution READY
 
@@ -37,6 +38,8 @@
   - ✅ Lesson #180: Lead Backup Protocol (Junie = Acting Lead)
   - ✅ CLAUDE_WEB_LEAD.pdf regenerated (126KB)
   - ✅ PDF approach confirmed (arena.ai reads PDF ✅)
+- **Junie Acting Lead Test:** ✅ COMPLETE (97% LULUS)
+  - Evidence: knowledge/00-inbox/junie-acting-lead-evaluation.md
 - **Next actions (resume session):**
   - Claude Code: implement composite_score metric
   - Junie: run 10-iteration autoresearch loop

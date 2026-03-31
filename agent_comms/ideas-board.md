@@ -138,3 +138,20 @@ Setiap agent boleh tambah idea dalam format ini:
 *Last updated: 2026-03-31 (Session 43B)*
 *File created by: Junie (Builder B)*
 *On instruction from: Lead Agent (Claude Web)*
+
+### IDEA-006
+**Agent:** Lead (Claude Web) + Junie (verified)
+**Date:** 2026-04-01
+**Session:** 43B
+**Category:** Architecture
+**Idea:** Run Acting Lead evaluation setiap 10 sessions
+**Why useful:** Junie capabilities berkembang setiap session
+  (lebih banyak lessons, lebih banyak vault files).
+  Evaluation berkala = pastikan backup selalu current.
+  Identify gaps awal sebelum emergency.
+**Effort:** Small (15 min test, automated possible)
+**Priority:** MEDIUM
+**Status:** NEW
+**Notes:** First evaluation: 97% (Session 43B).
+  Next evaluation: Session 53 (10 sessions later).
+  Reference: knowledge/00-inbox/junie-acting-lead-evaluation.md

@@ -54,6 +54,17 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 43B (2026-04-01) — Junie Acting Lead VERIFIED ✅
+- **Test:** Blind evaluation — no extra context given
+- **Result:** 97% (58/60) — LULUS CEMERLANG
+- **Key finding:** Vault = Real working memory (not just storage)
+- **Lessons cited:** #173, #176, #178, #180 (all correct)
+- **Pipeline resilience:** 60% → 90%+
+- **Junie confirmed:** Capable tactical leader
+- **Gap:** Architectural decisions → still need Claude Web
+- **Next eval:** Session 53 (periodic evaluation every 10 sessions)
+- **Evidence:** knowledge/00-inbox/junie-acting-lead-evaluation.md
+
 ### Session 43B Setup (2026-03-31) — Infrastructure Complete ✅
 - Lesson #178: SESSION END PROTOCOL formalized
 - Lesson #179: ideas-board.md established
@@ -1474,13 +1485,15 @@ Session 42+: Factory produces products
 Each product: Better + faster than previous
 Month 6: 8 products vs 3 products (old way)
 
-## Metrics (Session 43B Setup Complete)
+## Metrics (Session 43B Complete)
 - Pipeline: v4.0 (GSD + 69 Skills + MCP Patterns)
 - Vault Files: 94 files
 - 30-engine/ SOPs: 39
-- Lessons: 180
-- Session: 43B (Setup COMPLETE — Loop pending)
+- Lessons: 180 (Lesson #180 VERIFIED)
+- Session: 43B (Evaluation COMPLETE)
 - Tests: 142/144 (142P, 2S)
+- Pipeline Resilience: 90%+ (Junie: 97%)
+- Junie Acting Lead: VERIFIED CAPABLE ✅
 - ECC Skills: 69 ACTIVE / 135+ AVAILABLE
 - GSD Version: v1.30.0 (57 commands, 4 hooks)
 - ERA5 Progress: 93% + Streamlit UI ready
@@ -1490,8 +1503,8 @@ Month 6: 8 products vs 3 products (old way)
 - Lead Backup: Junie = Acting Lead (Lesson #180)
 - PDF Protocol: CLAUDE_WEB_LEAD.pdf (arena.ai confirmed ✅)
 - Cost: </dev/null MAINTAINED
-- Last Updated: 2026-03-31 (Session 43B Setup)
-- Next Session: 43B Loop Execution
+- Last Updated: 2026-04-01
+- Next Session: 43B Loop Execution (resume)
 - Primary Mission: autoresearch Pilot ACTIVE
 ## PRIMARY MISSION — autoresearch Pattern (2026-03-30)
 

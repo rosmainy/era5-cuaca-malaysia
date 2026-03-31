@@ -880,23 +880,34 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 **Review cycle:** Every session start — Lead reads ideas, promotes or rejects
 **Impact:** Zero lost discoveries. Compound intelligence across sessions.
 
-### Lesson #180 — Lead Backup Protocol
+### Lesson #180 — Lead Backup Protocol (VERIFIED ✅)
 **Session:** 43B
-**Scenario:** Claude Web (arena.ai) terputus / kehabisan token
+**Test date:** 2026-04-01
+**Test result:** LULUS 97% (58/60)
+**Scenario:** Claude Web terputus / kehabisan token
 **Solution:** Junie = Acting Lead (primary backup)
-**Activate:** Paste "ACTIVATE: Acting Lead Mode" prompt kepada Junie
-**Junie boleh buat:**
-  - Baca semua project files (1M context)
-  - Tulis lead_directives.md
-  - Assign tasks kepada Claude Code
-  - Brief Gemini untuk review
-  - Update semua status files
-  - Git commit + push
-**Junie TIDAK boleh buat:**
-  - Architectural decisions besar
-  - Pipeline structure changes
-  - ECC skills expansion
-  - Business strategy decisions
+**Activate:** Paste "ACTIVATE: Acting Lead Mode" prompt
+
+**Junie BOLEH buat (VERIFIED):**
+  - Baca semua project files (1M context) ✅
+  - Synthesize 94 vault files + 180 lessons ✅
+  - Tulis sprint brief (tactical level) ✅
+  - Assign tasks kepada agents ✅
+  - Cite lessons dengan tepat ✅
+  - Strategic reasoning (tactical) ✅
+  - Execution + git commit + push ✅
+
+**Junie TIDAK BOLEH ganti Claude Web:**
+  - Architectural decisions besar ❌
+  - Business strategy decisions ❌
+  - ECC skills expansion ❌
+  - Novel problems (tiada dalam vault) ❌
+
 **Gemini role:** Research support untuk Junie Acting Lead
-**Resume normal:** Upload PDF baru + paste TASK_BOARD bila
-  Claude Web session baru dibuka
+**Dual backup:** Gemini (strategy) + Junie (execution) = 95%
+
+**Resume normal:** Upload CLAUDE_WEB_LEAD.pdf + paste
+  TASK_BOARD.md bila Claude Web session baru dibuka
+
+**Evidence:** knowledge/00-inbox/junie-acting-lead-evaluation.md
+**Pipeline resilience:** 60% → 90%+ selepas test

@@ -879,3 +879,24 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 **Location:** agent_comms/ideas-board.md
 **Review cycle:** Every session start — Lead reads ideas, promotes or rejects
 **Impact:** Zero lost discoveries. Compound intelligence across sessions.
+
+### Lesson #180 — Lead Backup Protocol
+**Session:** 43B
+**Scenario:** Claude Web (arena.ai) terputus / kehabisan token
+**Solution:** Junie = Acting Lead (primary backup)
+**Activate:** Paste "ACTIVATE: Acting Lead Mode" prompt kepada Junie
+**Junie boleh buat:**
+  - Baca semua project files (1M context)
+  - Tulis lead_directives.md
+  - Assign tasks kepada Claude Code
+  - Brief Gemini untuk review
+  - Update semua status files
+  - Git commit + push
+**Junie TIDAK boleh buat:**
+  - Architectural decisions besar
+  - Pipeline structure changes
+  - ECC skills expansion
+  - Business strategy decisions
+**Gemini role:** Research support untuk Junie Acting Lead
+**Resume normal:** Upload PDF baru + paste TASK_BOARD bila
+  Claude Web session baru dibuka

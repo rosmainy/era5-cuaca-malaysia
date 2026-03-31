@@ -40,3 +40,19 @@
 ### Outstanding Issues
 - None blocking — 43B ready to proceed
 ---
+
+---
+## Session 43B Setup — Review Status (2026-03-31)
+**Status:** No code review needed this session
+**Reason:** Setup/documentation tasks only
+
+### Pending for Next Session (43B Loop)
+- Review composite_score metric implementation
+- Review optimized map_generator.py (best iteration)
+- Decision: ADOPT / MODIFY / REJECT
+
+### Ideas Board Review (Gemini input welcome)
+- IDEA-003: GitHub Actions — HIGH priority, endorse
+- IDEA-004: Coordinate Precision — HIGH priority, endorse
+- IDEA-005: GeoJSON mutation fix — HIGH priority, endorse
+---

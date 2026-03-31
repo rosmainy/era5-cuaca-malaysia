@@ -1658,3 +1658,30 @@ $ curl -s -H "Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a71
 - Lessons: 176
 - Baseline: 0.0130s
 ---
+
+---
+## Session 43B Setup — Builder Output (2026-03-31)
+**Status:** Setup tasks COMPLETE
+
+### Junie (Builder B) — Setup Tasks
+- ✅ All agent_comms files updated (Session 43A recovery)
+- ✅ ideas-board.md created with 5 seed ideas
+- ✅ Lesson #178 added (SESSION END PROTOCOL)
+- ✅ Lesson #179 added (ideas-board standard)
+- ✅ Lesson #180 added (Lead Backup Protocol)
+- ✅ CLAUDE_WEB_LEAD.md updated
+- ✅ CLAUDE_WEB_LEAD.pdf regenerated (126KB)
+- ✅ TASK_BOARD.md updated
+
+### Claude Code (Builder A) — Pending
+- ⏳ composite_score metric script (Session 43B loop)
+
+### Tests
+- No code changes this session
+- Suite: 142P/2S (unchanged)
+
+### Commits This Session
+- 8ae85c8: agent_comms emergency update + Lesson #178
+- 323643b: ideas-board + Lesson #179 + PDF regenerated
+- [new]: Lesson #180 + all closing tasks
+---

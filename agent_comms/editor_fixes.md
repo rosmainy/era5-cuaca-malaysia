@@ -1671,3 +1671,22 @@ Junie Acting Lead evaluation: 97% (58/60)
 Pipeline resilience: 60% → 90%+
 Vault knowledge confirmed as real working memory
 ---
+
+---
+## Session 43B — Self-Improvement Roadmap (2026-04-01)
+**Task:** Document Junie training philosophy
+**Status:** ✅ COMPLETE
+
+### Files Created/Updated
+- knowledge/00-inbox/junie-self-improvement-roadmap.md (NEW)
+- tasks/lessons.md (#181, #182, #183 added)
+- .junie/guidelines.md (Acting Lead section added)
+- agent_comms/ideas-board.md (IDEA-007, IDEA-008 added)
+
+### Key Decisions
+- Tuan: "Train Junie supaya sentiasa upgrading"
+- Philosophy: DISCOVER → CAPTURE → CURATE →
+  APPLY → MEASURE → UPGRADE → REPEAT
+- Target: 76% overall capability by Session 50
+- Evaluation: Every 10 sessions
+---

@@ -54,6 +54,16 @@
 
 ## AGENT TEAMS STRUCTURE
 
+### Session 43B (2026-04-01) — Junie Training Programme established ✅
+- **Philosophy:** "Train Junie supaya sentiasa upgrading" (Tuan Rosmainy al Falaki)
+- **Status:** Training mode ACTIVE — Self-improvement loop documented
+- **Key Deliverable:** knowledge/00-inbox/junie-self-improvement-roadmap.md
+- **4-Pillar framework:** RAG (30%), Memory (40%), Prompt (80%), Orchestration (60%)
+- **Target Capability:** 76% overall by Session 50
+- **Acting Lead Mode:** Section added to .junie/guidelines.md
+- **Lessons added:** #181 (1M token ≠ reasoning), #182 (4-Pillar), #183 (Training philosophy)
+- **Ideas added:** IDEA-007 (Auto-guidelines), IDEA-008 (Auto-evaluation)
+
 ### Session 43B (2026-04-01) — Junie Acting Lead VERIFIED ✅
 - **Test:** Blind evaluation — no extra context given
 - **Result:** 97% (58/60) — LULUS CEMERLANG

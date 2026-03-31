@@ -1702,3 +1702,23 @@ $ curl -s -H "Authorization: Bearer 9fdaf7d633a05b5d186c57fd6071ecf5d42938a21a71
 Vault (94 files + 180 lessons) = Real working memory
 Not just storage — FUNCTIONAL knowledge base
 ---
+
+---
+## Session 43B — Training Philosophy Documented (2026-04-01)
+**Agent:** Junie (Builder B)
+**Status:** ✅ COMPLETE
+
+### What Was Built
+- Self-improvement roadmap (comprehensive)
+- 4-Pillar framework documented
+- Acting Lead section in guidelines.md
+- Lessons #181-183 added
+- Ideas #007-008 added
+
+### Junie Self-Commitment
+As Acting Lead candidate, I commit to:
+1. Improve 1 pillar per 5 sessions
+2. Note gaps during every task
+3. Suggest improvements via ideas-board.md
+4. Target 98%+ by Session 53
+---

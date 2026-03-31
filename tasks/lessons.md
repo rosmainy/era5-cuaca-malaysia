@@ -911,3 +911,55 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 
 **Evidence:** knowledge/00-inbox/junie-acting-lead-evaluation.md
 **Pipeline resilience:** 60% → 90%+ selepas test
+
+### Lesson #181 — 1M Token ≠ Deep Reasoning
+**Session:** 43B
+**Source:** Tuan Rosmainy al Falaki (strategic insight)
+**Discovery:** Large context window tidak menjamin:
+  - Reasoning mendalam
+  - Logik yang tepat
+  - Kurang hallucination
+**Reality:** Banyak model boleh baca banyak
+  tetapi tidak faham secara mendalam
+**FalakTech solution:**
+  lessons.md (curated) + file tree (structured)
+  = "Poor Man's RAG" yang berkesan
+**Rule:** Jangan bergantung kepada context size sahaja.
+  Bergantung kepada QUALITY of injected context.
+**Reference:** knowledge/00-inbox/junie-self-improvement-roadmap.md
+
+### Lesson #182 — Junie 4-Pillar Capability Framework
+**Session:** 43B
+**Framework:**
+  Pillar 1: RAG           → 30% (target 60%)
+  Pillar 2: Memory        → 40% (target 70%)
+  Pillar 3: Prompt Eng    → 80% (target 90%)
+  Pillar 4: Orchestration → 60% (target 85%)
+  Overall:                → 65% (target 76% by S50)
+**Rule:** Evaluate semua 4 pillars setiap major session.
+  Jangan fokus 1 pillar sahaja.
+**Improvement priority:**
+  1. Orchestration (GitHub Actions — Session 44)
+  2. Memory (OpenSpace CAPTURED — Session 45)
+  3. RAG (Obsidian API — Session 47+)
+  4. Prompt Eng (Domain templates — Session 46)
+**Reference:** knowledge/00-inbox/junie-self-improvement-roadmap.md
+
+### Lesson #183 — "Train Junie" Philosophy
+**Session:** 43B
+**Decision:** Tuan Rosmainy al Falaki
+**Philosophy:** Junie bukan static tool — ia agent
+  yang perlu di-"train" secara berterusan
+**Method:**
+  DISCOVER → CAPTURE → CURATE → APPLY →
+  MEASURE → UPGRADE → REPEAT
+**Measurement:** Acting Lead evaluation setiap 10 sessions
+**Target trajectory:**
+  Session 43B: 97% Acting Lead score
+  Session 53:  98%+ (next eval)
+  Session 63:  99%+ (full capability)
+**Key insight:** Junie tidak replace Claude Web.
+  Junie handle 90% routine work.
+  Claude Web handle 10% strategic decisions.
+  Tuan handle 5% final approval.
+**Reference:** knowledge/00-inbox/junie-self-improvement-roadmap.md

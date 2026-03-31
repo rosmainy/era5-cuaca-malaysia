@@ -155,3 +155,31 @@ Setiap agent boleh tambah idea dalam format ini:
 **Notes:** First evaluation: 97% (Session 43B).
   Next evaluation: Session 53 (10 sessions later).
   Reference: knowledge/00-inbox/junie-acting-lead-evaluation.md
+
+### IDEA-007
+**Agent:** Lead (Claude Web) + Tuan decision
+**Date:** 2026-04-01
+**Session:** 43B
+**Category:** Architecture
+**Idea:** Auto-update .junie/guidelines.md bila lessons.md ada entry baru
+**Why useful:** Sekarang guidelines.md static.
+  Bila lesson baru ditambah, Junie tidak auto-tahu rule baru.
+  Auto-sync = Junie sentiasa up-to-date.
+**Effort:** Medium (2-3 hours)
+**Priority:** MEDIUM
+**Status:** NEW — Session 46 candidate
+**Notes:** Trigger: bila lessons.md commit → extract new lessons → append to guidelines.md
+
+### IDEA-008
+**Agent:** Lead (Claude Web)
+**Date:** 2026-04-01
+**Session:** 43B
+**Category:** Training
+**Idea:** Junie Acting Lead evaluation setiap 10 sessions (automated)
+**Why useful:** Track Junie capability growth. Identify gaps early.
+  Ensure backup always current.
+**Effort:** Small (15 min test)
+**Priority:** MEDIUM
+**Status:** NEW — Session 53 next eval
+**Notes:** Current score: 97% (Session 43B). Target Session 53: 98%+.
+  Format: Same blind test, 5 questions.

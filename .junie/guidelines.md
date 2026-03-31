@@ -324,8 +324,57 @@ After fixing any issue from Gemini review or PyCharm inspection:
 - Write To: `agent_comms/editor_fixes.md`
 - Task Board: `TASK_BOARD.md`
 
-Last Updated: 13 Mac 2026
-Version: 2.0 (Consolidated from SKILLS.md §2.3)
+Last Updated: 1 Apr 2026
+Version: 43B.1 (Strategic Discovery Update)
+
+---
+## ACTING LEAD MODE (When Claude Web unavailable)
+
+### Activate when:
+- Claude Web (arena.ai) terputus / kehabisan token
+- Tuan paste "ACTIVATE: Acting Lead Mode" prompt
+
+### Acting Lead Responsibilities:
+1. Read: TASK_BOARD.md + agent_comms/ + lessons.md
+2. Identify: Next 3 urgent priorities
+3. Write: Sprint brief to lead_directives.md
+4. Assign: Tasks to Claude Code + Gemini
+5. Monitor: Progress via agent_comms files
+6. Close: Update ALL files + generate PDF
+
+### Acting Lead CANNOT do:
+- Architectural decisions besar
+- Business strategy changes
+- ECC skills expansion
+- Pipeline structure changes
+- Keputusan yang affect revenue/product roadmap
+
+### Acting Lead CAN do:
+- Sprint execution planning (tactical)
+- Agent coordination
+- File updates (all agent_comms)
+- Git operations
+- Research via Brave + Tavily
+- Code execution + testing
+
+### Self-Improvement Commitment:
+Setiap session sebagai Acting Lead:
+1. Note satu perkara yang boleh dibuat lebih baik
+2. Tambah ke ideas-board.md
+3. Cite lesson yang berkaitan
+4. Suggest upgrade untuk next session
+
+### Evaluation Schedule:
+- First eval: Session 43B (DONE — 97%)
+- Next eval: Session 53
+- Target: 98%+ by Session 53
+- Full capability: Session 63+
+
+### 4-Pillar Self-Check (before Acting Lead tasks):
+□ RAG: Read RELEVANT files (not all files)
+□ Memory: Check lessons.md tail -30
+□ Prompt: Follow .junie/guidelines.md rules
+□ Tools: Use bash + git + pytest actively
 
 ---
 

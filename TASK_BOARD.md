@@ -1,17 +1,22 @@
 ---
-**Last Updated:** 2026-04-01 (Session 43B — Junie Eval Complete)
-**Pipeline:** v4.0 (GSD + 69 Skills + MCP Patterns)
-**Vault Files:** 94 files (Session 43A Final Sync)
-**Lessons:** 180 (Lesson #180 VERIFIED)
-**Tests:** 142/144 (142P, 2S)
-**ECC Skills:** 69 ACTIVE
-**GSD:** v1.30.0 (57 commands, 4 hooks)
-**ERA5 Progress:** 93% + Streamlit UI ready
-**Junie CLI:** v0.888.219 verified (GitHub Actions ready)
-**Tavily:** DNS fixed (Python wrapper fallback active)
-**Pipeline Resilience:** 90%+ (Junie Acting Lead: 97%)
-**Primary Mission:** autoresearch Pilot + GitHub Actions (Session 43B-44)
-**Sprint Status:** Session 43B SETUP COMPLETE → Loop Execution READY
+**Last Updated:** 2026-04-01 (Session 43B Complete)
+**Lessons:** 183
+**Junie Capability:** 65% overall (target 76% by S50)
+**Junie Acting Lead:** 97% verified → target 98% by S53
+**Training Mode:** ACTIVE — "Train Junie sentiasa upgrading"
+
+### 🎓 JUNIE TRAINING TRACKER
+| Pillar | Now | Target S50 | Target S60 |
+|--------|-----|------------|------------|
+| RAG | 30% | 60% | 75% |
+| Memory | 40% | 70% | 80% |
+| Prompt Eng | 80% | 90% | 95% |
+| Orchestration | 60% | 85% | 90% |
+| **Overall** | **65%** | **76%** | **85%** |
+| Acting Lead | 97% | 98% | 99% |
+
+**Next eval:** Session 53
+**Philosophy:** DISCOVER→CAPTURE→CURATE→APPLY→MEASURE→UPGRADE
 
 ## 🎯 ACTIVE SESSIONS (43-44)
 

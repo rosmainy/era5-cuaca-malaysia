@@ -856,3 +856,15 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 **Rule:** NEVER mutate shared data structures in-place — use copy() or deepcopy()
 **Fix:** Use geojson_copy = copy.deepcopy(self.geojson_data) before mutation
 **Reference:** knowledge/00-inbox/map-generator-optimization-analysis.md
+
+### Lesson #178 — agent_comms Files WAJIB Update End-of-Session
+**Session:** 43B
+**Problem:** agent_comms/*.md files tidak update bila session end
+**Root cause:** Tiada explicit SESSION END PROTOCOL
+**Rule:** Junie WAJIB update SEMUA 4 agent_comms files setiap end-of-session:
+  1. lead_directives.md — append SPRINT CLOSED block
+  2. builder_output.md — append FINAL Builder Output block
+  3. reviewer_feedback.md — append Review Status block
+  4. editor_fixes.md — append Junie Closing Summary block
+**Why:** Lead Agent baca semua 4 files untuk verify session state
+**Impact:** Zero ambiguity pada next session start

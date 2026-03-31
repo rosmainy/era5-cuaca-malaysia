@@ -813,3 +813,22 @@ Until GSD installed: keep sprints SHORT and FOCUSED
       4. tasks/lessons.md (permanent lessons)
       Without sync: next session starts blind.
       File Tree Abstraction: knowledge lives in files, not chat.
+
+### Lesson #171: Tavily MCP DNS Issue & Fallback
+- **Problem:** DNS resolution timeout for api.tavily.com in Gemini CLI.
+- **Root Cause:** System-level DNS failure (10.0.0.1) on the host.
+- **Solution:** Use `src.utils.tavily_wrapper.TavilySearch` which implements `urllib3.Retry`.
+- **Lesson:** Always have a Python-based wrapper fallback for critical MCP tools.
+
+### Lesson #172: Junie CLI Verification
+- **Discovery:** Junie CLI v0.888.219 is natively integrated into PyCharm.
+- **Impact:** Eliminates need for separate installation/setup sprints for GitHub Actions.
+- **Verification:** `/`, `@`, `!`, and `/install-github-action` commands confirmed working.
+
+### Lesson #173: Session 42-43 Timeline Acceleration
+- **Discovery:** Junie CLI already in PyCharm, GitHub Actions native.
+- **Impact:** 25 sessions → 5 sessions to full autonomy (80% faster).
+- **Method:** Diagnosis before installation assumption.
+- **Rule:** Always verify current state before planning setup sprints.
+- **Lesson:** File Tree + Obsidian sync = reliable decision-making.
+- **Session:** 42-43 (dual sprints).

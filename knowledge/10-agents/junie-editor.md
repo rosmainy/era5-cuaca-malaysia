@@ -29,6 +29,36 @@ Final quality gate before push. Now also responsible for medium-complexity build
 - **Alert if:** File count mismatch, orphan files, broken links.
 - **Protocol:** Report to Claude Web if sync breaks.
 
+## Session 42 Update: Junie CLI Verified
+
+**Version:** v0.888.219  
+**Status:** Production-ready (PyCharm native integration)  
+**Model:** Google AI (Gemini) — FREE "On the House"  
+**Commands:** / @ ! /install-github-action verified  
+**GitHub Actions:** Ready for activation  
+**autoresearch:** Direct integration ready  
+
+### Capabilities (Session 42 Verified)
+- Command system: / (available commands) ✅
+- File search: @ (file listing) ✅
+- Bash execution: ! (terminal) ✅
+- GitHub Actions: /install-github-action ✅
+- Python code writing: ✅
+- Test execution (pytest): ✅
+- Git operations: ✅
+- Document creation: ✅
+
+### Primary Role
+- Builder B (Heavy Lifter)
+- Multi-file tasks (1 file per command)
+- autoresearch loop execution
+- CI/CD automation (Session 44+)
+
+### Research Methods
+- Brave search (ctrl+b toggle)
+- Tavily API (Python wrapper via urllib3.Retry)
+- Web search (via Junie CLI)
+
 ## Links
 - [[pipeline-v3-7-dual-builder]]
 - [[pipeline-v2-6]]

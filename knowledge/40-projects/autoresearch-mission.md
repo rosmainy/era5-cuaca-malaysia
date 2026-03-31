@@ -116,3 +116,45 @@ Design these metrics before session:
    - Both?
 2. How many iterations? (suggest: 10 for pilot)
 3. Which file first? (suggest: map_generator.py)
+
+---
+## Session 42-DIAGNOSTIC: Junie CLI Ready + Tavily Fixed
+
+### Discovery
+Junie CLI v0.888.219 already integrated in PyCharm.
+GitHub Actions activation ready via /install-github-action.
+Tavily DNS issue resolved: Use Python wrapper fallback.
+
+### Updated Timeline
+- **Session 42:** ✅ Diagnostic complete
+- **Session 43:** 🔬 autoresearch Pilot (STARTING NOW)
+  - Metric: map_generator.py render time
+  - Method: 20-iteration bash loop
+  - Outcome: Paradigm shift to metric-driven
+- **Session 44:** ⚡ GitHub Actions (IMMEDIATE AFTER 43)
+  - Activate: /install-github-action
+  - Test: @junie-agent on GitHub
+  - Production: CI/CD automation ready
+- **Session 45+:** ✨ Full Autonomy Active
+
+### Junie CLI + autoresearch Integration
+GitHub issue: "Optimize map_generator.py"
+↓
+@junie-agent trigger
+↓
+Junie CLI runs autoresearch loop (20 iterations)
+↓
+Best result → auto-PR created
+↓
+Gemini reviews PR inline
+↓
+Tuan approves → merged
+
+HUMAN ROLE: Metric designer + Final approver
+AUTOMATION: Everything else
+
+### Files Sync
+- Tavily: Python wrapper fallback active
+- Junie CLI: GitHub Actions ready
+- autoresearch: Direct start (no setup)
+- File Tree: Obsidian Vault synchronized

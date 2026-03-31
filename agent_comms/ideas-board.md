@@ -1,0 +1,140 @@
+# IDEAS BOARD — FalakTech Multi-Agent Pipeline
+**Purpose:** Semua agent boleh sumbang idea di sini secara bebas
+**Owner:** Tuan Rosmainy al Falaki (reviews setiap session)
+**Rule:** Tulis idea → Lead review → Promote ke TASK_BOARD atau Reject
+
+---
+
+## HOW TO CONTRIBUTE
+
+Setiap agent boleh tambah idea dalam format ini:
+
+**Agent:** [Claude Code / Gemini / Junie / Lead]
+**Date:** [2026-XX-XX]
+**Session:** [XX]
+**Category:** [Performance / Architecture / Tool / Pattern / Bug / Workflow]
+**Idea:** [Description — be specific]
+**Why useful:** [Benefit to pipeline or product]
+**Effort:** [Small <1hr / Medium 1-3hr / Large 3hr+]
+**Priority:** [HIGH / MEDIUM / LOW]
+**Status:** [NEW / UNDER REVIEW / ADOPTED / REJECTED]
+**Rejection reason:** [if REJECTED — why]
+
+---
+
+## ACTIVE IDEAS
+
+### IDEA-001
+**Agent:** Lead (Claude Web)
+**Date:** 2026-03-31
+**Session:** 43B
+**Category:** Workflow
+**Idea:** PDF auto-generation at end of every session
+**Why useful:** CLAUDE_WEB_LEAD.pdf = Lead Agent fuel for arena.ai.
+  Eliminates context window problem permanently.
+  Junie runs 1 command, Tuan uploads 1 file.
+**Effort:** Small (<5 min per session)
+**Priority:** HIGH
+**Status:** ADOPTED ✅
+**Notes:** md2pdf command verified working (125KB output).
+  Added to SESSION END PROTOCOL.
+
+### IDEA-002
+**Agent:** Lead (Claude Web)
+**Date:** 2026-03-31
+**Session:** 43B
+**Category:** Workflow
+**Idea:** ideas-board.md — shared idea repository for all agents
+**Why useful:** Agents discover patterns/tools during work.
+  Previously: ideas lost or buried in inbox/.
+  Now: Central place, Lead reviews each session.
+**Effort:** Small (this file!)
+**Priority:** HIGH
+**Status:** ADOPTED ✅
+**Notes:** Created this session. All agents now contribute here.
+
+### IDEA-003
+**Agent:** Junie
+**Date:** 2026-03-31
+**Session:** 43A
+**Category:** Tool
+**Idea:** Junie CLI /install-github-action for full CI/CD automation
+**Why useful:** Semi-autonomous pipeline. PRs auto-reviewed.
+  Tests run on every commit. No human needed for routine checks.
+**Effort:** Small (~30 min setup)
+**Priority:** HIGH
+**Status:** NEW — Session 44A planned
+**Notes:** Junie CLI v0.888.219 confirmed ready.
+  Reference: knowledge/00-inbox/junie-cli-deep-research.md
+
+### IDEA-004
+**Agent:** Gemini
+**Date:** 2026-03-31
+**Session:** 43A
+**Category:** Performance
+**Idea:** Coordinate Precision Reduction for GeoJSON
+**Why useful:** 25-40% file size reduction.
+  Faster map rendering in browser.
+  No visual quality loss (5-6 decimal places = 1 meter precision).
+**Effort:** Small (1-2 hours implementation)
+**Priority:** HIGH
+**Status:** NEW — Session 43B implementation
+**Notes:** Douglas-Peucker as second technique.
+  Reference: knowledge/00-inbox/map-generator-research.md
+
+### IDEA-005
+**Agent:** Claude Code
+**Date:** 2026-03-31
+**Session:** 43A
+**Category:** Bug
+**Idea:** Fix GeoJSON in-place mutation bug in map_generator.py
+**Why useful:** Stale precipitation values on subsequent map generations.
+  Silent data corruption — hard to debug in production.
+**Effort:** Small (<30 min fix)
+**Priority:** HIGH
+**Status:** NEW — Session 43B fix planned
+**Notes:** Lines 95-96 in map_generator.py
+  Fix: use copy.deepcopy(self.geojson_data)
+  Reference: knowledge/00-inbox/map-generator-optimization-analysis.md
+
+---
+
+## REVIEWED IDEAS (ARCHIVED)
+
+*(Ideas yang sudah diputuskan — kekal di sini untuk reference)*
+
+*(kosong buat masa ini)*
+
+---
+
+## REVIEW LOG
+
+| Session | Ideas Reviewed | Adopted | Rejected | Pending |
+|---------|---------------|---------|----------|---------|
+| 43B | 5 | 2 | 0 | 3 | 
+| *next* | *TBD* | *TBD* | *TBD* | *TBD* |
+
+---
+
+## RULES FOR AGENTS
+
+1. **TULIS** idea bila jumpa sesuatu yang useful — jangan simpan dalam kepala
+2. **FORMAT** mesti ikut template di atas
+3. **JANGAN** edit idea orang lain — tambah comment sahaja
+4. **JANGAN** mark status selain NEW — Lead yang decide ADOPTED/REJECTED
+5. **LINK** ke reference files bila ada
+6. **KEBAB-CASE** untuk sebarang filename yang disebut
+
+---
+
+## RULES FOR LEAD (TUAN)
+
+1. Review ideas-board.md setiap session start
+2. Promote HIGH priority ideas ke TASK_BOARD
+3. Mark status: ADOPTED atau REJECTED (dengan reason)
+4. Archive ke REVIEWED IDEAS selepas decision
+
+---
+*Last updated: 2026-03-31 (Session 43B)*
+*File created by: Junie (Builder B)*
+*On instruction from: Lead Agent (Claude Web)*

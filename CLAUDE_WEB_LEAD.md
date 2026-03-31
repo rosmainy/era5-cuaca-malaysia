@@ -357,6 +357,9 @@ Claude Web (Lead) — BRAIN:
 - **Inter-agent comms:** `agent_comms/` folder (read-only for content, write your own file)
 - **Task board:** `TASK_BOARD.md` (single source of truth for status)
 - **Lead directives:** `agent_comms/lead_directives.md` (sprint briefing)
+- **Ideas board:** `agent_comms/ideas-board.md` (all agents contribute freely)
+- **No direct chat between agents**
+- **Lead directives:** `agent_comms/lead_directives.md` (sprint briefing)
 - **No direct chat between agents** — all handoffs via files
 
 ---
@@ -570,6 +573,18 @@ Note: From WSL this can correctly return CONNECTION REFUSED due to firewall — 
 
 Step 3 — Tavily API Link:
 ! python3 -c "from src.utils.tavily_wrapper import TavilySearch; t=TavilySearch(); print(f'Tavily OK: key={t.api_key[:8]}...')"
+
+### SESSION END PROTOCOL (MANDATORY — Lesson #178)
+Junie WAJIB update SEMUA 4 agent_comms files setiap end-of-session:
+1. `agent_comms/lead_directives.md` — append SPRINT CLOSED block
+2. `agent_comms/builder_output.md` — append FINAL Builder Output block
+3. `agent_comms/reviewer_feedback.md` — append Review Status block
+4. `agent_comms/editor_fixes.md` — append Junie Closing Summary block
+
+**Optional:**
+- Review own work this session
+- If discovered something useful → add to `agent_comms/ideas-board.md`
+- Category: Pattern / Tool / Bug / Performance / Workflow
 
 Reply with:
 - Role: Builder B (Heavy Lifter) & Research-Enabled Closer
@@ -813,6 +828,7 @@ Tuan = Final Inspector
 - `tasks/lessons.md` — Evolving rulebook (corrections become permanent rules, read by all agents at session start)
 - `TASK_BOARD.md` — Sprint backlog, status, metrics
 - `agent_comms/lead_directives.md` — **You write here** (sprint briefing)
+- `agent_comms/ideas-board.md` — Shared idea repository (all agents)
 - `agent_comms/builder_output.md` — Builder's progress reports
 - `agent_comms/reviewer_feedback.md` — Reviewer's feedback
 - `agent_comms/editor_fixes.md` — Editor's fix summaries

@@ -868,3 +868,14 @@ Until GSD installed: keep sprints SHORT and FOCUSED
   4. editor_fixes.md — append Junie Closing Summary block
 **Why:** Lead Agent baca semua 4 files untuk verify session state
 **Impact:** Zero ambiguity pada next session start
+
+### Lesson #179 — ideas-board.md: Shared Idea Repository
+**Session:** 43B
+**Discovery:** Agents discover valuable patterns/tools during work
+  but ideas were lost or buried in knowledge/00-inbox/
+**Solution:** agent_comms/ideas-board.md — dedicated idea sharing file
+**Rule:** Any agent can write ideas here. Lead reviews each session.
+**Format:** Follow template in ideas-board.md header
+**Location:** agent_comms/ideas-board.md
+**Review cycle:** Every session start — Lead reads ideas, promotes or rejects
+**Impact:** Zero lost discoveries. Compound intelligence across sessions.

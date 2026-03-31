@@ -832,3 +832,11 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 - **Rule:** Always verify current state before planning setup sprints.
 - **Lesson:** File Tree + Obsidian sync = reliable decision-making.
 - **Session:** 42-43 (dual sprints).
+
+### Lesson #174: Skill-Aware Delegation (Junie CLI Audit)
+- **Discovery:** Junie CLI v0.888.219 possesses 180+ skills across 12 tiers.
+- **Impact:** Strategic delegation based on autonomous vs interactive needs.
+- **Method:** Periodic capability audit (v0.888.219 baseline).
+- **Rule:** Use Junie CLI for autonomous production (no-human-loop) and PyCharm Junie for interactive development.
+- **Lesson:** Knowing the agent's full skill matrix prevents underutilization and architecture mismatches.
+- **Session:** 43A

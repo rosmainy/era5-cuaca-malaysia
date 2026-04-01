@@ -1,3 +1,27 @@
+## Session 45A — FAISS RAG Builder Report
+
+**Status:** ✅ FAISS RAG System Live
+
+**What was built:**
+1. **Torch CPU-only Fix:** Resolved 530MB CUDA timeout by forcing `--index-url https://download.pytorch.org/whl/cpu`.
+2. **WSL Performance Fix:** Moved Hugging Face cache to native Linux filesystem (`/home/rosma/.cache/huggingface`). Loading time reduced from >300s (timeout) to <5s.
+3. **`src/utils/faiss_vault_search.py`:** Main search class using `SentenceTransformer` and `faiss-cpu`.
+4. **`scripts/build_faiss_index.py`:** Script to scan `knowledge/` folder, generate embeddings, and build `IndexFlatL2`.
+5. **Initial Index:** 101 markdown files from vault successfully indexed.
+
+**Tests Performed:**
+- `Query: ERA5 data download` → Found `knowledge/40-projects/era5-cuaca-malaysia.md`
+- Search latency: <1s per query (native cache).
+
+**Issues Resolved:**
+- Torch installation timeout.
+- Hugging Face model loading timeout on WSL mount.
+- FAISS-CPU compatibility on WSL.
+
+**Next Steps:**
+- Integrate FAISS search into the main `app.py` or `streamlit_app.py`.
+- Add context windowing for long vault files.
+
 ## Session 40 — Comprehensive Completion Summary (Final)
 
 **Status:** ✅ COMPLETE (All 4 batches installed & documented)

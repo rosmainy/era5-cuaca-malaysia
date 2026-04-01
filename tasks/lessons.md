@@ -1062,6 +1062,13 @@ Removing metadata properties (HASC, ISO) saves memory.
 **Workflow:** Screenshot → paste into terminal → instant visual analysis (error diagnosis, UI review).
 **Impact:** $0 visual analysis loop.
 
+### Lesson #194 — WSL I/O Bottleneck and Hugging Face Cache
+**Date:** 2026-04-01 | **Session:** 45A
+**Issue:** Loading `SentenceTransformer` models from `/mnt/c/` (Windows mount) on WSL causes massive I/O overhead, leading to timeouts (>300s).
+**Fix:** Set `export HF_HOME=/home/rosma/.cache/huggingface` (native Linux filesystem).
+**Result:** Model loading time reduced from >300s to ~5s.
+**Rule:** Always store heavy binary models (HF, Torch, FAISS) on the native WSL filesystem (`/home/` or `/tmp/`) instead of `/mnt/c/`.
+
 ### Lesson #193 — Antigravity IDE = Lead Platform Upgrade
 **Session:** 44C
 **Platform:** Antigravity (VS Code compatible).

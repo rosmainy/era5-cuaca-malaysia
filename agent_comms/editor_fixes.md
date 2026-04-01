@@ -1,3 +1,24 @@
+# SESSION 45A — FAISS RAG EDITOR FIXES
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **Torch CPU-only installation** → Resolved 530MB CUDA timeout by forcing `--index-url https://download.pytorch.org/whl/cpu`.
+2. **WSL HF Cache Performance** → Fixed >300s timeout by setting `HF_HOME` to native Linux filesystem `/home/rosma/.cache/huggingface`.
+3. **FAISS search verified** → Validated search results on 101 vault files.
+
+**Issues Escalated to Builder:**
+- None. System is functional.
+
+**Files Modified:**
+- `src/utils/faiss_vault_search.py` (New)
+- `scripts/build_faiss_index.py` (New)
+- `TASK_BOARD.md` (Updated)
+- `agent_comms/builder_output.md` (Updated)
+
+**Next Steps:**
+- Integration into UI (Streamlit).
+
 # SESSION 23 — EDITOR FIXES SUMMARY
 
 ## Sprint 23A: Vault Cleanup ✅ (Junie)
@@ -128,6 +149,24 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 
 **Next Steps:**
 - Ready for Session 44B (GIT-HOOKS)
+---
+
+### Session 44D — Visual Debugging Protocol (2026-04-01)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Visual Debugging Protocol → Ditambah ke `.junie/guidelines.md` untuk membolehkan analisis imej dalam terminal.
+
+**Files Modified:**
+- `.junie/guidelines.md` (ditambah seksyen baru)
+
+**Git Status:**
+- Commit: `cdd2732`
+- Push: ✅ Success
+
+**Next Steps:**
+- Sesi 45A FAISS RAG (Planned)
 ---
 
 ## Session 44B + 44C — Git Hooks & Watcher — CLOSING SUMMARY (2026-04-01)

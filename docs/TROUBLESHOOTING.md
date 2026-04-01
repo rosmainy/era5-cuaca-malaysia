@@ -429,6 +429,32 @@ pip-sync
 
 ---
 
+### 8. Git Hooks & Continuous Testing
+
+#### **Issue:** "Commit rejected by pre-commit hook"
+**Symptoms:**
+- `git commit` fails with error: `🛑 Commit rejected. Please optimize your code to reach score >= 0.75`
+- `Quality Gate: Checking staged Python files...`
+
+**Solutions:**
+- **Optimize Code**: Check `logs/hook-quality-log.json` to see which metrics failed (Memory, File Size, or Correctness).
+- **In-place Mutation**: Ensure you are using `copy.deepcopy()` for GeoJSON objects (Correctness check).
+- **Precision**: Reduce coordinate precision (File Size check).
+- **Manual Bypass** (Emergency only): `git commit -m "..." --no-verify`
+
+#### **Issue:** "pytest-watch (ptw) hanging in WSL"
+**Symptoms:**
+- `Watching tests/...` shows but nothing happens on file save.
+- High CPU usage by `watchdog`.
+
+**Solutions:**
+- **Manual Trigger**: Press `Enter` in the ptw terminal to force a run.
+- **Check Paths**: Ensure you are running from the project root `/mnt/c/Users/rosma/era5-cuaca-malaysia`.
+- **WSL/Windows Notification**: WSL sometimes misses Windows file system events. Try `ptw --poll` if events are missed.
+- **Restart Watcher**: `bash scripts/start-watch-mode.sh`
+
+---
+
 ## 🛠️ DEBUGGING TOOLS
 
 ### Enable Debug Logging

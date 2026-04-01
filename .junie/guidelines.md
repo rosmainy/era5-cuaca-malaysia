@@ -420,3 +420,9 @@ Before session ends, ALWAYS:
 11. Vault count must stay 82+ (knowledge only grows, never shrinks)
 12. All vault filenames kebab-case.md (Lesson #63)
 13. YAML frontmatter required in all knowledge/ files
+
+### Continuous Testing Protocol
+- Use ptw (pytest-watch) for file-save triggered testing
+- Start watcher: bash scripts/start-watch-mode.sh
+- Watcher runs in dedicated terminal (not background)
+- Always verify 142P 2S before committing

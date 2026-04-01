@@ -27,3 +27,6 @@
 "event_logs:blocks:cleaned": {"key":"blocks:cleaned","ct":13,"first_at":1774099831503,"last_at":1775017629577,"class_name":"EventLog"},
 "event_logs:sources:imported": {"key":"sources:imported","ct":1503,"first_at":1774099769969,"last_at":1775017632659,"class_name":"EventLog"},
 "event_logs:item:embedded": {"key":"item:embedded","ct":4308,"first_at":1774099823564,"last_at":1775017639161,"class_name":"EventLog"},
+"event_logs:sources:created": {"key":"sources:created","ct":104,"first_at":1775017619092,"last_at":1775023519692,"class_name":"EventLog","event_sources":{"obsidian:vault.create":104}},
+"event_logs:sources:imported": {"key":"sources:imported","ct":1504,"first_at":1774099769969,"last_at":1775023533555,"class_name":"EventLog"},
+"event_logs:item:embedded": {"key":"item:embedded","ct":4315,"first_at":1774099823564,"last_at":1775023535954,"class_name":"EventLog"},

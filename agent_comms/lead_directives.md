@@ -105,7 +105,6 @@ Target GSD Score: 9.5+
 **Commits:** 28a4c1e, 5b7d9f2, f3e2d1a
 **Next Sprint:** 44B-GIT-HOOKS (Local Events)
 ---
-
 ## Session 44B + 44C — SPRINT CLOSED (2026-04-01)
 **Sprint:** 44B-GIT-HOOKS + 44C-PYTEST-WATCH
 **Status:** ✅ COMPLETE
@@ -117,4 +116,20 @@ Target GSD Score: 9.5+
 - Guidelines: Updated with Continuous Testing Protocol
 **Metrics:** Orchestration Pillar 80% → 90%
 **Next Sprint:** 45A-FAISS-RAG (Autonomous Knowledge Retrieval)
+---
+
+---
+## Session 45A-FAISS-RAG — SPRINT CLOSED (2026-04-01)
+**Sprint:** 45A FAISS RAG
+**Status:** ✅ COMPLETE
+**Closed by:** Junie (Acting Lead)
+**Accomplishments:**
+- torch 2.5.1+cpu installed (CPU-only, no CUDA)
+- FAISS vault search: src/utils/faiss_vault_search.py
+- Index builder: scripts/build_faiss_index.py
+- 101 vault files indexed, <1s search latency
+- HF cache moved to native WSL (/home/rosma/.cache/)
+- Lesson #194 added (WSL I/O bottleneck)
+**Metrics:** RAG Pillar 30% → 55%, Overall 71% → 77%
+**Next Sprint:** 45B Eval Framework (tonight)
 ---

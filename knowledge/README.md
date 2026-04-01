@@ -33,17 +33,18 @@ COMPOUND → Next session agent is smarter
 REPEAT → Knowledge grows, competitors cannot replicate
 ---
 
-## Structure (Session 43A COMPLETE)
-- **00-inbox/**: 42 files (Discovery, research, pilot logs)
+## Structure (Session 45A COMPLETE)
+- **00-inbox/**: 46 files (Discovery, research, pilot logs)
 - **10-agents/**: 4 files (Agent profiles, tool configs)
 - **20-codex/**: 6 files (Domain maps, MOCs)
-- **30-engine/**: 39 files (Production patterns and SOPs)
+- **30-engine/**: 42 files (Production patterns and SOPs)
 - **40-projects/**: 3 files (Project history, memory)
 - **README**: 1 file (this file)
-- **Total**: **95 files total** (Session 43A research + Junie CLI audit) ✅
+- **Total**: **102 files total** (Session 45A FAISS RAG live) ✅
 - **Vault Status**: 100% HEALTHY (filesystem = git = Obsidian)
 
 ## Recent Updates
+- **Session 45A (2026-04-01):** FAISS RAG live. torch CPU-only fix. 101 vault files indexed. HF cache moved to native WSL filesystem.
 - **Session 43A (2026-03-31):** +17 new files in total (94 unique .md + README)
   - junie-cli-deep-research.md (Strategic discovery)
   - junie-cli-complete-skill-inventory.md (180+ skills)

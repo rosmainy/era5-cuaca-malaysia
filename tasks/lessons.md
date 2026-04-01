@@ -1048,6 +1048,13 @@ Removing metadata properties (HASC, ISO) saves memory.
 **Command:** `python -m pip install torch --index-url https://download.pytorch.org/whl/cpu --no-cache-dir`
 **Rule:** CUDA is not needed in WSL development environment; prefer CPU-only wheels for stability.
 
+**GOLDEN RULE (easy recall):**
+  "CUDA packages = WSL enemy 🔥"
+  "CPU-only = WSL friend ✅"
+
+  When in doubt in WSL:
+  ALWAYS add: --index-url https://download.pytorch.org/whl/cpu
+
 ### Lesson #192 — Junie terminal accepts images via paste
 **Session:** 44C
 **Discovery:** Junie (PyCharm) and Gemini CLI terminals are image-capable.

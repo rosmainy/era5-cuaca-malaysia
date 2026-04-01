@@ -42,3 +42,13 @@ No CUDA packages downloaded
 - Session 45A FAISS RAG
 - Lesson #191
 - [[faiss-rag-pattern]] (pending)
+
+## Golden Rule
+> "CUDA packages = WSL enemy 🔥"
+> "CPU-only = WSL friend ✅"
+
+Apply to ANY large ML package in WSL:
+- torch ✅
+- torchvision ✅  
+- torchaudio ✅
+Always check: does this package have +cpu variant?

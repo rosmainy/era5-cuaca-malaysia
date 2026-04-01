@@ -426,3 +426,13 @@ Before session ends, ALWAYS:
 - Start watcher: bash scripts/start-watch-mode.sh
 - Watcher runs in dedicated terminal (not background)
 - Always verify 142P 2S before committing
+
+## Visual Debugging Protocol
+- Junie terminal ACCEPTS images via paste (PNG, JPG, 
+  GIF, WEBP, SVG, BMP)
+- Use for: error screenshots, UI review, 
+  output validation, PyCharm inspection warnings
+- Workflow: Screenshot → paste into Junie terminal
+  → instant visual analysis → fix → commit
+- Also available: Gemini CLI (same image capability)
+- Claude Web (arena.ai): text + PDF only (no images)

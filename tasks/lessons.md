@@ -1024,6 +1024,19 @@ Removing metadata properties (HASC, ISO) saves memory.
 ### Lesson #188 — GitHub Actions: Event-Driven CI
 **Session:** 44A
 **Stack:** .github/workflows/ci.yml (ubuntu-latest, python 3.12)
+**Rule:** Use `PYTHONPATH=.` in CI environment to resolve `src` imports correctly.
+
+### Lesson #189 — Pre-commit Hooks as Autonomous Quality Gate
+**Session:** 44B
+**Tool:** .git/hooks/pre-commit
+**Rule:** Catch performance/mutation regressions at the source. Scores < 0.75 are BLOCKED.
+**Reference:** knowledge/30-engine/git-hooks-quality-gate.md
+
+### Lesson #190 — pytest-watch: Continuous Feedback Loop
+**Session:** 44C
+**Tool:** pytest-watch (ptw)
+**Rule:** Run tests on every file save. In WSL, use `ptw tests/` for focused monitoring.
+**Rule:** Ensure `pytest-watch` is in `requirements.txt` to maintain environment consistency.
 **Rule:** Every push/PR triggers CI. Automated tests + composite scoring.
 **Impact:** Orchestration 60% → 80% (Pipeline v4.0)
 **Link:** .github/workflows/ci.yml

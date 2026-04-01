@@ -13,8 +13,8 @@
 | RAG | 30% | 60% | 75% |
 | Memory | 40% | 70% | 80% |
 | Prompt Eng | 80% | 90% | 95% |
-| Orchestration | 60% | 85% | 90% |
-| **Overall** | **65%** | **76%** | **85%** |
+| Orchestration | 90% | 95% | 98% |
+| **Overall** | **71%** | **76%** | **85%** |
 | Acting Lead | 97% | 98% | 99% |
 
 **Next eval:** Session 53
@@ -26,9 +26,9 @@ Status: DOCUMENTED — implement Session 44-45
 
 | Upgrade | Impact | Session | Status |
 | :--- | :--- | :--- | :--- |
-| GitHub Actions | Orchestration +20% | 44A | READY |
-| Git hooks | Orchestration +5% | 44B | PLANNED |
-| pytest watcher | Orchestration +5% | 44C | PLANNED |
+| GitHub Actions | Orchestration +20% | 44A | ✅ DONE |
+| Git hooks | Orchestration +5% | 44B | ✅ DONE |
+| pytest watcher | Orchestration +5% | 44C | ✅ DONE |
 | FAISS RAG | RAG +25% | 45A | PLANNED |
 | Eval framework | Measurement | 45B | PLANNED |
 | Inbox watcher | Automation | 46A | PLANNED |

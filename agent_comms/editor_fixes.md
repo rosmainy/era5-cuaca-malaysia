@@ -130,6 +130,26 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 - Ready for Session 44B (GIT-HOOKS)
 ---
 
+## Session 44B + 44C — Git Hooks & Watcher — CLOSING SUMMARY (2026-04-01)
+
+**Status:** ✅ Siap (All sprints complete)
+
+**Issues Fixed / Features Added:**
+1. **Git Hooks Quality Gate** → Local pre-commit check (Score >= 0.75) → `.git/hooks/pre-commit`
+2. **Hook Installer** → `scripts/install-git-hooks.sh`
+3. **Continuous Testing** → `pytest-watch` (ptw) installed → `scripts/start-watch-mode.sh`
+4. **Pattern Documentation** → `knowledge/30-engine/git-hooks-quality-gate.md`
+5. **Guidelines Update** → Added Continuous Testing Protocol to `.junie/guidelines.md`
+6. **Troubleshooting Update** → Added Git Hooks/ptw section to `docs/TROUBLESHOOTING.md`
+
+**Next Steps:**
+- Pindah ke Sesi 45A untuk integrasi FAISS RAG (Autonomous Knowledge Retrieval).
+- Monitor CI dan Git hooks dalam kitaran pembangunan seterusnya.
+- Guna `bash scripts/start-watch-mode.sh` semasa kod untuk maklum balas pantas.
+
+**Impact:** Orchestration 80% → 90%
+---
+
 ---
 
 ## Sprint 37-PATTERNS: Extract 5 Patterns ✅ (Junie)

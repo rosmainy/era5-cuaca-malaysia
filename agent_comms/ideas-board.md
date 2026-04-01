@@ -63,7 +63,7 @@ Setiap agent boleh tambah idea dalam format ini:
   Tests run on every commit. No human needed for routine checks.
 **Effort:** Small (~30 min setup)
 **Priority:** HIGH
-**Status:** NEW — Session 44A planned
+**Status:** ADOPTED ✅ + DONE (Session 44A — GitHub Actions CI installed)
 **Notes:** Junie CLI v0.888.219 confirmed ready.
   Reference: knowledge/00-inbox/junie-cli-deep-research.md
 
@@ -78,7 +78,7 @@ Setiap agent boleh tambah idea dalam format ini:
   No visual quality loss (5-6 decimal places = 1 meter precision).
 **Effort:** Small (1-2 hours implementation)
 **Priority:** HIGH
-**Status:** NEW — Session 43B implementation
+**Status:** ADOPTED ✅ + DONE (Session 43B — coordinate precision reduced to 4 decimal)
 **Notes:** Douglas-Peucker as second technique.
   Reference: knowledge/00-inbox/map-generator-research.md
 
@@ -92,7 +92,7 @@ Setiap agent boleh tambah idea dalam format ini:
   Silent data corruption — hard to debug in production.
 **Effort:** Small (<30 min fix)
 **Priority:** HIGH
-**Status:** NEW — Session 43B fix planned
+**Status:** ADOPTED ✅ + DONE (Session 43B — deepcopy fix applied, iteration 5)
 **Notes:** Lines 95-96 in map_generator.py
   Fix: use copy.deepcopy(self.geojson_data)
   Reference: knowledge/00-inbox/map-generator-optimization-analysis.md
@@ -111,8 +111,8 @@ Setiap agent boleh tambah idea dalam format ini:
 
 | Session | Ideas Reviewed | Adopted | Rejected | Pending |
 |---------|---------------|---------|----------|---------|
-| 43B | 5 | 2 | 0 | 3 | 
-| *next* | *TBD* | *TBD* | *TBD* | *TBD* |
+| 43B | 5 | 2 | 0 | 3 |
+| 45B | 12 | 6 | 0 | 4 |
 
 ---
 
@@ -135,7 +135,7 @@ Setiap agent boleh tambah idea dalam format ini:
 4. Archive ke REVIEWED IDEAS selepas decision
 
 ---
-*Last updated: 2026-03-31 (Session 43B)*
+*Last updated: 2026-04-01 (Session 45B — Lead review via Antigravity)*
 *File created by: Junie (Builder B)*
 *On instruction from: Lead Agent (Claude Web)*
 
@@ -151,7 +151,7 @@ Setiap agent boleh tambah idea dalam format ini:
   Identify gaps awal sebelum emergency.
 **Effort:** Small (15 min test, automated possible)
 **Priority:** MEDIUM
-**Status:** NEW
+**Status:** ADOPTED ✅ (eval scheduled Session 53)
 **Notes:** First evaluation: 97% (Session 43B).
   Next evaluation: Session 53 (10 sessions later).
   Reference: knowledge/00-inbox/junie-acting-lead-evaluation.md
@@ -180,9 +180,10 @@ Setiap agent boleh tambah idea dalam format ini:
   Ensure backup always current.
 **Effort:** Small (15 min test)
 **Priority:** MEDIUM
-**Status:** NEW — Session 53 next eval
+**Status:** MERGED with IDEA-006 (duplicate)
 **Notes:** Current score: 97% (Session 43B). Target Session 53: 98%+.
   Format: Same blind test, 5 questions.
+**Merged:** Duplicate of IDEA-006. Same concept. Tracking under IDEA-006.
 
 ### IDEA-009
 **Agent:** Lead (Claude Web) + Tuan vision
@@ -241,3 +242,22 @@ Then package and sell the OS.
 **Effort:** Medium (Explore Session 46)
 **Priority:** MEDIUM
 **Status:** NEW
+
+
+### IDEA-013
+**Agent:** Lead (Antigravity — Claude Opus 4.6)
+**Date:** 2026-04-01
+**Session:** 45B
+**Category:** Workflow
+**Idea:** Automated ideas-board sync at session end
+**Why useful:** Ideas #003-005 were DONE for 2 sessions 
+  but never updated in ideas-board.md. 
+  Manual tracking = stale data.
+  Solution: Add to SESSION END PROTOCOL — 
+  Junie checks ideas-board for any NEW ideas 
+  that match completed TASK_BOARD items.
+**Effort:** Small (<15 min to add protocol step)
+**Priority:** MEDIUM
+**Status:** NEW
+**Notes:** Pattern: same as TASK_BOARD metric sync.
+  If we auto-sync metrics, we should auto-sync ideas too.

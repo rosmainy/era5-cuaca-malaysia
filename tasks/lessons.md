@@ -1040,3 +1040,24 @@ Removing metadata properties (HASC, ISO) saves memory.
 **Rule:** Every push/PR triggers CI. Automated tests + composite scoring.
 **Impact:** Orchestration 60% → 80% (Pipeline v4.0)
 **Link:** .github/workflows/ci.yml
+
+### Lesson #191 — torch WSL installation — CPU-only mandatory
+**Session:** 45A
+**Problem:** Default pip install torch downloads CUDA packages (1.1GB total), leading to WSL timeouts (300s).
+**Solution:** Use CPU-only index URL for faster installation (~180MB).
+**Command:** `python -m pip install torch --index-url https://download.pytorch.org/whl/cpu --no-cache-dir`
+**Rule:** CUDA is not needed in WSL development environment; prefer CPU-only wheels for stability.
+
+### Lesson #192 — Junie terminal accepts images via paste
+**Session:** 44C
+**Discovery:** Junie (PyCharm) and Gemini CLI terminals are image-capable.
+**Formats:** PNG, JPG, GIF, WEBP, SVG, BMP.
+**Workflow:** Screenshot → paste into terminal → instant visual analysis (error diagnosis, UI review).
+**Impact:** $0 visual analysis loop.
+
+### Lesson #193 — Antigravity IDE = Lead Platform Upgrade
+**Session:** 44C
+**Platform:** Antigravity (VS Code compatible).
+**Capabilities:** Claude Opus 4.6 Thinking, direct file tree access, Obsidian plugin, 6 models in one IDE.
+**Rule:** Use Antigravity for zero-paste setup and multi-model orchestration.
+**Impact:** Pipeline v5.0 (Transitioning from arena.ai).

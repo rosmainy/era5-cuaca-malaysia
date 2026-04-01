@@ -202,3 +202,42 @@ Option C: White-label untuk agencies
 ERA5 as proof of concept.
 Then package and sell the OS.
 **Reference:** knowledge/00-inbox/falaktech-ai-os-vision.md
+
+### IDEA-010
+**Agent:** Reviewer (Gemini)
+**Date:** 2026-04-01
+**Session:** 44C
+**Category:** Platform
+**Idea:** Antigravity Multi-Model Orchestration
+**Why useful:** Antigravity has 6 models in one workspace.
+  Potential: Assign different models to different tasks within same session (Opus for strategy, Gemini for research).
+  Zero context switching.
+**Effort:** Medium (Explore Session 46)
+**Priority:** HIGH
+**Status:** NEW
+**Notes:** Transition to Pipeline v5.0.
+
+### IDEA-011
+**Agent:** Reviewer (Gemini)
+**Date:** 2026-04-01
+**Session:** 44C
+**Category:** Tool
+**Idea:** Image-based Test Result Validation
+**Why useful:** Junie + Gemini can read screenshots.
+  Future workflow: pytest output screenshot → paste to Junie → auto-diagnose failures.
+  Fully autonomous error resolution loop.
+**Effort:** Medium (Explore Session 47)
+**Priority:** HIGH
+**Status:** NEW
+
+### IDEA-012
+**Agent:** Reviewer (Gemini)
+**Date:** 2026-04-01
+**Session:** 44C
+**Category:** Workflow
+**Idea:** Antigravity Agent Manager Exploration
+**Why useful:** Antigravity has "Open Agent Manager" button.
+  Potential replacement for manual agent_comms/ file coordination if multi-agent coordination is supported within single IDE.
+**Effort:** Medium (Explore Session 46)
+**Priority:** MEDIUM
+**Status:** NEW

@@ -1504,28 +1504,34 @@ Session 42+: Factory produces products
 Each product: Better + faster than previous
 Month 6: 8 products vs 3 products (old way)
 
-## Metrics (Session 43B FULLY COMPLETE)
-- Pipeline: v4.0 (GSD + 69 Skills + MCP Patterns)
-- AI OS Version: v1.0 (conceptual — implement S44-45)
-- Vault Files: 95 files
-- 30-engine/ SOPs: 39
-- Lessons: 185 (Lesson #185 VERIFIED)
-- Session: 43B (FULLY COMPLETE)
-- Tests: 142/144 (142P, 2S)
-- Pipeline Resilience: 90%+ (Junie: 97%)
-- Junie Acting Lead: VERIFIED CAPABLE ✅
-- ECC Skills: 69 ACTIVE / 135+ AVAILABLE
-- GSD Version: v1.30.0 (57 commands, 4 hooks)
-- ERA5 Progress: 93% + Streamlit UI ready
-- Builder Engine: MiniMax M2.5 (80.2% SWE-Bench)
-- Junie CLI: v0.888.219 (180+ skills, GitHub Actions native)
-- autoresearch Baseline: 0.0130s (map_generator.py)
-- Lead Backup: Junie = Acting Lead (Lesson #180)
-- PDF Protocol: CLAUDE_WEB_LEAD.pdf (arena.ai confirmed ✅)
-- Cost: </dev/null MAINTAINED
+## Metrics (Session 44C COMPLETE)
+- Pipeline: v4.1 (CI + Hooks + Watcher)
+- Vault Files: ~102 files
+- 30-engine/ SOPs: 42
+- Lessons: 190
+- Session: 44C (COMPLETE) → 45A IN PROGRESS
+- Junie Orchestration: 90% (exceeded S50 target)
+- Junie Overall: ~71%
+- GSD Version: v1.30.0 (unchanged)
 - Last Updated: 2026-04-01
-- Next Session: 44 (GitHub Actions + AI OS Upgrade 1)
-- Primary Mission: autoresearch Pilot ACTIVE
+- Next Session: 45A (FAISS RAG — IN PROGRESS)
+- Lead Platform: Antigravity (Claude Opus 4.6) — CONFIRMED
+
+## Platform Update — Pipeline v5.0 (2026-04-01)
+- Lead platform: Antigravity IDE (replaces arena.ai)
+- Model upgrade: Sonnet → Claude Opus 4.6 Thinking
+- File access: Direct file tree (no PDF paste)
+- Obsidian plugin: Installed (Obsidian for Cursor)
+- Cost: $0 maintained
+- arena.ai: Backup Lead only
+- Migration: Complete after Session 45A
+
+## New Capabilities Discovered (Session 44C)
+- Junie terminal: Image paste capable (PNG/JPG/GIF/WEBP)
+- Gemini CLI: Image paste capable
+- Visual debugging: Screenshot → paste → instant analysis
+- torch WSL: CPU-only install mandatory
+  (--index-url https://download.pytorch.org/whl/cpu)
 ## PRIMARY MISSION — autoresearch Pattern (2026-03-30)
 
 ### Decision

@@ -261,3 +261,58 @@ Then package and sell the OS.
 **Status:** NEW
 **Notes:** Pattern: same as TASK_BOARD metric sync.
   If we auto-sync metrics, we should auto-sync ideas too.
+
+### IDEA-014
+**Agent:** Lead (Antigravity — Claude Opus 4.6)
+**Date:** 2026-04-02
+**Session:** 45B
+**Category:** Architecture
+**Idea:** Selective adoption of antigravity-awesome-skills (Phased)
+**Why useful:** Repository has 1,340+ skills (29k stars, MIT).
+  Gemini research shows ~255 engineering-relevant skills.
+  Currently identified: 10 gap-fillers, est. 20-30 more complementary.
+  FalakTech has 69 skills now — target: 90-100 curated skills.
+**Effort:** Medium (Phase 1: 1hr, Phase 2: 2hr)
+**Priority:** HIGH
+**Status:** NEW — Session 47 planned 
+
+**Phase Plan:**
+  Phase 1 (Session 47): Install TOP 10 gap-fillers manually
+    1. security-auditor → Gemini
+    2. test-driven-development → Claude Code + Junie
+    3. create-pr → Junie
+    4. systematic-debugging → All agents
+    5. obsidian-clipper-template-creator → Gemini + Lead
+    6. error-detective → Claude Code
+    7. vulnerability-scanner → Gemini
+    8. git-advanced-workflows → Junie
+    9. test-fixing → Junie
+    10. ai-engineer → Claude Code
+
+  Phase 2 (Session 48): Deep catalog scan for complementary skills
+    Gemini to scan FULL CATALOG.md for:
+    - Python patterns (beyond what we have)
+    - Data pipeline / geospatial skills
+    - Performance optimization
+    - Documentation generation
+    - Code review patterns
+    - Testing patterns (beyond TDD)
+    - DevOps/CI (beyond what we have)
+    Target: identify 20-30 more skills → total ~100 curated
+
+  Phase 3 (Session 49): Integration test
+    - Verify no context overload
+    - Benchmark startup time before/after
+    - Remove any that degrade performance
+    - Update skill count in README and TASK_BOARD
+
+**Rules:**
+  ❌ NEVER use npx bulk install (overwrites our structure)
+  ❌ NEVER install marketing/SEO/CRM skills
+  ✅ Manual copy SKILL.md files only
+  ✅ Test 5 at a time, verify stability
+  ✅ Maintain $0 cost (MIT license verified)
+
+**Source:** https://github.com/sickn33/antigravity-awesome-skills
+**Gemini Research:** agent_comms/reviewer_feedback.md (Session 45B)
+**Reference:** knowledge/00-inbox/ecc-api-skills-audit.md

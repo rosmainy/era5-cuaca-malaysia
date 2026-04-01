@@ -1065,6 +1065,19 @@ Removing metadata properties (HASC, ISO) saves memory.
 ### Lesson #193 — Antigravity IDE = Lead Platform Upgrade
 **Session:** 44C
 **Platform:** Antigravity (VS Code compatible).
+**Models FREE:** Opus 4.6, Sonnet 4.6, Gemini 3.1 Pro, Gemini Flash, GPT-OSS 120B.
 **Capabilities:** Claude Opus 4.6 Thinking, direct file tree access, Obsidian plugin, 6 models in one IDE.
+**Key capability:** Direct file tree (no PDF paste). Setup: 5 min → 30 seconds.
+**Test result:**
+- 3 files read correctly ✅
+- Stale metrics detected independently ✅
+- v5.0 protocol proposed unprompted ✅
+
 **Rule:** Use Antigravity for zero-paste setup and multi-model orchestration.
-**Impact:** Pipeline v5.0 (Transitioning from arena.ai).
+**Impact:** Pipeline v4.1 → v5.0 (Transitioning from arena.ai). arena.ai = backup only.
+
+**GOLDEN QUOTE:**
+> "Lead goes from blind brain that needs hand-feeding to fully sighted brain with direct vault access"
+> — Claude Opus 4.6, Antigravity, 2026-04-01
+
+**Reference:** [[pipeline-v5-0-lead-protocol]]

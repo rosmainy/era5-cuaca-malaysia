@@ -514,6 +514,27 @@ Session 50+: Evaluate Full (135+) if needed
 
 ---
 
+## ⭐ PRIMARY LEAD — Antigravity (Pipeline v5.0)
+**Platform:** Antigravity IDE
+**Model:** Claude Opus 4.6 Thinking (FREE)
+**File access:** Direct (no PDF paste)
+**Active:** Session 46+
+
+**Start prompt:** Read IN ORDER:
+1. tasks/lessons.md (last 20 lines)
+2. TASK_BOARD.md
+3. agent_comms/lead_directives.md
+4. knowledge/README.md
+
+Reply with: session, lessons, vault, next sprint, stale metrics, Ready
+
+## ⚡ BACKUP LEAD — arena.ai
+**Status:** Backup only (Session 46+)
+**Use:** If Antigravity unavailable
+**Setup:** Paste CLAUDE_WEB_LEAD.pdf + TASK_BOARD.md
+
+---
+
 ## SESSION START PROTOCOL (EVERY SESSION)
 
 ### Claude Web (Lead) — arena.ai

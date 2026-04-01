@@ -1,0 +1,66 @@
+details:
+- expected: era5_api
+  hit: 0
+  latency_ms: 283.22339057922363
+  pass: false
+  query: How to download ERA5 data
+  similarity_score: 1.4644718170166016
+- expected: coordinate-order
+  hit: 1
+  latency_ms: 19.176721572875977
+  pass: true
+  query: coordinate order lat lon
+  similarity_score: 0.8792579174041748
+- expected: pipeline-v3-7-dual-builder
+  hit: 1
+  latency_ms: 16.78752899169922
+  pass: true
+  query: pipeline dual builder
+  similarity_score: 1.0347909927368164
+- expected: gsd-related
+  hit: 0
+  latency_ms: 13.840913772583008
+  pass: false
+  query: context rot solution
+  similarity_score: 1.3491822481155396
+- expected: mock-isolation-external-only
+  hit: 1
+  latency_ms: 11.797666549682617
+  pass: true
+  query: mock isolation testing
+  similarity_score: 0.8154494762420654
+- expected: tavily-mcp-configuration-lifecycle
+  hit: 1
+  latency_ms: 14.443397521972656
+  pass: true
+  query: Tavily MCP configuration
+  similarity_score: 0.8124009966850281
+- expected: polygon-enclave-sorting
+  hit: 1
+  latency_ms: 13.503074645996094
+  pass: true
+  query: polygon enclave sorting
+  similarity_score: 0.8057580590248108
+- expected: cost-effective-model-switching
+  hit: 1
+  latency_ms: 11.440277099609375
+  pass: true
+  query: cost effective model switching
+  similarity_score: 1.2537734508514404
+- expected: pre-sprint-analyst-pattern
+  hit: 1
+  latency_ms: 10.63680648803711
+  pass: true
+  query: pre sprint analyst pattern
+  similarity_score: 0.9484108686447144
+- expected: vaultbridge-pattern
+  hit: 1
+  latency_ms: 12.109518051147461
+  pass: true
+  query: vault bridge REST fallback
+  similarity_score: 1.0487934350967407
+summary:
+  avg_latency_ms: 40.695929527282715
+  avg_top1_similarity: 1.0412289261817933
+  precision_at_5: 0.8
+  timestamp: '2026-04-01 23:22:05'

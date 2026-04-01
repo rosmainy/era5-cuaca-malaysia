@@ -1,3 +1,27 @@
+## Session 45B-A — RAG Evaluation Results
+
+**Status:** ✅ Evaluation Framework Complete & Baseline Metrics Recorded
+
+**What was built:**
+1. **`scripts/eval_rag.py`:** A comprehensive evaluation script with 10 test queries and ground truth mappings.
+2. **Metrics Tracking:** Precision@5, average latency, and average similarity (L2 distance) now tracked.
+3. **Automated Baseline:** Baseline results generated and saved to `models/rag_eval_results.yaml`.
+
+**Baseline Results (Session 45B-A):**
+- **Precision@5:** 0.80 (8/10 hits) — **Target: >= 0.70** ✅
+- **Avg Latency:** 40.70ms — **Target: < 1000ms** ✅
+- **Avg Similarity (L2):** 1.0412 — **Target: < 2.0** ✅
+- **Overall Status:** **PASS**
+
+**Evaluation Details:**
+- **Hits:** 8/10 (Queries like "coordinate order", "pipeline dual builder", "Tavily configuration" passed).
+- **Misses:** 2/10 ("How to download ERA5 data" and "context rot solution" missed ground truth).
+- **Latency:** Extremely fast (<50ms average) due to native Linux Hugging Face cache.
+
+**Next Steps:**
+- Investigate the 2 misses to improve retrieval relevance (refine embeddings or metadata).
+- Integrate the evaluator into the CI pipeline.
+
 ## Session 45A — FAISS RAG Builder Report
 
 **Status:** ✅ FAISS RAG System Live

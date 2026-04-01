@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 133)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 196)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -14,6 +14,8 @@
 | 2026-03-16 | Variable name mismatch: assigned `dataset`, used `ds` | ALWAYS use consistent variable names. Pick ONE name, use it everywhere in the function |
 | 2026-03-16 | point_in_state() returned Selangor for KL coordinates | #135: Federal territories (KL/PJY/LBN) are enclaves. ALWAYS sort polygons by area ascending before checking |
 | 2026-03-16 | shapely Point(lat, lon) wrong order | shapely Point takes (lon, lat) NOT (lat, lon). ALWAYS explicit: Point(longitude, latitude) |
+| 2026-04-01 | RAG retrieval evaluation required manual verification | #195: Implement automated RAG evaluation (`scripts/eval_rag.py`) with ground truth mapping for objective precision measurement. |
+| 2026-04-01 | HF_HOME default path issues | #196: ALWAYS set `HF_HOME` environment variable before importing transformers/sentence-transformers to avoid permission/space issues in home directory. |
 | 2026-03-16 | Test coordinates outside actual polygon | ALWAYS use representative_point() or verify coordinates against actual GeoJSON polygon before writing tests |
 | 2026-03-16 | requirements.txt had UTF-16LE BOM encoding | ALWAYS save text files as UTF-8 without BOM |
 | 2026-03-16 | @staticmethod conversion broke variable references | When converting to @staticmethod, ALWAYS verify all variable references still work. Remove `self` param AND check no `self.xxx` usage remains |

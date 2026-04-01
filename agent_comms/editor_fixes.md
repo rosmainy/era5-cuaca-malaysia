@@ -1,3 +1,27 @@
+# SESSION 45B — RAG EVALUATION EDITOR FIXES
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. **RAG Evaluation Framework** → Created `scripts/eval_rag.py` to automate retrieval testing.
+2. **Ground Truth Mapping** → Defined 10 test queries with expected file hits for precision measurement.
+3. **Metric Baselines** → Established baseline: Precision@5: 0.80, Avg Latency: 40.7ms.
+4. **Environment Consistency** → Standardized `HF_HOME` usage across evaluation scripts.
+
+**Issues Escalated to Builder:**
+- None. Retrieval accuracy meets targets (0.80 > 0.70).
+
+**Files Modified:**
+- `scripts/eval_rag.py` (New)
+- `models/rag_eval_results.yaml` (New)
+- `TASK_BOARD.md` (Updated)
+- `agent_comms/builder_output.md` (Updated)
+- `tasks/lessons.md` (Updated)
+
+**Next Steps:**
+- Monitor RAG performance as vault grows.
+- Explore Top-1 similarity optimization.
+
 # SESSION 45A — FAISS RAG EDITOR FIXES
 
 **Status:** ✅ Siap

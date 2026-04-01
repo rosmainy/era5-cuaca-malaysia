@@ -395,11 +395,30 @@ USE THIS INSTEAD:
 This is expected behavior per Lesson #129 (VaultBridge pattern).
 You have FULL vault access via file path — no REST needed.
 
-## SESSION END PROTOCOL
-Before session ends, ALWAYS:
-1. Update agent_comms/editor_fixes.md with what was fixed
-2. Update TASK_BOARD.md if task status changed
-3. Note any issues escalated to Builder in editor_fixes.md under "## ESCALATED"
+## SESSION END PROTOCOL (Lesson #198)
+When Tuan says "update semua fail" or before session ends, ALWAYS:
+
+### Mandatory (every session):
+1. **TASK_BOARD.md** — session status, lesson count, pillar scores
+2. **agent_comms/lead_directives.md** — append sprint closure
+3. **agent_comms/builder_output.md** — summarize what was built
+
+### Conditional (if changed this session):
+4. **tasks/lessons.md** — append new lessons
+5. **knowledge/README.md** — update vault file count
+6. **CLAUDE_WEB_LEAD.md** — sync metrics section
+7. **agent_comms/ideas-board.md** — add new ideas discovered
+8. **agent_comms/reviewer_feedback.md** — if review happened
+
+### Verification (before commit):
+! find /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge -name "*.md" | wc -l
+! grep -c "^### Lesson" /mnt/c/Users/rosma/era5-cuaca-malaysia/tasks/lessons.md
+Cross-check: vault count, lesson count, and TASK_BOARD all match.
+
+### Commit:
+! git add -A
+! git commit -m "chore: session end sync [SESSION_ID]"
+! git push origin main
 ## Session 42 Principles (From Lead — Persist Permanently)
 
 ### File Tree Abstraction (NON-NEGOTIABLE)

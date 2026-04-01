@@ -1103,6 +1103,23 @@ Removing metadata properties (HASC, ISO) saves memory.
   writes/updates properties.
 **Reference:** src/visualization/map_generator.py, Session 43B
 
+### Lesson #198 — "Update semua fail" = 8 specific files
+**Date:** 2026-04-02 | **Session:** 45B
+**Trigger:** When Tuan says "update semua fail" or "sync all files"
+**Rule:** Update these files IN ORDER:
+  1. TASK_BOARD.md (session status, lesson count, metrics)
+  2. agent_comms/lead_directives.md (close sprint, note next)
+  3. agent_comms/builder_output.md (what was built)
+  4. tasks/lessons.md (new lessons if any)
+  5. knowledge/README.md (vault count via: find knowledge -name "*.md" | wc -l)
+  6. CLAUDE_WEB_LEAD.md (sync metrics with TASK_BOARD)
+  7. agent_comms/ideas-board.md (new ideas if any)
+  8. agent_comms/reviewer_feedback.md (if review happened)
+**Verify:** All counts match across files before commit.
+**Commit:** "chore: session end sync [SESSION_ID]"
+**Why:** Previous sessions had 5 stale metrics across files because
+  end-of-session sync was incomplete. This checklist prevents drift.
+
 ### Lesson #193 — Antigravity IDE = Lead Platform Upgrade
 **Session:** 44C
 **Platform:** Antigravity (VS Code compatible).

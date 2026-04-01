@@ -26,11 +26,38 @@ class MapGenerator:
         """
         try:
             with open(geojson_path, 'r', encoding='utf-8') as f:
-                self.geojson_data = json.load(f)
-            logger.info(f"Loaded GeoJSON data from {geojson_path}")
+                data = json.load(f)
+            
+            # Optimization: Precision reduction for coordinates
+            # Level 4 is usually enough for web maps (~11m accuracy)
+            import copy
+            self.geojson_data = self._reduce_precision(copy.deepcopy(data), precision=4)
+            logger.info(f"Loaded GeoJSON data from {geojson_path} (precision reduced to 4)")
         except Exception as e:
             logger.error(f"Failed to load GeoJSON data: {e}")
             raise
+
+    @staticmethod
+    def _reduce_precision(data: dict, precision: int = 4) -> dict:
+        """Recursively reduce coordinate precision in GeoJSON."""
+        def _round_coords(coords):
+            if isinstance(coords, (int, float)):
+                return round(float(coords), precision)
+            elif isinstance(coords, list):
+                return [_round_coords(c) for c in coords]
+            return coords
+
+        if "features" in data:
+            for feature in data["features"]:
+                if "geometry" in feature and "coordinates" in feature["geometry"]:
+                    feature["geometry"]["coordinates"] = _round_coords(
+                        feature["geometry"]["coordinates"]
+                    )
+                # Remove unnecessary properties to save memory/space
+                # Keep only name for our app
+                name = feature["properties"].get("name")
+                feature["properties"] = {"name": name}
+        return data
 
     def create_precipitation_map(
         self, 
@@ -47,6 +74,15 @@ class MapGenerator:
         Returns:
             A folium.Map object.
         """
+        import copy
+        geojson_to_use = copy.deepcopy(self.geojson_data)
+        
+        for feature in geojson_to_use['features']:
+            state_name = feature['properties'].get('name')
+            precip = state_precip.get(state_name, 0.0)
+            feature['properties']['precipitation'] = f"{precip:.2f} mm"
+            feature['properties']['intensity'] = self._get_intensity_label(precip)
+
         m = folium.Map(
             location=MALAYSIA_CENTER,
             zoom_start=DEFAULT_ZOOM,
@@ -64,12 +100,12 @@ class MapGenerator:
             }
 
         # Add GeoJSON layer
-        geo_json = folium.GeoJson(
-            self.geojson_data,
+        folium.GeoJson(
+            geojson_to_use,
             style_function=style_function,
             tooltip=folium.GeoJsonTooltip(
-                fields=['name'],
-                aliases=['Negeri:'],
+                fields=['name', 'precipitation', 'intensity'],
+                aliases=['Negeri:', 'Hujan:', 'Tahap:'],
                 localize=True,
                 sticky=False,
                 labels=True,
@@ -82,25 +118,6 @@ class MapGenerator:
                 max_width=800,
             )
         ).add_to(m)
-
-        # Update tooltip with precipitation info
-        for feature in self.geojson_data['features']:
-            state_name = feature['properties'].get('name')
-            precip = state_precip.get(state_name, 0.0)
-            intensity = self._get_intensity_label(precip)
-            
-            # This is a bit hacky as Folium's GeoJsonTooltip doesn't easily support 
-            # dynamic content based on external dicts without re-processing the GeoJSON.
-            # But we can inject it into the feature properties temporarily.
-            feature['properties']['precipitation'] = f"{precip:.2f} mm"
-            feature['properties']['intensity'] = intensity
-
-        # Re-create tooltip with the new properties
-        geo_json.tooltip = folium.GeoJsonTooltip(
-            fields=['name', 'precipitation', 'intensity'],
-            aliases=['Negeri:', 'Hujan:', 'Tahap:'],
-            localize=True
-        )
 
         # Add Legend
         legend_html = self._create_legend_html(title)

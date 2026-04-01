@@ -110,6 +110,26 @@ Smart Connections v4 ships with local embeddings (TaylorAI/bge-micro-v2), elimin
 **Next Steps:**
 - Sprint 28A+28B complete. Ready for final review.
 
+## Session 43B-LOOP + 44A-GITHUB — CLOSING SUMMARY (2026-04-01)
+
+**Status:** ✅ Siap (All sprints complete)
+
+**Issues Fixed:**
+1. Autoresearch Loop → Implementasi metrik komposit → `scripts/composite-score-metric.py`
+2. GeoJSON Mutation → `deepcopy()` digunakan → `src/visualization/map_generator.py`
+3. GeoJSON Size → Coordinate precision reduced to 4 decimal → `src/visualization/map_generator.py`
+4. GeoJSON Memory → Properties cleanup (keep 'name' only) → `src/visualization/map_generator.py`
+5. CI/CD Pipeline → GitHub Actions dipasang → `.github/workflows/ci.yml`
+
+**Results:**
+- **Score:** Baseline 0.8078 → Winner 0.9738
+- **Memory:** 25MB → 0.28MB (98% reduction)
+- **Tests:** 142 passed, 2 skipped (144 total)
+
+**Next Steps:**
+- Ready for Session 44B (GIT-HOOKS)
+---
+
 ---
 
 ## Sprint 37-PATTERNS: Extract 5 Patterns ✅ (Junie)

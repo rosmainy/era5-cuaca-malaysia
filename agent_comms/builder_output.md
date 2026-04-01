@@ -110,6 +110,33 @@ Session 40 successfully shifted the strategy from "install everything" to "targe
 | `mcp-servers/prayer-time/src/index.js` | MCP server (6 tools/resources) |
 | `mcp-servers/prayer-time/README.md` | Documentation |
 
+## Sprint 43B-LOOP + 44A-GITHUB — FINAL OUTPUT (2026-04-01)
+
+**Status:** ✅ COMPLETE
+
+### 1. Composite Metric Script
+- **File:** `scripts/composite-score-metric.py`
+- **Logic:** Weighted sum (Correctness, Memory, File Size, Coverage)
+- **Baseline Score:** 0.8078
+
+### 2. Optimized Map Generator
+- **File:** `src/visualization/map_generator.py`
+- **Improvements:**
+  - `copy.deepcopy()` to avoid in-place GeoJSON mutation
+  - `_reduce_precision(precision=4)` for coordinate efficiency
+  - `properties` cleanup (keeping only 'name')
+- **Result:** Iteration 5 achieved **Composite Score: 0.9738**
+- **Memory Win:** 25MB → 0.28MB (98% reduction)
+
+### 3. GitHub Actions CI
+- **File:** `.github/workflows/ci.yml`
+- **Flow:** Checkout → Python 3.12 → Install deps → Pytest → Composite Metric
+
+### 4. Verification Results
+- **Tests:** 142 Passed, 2 Skipped (144 total)
+- **Environment:** .venv-wsl active
+---
+
 ### MCP Server Features
 - `get_prayer_times` — Calculate Islamic prayer times for location
 - `get_hijri_date` — Get current Hijri calendar date

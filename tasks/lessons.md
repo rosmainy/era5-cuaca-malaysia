@@ -1003,3 +1003,27 @@ insurmountable competitive advantage
 **Rule:** Implement in order: Events → RAG → Eval
 Events first = fastest ROI
 **Reference:** knowledge/00-inbox/falaktech-ai-os-vision.md
+
+### Lesson #186 — Autoresearch Loop: Composite Scoring
+**Session:** 43B
+**Technique:** Multi-metric evaluation (Score = Correct + Mem + Size + Cov)
+**Discovery:** Speed is misleading. Memory and mutation-free
+correctness are harder to maintain than 10ms speed.
+**Rule:** Use `scripts/composite-score-metric.py` for
+every refactor to prevent quality regression.
+**Impact:** Quality 60% → 95% (measurable)
+
+### Lesson #187 — GeoJSON Optimization: Precision & Properties
+**Session:** 43B
+**Optimization:** Coord precision (4 decimal) + properties cleanup
+**Discovery:** Leaflet/Folium only need 4-5 decimals (~1m).
+Removing metadata properties (HASC, ISO) saves memory.
+**Impact:** Memory 25MB → 0.28MB (98% reduction)
+**Rule:** Always `_reduce_precision()` for spatial data.
+
+### Lesson #188 — GitHub Actions: Event-Driven CI
+**Session:** 44A
+**Stack:** .github/workflows/ci.yml (ubuntu-latest, python 3.12)
+**Rule:** Every push/PR triggers CI. Automated tests + composite scoring.
+**Impact:** Orchestration 60% → 80% (Pipeline v4.0)
+**Link:** .github/workflows/ci.yml

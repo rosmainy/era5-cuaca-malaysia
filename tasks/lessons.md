@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 199)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 200)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -17,6 +17,7 @@
 | 2026-04-01 | RAG retrieval evaluation required manual verification | #195: Implement automated RAG evaluation (`scripts/eval_rag.py`) with ground truth mapping for objective precision measurement. |
 | 2026-04-01 | HF_HOME default path issues | #196: ALWAYS set `HF_HOME` environment variable before importing transformers/sentence-transformers to avoid permission/space issues in home directory. |
 | 2026-04-02 | Skills installation was reactive gap-fill | #199: Skill audits must be catalog-wide. Before any installation sprint, perform FULL CATALOG AUDIT: List ALL available skills in source, categorize (RELEVANT/MAYBE/SKIP), and install in batches of 5. |
+| 2026-04-02 | Skill evaluation was project-scoped | #200: Skill relevance is COMPANY-scoped. Evaluate tools/skills for ENTIRE FalakTech ecosystem (ERA5, falaktech.my, marketing, etc.). Only reject if irrelevant to ALL. |
 | 2026-03-16 | Test coordinates outside actual polygon | ALWAYS use representative_point() or verify coordinates against actual GeoJSON polygon before writing tests |
 | 2026-03-16 | requirements.txt had UTF-16LE BOM encoding | ALWAYS save text files as UTF-8 without BOM |
 | 2026-03-16 | @staticmethod conversion broke variable references | When converting to @staticmethod, ALWAYS verify all variable references still work. Remove `self` param AND check no `self.xxx` usage remains |
@@ -1120,6 +1121,28 @@ Removing metadata properties (HASC, ISO) saves memory.
 **Commit:** "chore: session end sync [SESSION_ID]"
 **Why:** Previous sessions had 5 stale metrics across files because
   end-of-session sync was incomplete. This checklist prevents drift.
+
+### Lesson #200 — Skill relevance is COMPANY-scoped, not project-scoped
+**Date:** 2026-04-02 | **Session:** 45B
+**Discovery:** Tuan identified that skill evaluation must consider 
+  the ENTIRE FalakTech ecosystem, not just the current project (ERA5).
+**Insight:** Skills marked "irrelevant" for ERA5 (SEO, content, video) 
+  become ESSENTIAL for falaktech.my upgrade and marketing phase.
+**Rule:** When evaluating any tool/skill/resource, ask:
+  1. Relevant to CURRENT project? → install now
+  2. Relevant to NEXT project? → catalog for later
+  3. Relevant to ANY future FalakTech project? → catalog for later
+  Only REJECT if irrelevant to entire ecosystem.
+**Why:** FalakTech system is REUSABLE (File Tree + Obsidian + Agents).
+  Same agents, different skills per project domain.
+  Vault compounds across ALL projects.
+**Impact:** Skill audit scope expanded from ~30 to ~200+ relevant skills.
+  Changes IDEA-015 from "engineering only" to "full ecosystem".
+**Projects identified:**
+  - ERA5 Cuaca Malaysia (current)
+  - falaktech.my website upgrade (next)
+  - Marketing & content creation (future)
+  - Client projects (future)
 
 ### Lesson #193 — Antigravity IDE = Lead Platform Upgrade
 **Session:** 44C

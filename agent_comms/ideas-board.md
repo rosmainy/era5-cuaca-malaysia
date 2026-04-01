@@ -112,6 +112,10 @@ Setiap agent boleh tambah idea dalam format ini:
 **Effort:** Large (3-4 hours across 2 sessions)
 **Priority:** HIGH
 **Status:** NEW — Session 48 (replaces IDEA-014 Phase 2)
+**Scope Update (Lesson #200):** Audit must cover ALL project domains,
+  not just ERA5 engineering. Include: frontend, SEO, marketing, 
+  video, content creation. Target revised: 200+ useful skills 
+  across FalakTech ecosystem. falaktech.my = next project.
 **Deliverable:** knowledge/00-inbox/comprehensive-skill-audit.md
   containing: ALL available skills across 3 sources,
   categorized: HAVE / NEED / MAYBE / SKIP

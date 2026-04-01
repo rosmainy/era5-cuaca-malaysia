@@ -97,6 +97,26 @@ Setiap agent boleh tambah idea dalam format ini:
   Fix: use copy.deepcopy(self.geojson_data)
   Reference: knowledge/00-inbox/map-generator-optimization-analysis.md
 
+### IDEA-015
+**Agent:** Lead (Antigravity) + Tuan (insight)
+**Date:** 2026-04-02
+**Session:** 45B
+**Category:** Architecture
+**Idea:** Comprehensive Skill Catalog Audit — all 3 sources
+**Why useful:** All previous skill installations were reactive (gap-fill).
+  We have NEVER done a full catalog scan of:
+  1. ECC original repo (how many skills exist TOTAL?)
+  2. GSD full toolkit (what features beyond context rot?)
+  3. antigravity-awesome-skills (255 engineering skills unscanned)
+  Unknown unknowns = skills that solve problems we don't know have solutions.
+**Effort:** Large (3-4 hours across 2 sessions)
+**Priority:** HIGH
+**Status:** NEW — Session 48 (replaces IDEA-014 Phase 2)
+**Deliverable:** knowledge/00-inbox/comprehensive-skill-audit.md
+  containing: ALL available skills across 3 sources,
+  categorized: HAVE / NEED / MAYBE / SKIP
+**Notes:** This is a meta-improvement to the skill acquisition process itself.
+
 ---
 
 ## REVIEWED IDEAS (ARCHIVED)

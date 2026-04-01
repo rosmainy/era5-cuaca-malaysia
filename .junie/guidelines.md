@@ -436,3 +436,28 @@ Before session ends, ALWAYS:
   → instant visual analysis → fix → commit
 - Also available: Gemini CLI (same image capability)
 - Claude Web (arena.ai): text + PDF only (no images)
+
+## ENFORCED LESSONS (Auto-Apply — No Reminder Needed)
+
+These rules are PROVEN and MANDATORY for every task.
+Violating them = repeating known mistakes.
+
+### From Lesson #195 — CI Gate
+- Every `git push` triggers GitHub Actions CI
+- If CI red → fix FIRST, no new tasks until green
+- Check CI status: look for green checkmark on GitHub
+
+### From Lesson #196 — GeoJSON Precision
+- Max 4 decimal places on ALL coordinates
+- Apply during generation: round(coord, 4)
+- Never output 6+ decimal GeoJSON
+
+### From Lesson #197 — GeoJSON Deepcopy
+- ALWAYS: features = copy.deepcopy(geojson['features'])
+- NEVER: modify geojson['features'] directly in loop
+- This prevents stale data on repeated map generation
+
+### From Lesson #194 — WSL HF Cache
+- ALWAYS: export HF_HOME=/home/rosma/.cache/huggingface
+- NEVER: store ML models on /mnt/c/ (9P penalty = 60x slower)
+- Apply before any SentenceTransformer or torch import

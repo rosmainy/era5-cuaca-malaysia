@@ -63,7 +63,7 @@ Setiap agent boleh tambah idea dalam format ini:
   Tests run on every commit. No human needed for routine checks.
 **Effort:** Small (~30 min setup)
 **Priority:** HIGH
-**Status:** ADOPTED ✅ + DONE (Session 44A — GitHub Actions CI installed)
+**Status:** ADOPTED ✅ + DONE + PROMOTED TO LESSON #195
 **Notes:** Junie CLI v0.888.219 confirmed ready.
   Reference: knowledge/00-inbox/junie-cli-deep-research.md
 
@@ -78,7 +78,7 @@ Setiap agent boleh tambah idea dalam format ini:
   No visual quality loss (5-6 decimal places = 1 meter precision).
 **Effort:** Small (1-2 hours implementation)
 **Priority:** HIGH
-**Status:** ADOPTED ✅ + DONE (Session 43B — coordinate precision reduced to 4 decimal)
+**Status:** ADOPTED ✅ + DONE + PROMOTED TO LESSON #196
 **Notes:** Douglas-Peucker as second technique.
   Reference: knowledge/00-inbox/map-generator-research.md
 
@@ -92,7 +92,7 @@ Setiap agent boleh tambah idea dalam format ini:
   Silent data corruption — hard to debug in production.
 **Effort:** Small (<30 min fix)
 **Priority:** HIGH
-**Status:** ADOPTED ✅ + DONE (Session 43B — deepcopy fix applied, iteration 5)
+**Status:** ADOPTED ✅ + DONE + PROMOTED TO LESSON #197
 **Notes:** Lines 95-96 in map_generator.py
   Fix: use copy.deepcopy(self.geojson_data)
   Reference: knowledge/00-inbox/map-generator-optimization-analysis.md

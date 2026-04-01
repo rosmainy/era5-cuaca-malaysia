@@ -1071,6 +1071,38 @@ Removing metadata properties (HASC, ISO) saves memory.
 **Result:** Model loading time reduced from >300s to ~5s.
 **Rule:** Always store heavy binary models (HF, Torch, FAISS) on the native WSL filesystem (`/home/` or `/tmp/`) instead of `/mnt/c/`.
 
+### Lesson #195 — GitHub Actions CI must gate every push
+**Date:** 2026-04-01 | **Session:** 45B
+**Origin:** IDEA-003 (promoted from ideas-board)
+**Rule:** Every push to main MUST trigger CI via GitHub Actions.
+  CI runs: pytest full suite + lint check.
+  If CI fails, fix BEFORE next task. Never ignore red CI.
+**Why:** Without CI gate, broken code reaches main silently.
+  Manual pytest misses cross-platform issues (Windows vs WSL).
+**Reference:** .github/workflows/ci.yml, Session 44A
+
+### Lesson #196 — GeoJSON coordinate precision max 4 decimals
+**Date:** 2026-04-01 | **Session:** 45B
+**Origin:** IDEA-004 (promoted from ideas-board)
+**Rule:** All GeoJSON coordinates MUST use max 4 decimal places.
+  4 decimals = 11 meter precision (sufficient for state boundaries).
+  6+ decimals = wasted bytes, slower rendering, no visual benefit.
+**How:** Apply rounding during GeoJSON generation, not as post-process.
+**Impact:** 25-40% file size reduction. Faster Folium map loading.
+**Reference:** knowledge/00-inbox/map-generator-research.md, Session 43B
+
+### Lesson #197 — Always deepcopy GeoJSON before mutation
+**Date:** 2026-04-01 | **Session:** 45B
+**Origin:** IDEA-005 (promoted from ideas-board)
+**Rule:** NEVER modify GeoJSON features in-place during iteration.
+  Always use: import copy; features = copy.deepcopy(original)
+  Then modify the copy. Original stays clean for next use.
+**Why:** In-place mutation causes stale precipitation values 
+  on subsequent map generations — silent data corruption.
+**Where:** Any code that iterates geojson['features'] and 
+  writes/updates properties.
+**Reference:** src/visualization/map_generator.py, Session 43B
+
 ### Lesson #193 — Antigravity IDE = Lead Platform Upgrade
 **Session:** 44C
 **Platform:** Antigravity (VS Code compatible).

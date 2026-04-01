@@ -1,0 +1,23 @@
+composite_score: 0.8878
+metrics:
+  faiss_health:
+    exists: true
+    score: 1.0
+  lessons_health:
+    count: 133
+    score: 0.665
+    target: 200
+  sop_health:
+    count: 42
+    score: 0.84
+    target: 50
+  test_health:
+    failed: 0
+    passed: 142
+    score: 1.0
+    skipped: 2
+  vault_health:
+    count: 102
+    score: 0.85
+    target: 120
+timestamp: '2026-04-01T23:30:40.498768'

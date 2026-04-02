@@ -79,3 +79,25 @@ Status: Session 43B FULLY COMPLETE
 
 **Next Steps:**
 - All Session 48 goals achieved. Ready for final review and push.
+
+---
+
+## Session 49B — Domain Rule Files (2026-04-03)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Unified Domain Rules → Created 6 domain-specific rule files in `knowledge/30-engine/rules/` by extracting lessons from `tasks/lessons.md`.
+2. Rule Categorization → Sorted rules into Core, Testing, Visualization, Processing, Data, and Vault/Coordination domains.
+
+**Files Created:**
+- `knowledge/30-engine/rules/rules-core.md`
+- `knowledge/30-engine/rules/rules-testing.md`
+- `knowledge/30-engine/rules/rules-visualization.md`
+- `knowledge/30-engine/rules/rules-processing.md`
+- `knowledge/30-engine/rules/rules-data.md`
+- `knowledge/30-engine/rules/rules-vault.md`
+
+**Next Steps:**
+- Lead review of domain-specific rule files.
+- Ready for final commit.

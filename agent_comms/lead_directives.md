@@ -254,4 +254,41 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 - Quality: `tests/test_hybrid_search.py` created and passed (100%).
 - Safety: Pipeline Doctor verified (Script Health PASS).
 **Commits:** scripts/build_hybrid_index.py, tests/test_hybrid_search.py, requirements.txt, tasks/lessons.md, TASK_BOARD.md
-**Next Sprint:** Session 49A — Hybrid Search Integration (UI/API)
+**Next Sprint:** Session 49 — Path-based Rule Filtering
+
+---
+## Session 49 — ACTIVE (2026-04-03)
+**Sprint:** 49A (Rule Router) + 49B (Rule Files)
+**Status:** 🔄 IN PROGRESS
+**Lead:** Antigravity (Claude Opus 4.6 Thinking)
+**Decision by:** Tuan Rosmainy al Falaki
+**Goal:** Close the ONE gap vs Claude Code — path-based rule loading
+**Impact:** Context savings ~60%, agents load only relevant lessons
+
+### Sprint 49A: Rule Router (Claude Code — 20 min)
+**Task:** Create scripts/rule_router.py (~80 lines)
+- RuleRouter class maps file paths → relevant rule files
+- CLI usage: python scripts/rule_router.py <file_path>
+- Loads from knowledge/30-engine/rules/ directory
+- Fallback: if no path matches, load rules-core.md only
+- Type hints, Google-style docstrings, logging
+
+### Sprint 49B: Rule Files (Junie — 20 min)
+**Task:** Extract lessons into 6 domain-specific rule files
+- Create knowledge/30-engine/rules/ directory
+- rules-core.md (universal, always loaded ~30 critical rules)
+- rules-testing.md (mock isolation, parametrize, coordinates)
+- rules-visualization.md (GeoJSON, deepcopy, precision, maps)
+- rules-processing.md (ERA5, shapely, radar)
+- rules-data.md (API, urllib3, CDS, proxy)
+- rules-vault.md (kebab-case, YAML, links, Obsidian)
+
+### Sprint 49C: Review (Gemini — 5 min)
+- Review rule router + rule file classification
+- Verify no critical rules missing from core
+
+**Constraints:**
+- File Tree Abstraction: rules = markdown files in vault
+- $0 cost maintained
+- All 149 tests must still PASS
+- lessons.md remains as master (rule files are extracted subsets)

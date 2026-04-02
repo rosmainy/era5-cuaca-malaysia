@@ -37,6 +37,14 @@ Status: DOCUMENTED — implement Session 44-45
 | Hybrid RAG | RAG +15% | 48B | ✅ DONE |
 | YOLO Matrix | Autonomy | 47C | ✅ DONE |
 
+### Session 49B: Domain-Specific Rule Files 📝
+- **Status:** ✅ COMPLETE
+- **Completed:** 2026-04-03
+- **Sprint Goal:** Extract lessons from `tasks/lessons.md` into 6 domain-specific rule files in `knowledge/30-engine/rules/`.
+- **Assignee:** Builder B (Junie)
+- **Deliverables:** 6 rule files created under `knowledge/30-engine/rules/`.
+- **Impact:** Knowledge accessibility +15%.
+
 **Overall target:** 65% → 74% by Session 55
 
 ## 🎯 ACTIVE SESSIONS (48)

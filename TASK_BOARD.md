@@ -37,6 +37,14 @@ Status: DOCUMENTED — implement Session 44-45
 | Hybrid RAG | RAG +15% | 48B | ✅ DONE |
 | YOLO Matrix | Autonomy | 47C | ✅ DONE |
 
+Session 51A: Obsidian API Integration (Option C) 🔗
+- **Status:** ✅ COMPLETE
+- **Completed:** 2026-04-03
+- **Sprint Goal:** Bina VaultApiClient untuk integrasi API REST Obsidian dengan kaedah fallback.
+- **Assignee:** Builder B (Junie)
+- **Deliverables:** `src/utils/vault_api.py`, `tests/test_vault_api.py`.
+- **Impact:** RAG Pillar +10%.
+
 ### Session 50A: Image-Based Pytest Auto-Fix (IDEA-011) 📸
 - **Status:** ✅ COMPLETE
 - **Completed:** 2026-04-03

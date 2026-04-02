@@ -319,3 +319,31 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 
 ### Sprint 50B: Review (Gemini — 5 min)
 - Review changes to `rules-testing.md`, `tasks/lessons.md`, and the execution of the new SOP file layout.
+
+---
+## Session 50 — SPRINT CLOSED (2026-04-03)
+**Sprint:** 50A (Vision Workflow) + 50B (Review)
+**Status:** ✅ COMPLETE
+**Closed by:** Junie (Builder B) & Gemini (Reviewer)
+**Next Sprint:** Session 51 — VaultBridge API & PreToolUse Hooks
+
+---
+## Session 51 — ACTIVE (2026-04-03)
+**Sprint:** 51A (Obsidian API) + 51B (PreToolUse Hooks)
+**Status:** 🔄 IN PROGRESS
+**Lead:** Antigravity (Gemini 3.1 Pro High)
+**Decision by:** Tuan Rosmainy al Falaki
+**Goal:** Menyiapkan *Option C* (Obsidian API RAG) dan *Option D* (PreToolUse Hooks).
+
+### Sprint 51A: Obsidian API Integration (Junie — 25 min)
+**Task:** Tulis `src/utils/vault_api.py` dan `tests/test_vault_api.py`.
+- Bina kelas `VaultApiClient`. Endpoint utama pelayan kita: `http://127.0.0.1:27123`.
+- Bina carian maklumat spesifik dengan kaedah *REST* beserta Fallback.
+- Tulis ujian dengan *mocking* untuk menyekat kebergantungan kepada perkhidmatan tulen.
+
+### Sprint 51B: PreTool Hooks (Claude Code — 20 min)
+**Task:** Cipta `scripts/pre_tool_hook.py` (lapisan pelindung).
+- Mengintegrasikan modul `scripts/yolo_classifier.py` sedia ada. 
+
+### Sprint 51C: Review (Gemini — 5 min)
+- Laksanakan pemeriksaan PEP8, struktur dan unit-test logic.

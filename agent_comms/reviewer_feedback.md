@@ -210,7 +210,7 @@ Kajian ini memberikan struktur teknikal yang jelas untuk membina "Agent Operatin
 **Next Steps:**
 - Update TASK_BOARD.md ? DONE
 
-## 50 — Pytest Vision Auto-Fix Review
+## 50 - Pytest Vision Auto-Fix Review
 
 **Overall Status:** ? APPROVED
 

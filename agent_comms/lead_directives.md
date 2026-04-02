@@ -147,3 +147,16 @@ Target GSD Score: 9.5+
 - Pipeline version synced: v5.0 across all files
 **Next Sprint:** Awaiting Tuan decision
 ---
+---
+## Session 46B — Shared Mailbox (2026-04-02)
+**Sprint:** 46B (agent_comms/ Upgrade)
+**Status:** ✅ COMPLETE
+**Changes:**
+- Created agent_comms/inbox/ (per-agent inboxes)
+- Created agent_comms/archive/ (history preservation)
+- Archived 3,600+ lines of stale coordination data
+- Established Shared Mailbox Protocol v1.0
+- Moved benchmark file to vault where it belongs
+**Impact:** agents now read <50 lines instead of 1,800+
+**Pattern Source:** Claude Code Coordinator Mode
+---

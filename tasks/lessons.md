@@ -18,6 +18,7 @@
 | 2026-04-01 | HF_HOME default path issues | #196: ALWAYS set `HF_HOME` environment variable before importing transformers/sentence-transformers to avoid permission/space issues in home directory. |
 | 2026-04-02 | Skills installation was reactive gap-fill | #199: Skill audits must be catalog-wide. Before any installation sprint, perform FULL CATALOG AUDIT: List ALL available skills in source, categorize (RELEVANT/MAYBE/SKIP), and install in batches of 5. |
 | 2026-04-02 | Skill evaluation was project-scoped | #200: Skill relevance is COMPANY-scoped. Evaluate tools/skills for ENTIRE FalakTech ecosystem (ERA5, falaktech.my, marketing, etc.). Only reject if irrelevant to ALL. |
+| 2026-04-02 | File I/O operations (read/write) on Windows may fail if files are open in Obsidian. | #201: [Vault Tools] Always wrap file operations in try-except blocks (PermissionError, FileNotFoundError) when building vault automation to handle locked files on Windows. |
 | 2026-03-16 | Test coordinates outside actual polygon | ALWAYS use representative_point() or verify coordinates against actual GeoJSON polygon before writing tests |
 | 2026-03-16 | requirements.txt had UTF-16LE BOM encoding | ALWAYS save text files as UTF-8 without BOM |
 | 2026-03-16 | @staticmethod conversion broke variable references | When converting to @staticmethod, ALWAYS verify all variable references still work. Remove `self` param AND check no `self.xxx` usage remains |

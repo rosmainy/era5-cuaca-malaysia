@@ -33,18 +33,19 @@ COMPOUND → Next session agent is smarter
 REPEAT → Knowledge grows, competitors cannot replicate
 ---
 
-## Structure (Session 47 COMPLETE)
+## Structure (Session 52 COMPLETE)
 - **00-inbox/**: 50 files (Discovery, research, pilot logs)
 - **10-agents/**: 4 files (Agent profiles, tool configs)
 - **20-codex/**: 6 files (Domain maps, MOCs)
-- **30-engine/**: 42 files (Production patterns and SOPs)
+- **30-engine/**: 50 files (Production patterns, SOPs, and Domain Rules)
 - **40-projects/**: 3 files (Project history, memory)
 - **README**: 1 file (this file)
-- **Total**: **106 files total** (Session 47 YOLO Matrix live) ✅
+- **Total**: **113 files total** (Session 52 Abstract CLI live) ✅
 - **Vault Status**: 100% HEALTHY (filesystem = git = Obsidian)
 
 ## Recent Updates
-- **Session 47 (2026-04-02):** KAIROS Watcher and YOLO Risk Matrix live. Vault count 106.
+- **Session 52 (2026-04-03):** Abstract CLI (Cersei) benchmarked. Domain rules (6 files) and vision SOP added. Vault count 113.
+- **Session 48 (2026-04-03):** Hybrid RAG (BM25+FAISS) live. BM25 index generated.
 - **Session 45A (2026-04-01):** FAISS RAG live. torch CPU-only fix. 101 vault files indexed. HF cache moved to native WSL filesystem.
 - **Session 43A (2026-03-31):** +17 new files in total (94 unique .md + README)
   - junie-cli-deep-research.md (Strategic discovery)

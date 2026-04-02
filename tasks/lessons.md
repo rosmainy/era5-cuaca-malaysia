@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 208)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 209)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -109,6 +109,12 @@
 ### Lesson #208 — Rust Toolchain Dependency (Linker & External Crates)
 **Date:** 2026-04-03 | **Session:** 52
 **Discovery:** Cargo installation (cersei/abstract-cli) fail di WSL sekiranya `build-essential` tiada. Selain itu, dependensi lokal (path) dalam `Cargo.toml` dari repo luar sering kali tidak sah; gunakan versi `crates.io` jika tersedia.
+
+### Lesson #209 — Abstract CLI (Cersei) Performance Benchmark
+**Date:** 2026-04-03 | **Session:** 52
+**Discovery:** Binari natif Rust (Abstract) menunjukkan masa "cold start" sepantas ~20ms, iaitu 10x-25x lebih pantas daripada ejen berasaskan Node.js (Claude Code).
+**Rule:** Gunakan Abstract/Cersei untuk tugas latar belakang berkelajuan tinggi atau corak KAIROS di mana kependaman (latency) adalah kritikal. Pastikan kunci API (ANTHROPIC_API_KEY) tersedia dalam persekitaran sebelum pelaksanaan.
+**Severity:** Medium (Performance Optimization)
 **Rule:** Sebelum `cargo install`, pastikan linker tersedia (`cc --version`). Jika dependensi path gagal, tukar kepada `version = "X.Y"` di `Cargo.toml`.
 **Severity:** High (Environment Blocker)
 

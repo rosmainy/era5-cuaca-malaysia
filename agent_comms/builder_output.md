@@ -60,3 +60,16 @@
 6. `TASK_BOARD.md`: Updated to Session 48B COMPLETE.
 **Tests:** 5/5 new tests passed; 144/144 total tests passed (including 2 skipped).
 **Pipeline:** `pipeline_doctor.py` shows Script Health PASS.
+
+---
+
+## Session 49-52 — AI OS Infrastructure Upgrade 🛠️
+**Status:** ✅ COMPLETE
+**Builder:** Junie (Builder B)
+**Changes:**
+- **Domain Rules**: 6 files created in `knowledge/30-engine/rules/` for fine-grained agent guidance.
+- **Vision Diagnostics (IDEA-011)**: Infrastructure `tests/screenshots/` and SOP `pytest-vision-autofix.md` implemented.
+- **Obsidian API (Option C)**: `src/utils/vault_api.py` and `tests/test_vault_api.py` built with robust fallback.
+- **Abstract CLI (Cersei)**: Rust toolchain installed, `abstract-cli` compiled and benchmarked (20ms startup).
+**Tests:** 147/147 tests passed (including `test_vault_api.py`).
+**Metrics:** Lessons 209, Vault 113.

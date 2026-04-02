@@ -11,6 +11,7 @@
 | Date | What Went Wrong | Rule |
 |------|----------------|------|
 | 2026-04-02 | Pipeline Doctor incorrectly counted lessons by rows. | #202: [Metrics Sync] When counting lessons programmatically, always find the HIGHEST "Lesson #N" number in the file. `lessons.md` uses multiple formats (tables, headers, bullets); row counting is inaccurate. Max number is the authoritative source of truth. |
+| 2026-04-02 | Sensitive source maps (*.map) not ignored. | #203: [Security] ALWAYS include `*.map` in `.gitignore` (and `.npmignore`) to prevent source map leaks. These can reveal the original logic even if the final bundle is minified. |
 | 2026-03-15 | Assumed proxy_v3.py was ERA5 proxy | ALWAYS verify file purpose before referencing. proxy_v3.py = AI API proxy (StepFun/OpenRouter), NOT data proxy |
 | 2026-03-16 | Variable name mismatch: assigned `dataset`, used `ds` | ALWAYS use consistent variable names. Pick ONE name, use it everywhere in the function |
 | 2026-03-16 | point_in_state() returned Selangor for KL coordinates | #135: Federal territories (KL/PJY/LBN) are enclaves. ALWAYS sort polygons by area ascending before checking |
@@ -1165,3 +1166,22 @@ Removing metadata properties (HASC, ISO) saves memory.
 > — Claude Opus 4.6, Antigravity, 2026-04-01
 
 **Reference:** [[pipeline-v5-0-lead-protocol]]
+
+### Lesson #201 — Shared Mailbox Pattern (Session 46)
+**Date:** 2026-04-02 | **Session:** 46
+**Discovery:** Claude Code uses per-agent JSONL inboxes for peer communication.
+**Insight:** Unified coordinator files (builder_output.md) bloat and cause token waste.
+**Rule:** Use `agent_comms/inbox/[agent].md` for targeted messages and archive history periodically.
+**Impact:** Reduced coordination file size by 97% (4,035 → 133 lines).
+
+### Lesson #202 — Pipeline Doctor Must Use Max Lesson Number
+**Date:** 2026-04-02 | **Session:** 46
+**Rule:** When counting lessons programmatically, find the HIGHEST "Lesson #N" number instead of counting rows. `lessons.md` uses multiple formats; row counting is inaccurate. Max number is authoritative.
+**Severity:** Critical (caused wrong data in TASK_BOARD.md).
+
+### Lesson #203 — Sourcemap & Repository Security
+**Date:** 2026-04-02 | **Session:** 47
+**Discovery:** Claude Code leak was caused by unignored `*.map` files in npm packages.
+**Insight:** Sourcemaps reveal original TypeScript logic even if code is minified.
+**Rule:** ALWAYS include `*.map` in `.gitignore` and `.npmignore`.
+**Action:** Added `*.map` to FalakTech `.gitignore` during Session 47A.

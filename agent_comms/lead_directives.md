@@ -168,15 +168,16 @@ Next session: Pending Tuan decision
 Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 
 ---
-## Session 47 — START (2026-04-02)
-**Theme:** Claude Next-Gen Defense & Architecture
-**Sprint 47A:** Security Patch (Sourcemaps) — ✅ COMPLETE (Lead)
-**Sprint 47B:** KAIROS Proactive Watcher — ⏳ ACTIVE (Builder B - Junie)
-
-**Directive for Builder B (Junie):**
-1. Read `knowledge/00-inbox/claude-leak-part2.md` to understand KAIROS.
-2. Build `scripts/kairos_watcher.py` using `watchdog` to monitor `src/` and `tests/`.
-3. When a `.py` file changes, the watcher should automatically run `ruff check` and `pytest` on the affected module.
-4. **Constraint:** Set a strict 15-second execution timeout (budget). No LLM calls allowed in the watcher to save tokens—just background shell execution.
-5. Create `scripts/start-kairos.sh` to run the watcher easily.
-6. Run testing, commit the code, and update `TASK_BOARD.md`.
+## Session 47B — KAIROS Watcher (2026-04-02)
+**Sprint:** 47B (KAIROS Proactive Watcher)
+**Status:** ✅ COMPLETE
+**Closed by:** Junie (Builder B)
+**Changes:**
+- Installed `watchdog` and `ruff` dependencies.
+- Created `scripts/kairos_watcher.py` (filesystem monitoring).
+- Created `scripts/start-kairos.sh`.
+- Rule enforcement: 15s timeout, no LLM calls.
+- Security: Added `*.map` to `.gitignore` (47A).
+**Lessons:** #201, #202, #203 added to `lessons.md`.
+**Next Sprint:** 47C (YOLO Risk Matrix) — Planned.
+---

@@ -1,6 +1,6 @@
 ---
-**Last Updated:** 2026-04-02 (Session 46 COMPLETE)
-**Lessons:** 202
+**Last Updated:** 2026-04-02 (Session 47B COMPLETE)
+**Lessons:** 203
 **AI OS Version:** v1.0 (conceptual)
 **Vision:** FalakTech AI OS — 7-layer architecture
 **Pipeline:** v5.0 (Antigravity Lead)
@@ -32,8 +32,9 @@ Status: DOCUMENTED — implement Session 44-45
 | pytest watcher | Orchestration +5% | 44C | ✅ DONE |
 | FAISS RAG | RAG +25% | 45A | ✅ DONE |
 | Eval framework | Measurement | 45B-C | ✅ DONE |
-| Inbox watcher | Automation | 46A | PLANNED |
-| Obsidian API | RAG +10% | 47A | PLANNED |
+| Inbox watcher | Automation | 46A | ✅ DONE |
+| Obsidian API | RAG +10% | 48A | PLANNED |
+| YOLO Matrix | Autonomy | 47C | PLANNED |
 
 **Overall target:** 65% → 74% by Session 55
 
@@ -46,9 +47,16 @@ Status: DOCUMENTED — implement Session 44-45
 - **Reference:** Claude Code npm leak analysis.
 
 ### Session 47B: KAIROS Proactive Watcher 🤖
-- **Status:** ⏳ ACTIVE
+- **Status:** ✅ COMPLETE
+- **Completed:** 2026-04-02
 - **Sprint Goal:** Build `scripts/kairos_watcher.py` for background pytest/linting on file modifications based on leaked KAIROS 15-second budget pattern.
 - **Assignee:** Builder B (Junie)
+- **Deliverables:** `scripts/kairos_watcher.py`, `scripts/start-kairos.sh`, dependency (ruff, watchdog).
+
+### Session 47C: YOLO Risk Matrix 🚦
+- **Status:** ⏳ PLANNED
+- **Sprint Goal:** Implement a classification system for tool actions (LOW/MEDIUM/HIGH risk) to determine when to ask for user permission, as discovered in the Claude Code leak.
+- **Reference:** `knowledge/00-inbox/claude-leak-part2.md` (Section 3).
 
 ---
 
@@ -947,7 +955,7 @@ Sprint 42E: Deploy + /gsd:verify-work
 - **Status:** ✅ COMPLETE
 
 ## Metrics
-- **Total Lessons:** 202
+- **Total Lessons:** 203
 - **Vault Files:** 105
 - **Tests:** 144/144 (142P, 2S)
 - **Pipeline:** v5.0 (Antigravity Lead)

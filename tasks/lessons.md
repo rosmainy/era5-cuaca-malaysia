@@ -1185,3 +1185,10 @@ Removing metadata properties (HASC, ISO) saves memory.
 **Insight:** Sourcemaps reveal original TypeScript logic even if code is minified.
 **Rule:** ALWAYS include `*.map` in `.gitignore` and `.npmignore`.
 **Action:** Added `*.map` to FalakTech `.gitignore` during Session 47A.
+
+### Lesson #204 — YOLO Risk Matrix using Regex
+**Date:** 2026-04-02 | **Session:** 47
+**Rule:** Use keyword-based regex to classify tool risk (LOW/MEDIUM/HIGH) 
+instead of LLM for 99% faster and $0 cost permission gates.
+Default to HIGH for any unknown command.
+**Severity:** High (Autonomy & Safety)

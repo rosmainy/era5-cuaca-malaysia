@@ -6,11 +6,11 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-02T12:34:33.291188`
+**Generated At:** `2026-04-02T14:37:05.603586`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
-- **Total Inbox Files:** 48
+- **Total Inbox Files:** 49
 - **Active Categories:** 80
 
 ### Categories Distribution
@@ -112,6 +112,6 @@ status: dream-report
 | junie-cli-skill-usage-guide.md | 0.40 | 589 | 1 | ❌ |
 | junie-obsidian-connection-research.md | 0.40 | 509 | 4 | ❌ |
 | junie-self-improvement-roadmap.md | 0.40 | 804 | 1 | ❌ |
-| junie-terminal-ide-capability-audit.md | 0.40 | 561 | 2 | ❌ |
+| junie-terminal-ide-capability-audit.md | 0.40 | 561 | 3 | ❌ |
 | map-generator-optimization-analysis.md | 0.40 | 634 | 1 | ❌ |
 | map-generator-research.md | 0.40 | 783 | 1 | ❌ |

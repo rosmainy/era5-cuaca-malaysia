@@ -12,6 +12,7 @@
 |------|----------------|------|
 | 2026-04-02 | Pipeline Doctor incorrectly counted lessons by rows. | #202: [Metrics Sync] When counting lessons programmatically, always find the HIGHEST "Lesson #N" number in the file. `lessons.md` uses multiple formats (tables, headers, bullets); row counting is inaccurate. Max number is the authoritative source of truth. |
 | 2026-04-02 | Sensitive source maps (*.map) not ignored. | #203: [Security] ALWAYS include `*.map` in `.gitignore` (and `.npmignore`) to prevent source map leaks. These can reveal the original logic even if the final bundle is minified. |
+| 2026-04-02 | Tool risk classification needed for autonomy. | #205: [Autonomy] Implement a YOLO Risk Matrix (LOW/MEDIUM/HIGH) using regex-based keyword detection for tool actions. This allows safe autonomous execution of read-only tools while requiring manual approval for high-risk operations (e.g., deletions, pushes) without LLM costs. |
 | 2026-03-15 | Assumed proxy_v3.py was ERA5 proxy | ALWAYS verify file purpose before referencing. proxy_v3.py = AI API proxy (StepFun/OpenRouter), NOT data proxy |
 | 2026-03-16 | Variable name mismatch: assigned `dataset`, used `ds` | ALWAYS use consistent variable names. Pick ONE name, use it everywhere in the function |
 | 2026-03-16 | point_in_state() returned Selangor for KL coordinates | #135: Federal territories (KL/PJY/LBN) are enclaves. ALWAYS sort polygons by area ascending before checking |

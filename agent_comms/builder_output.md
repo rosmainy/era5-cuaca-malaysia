@@ -1,4 +1,27 @@
-## Session 44B + 44C — Git Hooks & pytest Watcher (2026-04-01)
+## Session 47 — KAIROS & YOLO Build Report (2026-04-02)
+**Agent:** Junie (Builder B)
+**Status:** ✅ COMPLETE (Sprints 47B, 47C)
+
+### What Was Built
+- **KAIROS Watcher**: `scripts/kairos_watcher.py` + `scripts/start-kairos.sh`
+  - Pattern: 15s budget proactive diagnostics.
+  - Features: Automatic ruff/pytest on file changes, background execution.
+- **YOLO Risk Matrix**: `scripts/yolo_classifier.py`
+  - Pattern: Tool risk classification (LOW/MEDIUM/HIGH).
+  - Features: Regex-based, $0 cost, exit-code integration.
+
+### Verification Results
+- **KAIROS**: Watcher starts, monitors `src/`, logs to `kairos.log`.
+- **YOLO**: 
+  - `git status` -> LOW (Exit 0)
+  - `pytest` -> MEDIUM (Exit 1)
+  - `rm -rf /` -> HIGH (Exit 2)
+- **Pipeline Doctor**: Overall Status: **HEALTHY**.
+
+### Impacts
+- Autonomy: HIGH (Self-healing + risk assessment).
+- Metrics: Lessons 205, Vault 106.
+---
 **Agent:** Junie (Builder B + Closer)
 **Status:** ✅ COMPLETE
 

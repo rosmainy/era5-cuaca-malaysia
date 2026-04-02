@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 200)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 202)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -10,6 +10,7 @@
 
 | Date | What Went Wrong | Rule |
 |------|----------------|------|
+| 2026-04-02 | Pipeline Doctor incorrectly counted lessons by rows. | #202: [Metrics Sync] When counting lessons programmatically, always find the HIGHEST "Lesson #N" number in the file. `lessons.md` uses multiple formats (tables, headers, bullets); row counting is inaccurate. Max number is the authoritative source of truth. |
 | 2026-03-15 | Assumed proxy_v3.py was ERA5 proxy | ALWAYS verify file purpose before referencing. proxy_v3.py = AI API proxy (StepFun/OpenRouter), NOT data proxy |
 | 2026-03-16 | Variable name mismatch: assigned `dataset`, used `ds` | ALWAYS use consistent variable names. Pick ONE name, use it everywhere in the function |
 | 2026-03-16 | point_in_state() returned Selangor for KL coordinates | #135: Federal territories (KL/PJY/LBN) are enclaves. ALWAYS sort polygons by area ascending before checking |

@@ -38,3 +38,4 @@
 "event_logs:embedding:progress_reported": {"key":"embedding:progress_reported","ct":57,"first_at":1774099821854,"last_at":1775094130878,"class_name":"EventLog"},
 "event_logs:item:embedded": {"key":"item:embedded","ct":6554,"first_at":1774099823564,"last_at":1775094130990,"class_name":"EventLog"},
 "event_logs:embedding:completed": {"key":"embedding:completed","ct":8,"first_at":1774099831135,"last_at":1775094130991,"class_name":"EventLog"},
+"event_logs:plugin:new_version_available": {"key":"plugin:new_version_available","ct":3,"first_at":1775065708472,"last_at":1775104876170,"class_name":"EventLog"},

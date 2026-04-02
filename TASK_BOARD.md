@@ -37,7 +37,22 @@ Status: DOCUMENTED — implement Session 44-45
 
 **Overall target:** 65% → 74% by Session 55
 
-## 🎯 ACTIVE SESSIONS (43-45)
+## 🎯 ACTIVE SESSIONS (47)
+
+### Session 47A: Sourcemap Security Patch 🛡️
+- **Status:** ✅ COMPLETE
+- **Completed:** 2026-04-02
+- **Task:** Added `*.map` to `.gitignore` to prevent source leak vulnerability.
+- **Reference:** Claude Code npm leak analysis.
+
+### Session 47B: KAIROS Proactive Watcher 🤖
+- **Status:** ⏳ ACTIVE
+- **Sprint Goal:** Build `scripts/kairos_watcher.py` for background pytest/linting on file modifications based on leaked KAIROS 15-second budget pattern.
+- **Assignee:** Builder B (Junie)
+
+---
+
+## 🎯 COMPLETED SESSIONS (43-45)
 
 ### Session 43A: autoresearch Pilot 🔬
 - **Status:** ✅ COMPLETE

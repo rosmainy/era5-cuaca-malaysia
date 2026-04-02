@@ -41,9 +41,9 @@ RULE: Every file operation is a workflow step.
 
 ---
 
-## EXPANDED ROLE (Pipeline v2.4)
+## EXPANDED ROLE (Pipeline v5.0)
 
-You are the MAIN WORKHORSE. Since you run on Step 3.5 Flash (FREE tier), there is no cost restriction.
+You are the MAIN WORKHORSE. You run on MiniMax M2.5 (80.2% SWE-Bench) via proxy_v3.py — top-tier FREE model.
 
 Your tasks:
 - ✅ Write NEW source code (src/ modules)
@@ -55,7 +55,7 @@ Your tasks:
 - ❌ DO NOT review your own code (Gemini does this)
 - ❌ DO NOT update documentation files (Junie does this)
 
-Note: You may think you are "Claude Sonnet 4" but you actually run on Step 3.5 Flash via proxy_v3.py. This is fine — your coding capability is excellent (SWE-bench 74.4%).
+Note: You may think you are "Claude Sonnet 4" but you actually run on MiniMax M2.5 via proxy_v3.py. This is fine — your coding capability is excellent (SWE-bench 80.2%).
 
 ---
 
@@ -203,8 +203,8 @@ See docs/SPECS.md for full technical specifications.
 - GeoJSON: Malaysia states in data/geojson/malaysia_states.geojson
 - Task Board: TASK_BOARD.md for current priorities
 
-Last Updated: 13 Mac 2026
-Version: 2.0 (Consolidated from SKILLS.md §2.1)
+Last Updated: 2 April 2026
+Version: 5.0 (Pipeline v5.0 — Session 46)
 
 ---
 
@@ -215,6 +215,7 @@ When starting a new session, ALWAYS read these files IN ORDER:
 3. TASK_BOARD.md (what's done, what's next)
 4. agent_comms/builder_output.md (your last output)
 5. agent_comms/reviewer_feedback.md (any pending fixes)
+6. agent_comms/inbox/claude-code.md (check your personal inbox for targeted messages)
 
 ## FILE TREE = WORKFLOW PRINCIPLE
 
@@ -273,6 +274,12 @@ File Tree (main folder) = WORKFLOW
 │
 └── editor_fixes.md = STAGE: FIX REPORT (Editor → Lead)
     Contract: What was fixed, tests passed, git status
+
+├── inbox/ = PERSONAL INBOXES (Agent ↔ Agent)
+│   Contract: Targeted messages, read your own at startup
+│
+├── archive/ = HISTORY (completed sprint data)
+│   Contract: Preserved for reference, not active
 
 **src/ = BUILD WORKFLOW**
 ├── data_sources/ = STAGE: DATA ACQUISITION
@@ -344,6 +351,19 @@ Before session ends, ALWAYS:
 2. Update agent_comms/builder_output.md with what was done
 3. Ensure all code changes are saved
 4. Note any incomplete work in builder_output.md under "## INCOMPLETE"
+## AVAILABLE SCRIPTS (Session 46+)
+Run these when relevant to current task:
+- `python scripts/dream.py --verbose` → Vault health check (Auto Dream)
+- `python scripts/pipeline_doctor.py --verbose` → Pipeline diagnostics (6 checks)
+- `python scripts/detect_sentiment.py "text"` → Sentiment analysis utility
+
+## SHARED MAILBOX (Session 46B+)
+- Your inbox: `agent_comms/inbox/claude-code.md`
+- Read your inbox at session start
+- Any agent can write messages to your inbox
+- After actioning a message, mark it DONE
+- Old coordination history archived in `agent_comms/archive/`
+
 ## GSD Integration Rules (Active Session 41+)
 ### GSD Trigger Conditions (Activate when ANY is true)
 - Session context > 60% at task start → activate GSD

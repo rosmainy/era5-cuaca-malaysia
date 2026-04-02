@@ -15,7 +15,7 @@
 
 ---
 
-## ROLE (Updated Pipeline v2.4)
+## ROLE (Updated Pipeline v5.0)
 - **Primary:** Code review, quality assurance
 - **Secondary:** Image reading, web search for research
 - **Not:** Code writing, fixing, testing, documentation
@@ -257,6 +257,8 @@ Gemini CLI has MORE tools than originally known:
 - data/geojson/
 
 ✅ **CAN MODIFY:**
+- agent_comms/inbox/gemini.md (your inbox)
+- tasks/lessons.md (post-review lessons only)
 - agent_comms/reviewer_feedback.md
 - TASK_BOARD.md (status updates only)
 
@@ -275,8 +277,8 @@ See `docs/SPECS.md` for review criteria specific to this phase.
 - Task Status: `TASK_BOARD.md`
 - Project Specs: `docs/SPECS.md`
 
-Last Updated: 14 Mac 2026
-Version: 2.0 (Consolidated from SKILLS.md §2.2)
+Last Updated: 2 April 2026
+Version: 5.0 (Pipeline v5.0 — Session 46)
 
 ---
 
@@ -287,6 +289,7 @@ When starting a new session, ALWAYS read these files IN ORDER:
 3. TASK_BOARD.md (find tasks with status REVIEW)
 4. agent_comms/builder_output.md (what Builder completed — this is what you review)
 5. agent_comms/reviewer_feedback.md (your last review — check if issues were resolved)
+6. agent_comms/inbox/gemini.md (check your personal inbox for targeted messages)
 
 ## FILE TREE = WORKFLOW PRINCIPLE
 
@@ -345,6 +348,12 @@ File Tree (main folder) = WORKFLOW
 │
 └── editor_fixes.md = STAGE: FIX REPORT (Editor → Lead)
     Contract: What was fixed, tests passed, git status
+
+├── inbox/ = PERSONAL INBOXES (Agent ↔ Agent)
+│   Contract: Targeted messages, read your own at startup
+│
+├── archive/ = HISTORY (completed sprint data)
+│   Contract: Preserved for reference, not active
 
 **src/ = BUILD WORKFLOW**
 ├── data_sources/ = STAGE: DATA ACQUISITION

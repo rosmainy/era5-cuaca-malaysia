@@ -38,12 +38,12 @@ Status: DOCUMENTED — implement Session 44-45
 | YOLO Matrix | Autonomy | 47C | ✅ DONE |
 
 ### Session 52A: Rust Environment & Cersei Evaluation 🦀
-- **Status:** ⚠️ BLOCKED (Missing Linker)
+- **Status:** ✅ COMPLETE
 - **Updated:** 2026-04-03
 - **Sprint Goal:** Pasang Rust dan kompil Cersei (Abstract CLI).
 - **Assignee:** Builder B (Junie)
-- **Status Note:** Rust/Cargo dipasang, tetapi kompilasi memerlukan `build-essential`. Perlu `sudo` akses.
-- **Deliverables:** `tools/cersei/`, Lesson #208.
+- **Status Note:** Rust/Cargo & Cersei berjaya dipasang selepas suntikan `build-essential` dan pembaikan dependensi `grafeo` dalam `Cargo.toml`.
+- **Deliverables:** `tools/cersei/`, `abstract` binary, Lesson #208.
 
 Session 51A: Obsidian API Integration (Option C) 🔗
 - **Status:** ✅ COMPLETE

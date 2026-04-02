@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-03T02:17:24.768964`
+**Generated At:** `2026-04-03T02:33:43.022331`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
@@ -111,7 +111,7 @@ status: dream-report
 | junie-cli-deep-research.md | 0.40 | 1203 | 2 | ❌ |
 | junie-cli-skill-usage-guide.md | 0.40 | 589 | 2 | ❌ |
 | junie-obsidian-connection-research.md | 0.40 | 509 | 5 | ❌ |
-| junie-self-improvement-roadmap.md | 0.40 | 804 | 1 | ❌ |
+| junie-self-improvement-roadmap.md | 0.40 | 804 | 2 | ❌ |
 | junie-terminal-ide-capability-audit.md | 0.40 | 561 | 3 | ❌ |
 | map-generator-optimization-analysis.md | 0.40 | 634 | 2 | ❌ |
 | map-generator-research.md | 0.40 | 783 | 2 | ❌ |

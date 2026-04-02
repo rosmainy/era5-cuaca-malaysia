@@ -84,16 +84,15 @@ Status: Session 43B FULLY COMPLETE
 
 ## Session 52A — Rust & Cersei Setup (2026-04-03)
 
-**Status:** ⚠️ BLOCKED (Missing Linker)
+**Status:** ✅ Siap
 
 **Issues Fixed:**
 1. Rust Toolchain → Rust & Cargo berjaya dipasang (`rustup`).
 2. Cersei Repository → Diklon ke `tools/cersei/`.
-3. Dependency Fixes → Membetulkan `Cargo.toml` (buang broken `grafeo` path & graph feature).
-4. Lessons Learned → Ditambah Lesson #208 (Rust Toolchain Dependency).
-
-**Blockers:**
-- `cargo install` gagal kerana ketiadaan `build-essential` (gcc/make). Memerlukan `sudo` untuk pemasangan.
+3. Dependency Fixes → Membetulkan `Cargo.toml` (tukar broken `grafeo` path kepada versi `crates.io`).
+4. Linker Setup → `build-essential` disahkan tersedia (disuntik oleh Gemini).
+5. Compilation → `abstract-cli` berjaya dikompil dalam 6m 27s.
+6. Lessons Learned → Dikemaskini Lesson #208 (Rust Toolchain & Dependency).
 
 **Files Created/Modified:**
 - `tools/cersei/`
@@ -102,8 +101,7 @@ Status: Session 43B FULLY COMPLETE
 - `agent_comms/editor_fixes.md`
 
 **Next Steps:**
-- Tuan perlu jalankan `sudo apt update && sudo apt install build-essential` di terminal WSL.
-- Selepas itu, jalankan semula `cargo install --path crates/abstract-cli`.
+- Sedia untuk penilaian fungsi Cersei (memerlukan API keys).
 
 ---
 

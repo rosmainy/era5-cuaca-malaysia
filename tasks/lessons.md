@@ -106,10 +106,10 @@
 | 2026-03-28 | Enforce Time Limits | #121: Sprint time limits are honor system — agents cannot self-enforce. Tuan must set phone/watch timer. If agent exceeds stated time limit, switch to backup immediately. Claude Code at 6% auto-compact is dangerous — low context causes errors. Rescue commands should have shorter limits (5 min) than regular sprints (25 min). |
 | 2026-03-28 | Pipeline v3.7 Dual Builder | #122: Pipeline v3.7 Dual Builder = game changer. Session 31 proved Junie is equal/superior to Claude Code for medium tasks (50-200 lines). Evidence: 7/7 tests first try vs CC's multiple failures, found and fixed CC's vault_reader bug, 12 min vs 14 min. Assign by complexity: CC for large (500+), Junie for medium + research-required. Both builders reviewed by Gemini. File Tree Abstraction remains core advantage — all coordination through files and Obsidian vault, not code frameworks. $0 cost maintained. |
 
-### Lesson #208 — Rust Toolchain Dependency (Linker)
+### Lesson #208 — Rust Toolchain Dependency (Linker & External Crates)
 **Date:** 2026-04-03 | **Session:** 52
-**Discovery:** Cargo installation (cersei/abstract-cli) fail di WSL sekiranya `build-essential` (gcc/cc/make) tidak dipasang.
-**Rule:** Sebelum mencadangkan `cargo install` dari source, pastikan linker (`cc`) tersedia (`cc --version`). Jika tiada, arahkan Tuan untuk jalankan `sudo apt install build-essential`. Tanpa linker, rustc tidak boleh membina binari.
+**Discovery:** Cargo installation (cersei/abstract-cli) fail di WSL sekiranya `build-essential` tiada. Selain itu, dependensi lokal (path) dalam `Cargo.toml` dari repo luar sering kali tidak sah; gunakan versi `crates.io` jika tersedia.
+**Rule:** Sebelum `cargo install`, pastikan linker tersedia (`cc --version`). Jika dependensi path gagal, tukar kepada `version = "X.Y"` di `Cargo.toml`.
 **Severity:** High (Environment Blocker)
 
 ## 📝 HOW TO ADD NEW RULES

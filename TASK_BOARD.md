@@ -1,6 +1,6 @@
 ---
 **Last Updated:** 2026-04-03 (Session 48B COMPLETE)
-**Lessons:** 205
+**Lessons:** 206
 **AI OS Version:** v1.0 (conceptual)
 **Vision:** FalakTech AI OS — 7-layer architecture
 **Pipeline:** v5.0 (Antigravity Lead)
@@ -54,6 +54,7 @@ Status: DOCUMENTED — implement Session 44-45
 - **Assignee:** Builder B (Junie)
 - **Deliverables:** `scripts/build_hybrid_index.py`, `tests/test_hybrid_search.py`, `models/bm25_vault_index.pkl`.
 - **Impact:** RAG Pillar 55% → 70%.
+- **Review Note:** Hardcoded paths in build script and missing lesson #204.
 
 ---
 

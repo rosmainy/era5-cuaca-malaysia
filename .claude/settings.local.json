@@ -64,7 +64,8 @@
       "Bash(npx:*)",
       "Read(//c/Users/rosma/.claude/**)",
       "Bash(gsd --version)",
-      "Bash(node get-shit-done/index.mjs --version)"
+      "Bash(node get-shit-done/index.mjs --version)",
+      "Bash(pip install:*)"
     ]
   },
   "enabledMcpjsonServers": [

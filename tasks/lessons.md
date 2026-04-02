@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 205)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 206)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -13,6 +13,7 @@
 | 2026-04-02 | Pipeline Doctor incorrectly counted lessons by rows. | #202: [Metrics Sync] When counting lessons programmatically, always find the HIGHEST "Lesson #N" number in the file. `lessons.md` uses multiple formats (tables, headers, bullets); row counting is inaccurate. Max number is the authoritative source of truth. |
 | 2026-04-02 | Sensitive source maps (*.map) not ignored. | #203: [Security] ALWAYS include `*.map` in `.gitignore` (and `.npmignore`) to prevent source map leaks. These can reveal the original logic even if the final bundle is minified. |
 | 2026-04-02 | Tool risk classification needed for autonomy. | #205: [Autonomy] Implement a YOLO Risk Matrix (LOW/MEDIUM/HIGH) using regex-based keyword detection for tool actions. This allows safe autonomous execution of read-only tools while requiring manual approval for high-risk operations (e.g., deletions, pushes) without LLM costs. |
+| 2026-04-03 | Hardcoded absolute paths in scripts. | #206: [Portability] ALWAYS use relative paths or Path.cwd() in scripts intended for both Windows and WSL environments. Absolute paths like `/mnt/c/Users/...` are fragile and break across different machines or OS environments. |
 | 2026-03-15 | Assumed proxy_v3.py was ERA5 proxy | ALWAYS verify file purpose before referencing. proxy_v3.py = AI API proxy (StepFun/OpenRouter), NOT data proxy |
 | 2026-03-16 | Variable name mismatch: assigned `dataset`, used `ds` | ALWAYS use consistent variable names. Pick ONE name, use it everywhere in the function |
 | 2026-03-16 | point_in_state() returned Selangor for KL coordinates | #135: Federal territories (KL/PJY/LBN) are enclaves. ALWAYS sort polygons by area ascending before checking |

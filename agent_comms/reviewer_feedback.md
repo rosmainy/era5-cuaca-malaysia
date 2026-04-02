@@ -141,3 +141,39 @@ Kajian ini memberikan struktur teknikal yang jelas untuk membina "Agent Operatin
 - Junie: Update `requirements.txt` with latest 2026 versions.
 
 ---
+
+## 48B - Hybrid RAG Review
+
+**Overall Status:** ?? NEEDS FIXES
+
+**Files Reviewed:**
+- src/utils/hybrid_search.py
+- scripts/build_hybrid_index.py
+- tests/test_hybrid_search.py
+
+**? GOOD PRACTICES:**
+- **Hybrid Strategy:** Implementation of Reciprocal Rank Fusion (RRF) in `HybridVaultSearch` is robust and follows industry standards.
+- **Composition:** Good use of composition by wrapping `FaissVaultSearch` instead of duplicating logic.
+- **Resilience:** `HybridVaultSearch` handles missing index files gracefully without crashing.
+
+**?? ISSUES FOUND:**
+
+### Critical (must fix):
+1. **Hardcoded Paths - scripts/build_hybrid_index.py** - Lines 7 and 37 use absolute `/mnt/c/` paths. This violates cross-platform requirements and will fail in non-WSL environments.
+2. **Missing Lesson #204 - tasks/lessons.md** - The lessons file skips from #203 to #205. Lesson #204 (KAIROS Watcher) is missing from the table.
+
+### Minor (should fix):
+1. **Logging vs Print - scripts/build_hybrid_index.py** - Uses `print()` instead of the standard `logging` module.
+2. **Missing Documentation - scripts/build_hybrid_index.py** - Missing type hints and Google-style docstrings on the main function.
+3. **Weak Test Logic - tests/test_hybrid_search.py** - `test_hybrid_search_merges_results` tests a local dictionary merge instead of calling the actual `HybridVaultSearch.search()` method.
+
+### Optional (nice to have):
+1. **Tokenization:** `build_hybrid_index.py` uses a simple `.split()`. For better RAG, consider a more robust tokenizer that handles Markdown headers.
+
+**RECOMMENDATION:**
+- ?? Fix hardcoded paths and missing lesson #204, then re-review.
+
+**Next Steps:**
+- Assign back to Builder (Junie) for path and documentation fixes.
+- Assign to Lead for `tasks/lessons.md` reconciliation.
+- Update TASK_BOARD.md status to `ACTIVE`.

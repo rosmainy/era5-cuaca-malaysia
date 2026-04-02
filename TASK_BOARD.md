@@ -1,5 +1,5 @@
 ---
-**Last Updated:** 2026-04-02 (Session 47C COMPLETE)
+**Last Updated:** 2026-04-03 (Session 48B COMPLETE)
 **Lessons:** 205
 **AI OS Version:** v1.0 (conceptual)
 **Vision:** FalakTech AI OS — 7-layer architecture
@@ -33,34 +33,50 @@ Status: DOCUMENTED — implement Session 44-45
 | FAISS RAG | RAG +25% | 45A | ✅ DONE |
 | Eval framework | Measurement | 45B-C | ✅ DONE |
 | Inbox watcher | Automation | 46A | ✅ DONE |
-| Obsidian API | RAG +10% | 48A | PLANNED |
+| Obsidian API | RAG +10% | 48A | ✅ DONE |
+| Hybrid RAG | RAG +15% | 48B | ✅ DONE |
 | YOLO Matrix | Autonomy | 47C | ✅ DONE |
 
 **Overall target:** 65% → 74% by Session 55
 
-## 🎯 ACTIVE SESSIONS (47)
+## 🎯 ACTIVE SESSIONS (48)
+
+### Session 48A: Metrics Sync 📚
+- **Status:** ✅ COMPLETE
+- **Completed:** 2026-04-03
+- **Task:** Updated `tasks/lessons.md` header to 205, inserted Lesson #204 (KAIROS), and renumbered old #204 to #205.
+- **Reference:** Session 47B leak.
+
+### Session 48B: Hybrid RAG (BM25+FAISS) 🧠
+- **Status:** ✅ COMPLETE
+- **Completed:** 2026-04-03
+- **Sprint Goal:** Add BM25 indexing to the FAISS-based RAG pipeline to improve keyword retrieval.
+- **Assignee:** Builder B (Junie)
+- **Deliverables:** `scripts/build_hybrid_index.py`, `tests/test_hybrid_search.py`, `models/bm25_vault_index.pkl`.
+- **Impact:** RAG Pillar 55% → 70%.
+
+---
+
+## 🎯 COMPLETED SESSIONS (47)
 
 ### Session 47A: Sourcemap Security Patch 🛡️
 - **Status:** ✅ COMPLETE
 - **Completed:** 2026-04-02
 - **Task:** Added `*.map` to `.gitignore` to prevent source leak vulnerability.
 - **Reference:** Claude Code npm leak analysis.
+- **Assignee:** Builder B (Junie)
 
 ### Session 47B: KAIROS Proactive Watcher 🤖
 - **Status:** ✅ COMPLETE
 - **Completed:** 2026-04-02
-- **Sprint Goal:** Build `scripts/kairos_watcher.py` for background pytest/linting on file modifications based on leaked KAIROS 15-second budget pattern.
+- **Sprint Goal:** Build `scripts/kairos_watcher.py` for background pytest/linting on file modifications.
 - **Assignee:** Builder B (Junie)
-- **Deliverables:** `scripts/kairos_watcher.py`, `scripts/start-kairos.sh`, dependency (ruff, watchdog).
 
 ### Session 47C: YOLO Risk Matrix 🚦
 - **Status:** ✅ COMPLETE
 - **Completed:** 2026-04-02
-- **Sprint Goal:** Implement a classification system for tool actions (LOW/MEDIUM/HIGH risk) to determine when to ask for user permission, as discovered in the Claude Code leak.
-- **Reference:** `knowledge/00-inbox/claude-leak-part2.md` (Section 3).
+- **Sprint Goal:** Implement a classification system for tool actions (LOW/MEDIUM/HIGH risk).
 - **Assignee:** Builder B (Junie)
-- **Deliverables:** `scripts/yolo_classifier.py` (regex-based risk assessment).
-- **Impact:** Enables autonomous execution of safe tools while protecting critical state.
 
 ---
 

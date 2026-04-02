@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 202)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 205)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -1187,7 +1187,18 @@ Removing metadata properties (HASC, ISO) saves memory.
 **Rule:** ALWAYS include `*.map` in `.gitignore` and `.npmignore`.
 **Action:** Added `*.map` to FalakTech `.gitignore` during Session 47A.
 
-### Lesson #204 — YOLO Risk Matrix using Regex
+### Lesson #204 — KAIROS Proactive Watcher Pattern
+**Date:** 2026-04-02 | **Session:** 47B
+**Discovery:** Claude Code leak revealed KAIROS uses a 15-second 
+  budget for background diagnostics (lint + test) on file changes.
+**Rule:** Use filesystem watchers (watchdog) + ruff linter for 
+  background quality checks. No LLM calls — regex/AST only.
+  Budget: 15 seconds max per check cycle.
+**Deliverable:** scripts/kairos_watcher.py
+**Impact:** Autonomous quality monitoring at $0.
+**Severity:** High (Automation & Quality)
+
+### Lesson #205 — YOLO Risk Matrix using Regex
 **Date:** 2026-04-02 | **Session:** 47
 **Rule:** Use keyword-based regex to classify tool risk (LOW/MEDIUM/HIGH) 
 instead of LLM for 99% faster and $0 cost permission gates.

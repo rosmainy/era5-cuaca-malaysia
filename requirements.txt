@@ -42,3 +42,4 @@ PyYAML
 python-dotenv
 streamlit
 streamlit-folium
+rank-bm25

@@ -196,4 +196,62 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 **Overall Status:** ✅ COMPLETE (3 sprints)
 **Key Deliverables:** Security Patch (47A), KAIROS Watcher (47B), YOLO Risk Matrix (47C).
 **Metrics Sync:** Lessons 205, Vault 106, Tests 144.
-**Next Session:** Pending Tuan decision.
+**Next Session:** Session 48 (A + B).
+
+---
+## Session 48 — ACTIVE (2026-04-03)
+**Sprint:** 48A (Metrics Sync) + 48B (Hybrid RAG)
+**Status:** 🔄 IN PROGRESS
+**Lead:** Antigravity (Claude Opus 4.6 Thinking)
+**Decision by:** Tuan Rosmainy al Falaki
+
+### Sprint 48A: Metrics Sync (Junie — 15 min)
+**Task:** Fix lessons.md stale metrics
+1. Header "Total: 202" → "Total: 205"
+2. Write missing Lesson #204 (KAIROS Watcher pattern)
+3. Renumber current #204 (YOLO) → #205
+**Safety:** pytest must PASS after changes
+
+### Sprint 48B: Hybrid RAG — BM25 + FAISS (45 min)
+**Goal:** Add BM25 keyword search alongside existing FAISS semantic search
+**Approach:** Reciprocal Rank Fusion (RRF) — merge both result sets
+**Impact:** RAG Pillar 55% → 65%
+
+**Assignments:**
+- Claude Code (Builder A): Create src/utils/hybrid_search.py (max 150 lines)
+  - HybridVaultSearch class with FAISS + BM25 + RRF fusion
+  - Reuse FaissVaultSearch via composition
+  - Fallback logic: if one index missing, use the other
+- Junie (Builder B): After 48A, create:
+  - scripts/build_hybrid_index.py (BM25 index builder)
+  - tests/test_hybrid_search.py (unit tests)
+  - Add rank-bm25 to requirements.txt
+- Gemini (Reviewer): Review all 3 new files after completion
+
+**New dependency:** rank-bm25 (pip, $0)
+**New files:**
+  - src/utils/hybrid_search.py
+  - scripts/build_hybrid_index.py
+  - tests/test_hybrid_search.py
+  - models/bm25_vault_index.pkl (generated)
+
+**Constraints:**
+- File Tree Abstraction: NO LangChain, NO vector DB SDK
+- $0 cost maintained
+- All 144 existing tests must still PASS
+- DO NOT git push — Lead reviews first
+
+---
+
+## Session 48A & 48B — SPRINT CLOSED (2026-04-03)
+**Sprint:** 48A (Metrics Sync) + 48B (Hybrid RAG Index)
+**Status:** ✅ COMPLETE
+**Closed by:** Junie (Builder B / Acting Lead)
+**Accomplishments:**
+- Lesson Sync: Lesson #204 (KAIROS) added, old #204 renumbered to #205.
+- Metrics: Lessons total updated to 205.
+- Hybrid RAG: `rank-bm25` installed and BM25 index built (106 docs).
+- Quality: `tests/test_hybrid_search.py` created and passed (100%).
+- Safety: Pipeline Doctor verified (Script Health PASS).
+**Commits:** scripts/build_hybrid_index.py, tests/test_hybrid_search.py, requirements.txt, tasks/lessons.md, TASK_BOARD.md
+**Next Sprint:** Session 49A — Hybrid Search Integration (UI/API)

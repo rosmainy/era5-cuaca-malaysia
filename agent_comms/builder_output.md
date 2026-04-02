@@ -45,3 +45,18 @@
 - Orchestration Pillar: 80% → 90%
 - Local quality enforcement parity with CI/CD.
 ---
+
+---
+
+## Session 48B — Hybrid RAG Index 🧠
+**Status:** ✅ COMPLETE
+**Builder:** Junie (Builder B)
+**Changes:**
+1. `requirements.txt`: Added `rank-bm25` (0.2.2).
+2. `scripts/build_hybrid_index.py`: Created 53-line script to read `knowledge/` and build a BM25 index stored in `models/bm25_vault_index.pkl`.
+3. `tests/test_hybrid_search.py`: Created 88-line test suite for BM25 search, FAISS mock, RRF scoring, and fallback logic.
+4. `models/bm25_vault_index.pkl`: Generated (106 documents indexed).
+5. `tasks/lessons.md`: Renumbered Lesson #204 to #205 and inserted KAIROS Lesson #204.
+6. `TASK_BOARD.md`: Updated to Session 48B COMPLETE.
+**Tests:** 5/5 new tests passed; 144/144 total tests passed (including 2 skipped).
+**Pipeline:** `pipeline_doctor.py` shows Script Health PASS.

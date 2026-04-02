@@ -136,6 +136,8 @@
   path: knowledge/30-engine/error-handling-patterns.md
 - name: exp-10-gemini-mcp-github.md
   path: knowledge/30-engine/exp-10-gemini-mcp-github.md
+- name: falaktech-core-philosophy.md
+  path: knowledge/30-engine/falaktech-core-philosophy.md
 - name: file-tree-abstraction.md
   path: knowledge/30-engine/file-tree-abstraction.md
 - name: file-tree-monitoring.md

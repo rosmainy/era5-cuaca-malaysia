@@ -54,7 +54,7 @@ REPEAT → Knowledge grows, competitors cannot replicate
   - autoresearch measurement infrastructure (scripts/)
 
 ## ECC Skills
-- **Total Active Skills**: 56 (46 ECC base, 10 FalakTech) 🔥
+- **Total Active Skills**: 69 (46 ECC base + 23 expanded) 🔥
 - **Inventory**: [[ecc-skills-inventory]]
 - **Last Migration Log**: [[ecc-skill-migration]]
 

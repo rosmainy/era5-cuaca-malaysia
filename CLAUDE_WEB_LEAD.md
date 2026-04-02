@@ -1525,18 +1525,19 @@ Session 42+: Factory produces products
 Each product: Better + faster than previous
 Month 6: 8 products vs 3 products (old way)
 
-## Metrics (Session 44C COMPLETE)
-- Pipeline: v4.1 (CI + Hooks + Watcher)
+## Metrics (Session 46 ACTIVE)
+- Pipeline: v5.0 (Antigravity Lead)
 - Vault Files: 102 files
 - 30-engine/ SOPs: 42
-- Lessons: 194
-- Session: 45A (COMPLETE)
-- Junie Orchestration: 90% (exceeded S50 target)
+- Lessons: 200
+- Session: 46 (Stale Metrics Cleanup)
+- Junie Orchestration: 90%
 - Junie Overall: ~77%
-- GSD Version: v1.30.0 (unchanged)
-- Last Updated: 2026-04-01
-- Next Session: 45B (Eval Framework)
-- Lead Platform: Antigravity (Claude Opus 4.6) — CONFIRMED
+- ECC Skills: 69 ACTIVE
+- GSD Version: v1.30.0
+- Last Updated: 2026-04-02
+- Next Task: 46A (Inbox Watcher) — pending Tuan decision
+- Lead Platform: Antigravity (Claude Opus 4.6) — PRIMARY
 
 ## Platform Update — Pipeline v5.0 (2026-04-01)
 - Lead platform: Antigravity IDE (replaces arena.ai)

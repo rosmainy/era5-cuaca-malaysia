@@ -1,11 +1,11 @@
-composite_score: 0.8878
+composite_score: 0.9335
 metrics:
   faiss_health:
     exists: true
     score: 1.0
   lessons_health:
-    count: 133
-    score: 0.665
+    count: 194
+    score: 0.97
     target: 200
   sop_health:
     count: 42
@@ -20,4 +20,4 @@ metrics:
     count: 102
     score: 0.85
     target: 120
-timestamp: '2026-04-01T23:30:40.498768'
+timestamp: '2026-04-01T23:36:54.164871'

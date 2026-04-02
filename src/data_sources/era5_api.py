@@ -1,6 +1,8 @@
 """
 ERA5 Data Downloader for Malaysia Precipitation Data
 Downloads total precipitation from Copernicus Climate Data Store (CDS).
+
+Keywords: download ERA5 data, CDS API, NetCDF precipitation, Malaysia weather data.
 """
 
 import logging
@@ -45,11 +47,12 @@ class ERA5Downloader:
 
     def __init__(self, output_dir: Optional[Path] = None):
         """
-        Initialize ERA5 downloader.
+        Initialize ERA5 downloader for downloading weather data.
 
-        Args:
-            output_dir: Directory to save downloaded NetCDF files.
-                       Defaults to RAW_DATA_DIR from constants.
+        How to download ERA5 data:
+        1. Ensure CDS API key is configured in .env or ~/.cdsapirc
+        2. Initialize ERA5Downloader()
+        3. Call download_date_range(start, end)
         """
         self.output_dir = output_dir or RAW_DATA_DIR
         self.output_dir.mkdir(parents=True, exist_ok=True)

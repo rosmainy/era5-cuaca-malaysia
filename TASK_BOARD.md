@@ -162,7 +162,7 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 194 (Session 45C COMPLETE)
+- **Lessons:** 200 (Session 46 in progress)
 - **Vault Files:** **~102** (Session 45: +7)
 - **Ghost Links:** 0
 - **30-engine/:** **42 files**
@@ -902,15 +902,17 @@ Sprint 42E: Deploy + /gsd:verify-work
 - **Status:** ✅ COMPLETE
 
 ## Metrics
-- **Total Lessons:** 129
-- **Vault Files:** 57
+- **Total Lessons:** 200
+- **Vault Files:** 102
 - **Tests:** 144/144 (142P, 2S)
-- **Pipeline:** v3.8.1 (M2.5 engine upgrade)
+- **Pipeline:** v5.0 (Antigravity Lead)
 - **Builder Engine:** MiniMax M2.5 (80.2% SWE-Bench)
 - **Vault Access:** REST: 2/3 agents, File: 3/3 agents
 - **Builders:** 2 (Claude Code + Junie)
 - **MCP Tools:** 32 (26 GitHub + 6 Tavily)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
+- **ECC Skills:** 69 ACTIVE / 135+ AVAILABLE
+- **Lead Platform:** Antigravity (Claude Opus 4.6 Thinking)
 
 ### Session 45A-FAISS-RAG COMPLETE ✅ 🔥
 - **Sprint 45A-FIX:** Torch installation timeout resolved (WSL CPU-only + native cache)

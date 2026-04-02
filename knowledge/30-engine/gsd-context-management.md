@@ -8,10 +8,10 @@ lessons: [159, 160, 161, 163]
 
 # GSD Context Management SOP
 
-## Problem
-Long AI sessions (60+ min) suffer context rot:
+## Problem: Context Rot
+Long AI sessions (60+ min) suffer context rot (degraded intelligence):
 - Manual approach: 68% → 85-95% (quality degrades after 1 hour)
-- Agents become "stupid" when context fills
+- Agents become "stupid" when context fills (context rot solution required)
 - Requires session restart to maintain quality
 
 ## Solution: GSD (Get Shit Done) Framework

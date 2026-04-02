@@ -232,7 +232,7 @@ The Vision-based Pytest Auto-Fix system is correctly documented and integrated i
 **Next Steps:**
 - Update TASK_BOARD.md ? DONE
 
-## 51 — Option C & D Final Review
+## 51 - Option C & D Final Review
 
 **Overall Status:** ? APPROVED
 

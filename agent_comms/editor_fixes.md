@@ -82,6 +82,31 @@ Status: Session 43B FULLY COMPLETE
 
 ---
 
+## Session 52A — Rust & Cersei Setup (2026-04-03)
+
+**Status:** ⚠️ BLOCKED (Missing Linker)
+
+**Issues Fixed:**
+1. Rust Toolchain → Rust & Cargo berjaya dipasang (`rustup`).
+2. Cersei Repository → Diklon ke `tools/cersei/`.
+3. Dependency Fixes → Membetulkan `Cargo.toml` (buang broken `grafeo` path & graph feature).
+4. Lessons Learned → Ditambah Lesson #208 (Rust Toolchain Dependency).
+
+**Blockers:**
+- `cargo install` gagal kerana ketiadaan `build-essential` (gcc/make). Memerlukan `sudo` untuk pemasangan.
+
+**Files Created/Modified:**
+- `tools/cersei/`
+- `tasks/lessons.md`
+- `TASK_BOARD.md`
+- `agent_comms/editor_fixes.md`
+
+**Next Steps:**
+- Tuan perlu jalankan `sudo apt update && sudo apt install build-essential` di terminal WSL.
+- Selepas itu, jalankan semula `cargo install --path crates/abstract-cli`.
+
+---
+
 ## Session 51A — Obsidian API Integration (2026-04-03)
 
 **Status:** ✅ Siap

@@ -1,4 +1,4 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 207)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 208)
 
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
@@ -105,6 +105,12 @@
 | 2026-04-03 | Vision-based Pytest Diagnostics | #207: [Proactive Quality] Apabila menemui fail imej ralat ujian (cth: *.png, *.jpg) di dalam direktori `tests/screenshots/`, ejen mesti menggunakan keupayaan pemerhatian imej (Vision) untuk mengekstrak maklumat ralat dan nombor barisan, mencari kod berpadanan dalam `src/`, dan membuat tindakan membaiki secara automatik. Jangan minta salinan teks Tuan. Buang gambar tersebut apabila ujian telah lulus kembali. |
 | 2026-03-28 | Enforce Time Limits | #121: Sprint time limits are honor system — agents cannot self-enforce. Tuan must set phone/watch timer. If agent exceeds stated time limit, switch to backup immediately. Claude Code at 6% auto-compact is dangerous — low context causes errors. Rescue commands should have shorter limits (5 min) than regular sprints (25 min). |
 | 2026-03-28 | Pipeline v3.7 Dual Builder | #122: Pipeline v3.7 Dual Builder = game changer. Session 31 proved Junie is equal/superior to Claude Code for medium tasks (50-200 lines). Evidence: 7/7 tests first try vs CC's multiple failures, found and fixed CC's vault_reader bug, 12 min vs 14 min. Assign by complexity: CC for large (500+), Junie for medium + research-required. Both builders reviewed by Gemini. File Tree Abstraction remains core advantage — all coordination through files and Obsidian vault, not code frameworks. $0 cost maintained. |
+
+### Lesson #208 — Rust Toolchain Dependency (Linker)
+**Date:** 2026-04-03 | **Session:** 52
+**Discovery:** Cargo installation (cersei/abstract-cli) fail di WSL sekiranya `build-essential` (gcc/cc/make) tidak dipasang.
+**Rule:** Sebelum mencadangkan `cargo install` dari source, pastikan linker (`cc`) tersedia (`cc --version`). Jika tiada, arahkan Tuan untuk jalankan `sudo apt install build-essential`. Tanpa linker, rustc tidak boleh membina binari.
+**Severity:** High (Environment Blocker)
 
 ## 📝 HOW TO ADD NEW RULES
 

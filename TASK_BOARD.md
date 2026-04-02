@@ -1,6 +1,6 @@
 ---
-**Last Updated:** 2026-04-03 (Session 50A COMPLETE)
-**Lessons:** 207
+**Last Updated:** 2026-04-03 (Session 52A IN PROGRESS)
+**Lessons:** 208
 **AI OS Version:** v1.0 (conceptual)
 **Vision:** FalakTech AI OS — 7-layer architecture
 **Pipeline:** v5.0 (Antigravity Lead)
@@ -36,6 +36,14 @@ Status: DOCUMENTED — implement Session 44-45
 | Obsidian API | RAG +10% | 48A | ✅ DONE |
 | Hybrid RAG | RAG +15% | 48B | ✅ DONE |
 | YOLO Matrix | Autonomy | 47C | ✅ DONE |
+
+### Session 52A: Rust Environment & Cersei Evaluation 🦀
+- **Status:** ⚠️ BLOCKED (Missing Linker)
+- **Updated:** 2026-04-03
+- **Sprint Goal:** Pasang Rust dan kompil Cersei (Abstract CLI).
+- **Assignee:** Builder B (Junie)
+- **Status Note:** Rust/Cargo dipasang, tetapi kompilasi memerlukan `build-essential`. Perlu `sudo` akses.
+- **Deliverables:** `tools/cersei/`, Lesson #208.
 
 Session 51A: Obsidian API Integration (Option C) 🔗
 - **Status:** ✅ COMPLETE

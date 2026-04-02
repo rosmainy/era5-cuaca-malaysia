@@ -347,3 +347,46 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 
 ### Sprint 51C: Review (Gemini — 5 min)
 - Laksanakan pemeriksaan PEP8, struktur dan unit-test logic.
+
+---
+## Session 52A — SPRINT BLOCKED (2026-04-03)
+**Sprint:** 52A Rust Environment & Cersei Evaluation
+**Status:** ⚠️ BLOCKED (Missing Linker)
+**Closed by:** Junie (Builder B)
+**Accomplishments:**
+- Rust Toolchain installed (v1.94.1)
+- Cersei repository cloned to `tools/cersei/`
+- Cargo.toml dependency fixes (removed grafeo & graph feature)
+- Lesson #208 added
+**Blockers:**
+- `build-essential` missing in WSL. Need `sudo` to install.
+**Next Step:** Tuan runs `sudo apt install build-essential` then Junie continues.
+
+---
+## Session 51 — SPRINT CLOSED (2026-04-03)
+**Sprint:** 51A (Obsidian API) + 51B (PreToolUse Hooks)
+**Status:** ✅ COMPLETE
+**Closed by:** Junie (Builder B) & Gemini (Reviewer)
+**Next Sprint:** Session 52 — Cersei / Abstract CLI Evaluation
+
+---
+## Session 52 — ACTIVE (2026-04-03)
+**Sprint:** 52A (Rust & Compilation) + 52B (Integration)
+**Status:** 🔄 IN PROGRESS
+**Lead:** Antigravity (Gemini 3.1 Pro High)
+**Decision by:** Tuan Rosmainy al Falaki
+**Goal:** Memasang `cargo`, mengkompilasi *Abstract CLI* (Cersei), dan menilai kemampuan penggunaan `Abstract CLI` di dalam FalakTech Pipeline.
+
+### Sprint 52A: Pemasangan dan Kompilasi (Junie — 15 min)
+**Task:** Pemasangan Rust dan Klon Repositori.
+- Junie perlu memastikan program `rustup` berjalan dan melengkapkan pemasangan rust di dalam WSL.
+- Lakukan arahan clone terhadap https://github.com/pacifio/cersei.git di dalam fail folder luar dari source, contoh: `tools/cersei/`.
+- Menjalankan `cargo install --path crates/abstract-cli`.
+
+### Sprint 52B: Pengesahan & Hello World (Claude Code — 5 min)
+**Task:** Jalankan aplikasi setelah siap dikompilasi.
+- Panggil arahan `abstract "echo hello world"`.
+- Sahkan bahawa *Abstract* berjalan pantas seperti yg diiklan (34ms).
+
+### Sprint 52C: Review (Gemini — 5 min)
+- Merekod log kelajuan dan keputusan penggunaan memori *Grafeo* pada *Reviewer Feedback*.

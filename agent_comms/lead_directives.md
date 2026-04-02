@@ -292,3 +292,30 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 - $0 cost maintained
 - All 149 tests must still PASS
 - lessons.md remains as master (rule files are extracted subsets)
+
+---
+## Session 50 — ACTIVE (2026-04-03)
+**Sprint:** 50A (Vision Workflow) + 50B (Review)
+**Status:** 🔄 IN PROGRESS
+**Lead:** Antigravity (Gemini 3.1 Pro High)
+**Decision by:** Tuan Rosmainy al Falaki
+**Goal:** Implement IDEA-011 — Fully autonomous error resolution loop via screenshot drop.
+
+### Sprint 50A: Setup Folder, SOP, and Rules (Junie — 15 min)
+**Task 1: Folder Creation**
+- Create folder `tests/screenshots/` and add an empty `.gitkeep` inside it.
+
+**Task 2: Update Lessons**
+- Append Lesson #207 in `tasks/lessons.md`: "Vision-based Pytest Diagnostics. Apabila imej ralat ujian ditemui dalam `tests/screenshots/`, ejen mesti baca imej (Vision), kesan fail yang bermasalah dalam `src/`, dan selesaikan secara automatik tanpa input teks."
+- Update total count in `lessons.md` header to 207.
+
+**Task 3: Create SOP**
+- Create `knowledge/30-engine/pytest-vision-autofix.md`
+- Provide simple steps for agents to follow when encountering a `.png` atau `.jpg` in `tests/screenshots/`. Include the deletion of the image after resolution.
+
+**Task 4: Promosi Idea dan Update Rules**
+- Modify `knowledge/30-engine/rules/rules-testing.md` to reference the new Vision-Fix SOP.
+- Change the status of `IDEA-011` in `agent_comms/ideas-board.md` to ADOPTED ✅.
+
+### Sprint 50B: Review (Gemini — 5 min)
+- Review changes to `rules-testing.md`, `tasks/lessons.md`, and the execution of the new SOP file layout.

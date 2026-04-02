@@ -82,6 +82,29 @@ Status: Session 43B FULLY COMPLETE
 
 ---
 
+## Session 50A — Pytest Vision Diagnostics (2026-04-03)
+
+**Status:** ✅ Siap
+
+**Issues Fixed:**
+1. Infrastructure for Vision-based Pytest Diagnostics → Created `tests/screenshots/` and `.gitkeep`.
+2. Documentation → Created SOP `knowledge/30-engine/pytest-vision-autofix.md`.
+3. Rule Updates → Added Lesson #207 and updated `knowledge/30-engine/rules/rules-testing.md`.
+4. Idea Status → Updated `agent_comms/ideas-board.md` for IDEA-011.
+
+**Files Created/Modified:**
+- `tests/screenshots/` (New directory)
+- `tasks/lessons.md`
+- `knowledge/30-engine/pytest-vision-autofix.md` (New file)
+- `knowledge/30-engine/rules/rules-testing.md`
+- `agent_comms/ideas-board.md`
+- `TASK_BOARD.md`
+
+**Next Steps:**
+- Ready for final review.
+
+---
+
 ## Session 49B — Domain Rule Files (2026-04-03)
 
 **Status:** ✅ Siap

@@ -177,3 +177,35 @@ Kajian ini memberikan struktur teknikal yang jelas untuk membina "Agent Operatin
 - Assign back to Builder (Junie) for path and documentation fixes.
 - Assign to Lead for `tasks/lessons.md` reconciliation.
 - Update TASK_BOARD.md status to `ACTIVE`.
+
+## 49 - Path-based Rules Review
+
+**Overall Status:** ? APPROVED
+
+**Files Reviewed:**
+- scripts/rule_router.py
+- knowledge/30-engine/rules/rules-core.md
+- knowledge/30-engine/rules/rules-testing.md
+- knowledge/30-engine/rules/rules-visualization.md
+- knowledge/30-engine/rules/rules-processing.md
+- knowledge/30-engine/rules/rules-data.md
+- knowledge/30-engine/rules/rules-vault.md
+
+**? GOOD PRACTICES:**
+- **Modular Rules:** Breaking down rules into domain-specific files reduces context bloat for the agent.
+- **Path Mapping:** The `RuleRouter` effectively maps specific directory paths to the most relevant rules.
+- **Portability:** `rule_router.py` strictly follows Rule #206 by using `pathlib` and relative paths.
+- **Core Coverage:** `rules-core.md` successfully captures the "always-apply" mandates discovered over 48 sessions.
+
+**?? ISSUES FOUND:**
+
+### Minor (should fix):
+1. **Missing RAG Evaluation Rule:** Lesson #195 (Automated RAG evaluation) is in the critical table but missing from `rules-core.md` or `rules-vault.md`.
+2. **Missing Logging Standard:** Lesson #119 (Production JSON logging) is missing from `rules-core.md`.
+
+**RECOMMENDATION:**
+- ? Approve as-is for immediate use. 
+- ?? Suggest adding #195 and #119 to `rules-core.md` in a future housekeeping task.
+
+**Next Steps:**
+- Update TASK_BOARD.md ? DONE

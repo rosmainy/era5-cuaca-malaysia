@@ -1,15 +1,21 @@
-# Pipeline Health Report — 2026-04-03 01:20:34
+# Pipeline Health Report — 2026-04-03 01:37:56
 
-**Overall Status:** HEALTHY
+**Overall Status:** WARNING
 
 ## Diagnostics
 | Check | Status | Message |
 |-------|--------|---------|
-| COORDINATION FRESHNESS | PASS | Coordination files are lean and fresh. |
-| VAULT INTEGRITY | PASS | Vault is healthy (112 files). |
+| COORDINATION FRESHNESS | WARN | editor_fixes.md is bloated (103 lines). |
+| VAULT INTEGRITY | PASS | Vault is healthy (113 files). |
 | LESSON SYNC | PASS | Lessons synced (205 total). |
-| GIT HEALTH | PASS | Git status is clean and synced. |
+| GIT HEALTH | WARN | 6 uncommitted files (too many). |
 | AGENT DEADLOCK | PASS | No agent deadlocks detected. |
 | SCRIPT HEALTH | PASS | Critical scripts are functional. |
 
-No issues detected. Pipeline is healthy.
+## Prescriptions
+### Issue: [COORDINATION FRESHNESS] editor_fixes.md is bloated (103 lines).
+- **Recommendation:** Address the warn in coordination freshness.
+- **Fix Command:** `# Run archive process for editor_fixes.md`
+### Issue: [GIT HEALTH] 6 uncommitted files (too many).
+- **Recommendation:** Address the warn in git health.
+- **Fix Command:** `git add -A && git commit -m 'sync'`

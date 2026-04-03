@@ -1,12 +1,12 @@
 ---
 title: Auto Dream Consolidation Report
-date: 2026-04-03
+date: 2026-04-04
 status: dream-report
 ---
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-03T16:11:53.764638`
+**Generated At:** `2026-04-04T00:02:34.543539`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
@@ -107,11 +107,11 @@ status: dream-report
 | :--- | :---: | :---: | :---: | :---: |
 | claude-code-leak-architecture.md | 0.90 | 387 | 1 | ✅ |
 | falaktech-ai-os-vision.md | 0.40 | 1210 | 2 | ❌ |
-| junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 2 | ❌ |
-| junie-cli-deep-research.md | 0.40 | 1203 | 2 | ❌ |
-| junie-cli-skill-usage-guide.md | 0.40 | 589 | 2 | ❌ |
-| junie-obsidian-connection-research.md | 0.40 | 509 | 5 | ❌ |
+| junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 3 | ❌ |
+| junie-cli-deep-research.md | 0.40 | 1203 | 3 | ❌ |
+| junie-cli-skill-usage-guide.md | 0.40 | 589 | 3 | ❌ |
+| junie-obsidian-connection-research.md | 0.40 | 509 | 6 | ❌ |
 | junie-self-improvement-roadmap.md | 0.40 | 804 | 2 | ❌ |
 | junie-terminal-ide-capability-audit.md | 0.40 | 561 | 4 | ❌ |
-| map-generator-optimization-analysis.md | 0.40 | 634 | 2 | ❌ |
-| map-generator-research.md | 0.40 | 783 | 2 | ❌ |
+| map-generator-optimization-analysis.md | 0.40 | 634 | 3 | ❌ |
+| map-generator-research.md | 0.40 | 783 | 3 | ❌ |

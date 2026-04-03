@@ -257,9 +257,9 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 **Next Sprint:** Session 49 — Path-based Rule Filtering
 
 ---
-## Session 49 — ACTIVE (2026-04-03)
+## Session 49 — SPRINT CLOSED (2026-04-03)
 **Sprint:** 49A (Rule Router) + 49B (Rule Files)
-**Status:** 🔄 IN PROGRESS
+**Status:** ✅ COMPLETE
 **Lead:** Antigravity (Claude Opus 4.6 Thinking)
 **Decision by:** Tuan Rosmainy al Falaki
 **Goal:** Close the ONE gap vs Claude Code — path-based rule loading
@@ -328,9 +328,9 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 **Next Sprint:** Session 51 — VaultBridge API & PreToolUse Hooks
 
 ---
-## Session 51 — ACTIVE (2026-04-03)
+## Session 51 — SPRINT CLOSED (2026-04-03)
 **Sprint:** 51A (Obsidian API) + 51B (PreToolUse Hooks)
-**Status:** 🔄 IN PROGRESS
+**Status:** ✅ COMPLETE
 **Lead:** Antigravity (Gemini 3.1 Pro High)
 **Decision by:** Tuan Rosmainy al Falaki
 **Goal:** Menyiapkan *Option C* (Obsidian API RAG) dan *Option D* (PreToolUse Hooks).
@@ -349,18 +349,18 @@ Options: Hybrid RAG (BM25+FAISS), PreToolUse hooks, ERA5 100% + SHIP
 - Laksanakan pemeriksaan PEP8, struktur dan unit-test logic.
 
 ---
-## Session 52A — SPRINT BLOCKED (2026-04-03)
+## Session 52A — SPRINT UNBLOCKED (2026-04-03)
 **Sprint:** 52A Rust Environment & Cersei Evaluation
-**Status:** ⚠️ BLOCKED (Missing Linker)
-**Closed by:** Junie (Builder B)
+**Status:** 🔄 RESUMED (Blocker Cleared)
+**Resumed by:** Antigravity (Lead)
 **Accomplishments:**
 - Rust Toolchain installed (v1.94.1)
 - Cersei repository cloned to `tools/cersei/`
 - Cargo.toml dependency fixes (removed grafeo & graph feature)
 - Lesson #208 added
 **Blockers:**
-- `build-essential` missing in WSL. Need `sudo` to install.
-**Next Step:** Tuan runs `sudo apt install build-essential` then Junie continues.
+- `build-essential` is now installed. Linker constraints resolved.
+**Next Step:** Lead assumes command to verify Cersei compilation.
 
 ---
 ## Session 51 — SPRINT CLOSED (2026-04-03)
@@ -442,3 +442,54 @@ Claude Code (Builder A) is backup only this session.
 - DO NOT git push — Lead reviews first
 
 ---
+
+## Session 53-FIX — SPRINT CLOSED (2026-04-03)
+**Sprint:** 53-FIX (Gemini Review Fixes)
+**Status:** ✅ COMPLETE
+**Closed by:** Lead (Antigravity)
+**Accomplishments:**
+- Fixed 6 Gemini review issues (4 Critical, 2 Minor)
+- AbstractMemory class added to kairos_abstract.py
+- pipeline_doctor.py portability fix (Path.cwd())
+- 6th test case added (test_report_mode)
+- Lesson #210 rewritten in Bahasa Melayu
+- Metrics synced: Lessons=210, Vault=113, Tests=PASS
+**Gemini Verdict:** ✅ APPROVED
+
+## Session 54 — SPRINT CLOSED (2026-04-03)
+**Sprint:** 54A+B+C (Junie Lead Upgrade)
+**Status:** ✅ COMPLETE
+**Closed by:** Lead (Antigravity)
+**Accomplishments:**
+- Sprint 54A: `.junie/AGENTS.md` created (open standard, 6-step reasoning protocol)
+- Sprint 54B: 3 custom subagents created:
+  - `lead-planner.md` (READ-ONLY, strategic planning)
+  - `code-reviewer.md` (READ-ONLY, self-review)
+  - `vault-researcher.md` (READ-ONLY, vault search)
+- Sprint 54C: 4 slash commands created:
+  - `/sprint $goal` — generate sprint plan
+  - `/status` — pipeline status overview
+  - `/close` — session end protocol
+  - `/diagnose` — health diagnostics
+- Lesson #211 added (Bahasa Melayu)
+- Junie Acting Lead capability: 78% → 85%
+**Gemini Verdict:** ✅ APPROVED
+**Model Switch:** MiniMax M2.5 → Qwen 3.6 Plus (free) — permanent
+**Next Sprint:** Session 55 (Junie Ultimate Lead Transformation)
+---
+
+## Session 55 — SPRINT CLOSED (2026-04-03)
+**Sprint:** 55A (BYOK), 55B (Agent Skills), 55C (Slash UX)
+**Status:** ✅ COMPLETE
+**Lead:** Antigravity (Gemini 3.1 Pro High)
+**Decision by:** Tuan Rosmainy al Falaki
+
+### Accomplishments
+- **Sprint 55A:** `config.json` dibina, BYOK routing disalurkan secara jayanya ke `proxy_v3.py`.
+- **Sprint 55B:** 3 kemahiran asli dicipta (`falaktech-rules`, `falaktech-geospatial`, `falaktech-python-patterns`) untuk Mod Pemerolehan RAG berperingkat.
+- **Sprint 55C:** `/sprint $goal` ditransformasi secara interaktif, `/audit $file` dicipta.
+- Dicatatkan **Lesson #212**: Penemuan potensi penuh Junie (Menaik taraf autonomi Junie ke 95%+ OS).
+
+**Next Sprint:** Session 56 (Tuan's Choice)
+---
+

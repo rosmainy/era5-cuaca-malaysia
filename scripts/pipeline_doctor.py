@@ -77,7 +77,7 @@ class PipelineDoctor:
         for f_name in ["builder_output.md", "editor_fixes.md"]:
             p = self.agent_comms / f_name
             if p.exists():
-                lines = p.read_text().count("\n")
+                lines = p.read_text(encoding="utf-8").count("\n")
                 if lines > 100:
                     status = "WARN"
                     issues.append(f"{f_name} is bloated ({lines} lines).")
@@ -96,7 +96,7 @@ class PipelineDoctor:
             for p in self.inbox.glob("*.md"):
                 if p.name == "_protocol.md":
                     continue
-                content = p.read_text()
+                content = p.read_text(encoding="utf-8")
                 if "Status: PENDING" in content:
                     mtime = datetime.fromtimestamp(p.stat().st_mtime)
                     if datetime.now() - mtime > timedelta(hours=48):
@@ -142,7 +142,7 @@ class PipelineDoctor:
                 issues.append("_dream_report.md is stale (>7 days).")
             
             # Check health score from report
-            content = dream_report.read_text()
+            content = dream_report.read_text(encoding="utf-8")
             match = re.search(r"Vault Health: (\d+)/100", content)
             if match:
                 score = int(match.group(1))
@@ -164,12 +164,12 @@ class PipelineDoctor:
             return CheckResult("LESSON SYNC", "FAIL", "Missing lessons.md or TASK_BOARD.md")
 
         # Count in lessons.md - Find HIGHEST lesson number
-        l_content = lessons_md.read_text()
+        l_content = lessons_md.read_text(encoding="utf-8")
         lesson_numbers = re.findall(r"Lesson #(\d+)", l_content)
         l_count = max([int(n) for n in lesson_numbers]) if lesson_numbers else 0
         
         # Count in TASK_BOARD.md
-        tb_content = task_board.read_text()
+        tb_content = task_board.read_text(encoding="utf-8")
         match = re.search(r"(?:Total Lessons:|\*\*Lessons:\*\*)\s*\*?\*?(\d+)", tb_content)
         tb_count = int(match.group(1)) if match else 0
         
@@ -221,8 +221,8 @@ class PipelineDoctor:
         if not builder_out.exists() or not reviewer_fb.exists():
             return CheckResult("AGENT DEADLOCK", "PASS", "Coordination files missing (normal for new repo).")
 
-        b_content = builder_out.read_text()
-        r_content = reviewer_fb.read_text()
+        b_content = builder_out.read_text(encoding="utf-8")
+        r_content = reviewer_fb.read_text(encoding="utf-8")
         
         # Extract last Task ID from builder_output
         b_tasks = re.findall(r"## (\[?Task [^\]\n]+\]?)", b_content)
@@ -334,12 +334,12 @@ class PipelineDoctor:
         else:
             lines.append("\nNo issues detected. Pipeline is healthy.")
             
-        p.write_text("\n".join(lines))
+        p.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main():
     """CLI entrypoint."""
-    root = Path("/mnt/c/Users/rosma/era5-cuaca-malaysia")
+    root = Path.cwd()
     doctor = PipelineDoctor(root)
     
     verbose = "--verbose" in sys.argv

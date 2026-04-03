@@ -282,9 +282,7 @@ Then package and sell the OS.
   that match completed TASK_BOARD items.
 **Effort:** Small (<15 min to add protocol step)
 **Priority:** MEDIUM
-**Status:** NEW
-**Notes:** Pattern: same as TASK_BOARD metric sync.
-  If we auto-sync metrics, we should auto-sync ideas too.
+**Status:** ADOPTED ✅ + DONE (Session 56)
 
 ### IDEA-014
 **Agent:** Lead (Antigravity — Claude Opus 4.6)

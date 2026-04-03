@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # autoresearch loop: Run N iterations, keep best result
-# Usage: ./scripts/autoresearch-loop.sh
+# Usage: ./scripts/autoresearch-loop.sh [target_script]
 set -e # Exit on error
 
 ITERATIONS=20
@@ -10,23 +10,25 @@ BASELINE_FILE="${RESULTS_DIR}/baseline.txt"
 RESULTS_JSON="${RESULTS_DIR}/results.json"
 BEST_FILE="${RESULTS_DIR}/best-result.txt"
 
+MEASURE_SCRIPT=${1:-"scripts/measure-map-performance.py"}
+
 # Setup results directory
 mkdir -p $RESULTS_DIR
 
 # Activate virtualenv and set PYTHONPATH
-source .venv-wsl/bin/activate
+source .venv-wsl/bin/activate || true
 export PYTHONPATH=.
 
 echo "╔════════════════════════════════════════════╗"
-echo "║ autoresearch Optimization Loop ║"
-echo "║ Target: map_generator.py performance ║"
-echo "║ Iterations: $ITERATIONS ║"
+echo "║ autoresearch Optimization Loop             ║"
+echo "║ Target: $MEASURE_SCRIPT "
+echo "║ Iterations: $ITERATIONS                    ║"
 echo "╚════════════════════════════════════════════╝"
 echo ""
 
 # Measure baseline (iteration 0)
 echo "[1/3] Measuring baseline performance..."
-BASELINE=$(python3 scripts/measure-map-performance.py 0 | python3 -c "import sys, json; print(json.load(sys.stdin)['elapsed_seconds'])")
+BASELINE=$(python3 $MEASURE_SCRIPT 0 | python3 -c "import sys, json; print(json.load(sys.stdin)['elapsed_seconds'])")
 echo "✅ Baseline: ${BASELINE}s"
 echo "$BASELINE" > $BASELINE_FILE
 
@@ -44,7 +46,7 @@ for i in $(seq 1 $ITERATIONS); do
     printf "[%3d%%] Iteration %2d/%d... " "$pct" "$i" "$ITERATIONS"
 
     # Run measurement
-    RESULT=$(python3 scripts/measure-map-performance.py $i)
+    RESULT=$(python3 $MEASURE_SCRIPT $i)
     TIME=$(echo "$RESULT" | python3 -c "import sys, json; print(json.load(sys.stdin)['elapsed_seconds'])" 2>/dev/null || echo "null")
 
     if [ "$TIME" = "null" ]; then
@@ -91,7 +93,7 @@ echo ""
 
 # Save best result summary
 cat > $BEST_FILE <<EOF
-AUTORESEARCH RESULTS - Session 43B
+AUTORESEARCH RESULTS - target $MEASURE_SCRIPT
 Baseline: ${BASELINE}s
 Best: ${BEST_TIME}s
 Iteration: $BEST_ITERATION

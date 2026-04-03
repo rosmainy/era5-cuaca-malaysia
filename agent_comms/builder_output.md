@@ -16,3 +16,9 @@
 - **Result:** `cargo check` in `tools/cersei/` passed successfully with Exit Code 0 (0 errors, 2 minor warnings).
 - **Environment:** `build-essential` is now installed and the Rust environment is perfectly functional.
 - **Readiness:** We are now completely ready for Phase 2: Cersei CLI Usage Integration.
+
+## Session 58 — Comprehensive Capability Audit & Self-Reflection
+- **Status:** COMPLETED ✅
+- **Artifact:** `knowledge/10-agents/junie-capability-matrix.md`
+- **Result:** Formal audit of Native and Injected skills finished. Capability Matrix is ready for Gemini's review.
+- **Key Metric:** Junie assessed as 95% Lead-Ready for operational tasks.

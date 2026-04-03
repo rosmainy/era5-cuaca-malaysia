@@ -40,7 +40,7 @@ Status: DOCUMENTED — implement Session 44-45
 | Abstract CLI | Speed + Memory | 52B | ✅ DONE |
 
 ### Session 56: IDEA-013 Automated Ideas-Board Sync 💎
-- **Status:** ✅ COMPLETE
+- **Status:** ✅ DONE
 - **Updated:** 2026-04-03
 - **Sprint Goal:** Implement automated syncing of the Ideas Board during the Session End Protocol.
 - **Assignee:** Builder B (Junie)
@@ -94,10 +94,10 @@ Status: DOCUMENTED — implement Session 44-45
 
 ### Session 52A: Rust Environment & Cersei Evaluation 🦀
 - **Status:** ✅ COMPLETE
-- **Updated:** 2026-04-03
+- **Updated:** 2026-04-04
 - **Sprint Goal:** Pasang Rust dan kompil Cersei (Abstract CLI).
 - **Assignee:** Builder B (Junie)
-- **Status Note:** Rust/Cargo & Cersei berjaya dipasang selepas suntikan `build-essential` dan pembaikan dependensi `grafeo` dalam `Cargo.toml`.
+- **Status Note:** `cargo check` in `tools/cersei/` passed successfully (Exit 0) after `build-essential` installation. Rust/Cargo & Cersei fully functional.
 - **Deliverables:** `tools/cersei/`, `abstract` binary, Lesson #208.
 
 Session 51A: Obsidian API Integration (Option C) 🔗

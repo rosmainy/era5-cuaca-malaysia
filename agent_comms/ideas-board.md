@@ -185,14 +185,14 @@ Setiap agent boleh tambah idea dalam format ini:
 **Date:** 2026-04-01
 **Session:** 43B
 **Category:** Architecture
-**Idea:** Auto-update .junie/guidelines.md bila lessons.md ada entry baru
-**Why useful:** Sekarang guidelines.md static.
+**Idea:** Auto-update .junie/AGENTS.md bila lessons.md ada entry baru
+**Why useful:** Sekarang AGENTS.md static.
   Bila lesson baru ditambah, Junie tidak auto-tahu rule baru.
   Auto-sync = Junie sentiasa up-to-date.
-**Effort:** Medium (2-3 hours)
-**Priority:** MEDIUM
-**Status:** NEW — Session 46 candidate
-**Notes:** Trigger: bila lessons.md commit → extract new lessons → append to guidelines.md
+**Effort:** Small (scripts/sync_junie_guidelines.py)
+**Priority:** HIGH
+**Status:** ADOPTED ✅ + DONE (Session 57)
+**Notes:** Script created and added to Session End Protocol.
 
 ### IDEA-008
 **Agent:** Lead (Claude Web)
@@ -221,9 +221,9 @@ Option A: Open source + consulting
 Option B: SaaS "Build your AI OS"
 Option C: White-label untuk agencies
 **Effort:** Large (Session 60+ discussion)
-**Priority:** LOW (focus: build first, sell later)
-**Status:** NEW — defer to Session 60+
-**Notes:** Prove internally first.
+**Priority:** HIGH
+**Status:** ADOPTED ✅ + DONE (Session 57)
+**Notes:** Vision document knowledge/00-inbox/falaktech-ai-os-vision.md verified and ready for Session 60+ discussions.
 ERA5 as proof of concept.
 Then package and sell the OS.
 **Reference:** knowledge/00-inbox/falaktech-ai-os-vision.md
@@ -296,7 +296,7 @@ Then package and sell the OS.
   FalakTech has 69 skills now — target: 90-100 curated skills.
 **Effort:** Medium (Phase 1: 1hr, Phase 2: 2hr)
 **Priority:** HIGH
-**Status:** NEW — Session 47 planned 
+**Status:** ADOPTED ✅ + DONE (Session 56)
 
 **Phase Plan:**
   Phase 1 (Session 47): Install TOP 10 gap-fillers manually

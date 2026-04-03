@@ -38,3 +38,11 @@
     "NEW INSTRUCTION": "WHEN a session ends THEN append updates to all 4 agent_comms files, add lesson, commit and push"
 }
 
+[2026-04-04 00:34] - Updated by Junie
+{
+    "TYPE": "correction",
+    "CATEGORY": "capability matrix remediation",
+    "EXPECTATION": "User wants a comprehensive capability matrix that includes the 69 ECC skills and advanced integrations (GSD subagents, FAISS RAG, REST API Vault), rebuilt after reading reviewer_feedback.md and resubmitted with statuses updated.",
+    "NEW INSTRUCTION": "WHEN rebuilding capability matrix THEN cover 69 ECC skills, GSD, FAISS, REST Vault in categories"
+}
+

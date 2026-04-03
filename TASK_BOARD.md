@@ -42,6 +42,13 @@ Status: DOCUMENTED — implement Session 44-45
 ### Session 57: Architecture Sync & Blueprinting (IDEA-007 & IDEA-009) 💎
 - **Status:** ✅ DONE
 - **Updated:** 2026-04-04
+
+### Session 57: Junie Capability Matrix Audit 🤖
+- **Status:** 🔍 REVIEW
+- **Updated:** 2026-04-04
+- **Sprint Goal:** Remediation of comprehensive capability matrix (v2.0).
+- **Action:** Added 69 ECC skills, GSD subagents, and Hybrid RAG/FAISS context from AI OS Vision.
+- **Assignee:** Builder B (Junie)
 - **Sprint Goal:** Execute IDEA-007 (Automated Guidelines Sync) and IDEA-009 (AI OS Vision Blueprint).
 - **Assignee:** Builder B (Junie)
 - **Deliverables:** `scripts/sync_junie_guidelines.py`, Updated `.junie/AGENTS.md`, `knowledge/00-inbox/falaktech-ai-os-vision.md` verified.

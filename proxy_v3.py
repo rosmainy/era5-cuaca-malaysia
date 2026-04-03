@@ -10,7 +10,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Dict, List
 
-TARGET_MODEL = "minimax/minimax-m2.5"
+TARGET_MODEL = "qwen/qwen3.6-plus:free"
 
 
 class ProxyHandler(BaseHTTPRequestHandler):

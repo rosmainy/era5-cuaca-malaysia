@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-03T02:33:43.022331`
+**Generated At:** `2026-04-03T16:11:53.764638`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
@@ -105,13 +105,13 @@ status: dream-report
 ## 📋 Ranked File Signals (Top 10)
 | File | Score | Words | Days Stale | Actionable |
 | :--- | :---: | :---: | :---: | :---: |
-| claude-code-leak-architecture.md | 0.90 | 387 | 0 | ✅ |
-| falaktech-ai-os-vision.md | 0.40 | 1210 | 1 | ❌ |
+| claude-code-leak-architecture.md | 0.90 | 387 | 1 | ✅ |
+| falaktech-ai-os-vision.md | 0.40 | 1210 | 2 | ❌ |
 | junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 2 | ❌ |
 | junie-cli-deep-research.md | 0.40 | 1203 | 2 | ❌ |
 | junie-cli-skill-usage-guide.md | 0.40 | 589 | 2 | ❌ |
 | junie-obsidian-connection-research.md | 0.40 | 509 | 5 | ❌ |
 | junie-self-improvement-roadmap.md | 0.40 | 804 | 2 | ❌ |
-| junie-terminal-ide-capability-audit.md | 0.40 | 561 | 3 | ❌ |
+| junie-terminal-ide-capability-audit.md | 0.40 | 561 | 4 | ❌ |
 | map-generator-optimization-analysis.md | 0.40 | 634 | 2 | ❌ |
 | map-generator-research.md | 0.40 | 783 | 2 | ❌ |

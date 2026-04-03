@@ -1218,3 +1218,17 @@ Removing metadata properties (HASC, ISO) saves memory.
 instead of LLM for 99% faster and $0 cost permission gates.
 Default to HIGH for any unknown command.
 **Severity:** High (Autonomy & Safety)
+
+### Lesson #206 — Pathlib Enforcement (Session 48)
+**Date:** 2026-04-03 | **Session:** 48
+**Rule:** Use `pathlib.Path` for all file operations. Avoid `os.path`.
+**Impact:** Cross-platform path handling (Windows/WSL) consistency.
+**Severity:** Medium
+
+### Lesson #210 — KAIROS v2.0 Abstract Integration (Session 53)
+**Date:** 2026-04-03 | **Session:** 53
+**Discovery:** KAIROS v2.0 integrates with Abstract CLI for graph-based memory.
+**Rule:** Use `scripts/kairos_abstract.py` for proactive file monitoring with risk assessment.
+**Insight:** YOLO Risk Matrix (Lesson #205) prevents execution of high-risk patterns.
+**Impact:** Enhanced autonomous safety and context awareness.
+**Severity:** High (Autonomy & Safety)

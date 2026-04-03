@@ -1,4 +1,4 @@
-# Pipeline Health Report — 2026-04-04 00:17:47
+# Pipeline Health Report — 2026-04-04 00:23:18
 
 **Overall Status:** WARNING
 
@@ -8,11 +8,11 @@
 | COORDINATION FRESHNESS | PASS | Coordination files are lean and fresh. |
 | VAULT INTEGRITY | PASS | Vault is healthy (117 files). |
 | LESSON SYNC | PASS | Lessons synced (213 total). |
-| GIT HEALTH | WARN | 7 uncommitted files (too many). |
+| GIT HEALTH | WARN | Branch is ahead of remote (unsynced). |
 | AGENT DEADLOCK | PASS | No agent deadlocks detected. |
 | SCRIPT HEALTH | PASS | Critical scripts are functional. |
 
 ## Prescriptions
-### Issue: [GIT HEALTH] 7 uncommitted files (too many).
+### Issue: [GIT HEALTH] Branch is ahead of remote (unsynced).
 - **Recommendation:** Address the warn in git health.
 - **Fix Command:** `git add -A && git commit -m 'sync'`

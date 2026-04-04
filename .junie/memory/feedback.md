@@ -46,3 +46,11 @@
     "NEW INSTRUCTION": "WHEN rebuilding capability matrix THEN cover 69 ECC skills, GSD, FAISS, REST Vault in categories"
 }
 
+[2026-04-05 02:22] - Updated by Junie
+{
+    "TYPE": "preference",
+    "CATEGORY": "confirmation only",
+    "EXPECTATION": "User wants a simple confirmation whether Option A (Session 60) is completed and explicitly does not want the task redone.",
+    "NEW INSTRUCTION": "WHEN user asks only for confirmation THEN provide concise status and avoid new actions"
+}
+

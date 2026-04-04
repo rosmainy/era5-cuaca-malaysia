@@ -1,35 +1,35 @@
-# LEAD DIRECTIVES — Session 60 🚀
+# LEAD DIRECTIVES — Session 61 🚀
 
 ## Meta
-- Sprint: Session 60 — Junie Capability Matrix Audit + AI OS Vision Blueprint
+- Sprint: Session 61 — Hybrid RAG Enhancement + PreToolUse Hooks
 - Status: ACTIVE
-- Strategy: Structural Alignment & Coordination
+- Strategy: Precision & Safety (Layer 5 & 6)
 - Assigned Builder: Builder B (Junie / Acting Lead)
-- Reference: Lesson #214, Pipeline v5.1
+- Reference: AI OS Blueprint v1.0, Lesson #205 (YOLO Matrix)
 
-## Session 60 Goal
-1. Perform a comprehensive capability matrix audit for all configured agents inside `.junie/AGENTS.md`. 
-2. Finalize and formalize the 7-Layer AI OS Vision Blueprint into the knowledge vault (`knowledge/30-engine/`).
+## Session 61 Goal
+1. Enhance the Hybrid RAG system (FAISS + BM25) to ensure better parity and weightage between semantic and keyword search.
+2. Implement PreToolUse Hooks to intercept and validate "HIGH" risk tool usage (following YOLO Risk Matrix in Lesson #205).
 
-## Sprint Sequence (Session 60)
-60A: Capability Matrix Audit (Assigned: Builder B / Junie)
-     - Re-evaluate all known skills (69 active).
-     - Update `.junie/AGENTS.md` and verify parameter hooks.
-     - Document any missing or overlapping tools into the review log.
+## Sprint Sequence (Session 61)
+61A: Hybrid RAG Optimization (Assigned: Builder B / Junie)
+     - Update `scripts/build_hybrid_index.py` to fix hardcoded paths.
+     - Implement reciprocal rank fusion (RRF) or weighted scoring for hybrid results.
+     - Run `tests/test_hybrid_search.py` and verify precision improvements.
 
-60B: AI OS Blueprint Consolidation (Assigned: Builder B / Junie)
-     - Validate the raw concepts from `knowledge/00-inbox/falaktech-ai-os-vision.md`.
-     - Finalize the blueprint to incorporate the "File Tree Abstraction" and "System 2 Reasoning Traces" as core architectural layers.
-     - Save the finalized blueprint to `knowledge/30-engine/ai-os-7-layer-blueprint.md`.
+61B: PreToolUse Safety Hooks (Assigned: Builder B / Junie)
+     - Create `src/utils/tool_hooks.py` to provide a decorator or wrapper for high-risk operations.
+     - Integrate with the YOLO Risk Matrix (`src/utils/yolo_risk.py`).
+     - Configure Junie to trigger a "Check Interruption" before executing commands marked as HIGH risk (e.g., git push, file deletion).
 
 ## Constraints & Rules
-- Do NOT merge changes to main until the Capability Matrix is verified.
-- The blueprint must strictly adhere to the $0-cost and local AI OS ethos.
-- Reviewer Agent (Gemini) will perform final checks after the run.
-- File Tree Abstraction is our core advantage. Document any deviations.
+- Maintain $0-cost ethos.
+- No heavy dependency additions (keep it lightweight/stdlib where possible).
+- All new logic must be unit-tested.
+- Hybrid RAG index should be versioned or timestamped.
 
-## Next Target (Session 61)
-→ Session 61: Hybrid RAG Enhancement + PreToolUse Hooks
+## Next Target (Session 62)
+→ Session 62: GSD Pilot / ERA5 Product Push
 
 ---
 *Prepared by Antigravity Lead Agent (Brain) — 2026-04-05*

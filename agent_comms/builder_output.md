@@ -26,8 +26,14 @@
 - **Environment:** `build-essential` is now installed and the Rust environment is perfectly functional.
 - **Readiness:** We are now completely ready for Phase 2: Cersei CLI Usage Integration.
 
-## Session 58 — Comprehensive Capability Audit & Self-Reflection
-- **Status:** COMPLETED ✅
-- **Artifact:** `knowledge/10-agents/junie-capability-matrix.md`
-- **Result:** Formal audit of Native and Injected skills finished. Capability Matrix is ready for Gemini's review.
-- **Key Metric:** Junie assessed as 95% Lead-Ready for operational tasks.
+## Session 58B — System 2 Integration & Memory Distillation
+- **Status:** ✅ COMPLETE
+- **Deliverables:**
+    - `scripts/distill_memory.py`: Skrip pengekstrakan memori episodik.
+    - `tests/test_distill_memory.py`: 5 ujian unit baharu (100% pass).
+    - `.junie/memory/reasoning_trace.json`: Buffer memori pemikiran.
+- **System 2 Upgrades:**
+    - Pengaktifan sub-agen **The Heuristic Oracle** dan **Value Function** (melalui logik pemikiran).
+    - Protokol `<think>` kini menjadi sebahagian daripada DNA operasi.
+- **Impact:** Junie kini mampu melakukan penapisan memori jangka pendek ke dalam pangkalan pengetahuan jangka panjang (Vault) secara automatik.
+- **Verification:** `pytest tests/` menunjukkan 163 lulus, 0 gagal (Zero regressions).

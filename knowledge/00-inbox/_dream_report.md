@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-04T01:01:07.640311`
+**Generated At:** `2026-04-04T17:05:44.167298`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
@@ -25,8 +25,6 @@ status: dream-report
 - `strategic`: 3
 - `api`: 3
 - `ollama`: 3
-- `meta`: 2
-- `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
 - `architecture`: 2
@@ -41,6 +39,8 @@ status: dream-report
 - `autoresearch`: 2
 - `optimization`: 2
 - `patterns`: 2
+- `meta`: 2
+- `workflow`: 2
 - `agent-upgrade`: 2
 - `nvidia`: 2
 - `cloud`: 2
@@ -105,13 +105,13 @@ status: dream-report
 ## 📋 Ranked File Signals (Top 10)
 | File | Score | Words | Days Stale | Actionable |
 | :--- | :---: | :---: | :---: | :---: |
-| claude-code-leak-architecture.md | 0.90 | 387 | 1 | ✅ |
-| falaktech-ai-os-vision.md | 0.40 | 1210 | 2 | ❌ |
+| claude-code-leak-architecture.md | 0.90 | 387 | 2 | ✅ |
+| falaktech-ai-os-vision.md | 0.40 | 1210 | 3 | ❌ |
 | junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 3 | ❌ |
 | junie-cli-deep-research.md | 0.40 | 1203 | 3 | ❌ |
 | junie-cli-skill-usage-guide.md | 0.40 | 589 | 3 | ❌ |
-| junie-obsidian-connection-research.md | 0.40 | 509 | 6 | ❌ |
-| junie-self-improvement-roadmap.md | 0.40 | 804 | 2 | ❌ |
-| junie-terminal-ide-capability-audit.md | 0.40 | 561 | 4 | ❌ |
+| junie-self-improvement-roadmap.md | 0.40 | 804 | 3 | ❌ |
+| junie-terminal-ide-capability-audit.md | 0.40 | 561 | 5 | ❌ |
 | map-generator-optimization-analysis.md | 0.40 | 634 | 3 | ❌ |
 | map-generator-research.md | 0.40 | 783 | 3 | ❌ |
+| pattern-mining-session-35.md | 0.40 | 1093 | 6 | ❌ |

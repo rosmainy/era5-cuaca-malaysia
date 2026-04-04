@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 213)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 214)
+
+### Lesson #214 — Memory Distillation & System 2 (Sesi 58)
+**Tarikh:** 2026-04-04 | **Sesi:** 58
+**Penemuan:** Integrasi "System 2 Reasoning" membolehkan ejen menapis memori episodik (reasoning traces) kepada pengetahuan semantik Markdown secara automatik menggunakan `scripts/distill_memory.py`. Ini mengurangkan "Context Rot" dan membina pangkalan pengetahuan jangka panjang (Vault).
+**Peraturan:** Gunakan protokol `<think>` untuk tugasan kompleks. Jalankan `scripts/distill_memory.py` secara berkala (atau dalam Session End Protocol) untuk mengosongkan `.junie/memory/reasoning_trace.json` dan memindahkan ilmu ke `knowledge/00-inbox/`.
+**Kesan:** Meningkatkan autonomi ejen dan kecekapan RAG dengan memastikan maklumat penting tidak hilang selepas sesi tamat.
+**Keterukan:** Tinggi (Arsitektur Memori)
 
 ### Lesson #213 — Automated Ideas Board Sync (Sesi 56)
 **Tarikh:** 2026-04-03 | **Sesi:** 56

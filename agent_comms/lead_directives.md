@@ -1,20 +1,19 @@
-# LEAD DIRECTIVES — Session 41 READY 🚀
+# LEAD DIRECTIVES — Session 58 READY 🚀
 
 ## Meta
-- Sprint: Session 41 — GSD Pilot (Context Rot Fix)
-- Status: READY TO START (awaiting session start)
-- Strategy: System-First (Execution Layer Upgrade)
-- Reference: Lesson #144 (GSD System Discovery), Lesson #148 (Context Rot)
+- Sprint: Session 58 — System 2 Deep Reasoning Integration (IDEA-016)
+- Status: ACTIVE
+- Strategy: Inference-Time Scaling (Actor-Critic MCTS + Reflexion)
+- Reference: Lesson #212, Gemini Reviewer Feedback (SOTA 2026 Architectures)
 
-## Session 41 Goal
-Install and pilot Ghost Subagent Deployment (GSD) to fix the context rot problem.
-Target GSD Score: 9.5+
+## Session 58 Goal
+Implement memory distillation capabilities enabling Junie (Builder B) to act as a System 2 deep reasoning agent.
 
-## Sprint Sequence (Session 41)
-41A: GSD Core Installation
-     - Install `get-shit-done-cc` locally
-     - Commands: /gsd:new-project, /gsd:execute-phase
-     - Verify executable availability
+## Sprint Sequence (Session 58)
+58A: Finalize Memory Distillation Script (Assigned: Builder B / Junie)
+     - The Lead Agent has updated the subagent architecture (`AGENTS.md`, `lead-planner.md`, `code-reviewer.md`) and initialized `.junie/memory/reasoning_trace.json`.
+     - Your task: Write `scripts/distill_memory.py` to parse `.junie/memory/reasoning_trace.json` and generate curated summaries in `knowledge/00-inbox/`.
+     - Clear the JSON array back to empty upon successful write.
 
 41B: Orchestrator Tuning
      - Update settings.local.json for subagent routing

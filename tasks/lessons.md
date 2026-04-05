@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 214)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 215)
+
+### Lesson #215 — Standardize Technical Terms in English (Sesi 62)
+**Tarikh:** 2026-04-05 | **Sesi:** 62
+**Penemuan:** Claude Code mengenal pasti bahawa campuran BM+EN dalam `lead_directives.md` kadangkala menyebabkan kekaburan pada arahan teknikal dan mesej ralat. Terma teknikal (function names, error types, file paths, git commands) WAJIB ditulis dalam Bahasa Inggeris walaupun ayat sekeliling dalam Bahasa Melayu.
+**Peraturan:** Semua terma teknikal dalam fail koordinasi (`lead_directives.md`, `builder_output.md`, `reviewer_feedback.md`) MESTI dalam English. Ayat penjelasan boleh dalam BM. Contoh betul: "Sila jalankan `pytest tests/ -q` untuk memastikan zero regressions." Contoh salah: "Sila jalankan ujian unit untuk memastikan tiada kemunduran."
+**Kesan:** Mengurangkan kekaburan dalam arahan antara ejen, terutamanya apabila Junie bertindak sebagai Acting Lead.
+**Keterukan:** Sederhana (Komunikasi Ejen)
 
 ### Lesson #214 — Memory Distillation & System 2 (Sesi 58)
 **Tarikh:** 2026-04-04 | **Sesi:** 58

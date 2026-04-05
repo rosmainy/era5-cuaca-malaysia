@@ -44,3 +44,16 @@
 - Pattern mining Round 5 completed
 **Next Sprint:** Session 60 (Audit + Vision)
 ---
+
+---
+## Session 61 — SPRINT CLOSED (2026-04-05)
+**Sprint:** 61 (Automation + Pattern Mining)
+**Status:** ✅ COMPLETE
+**Closed by:** Junie (Builder B)
+**Accomplishments:**
+- Hybrid RAG optimized with Weighted Scoring & RRF
+- PreToolUse Safety Hooks implemented for HIGH risk operations
+- scripts/build_hybrid_index.py refactored for dynamic paths
+- Models directory updated with fresh BM25 index (122 docs)
+**Next Sprint:** Session 62 (GSD Pilot / ERA5 Product Push)
+---

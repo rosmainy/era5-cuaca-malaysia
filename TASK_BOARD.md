@@ -40,12 +40,17 @@ Status: DOCUMENTED — implement Session 44-45
 | Abstract CLI | Speed + Memory | 52B | ✅ DONE |
 
 ### Session 61: Hybrid RAG Enhancement & PreToolUse Hooks 🧠
-- **Status:** ⏳ ACTIVE
+- **Status:** ✅ COMPLETE
 - **Updated:** 2026-04-05
 - **Sprint Goal:** Enhance FAISS + BM25 parity and implement PreToolUse hooks for high-risk operations.
 - **Assignee:** Builder B (Junie)
-- **Deliverables:** Improved `scripts/build_hybrid_index.py`, `src/utils/tool_hooks.py`.
+- **Deliverables:** Improved `scripts/build_hybrid_index.py`, `src/utils/hybrid_search.py`, `src/utils/tool_hooks.py`.
 - **Impact:** Higher retrieval precision and safer autonomous execution (Layer 5/6).
+- **Accomplishments:**
+    - Refactored `scripts/build_hybrid_index.py` to remove hardcoded paths and support dynamic parameters.
+    - Enhanced `src/utils/hybrid_search.py` with Weighted Scoring and RRF (Reciprocal Rank Fusion).
+    - Created `src/utils/tool_hooks.py` with `@pre_tool_use_hook` decorator for YOLO risk validation.
+    - Verified with `tests/test_hybrid_search.py` and `scripts/pipeline_doctor.py`.
 
 ### Session 60: Junie Capability Matrix Audit & AI OS Blueprint 🎯
 - **Status:** ✅ DONE

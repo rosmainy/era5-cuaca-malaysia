@@ -54,3 +54,11 @@
     "NEW INSTRUCTION": "WHEN user asks only for confirmation THEN provide concise status and avoid new actions"
 }
 
+[2026-04-05 14:40] - Updated by Junie
+{
+    "TYPE": "correction",
+    "CATEGORY": "lesson sync discrepancy",
+    "EXPECTATION": "User wanted Lesson #215 truly added to tasks/lessons.md and lesson totals updated, with final close blocks appended and pushed.",
+    "NEW INSTRUCTION": "WHEN adding or reporting new lesson THEN append to tasks/lessons.md and update TASK_BOARD count"
+}
+

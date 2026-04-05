@@ -956,10 +956,10 @@ Sprint 42E: Deploy + /gsd:verify-work
    - Search "python logging best practices"
    - Apply pattern to `src/utils/logger.py`
    - Verify tests pass
-   - **Status:** ⏳ PENDING (Instruction ready)
+   - **Status:** ✅ SUPERSEDED (VaultReader replaces MCP pattern injection — Session 21)
 
 2. **Build:** Pattern Library (auto-learn from top repos)
-   - **Status:** ⏳ PENDING
+   - **Status:** ✅ SUPERSEDED (knowledge/30-engine/ = 61 SOPs — Pattern Mining R1-R5)
 
 3. **Implement:** Obsidian Vault (`knowledge/`) ✅
    - **Completed:** 2026-03-19 (Session 20)
@@ -1001,7 +1001,7 @@ Sprint 42E: Deploy + /gsd:verify-work
     - **Assigned:** Builder
 
 12. **MVP-12:** Unit tests for processing ✅
-    - **Status:** REVIEW (NEEDS MINOR FIXES) — Logic passed, isolation needs work.
+    - **Status:** ✅ DONE (Session 32C-FIX — 21 tests added)
     - **Tests added:** +16 new tests
     - **Files:** `tests/test_geojson_handler.py`, `tests/test_radar_processor.py`
     - **Assigned:** Builder (Claude Code)

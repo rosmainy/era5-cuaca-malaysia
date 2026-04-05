@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 215)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 216)
+
+### Lesson #216 — WSL2 Mirrored Networking for Windows Localhost Access (Sesi 62)
+**Tarikh:** 2026-04-05 | **Sesi:** 62
+**Penemuan:** Sebelum ini, ejen di dalam WSL2 (Junie) tidak dapat mengakses perkhidmatan Windows localhost seperti Obsidian REST API di port 27123 disebabkan sekatan firewall lalai (Lesson #123/#129). Masalah ini diselesaikan secara rasmi dengan mengaktifkan Mirrored Networking.
+**Peraturan:** Konfigurasi `.wslconfig` wajib diselia dengan tetapan `networkingMode=mirrored` di bawah `[wsl2]`. Ini menggabungkan rangka kerja rangkaian WSL dengan Windows. Ejen di WSL2 BOLEH secara terus menggunakan `http://127.0.0.1:27123/vault/` untuk carian RAG yang sangat pantas dan tepat.
+**Kesan:** Mengubah had akses RAG; semua 3 ejen kini mempunyai akses REST penuh (3/3 REST-enabled). Capaian memori semantik untuk Junie akan lebih meluas dan efisien, mengatasi masalah RAG accuracy di masa lalu.
+**Keterukan:** Sangat Tinggi (Seni Bina & Integrasi Rangkaian)
 
 ### Lesson #215 — Standardize Technical Terms in English (Sesi 62)
 **Tarikh:** 2026-04-05 | **Sesi:** 62

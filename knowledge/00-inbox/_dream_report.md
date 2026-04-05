@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-05T12:38:39.559676`
+**Generated At:** `2026-04-05T13:44:24.577607`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
@@ -25,6 +25,8 @@ status: dream-report
 - `strategic`: 3
 - `api`: 3
 - `ollama`: 3
+- `meta`: 2
+- `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
 - `architecture`: 2
@@ -39,8 +41,6 @@ status: dream-report
 - `autoresearch`: 2
 - `optimization`: 2
 - `patterns`: 2
-- `meta`: 2
-- `workflow`: 2
 - `agent-upgrade`: 2
 - `nvidia`: 2
 - `cloud`: 2

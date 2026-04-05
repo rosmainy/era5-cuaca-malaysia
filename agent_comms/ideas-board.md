@@ -119,7 +119,7 @@ Setiap agent boleh tambah idea dalam format ini:
 **Deliverable:** knowledge/00-inbox/comprehensive-skill-audit.md
   containing: ALL available skills across 3 sources,
   categorized: HAVE / NEED / MAYBE / SKIP
-**Notes:** This is a meta-improvement to the skill acquisition process itself.
+**Notes:** Deferred to Session 65+. Current 69 skills + 61 SOPs sufficient for active work.
 
 ---
 
@@ -239,8 +239,8 @@ Then package and sell the OS.
   Zero context switching.
 **Effort:** Medium (Explore Session 46)
 **Priority:** HIGH
-**Status:** NEW
-**Notes:** Transition to Pipeline v5.0.
+**Status:** ADOPTED ✅ + DONE (Pipeline v5.0)
+**Notes:** Multi-model orchestration implemented via Antigravity IDE. Opus 4.6 for strategy, Gemini for research.
 
 ### IDEA-011
 **Agent:** Reviewer (Gemini)
@@ -265,7 +265,8 @@ Then package and sell the OS.
   Potential replacement for manual agent_comms/ file coordination if multi-agent coordination is supported within single IDE.
 **Effort:** Medium (Explore Session 46)
 **Priority:** MEDIUM
-**Status:** NEW
+**Status:** REJECTED ❌
+**Rejection reason:** Current agent_comms/ file-based coordination is sufficient. Agent Manager adds complexity without value.
 
 
 ### IDEA-013

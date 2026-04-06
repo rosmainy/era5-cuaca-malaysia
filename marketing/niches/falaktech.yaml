@@ -1,0 +1,26 @@
+# niches/falaktech.yaml
+name: falaktech
+display_name: "FalakTech: AI Weather Malaysia"
+
+script:
+  tone: "authoritative, professional, slightly futuristic"
+  pacing: "fast, fact-dense, high-impact"
+  hooks:
+    - pattern: "the_invisible_truth"
+      template: "Anda rasa anda kenal cuaca Malaysia? AI FalakTech baru sahaja menemui sesuatu yang mengejutkan dalam data 40 tahun ERA5."
+    - pattern: "data_deep_dive"
+      template: "Inilah rupa 1 Terabyte data cuaca Malaysia yang diproses oleh AI dalam 60 saat."
+  cta_variants:
+    - "Ikuti FalakTech untuk insight cuaca masa hadapan."
+    - "Teknologi AI untuk kedaulatan data cuaca Malaysia. Follow sekarang."
+  forbidden: ["subscribe", "click link in bio", "hey guys"]
+
+visuals:
+  style: "cinematic, high-contrast, data-driven"
+  mood: "sleek, mysterious, high-tech"
+  subjects: ["malaysian rain radar", "satellite over kuala lumpur", "abstract neural networks", "climate maps"]
+
+voice:
+  suggested_voices:
+    edge_tts: "ms-MY-YasminNeural" # Suara Melayu yang natural
+    elevenlabs: "Adam" # Suara English yang berwibawa

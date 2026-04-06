@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 220)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 221)
+
+### Lesson #221 — Scraped Proxy Fallback Protocol (Sesi 65)
+**Tarikh:** 2026-04-06 | **Sesi:** 65
+**Penemuan:** Penggunaan proxy awam dari repository seperti `Argh94/Proxy-List` berguna untuk memintas sekatan kadar (*rate-limiting*) pada portal awam (seperti MET Malaysia). Walau bagaimanapun, proxy ini mempunyai risiko keselamatan tinggi (MITM).
+**Peraturan:** 1) Proxy awam HANYA boleh digunakan untuk operasi scraping data awam yang tidak memerlukan pengesahan. 2) DILARANG menggunakan proxy awam untuk sebarang panggilan API yang melibatkan kunci rahsia (CDS, OpenRouter, Tavily). 3) Sentiasa gunakan protokol SOCKS5 untuk kestabilan lebih baik berbanding HTTP biasa dalam persekitaran agentic.
+**Kesan:** Mengelakkan kebocoran kunci API dan menjamin kedaulatan data sambil mengekalkan keupayaan scraping yang dinamik.
+**Keterukan:** Tinggi (Keselamatan & Kestabilan)
 
 ### Lesson #220 — Adversarial Agent Traps Awareness (Sesi 65)
 **Tarikh:** 2026-04-06 | **Sesi:** 65

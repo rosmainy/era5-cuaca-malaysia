@@ -19,17 +19,18 @@
     - [x] Implementasi Lesson #220 (Adversarial Agent Traps Defense).
 - **Impact:** System Stability +15%, RAG Ground Truth Ready, Security Resilience +30%.
 
-### Session 66: ERA5 Data Production Run 🟢
+### Session 66: ERA5 Production & Proxy Integration 🟢
 - **Status:** 🟢 READY
 - **Updated:** 2026-04-06
-- **Sprint Goal:** Memproses data sebenar ERA5 menggunakan Data Agent Orchestrator.
+- **Sprint Goal:** Memproses data sebenar ERA5 dan mengintegrasikan ProxyManager (Lesson #221).
 - **Assignee:** Builder A (Trinity) / Builder B (Junie)
 - **Exit Criteria:**
     - [ ] Download data ERA5 (NetCDF) untuk tempoh terpilih.
+    - [ ] Implementasi `src/utils/proxy_manager.py` (Argh94/Proxy-List).
     - [ ] Pemprosesan data melalui `DataAgentOrchestrator` (Asynchronous).
     - [ ] Penjana peta visualisasi (Static & Interactive).
-    - [ ] Verifikasi integriti data (Metadata Fingerprinting).
-- **Impact:** Product Delivery (MVP-03 to MVP-07), Reliability +15%.
+    - [ ] Verifikasi integriti data dan putaran proxy.
+- **Impact:** Product Delivery, Rate-limit Resilience +40%.
 
 **AI OS Version:** v1.0 (conceptual)
 **Vision:** FalakTech AI OS — 7-layer architecture
@@ -413,7 +414,7 @@ Build self-upgrading multi-agent team with:
 - **Session 26+:** Product Factory Mode (ERA5 + legacy + new products)
 
 ### Current Metrics
-- **Lessons:** 220
+- **Lessons:** 221
 - **Vault Files:** 133 (Session 65 FINAL)
 - **Ghost Links:** 0
 - **30-engine/:** **65 files** (Adversarial Defense added)
@@ -426,7 +427,7 @@ Build self-upgrading multi-agent team with:
 - **Tests:** 165/165 accounted for (165 PASSED)
 - **Agent Upgrade:** Phase 3.7 COMPLETE (69 Skills Documented)
 - **Junie Research Methods:** 3 (Brave + Tavily + Python)
-- **Next Task:** Session 66 (ERA5 Data Production Run)
+- **Next Task:** Session 66 (ERA5 Production & Proxy Integration)
 
 ### Session 46A: Auto Dream Prototype 🌙
 - **Status:** ✅ DONE

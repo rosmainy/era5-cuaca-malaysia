@@ -6,11 +6,11 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-06T18:27:28.874050`
+**Generated At:** `2026-04-06T23:13:59.590378`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
-- **Total Inbox Files:** 52
+- **Total Inbox Files:** 53
 - **Active Categories:** 83
 
 ### Categories Distribution
@@ -26,8 +26,6 @@ status: dream-report
 - `strategic`: 3
 - `api`: 3
 - `ollama`: 3
-- `meta`: 2
-- `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
 - `memory`: 2
@@ -42,6 +40,8 @@ status: dream-report
 - `autoresearch`: 2
 - `optimization`: 2
 - `patterns`: 2
+- `meta`: 2
+- `workflow`: 2
 - `agent-upgrade`: 2
 - `nvidia`: 2
 - `cloud`: 2
@@ -111,10 +111,10 @@ status: dream-report
 | claude-code-leak-architecture.md | 0.90 | 387 | 4 | ✅ |
 | enterprise-agent-typology-analysis.md | 0.40 | 501 | 0 | ❌ |
 | falaktech-ai-os-vision.md | 0.40 | 1210 | 5 | ❌ |
-| junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 5 | ❌ |
-| junie-cli-deep-research.md | 0.40 | 1203 | 5 | ❌ |
-| junie-cli-skill-usage-guide.md | 0.40 | 589 | 5 | ❌ |
+| junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 6 | ❌ |
+| junie-cli-deep-research.md | 0.40 | 1203 | 6 | ❌ |
+| junie-cli-skill-usage-guide.md | 0.40 | 589 | 6 | ❌ |
 | junie-self-improvement-roadmap.md | 0.40 | 804 | 5 | ❌ |
-| map-generator-optimization-analysis.md | 0.40 | 634 | 5 | ❌ |
-| map-generator-research.md | 0.40 | 783 | 5 | ❌ |
+| map-generator-optimization-analysis.md | 0.40 | 634 | 6 | ❌ |
+| map-generator-research.md | 0.40 | 783 | 6 | ❌ |
 | trinity-vs-gemini3.1.md | 0.40 | 549 | 0 | ❌ |

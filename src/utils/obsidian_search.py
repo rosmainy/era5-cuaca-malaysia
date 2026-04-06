@@ -22,8 +22,8 @@ class ObsidianVaultSearch:
             if env_path.exists():
                 with open(env_path, "r") as f:
                     for line in f:
-                        if line.startswith("OBSIDIAN_API_KEY="):
-                            api_key = line.split("=")[1].strip()
+                        if line.strip().startswith("OBSIDIAN_API_KEY="):
+                            api_key = line.split("=")[1].strip().strip('"').strip("'")
                             break
         
         self.api_key = api_key
@@ -48,21 +48,20 @@ class ObsidianVaultSearch:
             return []
 
         try:
-            # Endpoint for searching
+            # Local REST API documentation suggests POST /search/ with simple text
+            # or POST /search/ with JSON body for complex queries.
+            # We'll try the most robust one for the plugin.
             url = f"{self.base_url}/search/"
-            # Obsidian REST API search endpoint usually expects a query param
-            # or a JSON body depending on the version/plugin.
-            # Standard 'Local REST API' plugin uses POST /search/ with query in body
-            # Try simple GET request first for compatibility - ensure headers are basic
-            response = requests.get(
-                f"{self.base_url}/search/?query={query}", 
-                headers={
-                    "Authorization": f"Bearer {self.api_key}"
-                },
+            
+            # Try POST with application/json (standard for recent versions)
+            response = requests.post(
+                url, 
+                headers=self.headers, 
+                json={"query": query},
                 timeout=5
             )
-            
-            # If GET fails, try POST with text/plain
+
+            # Fallback to POST with text/plain if JSON fails
             if response.status_code != 200:
                 response = requests.post(
                     url, 
@@ -74,26 +73,28 @@ class ObsidianVaultSearch:
                     timeout=5
                 )
             
-            # If still fails, try POST with application/json
+            # Last resort: GET query param
             if response.status_code != 200:
-                 response = requests.post(
-                     url, 
-                     headers=self.headers, 
-                     json={"query": query},
-                     timeout=5
-                 )
+                response = requests.get(
+                    f"{self.base_url}/search/",
+                    params={"query": query},
+                    headers={"Authorization": f"Bearer {self.api_key}"},
+                    timeout=5
+                )
 
             if response.status_code == 200:
                 results = response.json()
-                # Process results into common format: {path, name, score, rank}
+                # Local REST API returns a list of results with 'filename' and 'score'
                 processed_results = []
                 for i, res in enumerate(results[:top_k]):
                     path = res.get("filename", "")
+                    # Local path might be relative to vault root
                     processed_results.append({
                         "path": path,
                         "name": os.path.basename(path),
-                        "score": res.get("score", 1.0 / (i + 1)), # Use rank-based score if not provided
-                        "rank": i
+                        "score": res.get("score", 1.0 / (i + 1)),
+                        "rank": i,
+                        "source": "obsidian_rest"
                     })
                 return processed_results
             else:

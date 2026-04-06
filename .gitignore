@@ -31,6 +31,7 @@ __pycache__/
 
 # Obsidian
 .obsidian/
+.smart-env/
 .env
 
 # GSD session-level planning artifacts

@@ -42,8 +42,8 @@ class VaultReader:
                 if env_path.exists():
                     with open(env_path, "r") as f:
                         for line in f:
-                            if line.startswith("OBSIDIAN_API_KEY="):
-                                return line.strip().split("=", 1)[1]
+                            if line.strip().startswith("OBSIDIAN_API_KEY="):
+                                return line.strip().split("=", 1)[1].strip('"').strip("'")
             except Exception:
                 pass
         return api_key

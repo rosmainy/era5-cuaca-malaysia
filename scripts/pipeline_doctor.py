@@ -350,8 +350,15 @@ def main():
     
     print(f"\n[PIPELINE DOCTOR] Diagnosis: {report.overall_health}")
     
+    # Use simplified icons for Windows console compatibility
+    status_icons = {
+        "PASS": "[PASS]",
+        "WARN": "[WARN]",
+        "FAIL": "[FAIL]"
+    }
+    
     for check in report.checks:
-        status_icon = "✅" if check.status == "PASS" else "⚠️" if check.status == "WARN" else "❌"
+        status_icon = status_icons.get(check.status, f"[{check.status}]")
         print(f"{status_icon} {check.name}: {check.status}")
         if verbose and check.status != "PASS":
             print(f"   Message: {check.message}")

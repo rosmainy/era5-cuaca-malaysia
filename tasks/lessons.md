@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 218)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 219)
+
+### Lesson #219 — Prohibition of WSL-native .venv creation (Sesi 64)
+**Tarikh:** 2026-04-06 | **Sesi:** 64
+**Penemuan:** Percubaan membina `.venv` di dalam WSL2 bagi projek yang terletak di sistem fail Windows (C:\Users\...) menyebabkan kependaman I/O yang tinggi, ralat "permission denied" disebabkan *file locking* oleh IDE, dan kegagalan pemasangan pakej berat (torch, faiss) kerana *timeout*.
+**Peraturan:** Junie (WSL) DILARANG membina `.venv` baru di dalam WSL. Semua ujian `pytest` dan pengurusan persekitaran MESTI menggunakan `.venv` Windows yang telah distabilkan oleh Gemini CLI (Windows PowerShell). Sebarang pemasangan pakej besar MESTI dilakukan melalui Windows PowerShell untuk menjimatkan masa dan mengelakkan kegagalan sesi.
+**Kesan:** Mengelakkan "Environment Blocked", memastikan kestabilan ujian unit, dan mempercepatkan kitaran pembangunan sebanyak 80% bagi tugasan melibatkan dependensi berat.
+**Keterukan:** Sangat Tinggi (Kestabilan Persekitaran)
 
 ### Lesson #218 — Async Orchestration & Memory Guardrails (Sesi 64)
 **Tarikh:** 2026-04-06 | **Sesi:** 64

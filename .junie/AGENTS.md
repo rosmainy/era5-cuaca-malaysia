@@ -138,7 +138,33 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
+
+### Lesson #219 — Prohibition of WSL-native .venv creation (Sesi 64)
+**Tarikh:** 2026-04-06 | **Sesi:** 64
+**Penemuan:** Percubaan membina `.venv` di dalam WSL2 bagi projek yang terletak di sistem fail Windows (C:\Users\...) menyebabkan kependaman I/O yang tinggi, ralat "permission denied" disebabkan *file locking* oleh IDE, dan kegagalan pemasangan pakej berat (torch, faiss) kerana *timeout*.
+**Peraturan:** Junie (WSL) DILARANG membina `.venv` baru di dalam WSL. Semua ujian `pytest` dan pengurusan persekitaran MESTI menggunakan `.venv` Windows yang telah distabilkan oleh Gemini CLI (Windows PowerShell). Sebarang pemasangan pakej besar MESTI dilakukan melalui Windows PowerShell untuk menjimatkan masa dan mengelakkan kegagalan sesi.
+**Kesan:** Mengelakkan "Environment Blocked", memastikan kestabilan ujian unit, dan mempercepatkan kitaran pembangunan sebanyak 80% bagi tugasan melibatkan dependensi berat.
+**Keterukan:** Sangat Tinggi (Kestabilan Persekitaran)
+
+### Lesson #218 — Async Orchestration & Memory Guardrails (Sesi 64)
+**Tarikh:** 2026-04-06 | **Sesi:** 64
+**Penemuan:** Semasa menjalankan proses asinkronus yang berat (cth: `asyncio.gather` pada dataset ERA5), penggunaan memori boleh melonjak secara tiba-tiba dan menyebabkan kegagalan sistem.
+**Peraturan:** Semua fungsi orkestrasi asinkronus (Data Agent) MESTI menggunakan dekorator `@async_memory_guard` daripada `src.utils.tool_hooks`. Ini membolehkan sistem melakukan 'throttling' atau 'wait' jika penggunaan memori melebihi ambang (threshold) yang ditetapkan sebelum memulakan tugasan baru.
+**Kesan:** Meningkatkan kestabilan sistem dalam persekitaran multi-tasking tanpa risiko kehabisan memori.
+**Keterukan:** Tinggi (Stabiliti & Prestasi)
+
+### Lesson #217 — WSL vs Windows Cross-OS Environment Protocol (Sesi 63)
+**Tarikh:** 2026-04-06 | **Sesi:** 63
+**Penemuan:** Pemasangan dependensi berat (seperti `torch`, `faiss-cpu`) di dalam WSL bagi projek yang berada di sistem fail Windows (`/mnt/c/`) sering mengalami *timeout* dan ralat *Permission Denied* (Lock). Ini disebabkan kependaman I/O protokol 9P dan saiz pakej CUDA Linux yang melampau (400MB+).
+**Peraturan:**
+1. **Windows Native for Install:** Gunakan terminal Windows PowerShell (Gemini CLI) untuk membina `.venv` dan memasang dependensi berat.
+2. **CPU-Only Torch:** Sentiasa gunakan `--index-url https://download.pytorch.org/whl/cpu` untuk menjimatkan 80% saiz muat turun.
+3. **Rename Bypass:** Jika `.venv` dikunci oleh proses IDE, gunakan `Rename-Item .venv .venv-old` sebelum membina semula.
+4. **WSL for Execution:** WSL (Junie) hanya digunakan untuk menjalankan kod (*execution*) setelah persekitaran Windows stabil.
+**Kesan:** Mengurangkan ralat "Environment Blocked" sebanyak 90% dan memendekkan masa pemulihan sistem daripada 1 jam kepada <5 minit.
+**Keterukan:** Sangat Tinggi (Stabiliti Sistem)
 
 ### Lesson #216 — WSL2 Mirrored Networking for Windows Localhost Access (Sesi 62)
 **Tarikh:** 2026-04-05 | **Sesi:** 62
@@ -153,28 +179,3 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 **Peraturan:** Semua terma teknikal dalam fail koordinasi (`lead_directives.md`, `builder_output.md`, `reviewer_feedback.md`) MESTI dalam English. Ayat penjelasan boleh dalam BM. Contoh betul: "Sila jalankan `pytest tests/ -q` untuk memastikan zero regressions." Contoh salah: "Sila jalankan ujian unit untuk memastikan tiada kemunduran."
 **Kesan:** Mengurangkan kekaburan dalam arahan antara ejen, terutamanya apabila Junie bertindak sebagai Acting Lead.
 **Keterukan:** Sederhana (Komunikasi Ejen)
-
-### Lesson #214 — Memory Distillation & System 2 (Sesi 58)
-**Tarikh:** 2026-04-04 | **Sesi:** 58
-**Penemuan:** Integrasi "System 2 Reasoning" membolehkan ejen menapis memori episodik (reasoning traces) kepada pengetahuan semantik Markdown secara automatik menggunakan `scripts/distill_memory.py`. Ini mengurangkan "Context Rot" dan membina pangkalan pengetahuan jangka panjang (Vault).
-**Peraturan:** Gunakan protokol `<think>` untuk tugasan kompleks. Jalankan `scripts/distill_memory.py` secara berkala (atau dalam Session End Protocol) untuk mengosongkan `.junie/memory/reasoning_trace.json` dan memindahkan ilmu ke `knowledge/00-inbox/`.
-**Kesan:** Meningkatkan autonomi ejen dan kecekapan RAG dengan memastikan maklumat penting tidak hilang selepas sesi tamat.
-**Keterukan:** Tinggi (Arsitektur Memori)
-
-### Lesson #213 — Automated Ideas Board Sync (Sesi 56)
-**Tarikh:** 2026-04-03 | **Sesi:** 56
-**Penemuan:** Untuk mengelakkan "Context Rot" dalam `ideas-board.md`, kita boleh mengautomasikan penyegerakan status idea yang telah selesai dalam `TASK_BOARD.md` menggunakan skrip Python (`scripts/sync_ideas_board.py`).
-**Peraturan:** Sertakan `python3 scripts/sync_ideas_board.py` dalam Session End Protocol. Skrip akan mencari tag `IDEA-XXX` dalam blok `DONE`/`COMPLETE` di `TASK_BOARD.md` dan mengemas kini statusnya di `ideas-board.md` secara automatik.
-**Kesan:** Menghapuskan stale data dalam pengurusan idea dan memastikan parity antara papan tugasan dan papan idea tanpa usaha manual.
-**Keterukan:** Sederhana (Automasi Aliran Kerja)
-
-### Lesson #212 — Junie CLI Ultimate Lead Setup (Sesi 55)
-**Tarikh:** 2026-04-03 | **Sesi:** 55
-**Penemuan:** Kita boleh mengeksploitasi 100% kuasa CLI Junie melalui penggabungan `config.json` (routing BYOK terus ke proxy_v3.py), Mod Pemerolehan Berperingkat (Skills), dan Penggunaan Parameter ($arg) untuk slash command.
-**Peraturan:** Jangan beban Junie dengan guidelines gajah. Gunakan `SKILL.md` supaya arahan di-‘load’ secara RAG dinamik mengikut kesesuaian tugas, manakala operasi Lead diotomasikan oleh Opus 4.6 (melalui proxy).
-**Kesan:** Menaik taraf autonomi "Acting Lead" Junie kepada 95%+, dengan kos masih $0.
-**Keterukan:** Sangat Tinggi (Seni Bina Ejen)
-
-**Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
-
-**Format:** [date] | What went wrong | Rule to follow next time

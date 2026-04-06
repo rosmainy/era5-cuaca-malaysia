@@ -102,3 +102,27 @@
     "NEW INSTRUCTION": "WHEN installing heavyweight packages or rebuilding venv THEN use Windows PowerShell CPU-only installs"
 }
 
+[2026-04-06 18:42] - Updated by Junie
+{
+    "TYPE": "preference",
+    "CATEGORY": "cross-OS env + coordination",
+    "EXPECTATION": "Junie should avoid creating a new WSL venv, use the stabilized Windows .venv for pytest, record the Joint Healing in builder_output.md, respect memory guardrails (Lessons #217-#218), and note that Session 64 is pushed and system is Green for Session 65.",
+    "NEW INSTRUCTION": "WHEN running tests or managing Python env THEN use Windows .venv; do not create WSL venv"
+}
+
+[2026-04-06 18:47] - Updated by Junie
+{
+    "TYPE": "preference",
+    "CATEGORY": "cross-OS env usage",
+    "EXPECTATION": "User wants Junie to avoid creating a new WSL venv and use the stabilized Windows .venv for all upcoming pytest runs, and to record this as a lesson.",
+    "NEW INSTRUCTION": "WHEN running pytest or managing Python env THEN use Windows .venv and avoid WSL venv"
+}
+
+[2026-04-06 22:54] - Updated by Junie
+{
+    "TYPE": "correction",
+    "CATEGORY": "vault access verification",
+    "EXPECTATION": "User wants Junie to retry and confirm Obsidian vault access via both direct file reads and the REST API, not just report the 401 error.",
+    "NEW INSTRUCTION": "WHEN verifying Obsidian vault access THEN validate direct file read and REST; include sample list and auth result"
+}
+

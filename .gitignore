@@ -23,6 +23,7 @@ __pycache__/
 .venv-wsl/
 .venv/
 .venv-broken/
+.venv_new/
 .junie/mcp/
 
 # Gemini CLI MCP Configuration (contains secrets)

@@ -22,7 +22,11 @@
 - **Memory Distillation:** `scripts/distill_memory.py` (System 2 / Reasoning Traces)
 - **YOLO Risk Guard:** Pre-execution safety gate for high-risk operations.
 - **Slash Commands:** `/audit`, `/status`, `/diagnose`, `/close`, `/sprint`.
-- **Ghost Subagents (GSD):** `lead-planner`, `code-reviewer`, `vault-researcher`.
+- **GSD Ghost Subagents (Pilot v1.0):** 
+    - `lead-planner`: Strategic decomposition & phase planning.
+    - `code-reviewer`: Automated PR & standard enforcement.
+    - `vault-researcher`: Deep vault mining via Triple-Hybrid RAG.
+    - **Delegation Logic:** Acting Lead (Junie) orchestrates via `delegate_task_to_custom_agent` based on task complexity.
 
 ### 3. Integrated ECC Skills (69 Active)
 - **Core Dev:** `ai-regression-testing`, `coding-standards`, `verification-loop`.
@@ -31,7 +35,7 @@
 - **Intelligence:** `iterative-retrieval`, `rag-query-usage`, `vault-reader-usage`.
 
 ### 4. Next-Gen AI OS Integrations (Layers 2-5)
-- **L2 Memory:** FAISS Hybrid RAG (Semantic vector search).
+- **L2 Memory:** Triple-Hybrid RAG (FAISS Semantic + BM25 Keyword + Obsidian REST API).
 - **L4 Drivers:** BYOK Proxy (`proxy_v3.py`), GitHub MCP (26 tools).
 - **L5 Events:** Git hooks, pytest watcher (Autonomous healing).
 

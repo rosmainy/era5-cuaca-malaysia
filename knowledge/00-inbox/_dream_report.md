@@ -1,16 +1,16 @@
 ---
 title: Auto Dream Consolidation Report
-date: 2026-04-05
+date: 2026-04-06
 status: dream-report
 ---
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-05T14:41:21.966172`
+**Generated At:** `2026-04-06T15:24:02.990189`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
-- **Total Inbox Files:** 50
+- **Total Inbox Files:** 51
 - **Active Categories:** 80
 
 ### Categories Distribution
@@ -25,8 +25,6 @@ status: dream-report
 - `strategic`: 3
 - `api`: 3
 - `ollama`: 3
-- `meta`: 2
-- `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
 - `architecture`: 2
@@ -41,6 +39,8 @@ status: dream-report
 - `autoresearch`: 2
 - `optimization`: 2
 - `patterns`: 2
+- `meta`: 2
+- `workflow`: 2
 - `agent-upgrade`: 2
 - `nvidia`: 2
 - `cloud`: 2
@@ -105,13 +105,13 @@ status: dream-report
 ## 📋 Ranked File Signals (Top 10)
 | File | Score | Words | Days Stale | Actionable |
 | :--- | :---: | :---: | :---: | :---: |
-| claude-code-leak-architecture.md | 0.90 | 387 | 3 | ✅ |
-| falaktech-ai-os-vision.md | 0.40 | 1210 | 4 | ❌ |
-| junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 4 | ❌ |
-| junie-cli-deep-research.md | 0.40 | 1203 | 4 | ❌ |
-| junie-cli-skill-usage-guide.md | 0.40 | 589 | 4 | ❌ |
-| junie-self-improvement-roadmap.md | 0.40 | 804 | 4 | ❌ |
-| junie-terminal-ide-capability-audit.md | 0.40 | 561 | 6 | ❌ |
-| map-generator-optimization-analysis.md | 0.40 | 634 | 4 | ❌ |
-| map-generator-research.md | 0.40 | 783 | 4 | ❌ |
-| research-everything-claude-code.md | 0.40 | 556 | 6 | ❌ |
+| claude-code-leak-architecture.md | 0.90 | 387 | 4 | ✅ |
+| falaktech-ai-os-vision.md | 0.40 | 1210 | 5 | ❌ |
+| junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 5 | ❌ |
+| junie-cli-deep-research.md | 0.40 | 1203 | 5 | ❌ |
+| junie-cli-skill-usage-guide.md | 0.40 | 589 | 5 | ❌ |
+| junie-self-improvement-roadmap.md | 0.40 | 804 | 5 | ❌ |
+| map-generator-optimization-analysis.md | 0.40 | 634 | 5 | ❌ |
+| map-generator-research.md | 0.40 | 783 | 5 | ❌ |
+| autoresearch-evaluation.md | 0.30 | 470 | 6 | ❌ |
+| benchmark-nemotron-vs-step35.md | 0.30 | 961 | 15 | ❌ |

@@ -78,3 +78,27 @@
     "NEW INSTRUCTION": "WHEN reconnect after disconnect referencing prior completion THEN verify repo, docs, and commits first"
 }
 
+[2026-04-06 16:39] - Updated by Junie
+{
+    "TYPE": "correction",
+    "CATEGORY": "environment + metrics drift",
+    "EXPECTATION": "User wants Windows-side .venv recreated with deps installed, TASK_BOARD vault count corrected to 129, and 7 pytest collection errors resolved before proceeding.",
+    "NEW INSTRUCTION": "WHEN reviewer flags env blockers or metric drift THEN fix Windows venv and sync TASK_BOARD before new work"
+}
+
+[2026-04-06 17:12] - Updated by Junie
+{
+    "TYPE": "correction",
+    "CATEGORY": "environment + metrics drift",
+    "EXPECTATION": "User wants Windows-side .venv recreated with deps installed, TASK_BOARD vault count corrected to 129, and 7 pytest collection errors resolved before proceeding.",
+    "NEW INSTRUCTION": "WHEN reviewer flags env/metrics issues THEN recreate Windows .venv, fix pytest errors, sync TASK_BOARD counts"
+}
+
+[2026-04-06 17:56] - Updated by Junie
+{
+    "TYPE": "preference",
+    "CATEGORY": "cross-OS env SOP + metrics",
+    "EXPECTATION": "User wants heavy dependency installs handled in Windows PowerShell, WSL reserved for automation, and vault metric reported as 130 Markdown content files (not total files).",
+    "NEW INSTRUCTION": "WHEN installing heavyweight packages or rebuilding venv THEN use Windows PowerShell CPU-only installs"
+}
+

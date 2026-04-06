@@ -28,16 +28,18 @@ class RadarProcessor:
         geometries: Cached shapely geometries from the handler
     """
 
-    def __init__(self, geojson_handler: GeoJSONHandler):
+    def __init__(self, geojson_handler: GeoJSONHandler, model_version: str = "1.0.0-v6.0"):
         """
         Initialize radar processor.
 
         Args:
             geojson_handler: Initialized GeoJSONHandler with state boundaries
+            model_version: Version string for metadata fingerprinting
         """
         self.geojson_handler = geojson_handler
         self.geometries = geojson_handler.get_all_geometries()
-        logger.info(f"RadarProcessor initialized with {len(self.geometries)} state geometries")
+        self.model_version = model_version
+        logger.info(f"RadarProcessor {self.model_version} initialized with {len(self.geometries)} state geometries")
 
     def load_era5_data(self, netcdf_path: Path) -> xr.Dataset:
         """

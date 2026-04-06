@@ -2,7 +2,9 @@ import functools
 import logging
 import os
 import sys
-from typing import Callable, Any, Dict, Optional
+import psutil
+import asyncio
+from typing import Callable, Any, Dict, Optional, Coroutine
 from src.utils.yolo_risk import YOLORisk
 
 logger = logging.getLogger(__name__)
@@ -10,6 +12,33 @@ logger = logging.getLogger(__name__)
 class ToolHookError(Exception):
     """Exception raised for tool hook errors."""
     pass
+
+class AsyncMemoryGuardrail:
+    """Monitor memory usage during asynchronous operations."""
+    
+    @staticmethod
+    def check_memory(threshold_mb: int = 500):
+        """Check if current process memory usage exceeds threshold."""
+        process = psutil.Process(os.getpid())
+        mem_mb = process.memory_info().rss / (1024 * 1024)
+        if mem_mb > threshold_mb:
+            logger.warning(f"⚠️ [MEMORY-GUARDRAIL] High memory usage: {mem_mb:.2f} MB")
+            return False
+        return True
+
+def async_memory_guard(threshold_mb: int = 500):
+    """Decorator to apply memory guardrail to async functions."""
+    def decorator(func: Callable[..., Coroutine[Any, Any, Any]]):
+        @functools.wraps(func)
+        async def wrapper(*args, **kwargs):
+            if not AsyncMemoryGuardrail.check_memory(threshold_mb):
+                logger.info(f"[MEMORY-GUARDRAIL] Throttling async task {func.__name__} due to memory pressure.")
+                # Force a small sleep to allow GC or other tasks to finish
+                await asyncio.sleep(1)
+            
+            return await func(*args, **kwargs)
+        return wrapper
+    return decorator
 
 def pre_tool_use_hook(func: Callable) -> Callable:
     """Decorator to intercept and validate tool usage before execution.

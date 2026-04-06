@@ -6,12 +6,12 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-06T16:08:36.641248`
+**Generated At:** `2026-04-06T18:27:28.874050`
 **Vault Health Score:** `99/100`
 
 ## 📊 Orientation Overview
-- **Total Inbox Files:** 51
-- **Active Categories:** 80
+- **Total Inbox Files:** 52
+- **Active Categories:** 83
 
 ### Categories Distribution
 - `research`: 16
@@ -21,6 +21,7 @@ status: dream-report
 - `junie`: 4
 - `pattern`: 4
 - `nemotron`: 4
+- `architecture`: 3
 - `evaluation`: 3
 - `strategic`: 3
 - `api`: 3
@@ -29,8 +30,8 @@ status: dream-report
 - `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
-- `architecture`: 2
 - `memory`: 2
+- `ai-os`: 2
 - `RAG`: 2
 - `infrastructure`: 2
 - `acting-lead`: 2
@@ -55,7 +56,9 @@ status: dream-report
 - `pilot`: 1
 - `ecc`: 1
 - `session-26`: 1
-- `ai-os`: 1
+- `agents`: 1
+- `taxonomy`: 1
+- `capability-mapping`: 1
 - `vision`: 1
 - `event-driven`: 1
 - `ci`: 1
@@ -106,6 +109,7 @@ status: dream-report
 | File | Score | Words | Days Stale | Actionable |
 | :--- | :---: | :---: | :---: | :---: |
 | claude-code-leak-architecture.md | 0.90 | 387 | 4 | ✅ |
+| enterprise-agent-typology-analysis.md | 0.40 | 501 | 0 | ❌ |
 | falaktech-ai-os-vision.md | 0.40 | 1210 | 5 | ❌ |
 | junie-cli-complete-skill-inventory.md | 0.40 | 2130 | 5 | ❌ |
 | junie-cli-deep-research.md | 0.40 | 1203 | 5 | ❌ |
@@ -113,5 +117,4 @@ status: dream-report
 | junie-self-improvement-roadmap.md | 0.40 | 804 | 5 | ❌ |
 | map-generator-optimization-analysis.md | 0.40 | 634 | 5 | ❌ |
 | map-generator-research.md | 0.40 | 783 | 5 | ❌ |
-| autoresearch-evaluation.md | 0.30 | 470 | 6 | ❌ |
-| benchmark-nemotron-vs-step35.md | 0.30 | 961 | 15 | ❌ |
+| trinity-vs-gemini3.1.md | 0.40 | 549 | 0 | ❌ |

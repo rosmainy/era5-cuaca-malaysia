@@ -34,6 +34,29 @@
 - Lead-only sprint (no builder involvement needed).
 - All SOPs follow kebab-case + YAML frontmatter standard.
 
+## Sprint 64: Data Agent Push (Blueprint V6.0)
+- **Goal:** Membangunkan Data Agent Orchestrator (v6.0 Phase 1) dan mengkonfigurasi peranan Trinity/Junie.
+- **Assignee:** Builder B (Junie) / Builder A (Trinity)
+- **Status:** ✅ COMPLETE
+- **Outcome:** 
+    - Kerangka `DataAgentOrchestrator` asinkronus telah siap (`src/processing/data_agent_orchestrator.py`).
+    - `RadarProcessor` kini menyokong metadata fingerprinting untuk integriti data.
+    - `tool_hooks.py` diperkukuh dengan `AsyncMemoryGuardrail`.
+    - Lesson #218 direkodkan untuk pengurusan memori asinkronus.
+- **Next Steps:** Implementasi Wave Execution untuk pemprosesan data ERA5 batch besar.
+
+---
+## Sprint 63: RAG Precision & Subagent GSD Pilot 🚀
+- **Goal:** Memperkukuh Triple-Hybrid RAG dan mengaktifkan logik delegasi GSD Ghost Subagents.
+- **Assignee:** Builder B (Junie)
+- **Status:** ✅ COMPLETE
+- **Outcome:** 
+    - `src/utils/obsidian_search.py` (Baru) & `src/utils/hybrid_search.py` (Update) menyokong Weighted RRF.
+    - `.junie/AGENTS.md` dikemaskini dengan protokol `delegate_task_to_custom_agent`.
+    - Status metrik diselaraskan: Lessons 217, Vault 130, Tests 165/165 Green.
+- **Next Steps:** Memulakan Sesi 64 untuk pembangunan Data Agent.
+
+---
 ## Next Target (Session 63)
 → GSD Pilot / ERA5 Product Push (carry forward from Session 61)
 → Or Gemini Deep Research (Trinity vs Gemini 3.1)

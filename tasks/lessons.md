@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 221)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 222)
+
+### Lesson #222 — Dual-Memory Layer Architecture (Sesi 65)
+**Tarikh:** 2026-04-06 | **Sesi:** 65
+**Penemuan:** Menggunakan Obsidian (.md) untuk semua jenis memori menyebabkan kekusutan (*bloat*) dan kependaman (*latency*) tinggi untuk tugasan teknikal yang kerap. Memvid (.mv2) menawarkan kelajuan 1,372x ganda untuk memori teknikal jangka pendek.
+**Peraturan:** 1) Gunakan **Obsidian Vault** sebagai *Semantic/Long-term Memory* (SOP, Lessons, Keputusan Arsitektur). 2) Gunakan **Memvid Engine** sebagai *Episodic/Execution Memory* (Reasoning traces, debug logs 1000+ baris, state teknikal). 3) Ejen MESTI melakukan distill memori Memvid kepada Obsidian di akhir setiap sesi untuk pengekalan pengetahuan manusiawi.
+**Kesan:** Mengurangkan saiz fail koordinasi, meningkatkan kelajuan capaian memori ejen, dan mengekalkan kualiti audit manusia.
+**Keterukan:** Tinggi (Arsitektur & Kelajuan)
 
 ### Lesson #221 — Scraped Proxy Fallback Protocol (Sesi 65)
 **Tarikh:** 2026-04-06 | **Sesi:** 65

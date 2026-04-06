@@ -70,3 +70,11 @@
     "NEW INSTRUCTION": "WHEN presenting sprint options THEN list 3 options with impact, time, and a recommendation"
 }
 
+[2026-04-06 16:31] - Updated by Junie
+{
+    "TYPE": "preference",
+    "CATEGORY": "verify-first reconnect",
+    "EXPECTATION": "User wants confirmation that prior listed tasks were truly completed, including code changes, tests, TASK_BOARD updates, and the referenced commit 9e74733, before proceeding.",
+    "NEW INSTRUCTION": "WHEN reconnect after disconnect referencing prior completion THEN verify repo, docs, and commits first"
+}
+

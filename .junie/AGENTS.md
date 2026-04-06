@@ -137,7 +137,22 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
+
+### Lesson #216 — WSL2 Mirrored Networking for Windows Localhost Access (Sesi 62)
+**Tarikh:** 2026-04-05 | **Sesi:** 62
+**Penemuan:** Sebelum ini, ejen di dalam WSL2 (Junie) tidak dapat mengakses perkhidmatan Windows localhost seperti Obsidian REST API di port 27123 disebabkan sekatan firewall lalai (Lesson #123/#129). Masalah ini diselesaikan secara rasmi dengan mengaktifkan Mirrored Networking.
+**Peraturan:** Konfigurasi `.wslconfig` wajib diselia dengan tetapan `networkingMode=mirrored` di bawah `[wsl2]`. Ini menggabungkan rangka kerja rangkaian WSL dengan Windows. Ejen di WSL2 BOLEH secara terus menggunakan `http://127.0.0.1:27123/vault/` untuk carian RAG yang sangat pantas dan tepat.
+**Kesan:** Mengubah had akses RAG; semua 3 ejen kini mempunyai akses REST penuh (3/3 REST-enabled). Capaian memori semantik untuk Junie akan lebih meluas dan efisien, mengatasi masalah RAG accuracy di masa lalu.
+**Keterukan:** Sangat Tinggi (Seni Bina & Integrasi Rangkaian)
+
+### Lesson #215 — Standardize Technical Terms in English (Sesi 62)
+**Tarikh:** 2026-04-05 | **Sesi:** 62
+**Penemuan:** Claude Code mengenal pasti bahawa campuran BM+EN dalam `lead_directives.md` kadangkala menyebabkan kekaburan pada arahan teknikal dan mesej ralat. Terma teknikal (function names, error types, file paths, git commands) WAJIB ditulis dalam Bahasa Inggeris walaupun ayat sekeliling dalam Bahasa Melayu.
+**Peraturan:** Semua terma teknikal dalam fail koordinasi (`lead_directives.md`, `builder_output.md`, `reviewer_feedback.md`) MESTI dalam English. Ayat penjelasan boleh dalam BM. Contoh betul: "Sila jalankan `pytest tests/ -q` untuk memastikan zero regressions." Contoh salah: "Sila jalankan ujian unit untuk memastikan tiada kemunduran."
+**Kesan:** Mengurangkan kekaburan dalam arahan antara ejen, terutamanya apabila Junie bertindak sebagai Acting Lead.
+**Keterukan:** Sederhana (Komunikasi Ejen)
 
 ### Lesson #214 — Memory Distillation & System 2 (Sesi 58)
 **Tarikh:** 2026-04-04 | **Sesi:** 58
@@ -163,17 +178,3 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 **Purpose:** Every correction from Gemini review, PyCharm inspection, or Tuan feedback becomes a permanent rule here. Claude Code MUST read this file at the start of EVERY session and apply ALL rules before touching any code.
 
 **Format:** [date] | What went wrong | Rule to follow next time
-
-### Lesson #211 — Subagen Junie dan Perintah Slash (Sesi 54)
-**Tarikh:** 2026-04-03 | **Sesi:** 54
-**Penemuan:** Junie CLI menyokong subagen tersuai (.junie/agents/) dan perintah slash (.junie/commands/) yang membolehkan delegasi tugas automatik. Subagen lead-planner menggunakan sekatan alat READ-ONLY untuk keselamatan arsitektural.
-**Peraturan:** Gunakan subagen untuk mengasingkan peranan (perancang=baca sahaja, pembina=akses penuh). Gunakan perintah slash untuk operasi yang kerap diulang.
-**Kesan:** Keupayaan Lead Junie meningkat daripada 78% kepada ~85%.
-**Keterukan:** Tinggi (Arsitektur & Autonomi)
-
-### Lesson #210 — KAIROS v2.0 Integrasi Abstract (Sesi 53)
-**Tarikh:** 2026-04-03 | **Sesi:** 53
-**Penemuan:** Binari Rust Abstract CLI (~20ms) boleh digunakan sebagai lapisan kelajuan untuk KAIROS watcher tanpa memerlukan kunci API. `abstract memory` menyediakan graf memori rentas-sesi untuk menyimpan sejarah diagnostik.
-**Peraturan:** Apabila mengintegrasikan binari luaran ke dalam pipeline, sentiasa sediakan mod fallback Python tulen sekiranya binari tidak tersedia. Gunakan `shutil.which()` untuk mengesan kehadiran binari.
-**Kesan:** Pemantauan autonomi dipertingkat dengan penilaian risiko YOLO dan memori graf.
-**Keterukan:** Tinggi (Autonomi & Keselamatan)

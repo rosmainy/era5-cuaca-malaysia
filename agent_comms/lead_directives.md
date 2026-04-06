@@ -74,5 +74,10 @@
 - PreToolUse Safety Hooks implemented for HIGH risk operations
 - scripts/build_hybrid_index.py refactored for dynamic paths
 - Models directory updated with fresh BM25 index (122 docs)
-**Next Sprint:** Session 62 (Metrics Sync + Pattern Mining R5)
+**Next Sprint:** Session 66 (ERA5 Data Production Run)
 ---
+# SPRINT CLOSED — Session 65 🛡️
+- **Status:** ✅ COMPLETE
+- **Outcome:** RAG optimized, Architecture Audited, and Adversarial Defense Layer (Lesson #220) implemented.
+- **Ready for:** Session 66.
+

@@ -33,17 +33,18 @@ COMPOUND → Next session agent is smarter
 REPEAT → Knowledge grows, competitors cannot replicate
 ---
 
-## Structure (Session 62 FINAL)
-- **00-inbox/**: 51 files (Discovery, research, pilot logs)
+## Structure (Session 65 FINAL)
+- **00-inbox/**: 54 files (Discovery, research, pilot logs)
 - **10-agents/**: 4 files (Agent profiles, tool configs)
 - **20-codex/**: 6 files (Domain maps, MOCs)
-- **30-engine/**: 61 files (Production patterns, SOPs, and Domain Rules)
+- **30-engine/**: 65 files (Production patterns, SOPs, and Domain Rules)
 - **40-projects/**: 3 files (Project history, memory)
 - **README**: 1 file (this file)
-- **Total**: **128 files total** (Session 62 FINAL) ✅
+- **Total**: **133 files total** (Session 65 FINAL) ✅
 - **Vault Status**: 100% HEALTHY (filesystem = git = Obsidian)
 
 ## Recent Updates
+- **Session 65 FINAL (2026-04-06):** RAG Optimization (Option B) + Architecture Audit (Option C). Lesson #220 (Adversarial Agent Traps Defense) added. Vault count 133.
 - **Session 62 FINAL (2026-04-05):** Branch merge, dedup, stub SOPs, protocol fix, trinity research. Vault count 128.
 - **Session 62 (2026-04-05):** Metrics Sync + Pattern Mining R5 (+5 SOPs). Vault count 127.
 - **Session 52 (2026-04-03):** Abstract CLI (Cersei) benchmarked. Domain rules (6 files) and vision SOP added. Vault count 113.

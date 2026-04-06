@@ -1,14 +1,22 @@
 ---
-**Last Updated:** 2026-04-06 (Session 65 Archive)
-**Total Lessons:** 219
-**Vault Files:** 130
+**Last Updated:** 2026-04-06 (Session 65 FINAL)
+**Total Lessons:** 220
+**Vault Files:** 133
 **Tests Status:** 165/165 Pass
 
 ### SESSION 65 STATUS: COMPLETED ✅
-- **Focus:** RAG Optimization & Architecture Audit (B+C).
+- **Focus:** RAG Optimization, Architecture Audit & Adversarial Defense (B+C).
 - **Date:** 2026-04-06
-
+- **Accomplishments:**
+    - `src/utils/obsidian_search.py` API Key parsing robustified.
+    - `vault_reader.py` REST-first/local-fallback implemented.
+    - `scripts/pipeline_doctor.py` Unicode fixes for cross-platform stability.
+    - `.gitignore` aggressively cleaned (technical debt reduction).
+    - `knowledge/30-engine/adversarial-agent-traps-defense.md` created.
+    - Lesson #220 added to `tasks/lessons.md`.
+    - Junie inbox updated with security advisory.
 ---
+
 
 # BUILDER OUTPUT
 (Session 56 - Cleaned)

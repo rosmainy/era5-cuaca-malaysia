@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 219)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 220)
+
+### Lesson #220 — Adversarial Agent Traps Awareness (Sesi 65)
+**Tarikh:** 2026-04-06 | **Sesi:** 65
+**Penemuan:** Laporan Google DeepMind (2025) mendedahkan ancaman "Agent Traps" di mana laman web boleh dikesan ejen AI dan menghidangkan kandungan "beracun" (hidden HTML, steganography dalam piksel imej) untuk memanipulasi logik atau mencuri data. Multi-agent pipeline terdedah kepada "Chain Exploits" di mana satu ejen yang terpedaya akan menjangkiti ejen lain dalam rangkaian koordinasi.
+**Peraturan:** 1) Gunakan **Zero Trust Agent Communication** dengan validasi JSON Schema (Pydantic) bagi setiap mesej di `agent_comms/`. 2) Laksanakan **Multimodal Inspection** dengan pembersihan visual (re-encoding/blur) untuk memecahkan pemicu steganografi sebelum diproses oleh Nemotron/Gemini. 3) Jalankan audit integriti **Vault** secara berkala menggunakan `pipeline_doctor.py` dan semak "Semantic Outliers" dalam pangkalan pengetahuan untuk mengesan suntikan memori beracun (*poisoned memory*).
+**Kesan:** Menjamin keselamatan sistem orkestrasi berbilang ejen FalakTech daripada manipulasi persekitaran maklumat yang bermusuhan.
+**Keterukan:** Sangat Tinggi (Keselamatan & Integriti Data)
 
 ### Lesson #219 — Prohibition of WSL-native .venv creation (Sesi 64)
 **Tarikh:** 2026-04-06 | **Sesi:** 64

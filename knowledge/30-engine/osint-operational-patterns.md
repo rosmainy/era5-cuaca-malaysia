@@ -41,6 +41,19 @@ Standard Operating Procedures (SOPs) for integrating Open Source Intelligence in
 
 ---
 
+### [OSINT-FT-004] — Visual Clipboard Bypass (Bypass Workflow)
+**Objective:** Enable agents to process visual data when the terminal does not support direct image pasting.
+
+**Workflow:**
+1. **Background Service:** Run `python scripts/clipboard_watcher.py` in a dedicated terminal.
+2. **Capture:** User captures a screenshot (Win+Shift+S).
+3. **Storage:** Script saves the image automatically to `data/raw/visual_inbox/latest_clipboard.png`.
+4. **Agent Retrieval:** User commands: "Check clipboard". Agent reads the pre-defined path using `read_file`.
+
+**Impact:** Restores 100% multimodal analysis capability in constrained terminal environments.
+
+---
+
 ## 🛡️ Operational Security (OPSEC)
 
 1. **Zero Trust Scraping:** Always use `ProxyManager` (Lesson #221) for OSINT operations to prevent IP blacklisting.

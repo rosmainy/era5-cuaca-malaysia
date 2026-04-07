@@ -31,6 +31,10 @@
 1. **OSINT Probe:** Perform a real OSINT intelligence brief on a target client.
 2. **ERA5 Validation:** Attempt a Sentinel Hub satellite fetch for a past flood date.
 3. **Marketing Brief:** Use OSINT data to draft a marketing pitch for FalakTech.
+4. **Tool Vetting:** Fix DNS/Chrome for `agent-browser` and perform a Cost-Benefit Analysis (Tavily vs. Agent-Browser).
+5. **Gap Filling (Karpathy Protocol):**
+    - Create **Human-in-the-Loop OSINT Decision Matrix**.
+    - Implement **AI OS "Kernel" Health Watchdog** (KAIROS v3.0).
 
 ## Constraints
 - Follow Lesson #224 (Context monitoring).

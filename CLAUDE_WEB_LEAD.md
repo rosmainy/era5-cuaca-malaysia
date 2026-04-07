@@ -19,3 +19,4 @@
 2. **ERA5:** Validate flood data via satellite fetch.
 3. **Marketing:** Convert OSINT findings into sales intelligence.
 4. **Architecture:** Integrate MemPalace (AAAK Compression & Contradiction Detection).
+5. **Literature Review:** Analyze "Agentic Design Patterns" via Google Drive link.

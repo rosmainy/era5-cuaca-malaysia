@@ -39,6 +39,7 @@
     - Apply **AAAK Compression** logic to `scripts/distill_memory.py`.
     - Implement **Contradiction Detection** in KAIROS watcher.
     - Define **Tiered Memory Stack** (Session -> Project -> Archive).
+7. **Architectural Review:** Read and analyze the "Agentic Design Patterns" book (via Google Drive link) by Antonio Gulli to validate and enhance FalakTech AI OS patterns (specifically MCP, RAG, A2A, and Human-in-the-Loop).
 
 ## Constraints
 - Follow Lesson #224 (Context monitoring).

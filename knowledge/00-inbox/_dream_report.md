@@ -1,16 +1,16 @@
 ---
 title: Auto Dream Consolidation Report
-date: 2026-04-07
+date: 2026-04-08
 status: dream-report
 ---
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-07T23:45:50.409412`
-**Vault Health Score:** `99/100`
+**Generated At:** `2026-04-08T00:55:34.035880`
+**Vault Health Score:** `96/100`
 
 ## 📊 Orientation Overview
-- **Total Inbox Files:** 53
+- **Total Inbox Files:** 55
 - **Active Categories:** 83
 
 ### Categories Distribution
@@ -26,6 +26,8 @@ status: dream-report
 - `strategic`: 3
 - `api`: 3
 - `ollama`: 3
+- `meta`: 2
+- `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
 - `memory`: 2
@@ -40,8 +42,6 @@ status: dream-report
 - `autoresearch`: 2
 - `optimization`: 2
 - `patterns`: 2
-- `meta`: 2
-- `workflow`: 2
 - `agent-upgrade`: 2
 - `nvidia`: 2
 - `cloud`: 2
@@ -103,6 +103,7 @@ status: dream-report
 
 ## ⚠️ Consolidation Flags
 ### Low Substance (<100 words)
+- distilled_memory_20260408_000532.md
 - ecc-skills-inventory.md
 
 ## 📋 Ranked File Signals (Top 10)
@@ -112,9 +113,9 @@ status: dream-report
 | enterprise-agent-typology-analysis.md | 0.40 | 501 | 1 | ❌ |
 | falaktech-ai-os-vision.md | 0.40 | 1210 | 6 | ❌ |
 | junie-self-improvement-roadmap.md | 0.40 | 804 | 6 | ❌ |
+| osint-intelligence-brief-logistics-insurance.md | 0.40 | 528 | 0 | ❌ |
 | trinity-vs-gemini3.1.md | 0.40 | 549 | 1 | ❌ |
 | agent-role-mapping-v6.md | 0.30 | 254 | 1 | ❌ |
 | benchmark-nemotron-vs-step35.md | 0.30 | 961 | 16 | ❌ |
 | claude-leak-part2.md | 0.30 | 340 | 5 | ❌ |
 | junie-acting-lead-evaluation.md | 0.30 | 459 | 6 | ❌ |
-| junie-cli-complete-skill-inventory.md | 0.30 | 2130 | 7 | ❌ |

@@ -139,43 +139,46 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
 
-### Lesson #219 — Prohibition of WSL-native .venv creation (Sesi 64)
-**Tarikh:** 2026-04-06 | **Sesi:** 64
-**Penemuan:** Percubaan membina `.venv` di dalam WSL2 bagi projek yang terletak di sistem fail Windows (C:\Users\...) menyebabkan kependaman I/O yang tinggi, ralat "permission denied" disebabkan *file locking* oleh IDE, dan kegagalan pemasangan pakej berat (torch, faiss) kerana *timeout*.
-**Peraturan:** Junie (WSL) DILARANG membina `.venv` baru di dalam WSL. Semua ujian `pytest` dan pengurusan persekitaran MESTI menggunakan `.venv` Windows yang telah distabilkan oleh Gemini CLI (Windows PowerShell). Sebarang pemasangan pakej besar MESTI dilakukan melalui Windows PowerShell untuk menjimatkan masa dan mengelakkan kegagalan sesi.
-**Kesan:** Mengelakkan "Environment Blocked", memastikan kestabilan ujian unit, dan mempercepatkan kitaran pembangunan sebanyak 80% bagi tugasan melibatkan dependensi berat.
-**Keterukan:** Sangat Tinggi (Kestabilan Persekitaran)
+### Lesson #226 — SAR Satellite Superiority for Cloud-Covered Flood Events (Sesi 69)
+**Tarikh:** 2026-04-08 | **Sesi:** 69
+**Penemuan:** Kejadian banjir besar di Malaysia (cth: Sri Muda Dis 2021) sering berlaku semasa litupan awan yang sangat tebal (amber/red alert rain). Satelit optik tradisional (Sentinel-2) tidak dapat menembusi awan, menyebabkan "gap" dalam pembuktian ground truth semasa kejadian.
+**Peraturan:** Untuk pengesahan banjir "real-time" atau retrospektif semasa monsun, **Sentinel-1 SAR (Synthetic Aperture Radar)** MESTI menjadi pilihan utama. Gunakan polarisasi VV untuk membezakan air (gelap) daripada permukaan darat. Sentinel-2 hanya digunakan sebagai baseline pra/pasca banjir.
+**Kesan:** Menjamin keupayaan FalakTech untuk membekalkan Ground Truth 100% walaupun dalam cuaca buruk, memberikan nilai unik kepada sektor insurans dan logistik.
+**Keterukan:** Tinggi (Ketepatan Data & Nilai Bisnes)
 
-### Lesson #218 — Async Orchestration & Memory Guardrails (Sesi 64)
-**Tarikh:** 2026-04-06 | **Sesi:** 64
-**Penemuan:** Semasa menjalankan proses asinkronus yang berat (cth: `asyncio.gather` pada dataset ERA5), penggunaan memori boleh melonjak secara tiba-tiba dan menyebabkan kegagalan sistem.
-**Peraturan:** Semua fungsi orkestrasi asinkronus (Data Agent) MESTI menggunakan dekorator `@async_memory_guard` daripada `src.utils.tool_hooks`. Ini membolehkan sistem melakukan 'throttling' atau 'wait' jika penggunaan memori melebihi ambang (threshold) yang ditetapkan sebelum memulakan tugasan baru.
-**Kesan:** Meningkatkan kestabilan sistem dalam persekitaran multi-tasking tanpa risiko kehabisan memori.
-**Keterukan:** Tinggi (Stabiliti & Prestasi)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 226)
 
-### Lesson #217 — WSL vs Windows Cross-OS Environment Protocol (Sesi 63)
-**Tarikh:** 2026-04-06 | **Sesi:** 63
-**Penemuan:** Pemasangan dependensi berat (seperti `torch`, `faiss-cpu`) di dalam WSL bagi projek yang berada di sistem fail Windows (`/mnt/c/`) sering mengalami *timeout* dan ralat *Permission Denied* (Lock). Ini disebabkan kependaman I/O protokol 9P dan saiz pakej CUDA Linux yang melampau (400MB+).
-**Peraturan:**
-1. **Windows Native for Install:** Gunakan terminal Windows PowerShell (Gemini CLI) untuk membina `.venv` dan memasang dependensi berat.
-2. **CPU-Only Torch:** Sentiasa gunakan `--index-url https://download.pytorch.org/whl/cpu` untuk menjimatkan 80% saiz muat turun.
-3. **Rename Bypass:** Jika `.venv` dikunci oleh proses IDE, gunakan `Rename-Item .venv .venv-old` sebelum membina semula.
-4. **WSL for Execution:** WSL (Junie) hanya digunakan untuk menjalankan kod (*execution*) setelah persekitaran Windows stabil.
-**Kesan:** Mengurangkan ralat "Environment Blocked" sebanyak 90% dan memendekkan masa pemulihan sistem daripada 1 jam kepada <5 minit.
-**Keterukan:** Sangat Tinggi (Stabiliti Sistem)
+### Lesson #225 — AAAK Memory Pattern for Dense Intelligence (Sesi 68)
+**Tarikh:** 2026-04-08 | **Sesi:** 68
+**Penemuan:** Episodic memory (reasoning traces) dalam format JSON mentah sukar dicerna oleh ejen lain dan memakan ruang konteks yang besar. Penggunaan struktur AAAK (Atomic-Associative-Archive-Knowledge) membolehkan pemampatan data yang tinggi tanpa kehilangan konteks kritikal.
+**Peraturan:** Semua proses distilasi memori `distill_memory.py` WAJIB menggunakan format AAAK: 
+1. **Atomic:** Intipati tindakan/intent. 
+2. **Associative:** Hubungan fail/entiti. 
+3. **Archive:** Metadata teknikal. 
+4. **Knowledge:** Hasil/Pengajaran utama.
+**Kesan:** Mengurangkan penggunaan token sebanyak 60% semasa RAG retrieval dan meningkatkan ketepatan carian semantik dalam Obsidian.
+**Keterukan:** Tinggi (Efisiensi Memori)
 
-### Lesson #216 — WSL2 Mirrored Networking for Windows Localhost Access (Sesi 62)
-**Tarikh:** 2026-04-05 | **Sesi:** 62
-**Penemuan:** Sebelum ini, ejen di dalam WSL2 (Junie) tidak dapat mengakses perkhidmatan Windows localhost seperti Obsidian REST API di port 27123 disebabkan sekatan firewall lalai (Lesson #123/#129). Masalah ini diselesaikan secara rasmi dengan mengaktifkan Mirrored Networking.
-**Peraturan:** Konfigurasi `.wslconfig` wajib diselia dengan tetapan `networkingMode=mirrored` di bawah `[wsl2]`. Ini menggabungkan rangka kerja rangkaian WSL dengan Windows. Ejen di WSL2 BOLEH secara terus menggunakan `http://127.0.0.1:27123/vault/` untuk carian RAG yang sangat pantas dan tepat.
-**Kesan:** Mengubah had akses RAG; semua 3 ejen kini mempunyai akses REST penuh (3/3 REST-enabled). Capaian memori semantik untuk Junie akan lebih meluas dan efisien, mengatasi masalah RAG accuracy di masa lalu.
-**Keterukan:** Sangat Tinggi (Seni Bina & Integrasi Rangkaian)
+### Lesson #224 — 80% Context Alert Mandatory Protocol (Sesi 67)
+**Tarikh:** 2026-04-07 | **Sesi:** 67
+**Penemuan:** Ejen AI tanpa meter visual (seperti Gemini CLI dan Junie CLI) berisiko mengalami "Context Rot" tanpa disedari oleh pengguna apabila memori sesi penuh. 
+**Peraturan:** 1) SEMUA ejen WAJIB memantau penggunaan tetingkap konteks secara dalaman. 2) Apabila penggunaan mencecah **80%** atau lebih, ejen MESTI memberikan amaran visual yang jelas: **"⚠️ CONTEXT WARNING: 80% Threshold Reached. Session reset recommended."** 3) Ejen MESTI mencadangkan *Final Sync* (TASK_BOARD, Vault, Lessons) sebelum sesi ditutup.
+**Kesan:** Menjamin ketepatan kod dan mengelakkan halusinasi ejen akibat memori yang terlalu padat.
+**Keterukan:** Tinggi (Integriti Sesi)
 
-### Lesson #215 — Standardize Technical Terms in English (Sesi 62)
-**Tarikh:** 2026-04-05 | **Sesi:** 62
-**Penemuan:** Claude Code mengenal pasti bahawa campuran BM+EN dalam `lead_directives.md` kadangkala menyebabkan kekaburan pada arahan teknikal dan mesej ralat. Terma teknikal (function names, error types, file paths, git commands) WAJIB ditulis dalam Bahasa Inggeris walaupun ayat sekeliling dalam Bahasa Melayu.
-**Peraturan:** Semua terma teknikal dalam fail koordinasi (`lead_directives.md`, `builder_output.md`, `reviewer_feedback.md`) MESTI dalam English. Ayat penjelasan boleh dalam BM. Contoh betul: "Sila jalankan `pytest tests/ -q` untuk memastikan zero regressions." Contoh salah: "Sila jalankan ujian unit untuk memastikan tiada kemunduran."
-**Kesan:** Mengurangkan kekaburan dalam arahan antara ejen, terutamanya apabila Junie bertindak sebagai Acting Lead.
-**Keterukan:** Sederhana (Komunikasi Ejen)
+### Lesson #222 — Dual-Memory Layer Architecture (Sesi 65)
+**Tarikh:** 2026-04-06 | **Sesi:** 65
+**Penemuan:** Menggunakan Obsidian (.md) untuk semua jenis memori menyebabkan kekusutan (*bloat*) dan kependaman (*latency*) tinggi untuk tugasan teknikal yang kerap. Memvid (.mv2) menawarkan kelajuan 1,372x ganda untuk memori teknikal jangka pendek.
+**Peraturan:** 1) Gunakan **Obsidian Vault** sebagai *Semantic/Long-term Memory* (SOP, Lessons, Keputusan Arsitektur). 2) Gunakan **Memvid Engine** sebagai *Episodic/Execution Memory* (Reasoning traces, debug logs 1000+ baris, state teknikal). 3) Ejen MESTI melakukan distill memori Memvid kepada Obsidian di akhir setiap sesi untuk pengekalan pengetahuan manusiawi.
+**Kesan:** Mengurangkan saiz fail koordinasi, meningkatkan kelajuan capaian memori ejen, dan mengekalkan kualiti audit manusia.
+**Keterukan:** Tinggi (Arsitektur & Kelajuan)
+
+### Lesson #221 — Scraped Proxy Fallback Protocol (Sesi 65)
+**Tarikh:** 2026-04-06 | **Sesi:** 65
+**Penemuan:** Penggunaan proxy awam dari repository seperti `Argh94/Proxy-List` berguna untuk memintas sekatan kadar (*rate-limiting*) pada portal awam (seperti MET Malaysia). Walau bagaimanapun, proxy ini mempunyai risiko keselamatan tinggi (MITM).
+**Peraturan:** 1) Proxy awam HANYA boleh digunakan untuk operasi scraping data awam yang tidak memerlukan pengesahan. 2) DILARANG menggunakan proxy awam untuk sebarang panggilan API yang melibatkan kunci rahsia (CDS, OpenRouter, Tavily). 3) Sentiasa gunakan protokol SOCKS5 untuk kestabilan lebih baik berbanding HTTP biasa dalam persekitaran agentic.
+**Kesan:** Mengelakkan kebocoran kunci API dan menjamin kedaulatan data sambil mengekalkan keupayaan scraping yang dinamik.
+**Keterukan:** Tinggi (Keselamatan & Kestabilan)

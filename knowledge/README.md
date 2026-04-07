@@ -3,7 +3,7 @@
 Welcome to the FalakTech Knowledge Vault. This is our **Semantic/Long-term Memory** layer, managed by Obsidian and tracked in Git.
 
 ## 📊 Statistics
-- **Total Files:** 352
+- **Total Files:** 140
 - **Knowledge Base:** ERA5 Cuaca Malaysia / FalakTech Ecosystem
 - **System Version:** v1.0
 - **Philosophy:** File Tree Abstraction ($0 Framework Cost)

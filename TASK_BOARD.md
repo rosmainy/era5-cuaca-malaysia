@@ -46,15 +46,17 @@
 ### Session 68: Intelligence Implementation & Marketing Brief 📡
 - **Status:** ⏳ PENDING
 - **Updated:** 2026-04-07
-- **Sprint Goal:** Pengesahan OSINT, muat turun satelit Sentinel Hub, dan pengukuhan arsitektur AI OS (Gap Filling).
+- **Sprint Goal:** Pengesahan OSINT, muat turun satelit Sentinel Hub, dan pengukuhan arsitektur AI OS (Karpathy + MemPalace).
 - **Assignee:** Builder B (Junie) / Researcher
 - **Exit Criteria:**
     - [ ] Laporan risikan (Intel Brief) pada sasaran perniagaan sebenar.
     - [ ] Penarikan data satelit Sentinel Hub untuk tarikh banjir lampau.
     - [ ] Draf Marketing Pitch berasaskan data OSINT.
-    - [ ] Vetting `agent-browser` & Cost-Benefit Analysis (Tavily vs. Agent-Browser).
+    - [ ] Vetting `agent-browser` & Cost-Benefit Analysis.
     - [ ] **SOP:** Human-in-the-Loop OSINT Decision Matrix.
     - [ ] **Script:** AI OS "Kernel" Health Watchdog (KAIROS v3.0).
+    - [ ] **Upgrade:** `distill_memory.py` dengan logik **AAAK Compression**.
+    - [ ] **Feature:** Contradiction Detection dalam KAIROS watcher.
 - **Impact:** Operational Excellence +30%, Ground Truth Accuracy +50%, Marketing Edge.
 
 **AI OS Version:** v1.0 (conceptual)

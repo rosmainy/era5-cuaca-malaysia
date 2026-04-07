@@ -35,6 +35,10 @@
 5. **Gap Filling (Karpathy Protocol):**
     - Create **Human-in-the-Loop OSINT Decision Matrix**.
     - Implement **AI OS "Kernel" Health Watchdog** (KAIROS v3.0).
+6. **Intelligence Upgrades (MemPalace Integration):**
+    - Apply **AAAK Compression** logic to `scripts/distill_memory.py`.
+    - Implement **Contradiction Detection** in KAIROS watcher.
+    - Define **Tiered Memory Stack** (Session -> Project -> Archive).
 
 ## Constraints
 - Follow Lesson #224 (Context monitoring).

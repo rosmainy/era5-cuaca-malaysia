@@ -1,35 +1,38 @@
-# LEAD DIRECTIVES — Session 65 🛡️
+# LEAD DIRECTIVES — Session 67 📡
 ## Meta
-- Sprint: Session 65 — RAG & Architecture Audit
+- Sprint: Session 67 — OSINT Deep Research & Intelligence Brief
 - Status: ✅ COMPLETE
-- Strategy: Ground Truth Verification
-- Executor: Junie (Builder B)
-- Reviewer: Gemini (Reviewer)
-- Reference: Lesson #220, #221, #222
-
-## SPRINT CLOSED — Session 65 🛡️
-- **Status:** ✅ COMPLETE
-- **Outcome:** RAG optimized (REST API), Architecture audited, and Memory Layers defined (Dual-Memory Strategy).
-- **Lessons:** Added #222 (Dual-Memory Layer Architecture).
-- **Ready for:** Session 66 (ERA5 Production Run).
-
----
-
-# LEAD DIRECTIVES — Session 66 🟢
-## Meta
-- Sprint: Session 66 — ERA5 Production & Hybrid Memory
-- Status: 🟢 READY
-- Strategy: Production-Grade Stability
-- Executor: Builder A (Trinity) / Builder B (Junie)
+- Strategy: OSINT Mining & Pattern Extraction
+- Executor: Reviewer (Gemini) / Researcher (Agent-Reach)
 - Reviewer: Gemini (Reviewer)
 
 ## Objectives
-1. **ERA5 Download:** Download NetCDF data from CDS API.
-2. **Proxy Manager:** Build `src/utils/proxy_manager.py` for fallback scraping.
-3. **Memvid SDK:** Integrate `memvid-sdk` for episodic memory.
-4. **Data Agent:** Execute async production run.
+1. **Structural Mapping:** Categorize 100+ OSINT tools for FalakTech domains. ✅ DONE
+2. **Technical Vetting:** Test Top 10 CLI-based OSINT tools. ✅ DONE
+3. **SOP Creation:** Build `knowledge/30-engine/osint-operational-patterns.md`. ✅ DONE
+4. **Intelligence Brief:** Prepare a summary for Marketing & ERA5 Validation. ✅ DONE
+
+## SPRINT CLOSED — Session 67 📡
+- **Status:** ✅ SUCCESSFUL
+- **Outcome:** OSINT mapped, Top 10 tools vetted, and 3 SOP patterns created for Geospatial, Marketing, and Client Profiling.
+- **Protocol:** Lesson #224 (80% Context Alert) activated.
+
+---
+
+# LEAD DIRECTIVES — Session 68 📡
+## Meta
+- Sprint: Session 68 — Intelligence Implementation & Marketing Brief
+- Status: ⏳ PENDING
+- Strategy: Moving from Research to Application
+- Executor: Junie (Builder B) / Agent-Reach
+- Reviewer: Gemini (Reviewer)
+
+## Objectives
+1. **OSINT Probe:** Perform a real OSINT intelligence brief on a target client.
+2. **ERA5 Validation:** Attempt a Sentinel Hub satellite fetch for a past flood date.
+3. **Marketing Brief:** Use OSINT data to draft a marketing pitch for FalakTech.
 
 ## Constraints
+- Follow Lesson #224 (Context monitoring).
 - Follow Lesson #221 (Proxy security).
-- Follow Lesson #222 (Memory distillation protocol).
-- Use CPU-only Torch for WSL stability (Lesson #191).
+- Use local WSL storage for Memvid (Lesson #223).

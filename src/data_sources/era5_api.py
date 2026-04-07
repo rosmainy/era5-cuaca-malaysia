@@ -9,7 +9,7 @@ import logging
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Optional
+from typing import Optional, List
 
 import cdsapi
 import requests
@@ -18,6 +18,7 @@ from urllib3.util.retry import Retry
 
 from ..config import get_cds_client
 from ..utils.constants import MALAYSIA_BBOX_LIST, RAW_DATA_DIR
+from ..utils.proxy_manager import ProxyManager
 
 logger = logging.getLogger(__name__)
 
@@ -45,7 +46,7 @@ class ERA5Downloader:
     DATASET = "reanalysis-era5-single-levels"
     VARIABLE = "total_precipitation"
 
-    def __init__(self, output_dir: Optional[Path] = None):
+    def __init__(self, output_dir: Optional[Path] = None, proxies: Optional[List[str]] = None):
         """
         Initialize ERA5 downloader for downloading weather data.
 
@@ -56,6 +57,7 @@ class ERA5Downloader:
         """
         self.output_dir = output_dir or RAW_DATA_DIR
         self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.proxy_manager = ProxyManager(proxies)
 
         # Create session with urllib3.Retry for automatic retry handling
         retry_strategy = Retry(
@@ -66,6 +68,13 @@ class ERA5Downloader:
         )
         adapter = HTTPAdapter(max_retries=retry_strategy)
         session = requests.Session()
+        
+        # Apply proxy to session if available
+        proxy = self.proxy_manager.get_proxy()
+        if proxy:
+            session.proxies.update(proxy)
+            logger.info(f"Using initial proxy: {proxy['http']}")
+            
         session.mount("https://", adapter)
         session.mount("http://", adapter)
 

@@ -1319,3 +1319,12 @@ Default to HIGH for any unknown command.
 **Peraturan:** Gunakan subagen untuk mengasingkan peranan (perancang=baca sahaja, pembina=akses penuh). Gunakan perintah slash untuk operasi yang kerap diulang.
 **Kesan:** Keupayaan Lead Junie meningkat daripada 78% kepada ~85%.
 **Keterukan:** Tinggi (Arsitektur & Autonomi)
+
+### Lesson #223 — Memory-Mapped AI Memory (memvid-sdk) in WSL (Sesi 66)
+**Tarikh:** 2026-04-07 | **Sesi:** 66
+**Penemuan:** Integrasi `memvid-sdk` (pustaka memori berasaskan fail .mv2) memerlukan perhatian khusus pada sistem fail WSL. Ralat I/O (MV013) mungkin berlaku jika operasi penulisan melintasi `/mnt/c/` dengan kependaman tinggi. 
+**Peraturan:** 
+1. **Local Storage:** Sentiasa simpan fail `.mv2` di dalam sistem fail asli WSL (cth: `~/memory/`) dan bukan pada `/mnt/c/` jika prestasi tinggi diperlukan.
+2. **Abstraksi:** Gunakan `src/utils/memvid_logger.py` sebagai lapisan pertahanan untuk mengelakkan kegagalan sistem jika SDK mengalami ralat permulaan atau ralat I/O.
+**Kesan:** Menjamin kelangsungan operasi walaupun komponen memori AI pilihan mengalami kegagalan teknikal.
+**Keterukan:** Sederhana (Stabiliti & Memori)

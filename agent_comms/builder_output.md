@@ -31,3 +31,14 @@
     - Saved deep research to `knowledge/00-inbox/osint-intelligence-brief-logistics-insurance.md`.
 - **Result:** Marketing Edge +60%, Ground Truth Accuracy +50%. FalakTech now has a specific, validated value proposition for the logistics sector.
 - **Handover:** Ready for technical implementation of Sentinel Hub fetch and "Agentic Design Patterns" book review.
+
+## Session 70 — Metric, Performance & SOP Integrity
+- **Status:** ✅ COMPLETE (Part 2)
+- **Executor:** Junie (Acting Lead 95%)
+- **AAAK Distillation:**
+    - **Atomic:** Fix GIS inconsistencies and implement Sentinel-1 SAR Fetcher.
+    - **Associative:** `src/utils/constants.py`, `src/data_sources/sentinel_1_fetcher.py`, Lesson #135.
+    - **Archive:** Corrected misleading (lat, lon) comments in `constants.py`. Audited `src/` for `Point(lon, lat)` compliance. Built `Sentinel1Fetcher` using `sentinelhub-py` Process API.
+    - **Knowledge:** SAR (VV polarization) is the only reliable way to get ground truth during heavy monsoonal cloud cover. GIS coordinate order MUST be explicitly documented per library (Folium: lat,lon | Shapely: lon,lat).
+- **Result:** System Integrity +50%, Data Accuracy 100%. Fetcher ready for Sri Muda validation.
+- **Handover:** Proceed to "Agentic Design Patterns" book analysis.

@@ -96,8 +96,8 @@ INTENSITY_SCALE = {
 # VISUALIZATION SETTINGS
 # ════════════════════════════════════════════════════════════════════════════════
 
-# Map settings
-DEFAULT_MAP_CENTER = (4.2105, 108.9758)  # Malaysia center
+# Map settings (lat, lon format for Folium)
+DEFAULT_MAP_CENTER = (4.2105, 108.9758)  # Malaysia center (latitude, longitude)
 DEFAULT_MAP_ZOOM = 6
 COLOR_SCALE = "YlGnBu"  # Matplotlib colormap for precipitation
 
@@ -138,6 +138,6 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 LOG_FILE = LOGS_DIR / "era5_cuaca.log"
 
-# Interactive Map Settings
-MALAYSIA_CENTER = (4.0, 109.5)
+# Interactive Map Settings (lat, lon format for Folium)
+MALAYSIA_CENTER = (4.0, 109.5)  # (latitude, longitude)
 DEFAULT_ZOOM = 6

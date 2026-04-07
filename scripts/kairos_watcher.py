@@ -1,17 +1,36 @@
 #!/usr/bin/env python3
 """
-FalakTech KAIROS Watcher v1.0
-Proactive filesystem monitor that triggers linting and testing.
-Inspired by Claude Code's KAIROS architecture.
+FalakTech KAIROS Watcher v3.0
+AI OS Kernel Health Watchdog & Proactive Monitor.
 """
 
 import os
 import sys
 import time
 import subprocess
+import logging
+import psutil
+import json
+from datetime import datetime
 from pathlib import Path
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
+
+# Setup logging
+logger = logging.getLogger("KAIROS")
+logger.setLevel(logging.INFO)
+
+# Create file handler for kairos.log in the root
+log_path = Path("kairos.log")
+file_handler = logging.FileHandler(log_path)
+formatter = logging.Formatter("%(asctime)s - [KAIROS-V3] - %(levelname)s - %(message)s")
+file_handler.setFormatter(formatter)
+logger.addHandler(file_handler)
+
+# Add stream handler for console visibility
+stream_handler = logging.StreamHandler()
+stream_handler.setFormatter(formatter)
+logger.addHandler(stream_handler)
 
 # Configuration
 WATCH_DIRS = ["src", "tests"]
@@ -19,11 +38,74 @@ TIMEOUT = 15  # seconds
 EXTENSIONS = [".py"]
 
 class KairosHandler(FileSystemEventHandler):
-    """Handles filesystem events by running ruff and pytest."""
+    """Handles filesystem events by running ruff and pytest.
+    
+    Integrated with KAIROS v3.0 Health Watchdog.
+    """
 
     def __init__(self):
         self.last_run = 0
         self.cooldown = 2  # seconds to prevent double triggers
+        self.root_path = Path(".").resolve()
+        self.agent_comms_path = self.root_path / "agent_comms"
+        self.task_board_path = self.root_path / "TASK_BOARD.md"
+
+    def check_health(self):
+        """Execute a health check cycle."""
+        logger.info("--- KAIROS Health Check Cycle Started ---")
+        
+        # Disk Check
+        usage = psutil.disk_usage("/")
+        disk_ok = usage.percent < 90.0
+        if not disk_ok:
+            logger.warning(f"CRITICAL DISK USAGE: {usage.percent}%!")
+        else:
+            logger.info(f"Disk Health: {usage.percent}% used.")
+
+        # Memory Check
+        memory = psutil.virtual_memory()
+        mem_ok = memory.percent < 85.0
+        if not mem_ok:
+            logger.warning(f"HIGH MEMORY USAGE: {memory.percent}%!")
+        else:
+            logger.info(f"Memory Health: {memory.percent}% used.")
+
+        # Contradiction Detection
+        contradictions = []
+        try:
+            if not self.task_board_path.exists():
+                contradictions.append("MISSING_TASK_BOARD")
+            else:
+                with open(self.task_board_path, "r", encoding="utf-8") as f:
+                    board_content = f.read()
+                
+                directives_path = self.agent_comms_path / "lead_directives.md"
+                if directives_path.exists():
+                    with open(directives_path, "r", encoding="utf-8") as f:
+                        directives_content = f.read()
+                    
+                    if "DONE" in board_content.upper() and "URGENT" in directives_content.upper():
+                        logger.warning("POTENTIAL CONTRADICTION: TASK_BOARD says DONE, but Directives say URGENT.")
+                        contradictions.append("SEMANTIC_MISMATCH_URGENT")
+        except Exception as e:
+            logger.error(f"Contradiction Audit Failure: {e}")
+            contradictions.append("AUDIT_FAILURE")
+
+        status = {
+            "timestamp": datetime.now().isoformat(),
+            "disk_ok": disk_ok,
+            "memory_ok": mem_ok,
+            "contradictions": contradictions,
+            "system_integrity": "STABLE" if disk_ok and mem_ok and not contradictions else "UNSTABLE"
+        }
+        
+        health_report_path = self.root_path / "logs" / "kairos_health_report.json"
+        health_report_path.parent.mkdir(exist_ok=True)
+        with open(health_report_path, "w", encoding="utf-8") as f:
+            json.dump(status, f, indent=4)
+        
+        logger.info(f"Health Check Completed. Status: {status['system_integrity']}")
+        return status
 
     def on_modified(self, event):
         if event.is_directory:
@@ -42,10 +124,16 @@ class KairosHandler(FileSystemEventHandler):
 
     def process_file(self, path: Path):
         """Runs ruff and pytest on the affected file/module."""
-        print(f"\n[KAIROS] Change detected: {path}")
+        logger.info(f"Change detected: {path}")
         
+        # Run Health Check before processing heavy tasks
+        health = self.check_health()
+        if health["system_integrity"] == "UNSTABLE":
+            logger.error("System UNSTABLE. Skipping proactive processing to protect kernel.")
+            return
+
         # 1. Run Ruff Check
-        print(f"[KAIROS] Running ruff check on {path}...")
+        logger.info(f"Running ruff check on {path}...")
         try:
             subprocess.run(
                 ["ruff", "check", str(path)],
@@ -53,9 +141,9 @@ class KairosHandler(FileSystemEventHandler):
                 check=False
             )
         except subprocess.TimeoutExpired:
-            print(f"[KAIROS] Ruff check timed out (> {TIMEOUT}s)")
+            logger.warning(f"Ruff check timed out (> {TIMEOUT}s)")
         except Exception as e:
-            print(f"[KAIROS] Ruff error: {e}")
+            logger.error(f"Ruff error: {e}")
 
         # 2. Run Pytest
         # If it's a test file, run it. If it's a src file, try to find matching test.
@@ -65,17 +153,20 @@ class KairosHandler(FileSystemEventHandler):
         else:
             # Simple mapping: src/module/file.py -> tests/module/test_file.py
             # or tests/test_file.py
-            potential_test = Path("tests") / path.relative_to("src").parent / f"test_{path.name}"
-            if potential_test.exists():
-                test_path = potential_test
-            else:
-                # Try flat tests directory
-                potential_test = Path("tests") / f"test_{path.name}"
+            try:
+                potential_test = Path("tests") / path.relative_to("src").parent / f"test_{path.name}"
                 if potential_test.exists():
                     test_path = potential_test
+                else:
+                    # Try flat tests directory
+                    potential_test = Path("tests") / f"test_{path.name}"
+                    if potential_test.exists():
+                        test_path = potential_test
+            except Exception:
+                pass
 
         if test_path:
-            print(f"[KAIROS] Running pytest on {test_path}...")
+            logger.info(f"Running pytest on {test_path}...")
             try:
                 subprocess.run(
                     ["pytest", str(test_path), "-v"],
@@ -83,33 +174,39 @@ class KairosHandler(FileSystemEventHandler):
                     check=False
                 )
             except subprocess.TimeoutExpired:
-                print(f"[KAIROS] Pytest timed out (> {TIMEOUT}s)")
+                logger.warning(f"Pytest timed out (> {TIMEOUT}s)")
             except Exception as e:
-                print(f"[KAIROS] Pytest error: {e}")
+                logger.error(f"Pytest error: {e}")
         else:
-            print(f"[KAIROS] No matching test found for {path}")
+            logger.info(f"No matching test found for {path}")
 
 def main():
     """Main entry point for KAIROS watcher."""
     path = Path(".").resolve()
     handler = KairosHandler()
+    
+    # Run initial health check
+    handler.check_health()
+    
     observer = Observer()
     
     for d in WATCH_DIRS:
         dir_path = path / d
         if dir_path.exists():
             observer.schedule(handler, str(dir_path), recursive=True)
-            print(f"[KAIROS] Monitoring: {d}/")
+            logger.info(f"Monitoring: {d}/")
     
     observer.start()
-    print("[KAIROS] Watcher active. Press Ctrl+C to stop.")
+    logger.info("Watcher active. Press Ctrl+C to stop.")
     
     try:
         while True:
-            time.sleep(1)
+            time.sleep(10)  # Sleep longer to reduce polling overhead
+            # Periodically run health check even if no files changed
+            handler.check_health()
     except KeyboardInterrupt:
         observer.stop()
-        print("\n[KAIROS] Watcher stopped.")
+        logger.info("Watcher stopped.")
     
     observer.join()
 

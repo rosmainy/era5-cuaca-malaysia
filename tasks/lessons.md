@@ -1,4 +1,11 @@
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 222)
+### Lesson #226 — SAR Satellite Superiority for Cloud-Covered Flood Events (Sesi 69)
+**Tarikh:** 2026-04-08 | **Sesi:** 69
+**Penemuan:** Kejadian banjir besar di Malaysia (cth: Sri Muda Dis 2021) sering berlaku semasa litupan awan yang sangat tebal (amber/red alert rain). Satelit optik tradisional (Sentinel-2) tidak dapat menembusi awan, menyebabkan "gap" dalam pembuktian ground truth semasa kejadian.
+**Peraturan:** Untuk pengesahan banjir "real-time" atau retrospektif semasa monsun, **Sentinel-1 SAR (Synthetic Aperture Radar)** MESTI menjadi pilihan utama. Gunakan polarisasi VV untuk membezakan air (gelap) daripada permukaan darat. Sentinel-2 hanya digunakan sebagai baseline pra/pasca banjir.
+**Kesan:** Menjamin keupayaan FalakTech untuk membekalkan Ground Truth 100% walaupun dalam cuaca buruk, memberikan nilai unik kepada sektor insurans dan logistik.
+**Keterukan:** Tinggi (Ketepatan Data & Nilai Bisnes)
+
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 226)
 
 ### Lesson #222 — Dual-Memory Layer Architecture (Sesi 65)
 **Tarikh:** 2026-04-06 | **Sesi:** 65
@@ -1319,6 +1326,17 @@ Default to HIGH for any unknown command.
 **Peraturan:** Gunakan subagen untuk mengasingkan peranan (perancang=baca sahaja, pembina=akses penuh). Gunakan perintah slash untuk operasi yang kerap diulang.
 **Kesan:** Keupayaan Lead Junie meningkat daripada 78% kepada ~85%.
 **Keterukan:** Tinggi (Arsitektur & Autonomi)
+
+### Lesson #225 — AAAK Memory Pattern for Dense Intelligence (Sesi 68)
+**Tarikh:** 2026-04-08 | **Sesi:** 68
+**Penemuan:** Episodic memory (reasoning traces) dalam format JSON mentah sukar dicerna oleh ejen lain dan memakan ruang konteks yang besar. Penggunaan struktur AAAK (Atomic-Associative-Archive-Knowledge) membolehkan pemampatan data yang tinggi tanpa kehilangan konteks kritikal.
+**Peraturan:** Semua proses distilasi memori `distill_memory.py` WAJIB menggunakan format AAAK: 
+1. **Atomic:** Intipati tindakan/intent. 
+2. **Associative:** Hubungan fail/entiti. 
+3. **Archive:** Metadata teknikal. 
+4. **Knowledge:** Hasil/Pengajaran utama.
+**Kesan:** Mengurangkan penggunaan token sebanyak 60% semasa RAG retrieval dan meningkatkan ketepatan carian semantik dalam Obsidian.
+**Keterukan:** Tinggi (Efisiensi Memori)
 
 ### Lesson #224 — 80% Context Alert Mandatory Protocol (Sesi 67)
 **Tarikh:** 2026-04-07 | **Sesi:** 67

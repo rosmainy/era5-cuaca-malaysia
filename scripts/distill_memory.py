@@ -13,6 +13,42 @@ if not logger.handlers:
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 
+class AAAKCompressor:
+    """Atomic-Associative-Archive-Knowledge (AAAK) Compression Logic.
+    
+    Transforms raw traces into dense, semantic blocks for long-term vault storage.
+    """
+    @staticmethod
+    def compress(traces: List[Dict[str, Any]]) -> str:
+        if not traces:
+            return ""
+        
+        blocks = []
+        for i, trace in enumerate(traces, 1):
+            timestamp = trace.get('timestamp', 'N/A')
+            task = trace.get('task', 'N/A')
+            raw_trace = trace.get('trace', {})
+            
+            # Atomic: Core action/intent
+            intent = raw_trace.get('intent', 'Unknown Intent')
+            
+            # Associative: Links to other entities/files
+            links = raw_trace.get('links', [])
+            
+            # Archive: The actual compressed knowledge
+            knowledge = raw_trace.get('outcome', 'No outcome recorded.')
+            
+            block = (
+                f"### [AAAK-{timestamp.split('T')[0]}-{i:03d}]\n"
+                f"- **Atomic:** {intent}\n"
+                f"- **Task:** {task}\n"
+                f"- **Associative:** {', '.join(links) if links else 'None'}\n"
+                f"- **Knowledge:** {knowledge}\n"
+            )
+            blocks.append(block)
+            
+        return "\n".join(blocks)
+
 def distill_memory(
     input_path: Path = Path(".junie/memory/reasoning_trace.json"),
     output_dir: Path = Path("knowledge/00-inbox")
@@ -56,19 +92,16 @@ def distill_memory(
             "---",
             f"date: {datetime.now().isoformat()}",
             "type: distilled-memory",
+            "compression: AAAK-v1",
             "status: processed",
             "---",
-            "\n# Distilled Reasoning Traces\n",
-            f"Generated on: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
+            "\n# Distilled Reasoning Traces (AAAK Compressed)\n",
+            f"Generated on: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n",
+            "## Compressed Knowledge Blocks\n"
         ]
 
-        for i, trace in enumerate(traces, 1):
-            markdown_lines.append(f"## Trace #{i}")
-            markdown_lines.append(f"**Timestamp:** {trace.get('timestamp', 'N/A')}")
-            markdown_lines.append(f"**Task:** {trace.get('task', 'N/A')}")
-            markdown_lines.append("\n### Reasoning Trace\n")
-            markdown_lines.append(f"```json\n{json.dumps(trace.get('trace', {}), indent=2)}\n```\n")
-            markdown_lines.append("---\n")
+        aaak_content = AAAKCompressor.compress(traces)
+        markdown_lines.append(aaak_content)
 
         # 6. Write distilled file
         with open(output_path, "w", encoding="utf-8") as f:

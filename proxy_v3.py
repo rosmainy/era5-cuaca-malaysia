@@ -114,6 +114,9 @@ class ProxyHandler(BaseHTTPRequestHandler):
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
+                "HTTP-Referer": "https://github.com/falaktech", # OpenRouter requirement
+                "X-Title": "FalakTech-Agent",
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
             }
         )
 

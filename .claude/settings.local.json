@@ -67,7 +67,10 @@
       "Bash(node get-shit-done/index.mjs --version)",
       "Bash(pip install:*)",
       "Bash(git --version)",
-      "WebFetch(domain:raw.githubusercontent.com)"
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(pip show:*)",
+      "Bash(pip search:*)",
+      "WebFetch(domain:en.wikipedia.org)"
     ]
   },
   "enabledMcpjsonServers": [

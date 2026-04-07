@@ -1320,11 +1320,9 @@ Default to HIGH for any unknown command.
 **Kesan:** Keupayaan Lead Junie meningkat daripada 78% kepada ~85%.
 **Keterukan:** Tinggi (Arsitektur & Autonomi)
 
-### Lesson #223 — Memory-Mapped AI Memory (memvid-sdk) in WSL (Sesi 66)
-**Tarikh:** 2026-04-07 | **Sesi:** 66
-**Penemuan:** Integrasi `memvid-sdk` (pustaka memori berasaskan fail .mv2) memerlukan perhatian khusus pada sistem fail WSL. Ralat I/O (MV013) mungkin berlaku jika operasi penulisan melintasi `/mnt/c/` dengan kependaman tinggi. 
-**Peraturan:** 
-1. **Local Storage:** Sentiasa simpan fail `.mv2` di dalam sistem fail asli WSL (cth: `~/memory/`) dan bukan pada `/mnt/c/` jika prestasi tinggi diperlukan.
-2. **Abstraksi:** Gunakan `src/utils/memvid_logger.py` sebagai lapisan pertahanan untuk mengelakkan kegagalan sistem jika SDK mengalami ralat permulaan atau ralat I/O.
-**Kesan:** Menjamin kelangsungan operasi walaupun komponen memori AI pilihan mengalami kegagalan teknikal.
-**Keterukan:** Sederhana (Stabiliti & Memori)
+### Lesson #224 — 80% Context Alert Mandatory Protocol (Sesi 67)
+**Tarikh:** 2026-04-07 | **Sesi:** 67
+**Penemuan:** Ejen AI tanpa meter visual (seperti Gemini CLI dan Junie CLI) berisiko mengalami "Context Rot" tanpa disedari oleh pengguna apabila memori sesi penuh. 
+**Peraturan:** 1) SEMUA ejen WAJIB memantau penggunaan tetingkap konteks secara dalaman. 2) Apabila penggunaan mencecah **80%** atau lebih, ejen MESTI memberikan amaran visual yang jelas: **"⚠️ CONTEXT WARNING: 80% Threshold Reached. Session reset recommended."** 3) Ejen MESTI mencadangkan *Final Sync* (TASK_BOARD, Vault, Lessons) sebelum sesi ditutup.
+**Kesan:** Menjamin ketepatan kod dan mengelakkan halusinasi ejen akibat memori yang terlalu padat.
+**Keterukan:** Tinggi (Integriti Sesi)

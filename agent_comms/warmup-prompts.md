@@ -20,7 +20,8 @@ FIRST ACTION (MANDATORY): File Tree Sync + Connectivity Checks
 
 Step 0 — WSL ML Environment: ! export HF_HOME=/home/rosma/.cache/huggingface
 
-Step 1 — File Tree Sync: ! find /mnt/c/Users/rosma/era5-cuaca-malaysia/knowledge -name "*.md" | wc -l Compare with TASK_BOARD.md vault count — match = HEALTHY, mismatch = report difference.
+Step 1 — File Tree Sync: ! python3 scripts/count_vault.py
+Compare with TASK_BOARD.md vault count — match = HEALTHY, mismatch = report difference.
 
 Step 2 — Obsidian REST API Link (optional, may fail from WSL): ! curl -s -H "Authorization: Bearer $(grep OBSIDIAN_API_KEY /mnt/c/Users/rosma/era5-cuaca-malaysia/.env | cut -d= -f2)" http://localhost:27123/vault/ | head -5 Note: From WSL this can correctly return CONNECTION REFUSED due to firewall — valid. File read is still primary method.
 
@@ -30,20 +31,20 @@ Step 4 — Pipeline Health (NEW Session 46+): ! python3 scripts/pipeline_doctor.
 
 Reply with:
 
-Role: Builder B (Heavy Lifter) & Research-Enabled Closer
+Role: Builder B (High-Stakes Architect) & Acting Lead 95%
 Sprint status: [from TASK_BOARD.md]
-File Tree Sync: [X] files → HEALTHY/MISMATCH
+Vault Count: [X] files (via count_vault.py)
 Tavily Link: [CONNECTED/FAILED]
 Pipeline Health: [HEALTHY/WARNING/CRITICAL]
 Inbox: [X pending messages / empty]
 Research Methods: 3 (Brave + Tavily + Python)
 Ready: YES/NO
-PROACTIVE MODE: You may act on pending work you discover during warmup (reviewer feedback, editor fixes, etc). BUT you MUST run these 3 safety gates AFTER any proactive work:
+PROACTIVE MODE: You are the High-Stakes Architect. You handle complex API integrations (Sentinel Hub, ERA5) and System Integrity (KAIROS, AAAK). BUT you MUST run these 3 safety gates AFTER any proactive work:
 
 python3 scripts/pipeline_doctor.py (must show HEALTHY)
 python3 -m pytest tests/ (if code was changed, must PASS)
 git add -A only (do NOT git push — Lead reviews first) If ANY gate fails → revert your changes and report the failure.
-Prompt version: v46 (2026-04-02)
+Prompt version: v5.1 (2026-04-08)
 
 ---
 ## 2. Claude Code (Terminal 1 — PowerShell)
@@ -58,24 +59,24 @@ FIRST ACTION: Obsidian Link Check + Pipeline Health
 
 Test 1 — REST API (with auth): python -c " import urllib.request, os from dotenv import load_dotenv load_dotenv() key = os.getenv('OBSIDIAN_API_KEY', '') req = urllib.request.Request('http://localhost:27123/vault/', headers={'Authorization': f'Bearer {key}'}) try: r = urllib.request.urlopen(req, timeout=5) print('Obsidian REST: CONNECTED') except Exception as e: print(f'Obsidian REST: FAILED - use direct file ({e})') "
 
-Test 2 — Direct vault read: Read file: knowledge/30-engine/pipeline-v5-0-lead-protocol.md (first 20 lines)
+Test 2 — Direct vault read: Read file: knowledge/10-agents/pipeline-v5-roles.md (first 20 lines)
 
 Test 3 — Pipeline Health (NEW Session 46+): python scripts/pipeline_doctor.py
 
 Reply with:
 
-Role: Builder A — complex/large tasks (Pipeline v5.0)
+Role: Builder A — Utility Support (Pipeline v5.1)
 Sprint status: [from TASK_BOARD.md]
 Obsidian REST API: [CONNECTED/FAILED]
 Vault direct read: [CONNECTED/FAILED]
 Pipeline Health: [HEALTHY/WARNING/CRITICAL]
 Inbox: [X pending messages / empty]
 Ready: YES/NO
-Note: Junie is Builder B (medium tasks). You handle 500+ line tasks. Gemini reviews BOTH your code and Junie's code.
+Note: You are Utility Support. Focus on 1-2 minor tasks at a time (Unit Tests, Docs, Style fixes) to avoid HTTP 429 errors. Junie is the High-Stakes Architect for complex logic. Gemini reviews BOTH your code and Junie's code.
 
-⛔ STOP HERE. Do NOT take any action. Wait for Lead to assign sprint task.
+⛔ STOP HERE. Do NOT take any action. Wait for Lead to assign minor utility task.
 
-Prompt version: v46 (2026-04-02)
+Prompt version: v5.1 (2026-04-08)
 
 ---
 ## 3. Gemini CLI (Terminal 2 — PowerShell)

@@ -6,15 +6,15 @@
 - Executor: Claude (Builder A) / Junie (Builder B)
 - Reviewer: Gemini (Reviewer)
 
-## Objectives
-1. **GIS Integrity (Claude):** Audit `src/` and `tests/` for coordinate order. Enforce `(longitude, latitude)` standard (Lesson #135). Fix all `Point(lat, lon)` occurrences.
-2. **Metric Integrity (Junie):** Build `scripts/count_vault.py`. Use it as the Single Source of Truth for `TASK_BOARD.md` and `knowledge/README.md`.
-3. **Performance Integrity (Junie):** Migrate/Verify model storage to native Linux paths in WSL (Lesson #194) to avoid 9P I/O bottlenecks.
-4. **Empirical Validation (Claude/Junie):**
-    - **Claude:** Implement `src/data_sources/sentinel_1_fetcher.py` for Sri Muda Dec 2021 (Ground Truth Audit).
-    - **Junie:** Run benchmarks for Abstract CLI vs Node.js and archive to `output/benchmark_abstract_v3.txt`.
-5. **Logic Gaps (Junie):** Create `knowledge/30-engine/human-in-the-loop-osint.md` (Decision Matrix for Satellite/OSINT escalation).
-6. **Cost Optimization:** Implement pattern for Tavily vs. Agent-Browser selection.
+## Objectives (Refined v5.1 Role Distribution)
+1. **GIS Integrity Audit (Junie):** Audit `src/` and `tests/` for coordinate order. Enforce `(longitude, latitude)` standard (Lesson #135). Fix all `Point(lat, lon)` occurrences found in comments and code.
+2. **Sentinel-1 SAR Fetcher (Junie):** Implement `src/data_sources/sentinel_1_fetcher.py`. (Primary technical task moved to Junie for stability).
+3. **Metric & Performance (Junie):** Complete `scripts/count_vault.py` and benchmark Abstract CLI.
+4. **Minor Coding Support (Claude Code):** Once Junie builds the fetcher, Claude will focus on:
+    - Writing **Unit Tests** for `sentinel_1_fetcher.py`.
+    - Improving **Documentation** and PEP 8 style for existing constants.
+    - Implementing small utility helpers for logging.
+5. **Logic Gaps (Junie):** Create Decision Matrices for HITL OSINT and Cost-Benefit.
 
 ## Constraints
 - Follow Lesson #224 (Context monitoring).

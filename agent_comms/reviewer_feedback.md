@@ -13,5 +13,6 @@ Focus on "Beyond the Grid" capabilities. Moving from static ERA5 data to dynamic
 - Use existing `src/data_sources/sentinel_1_fetcher.py`.
 - Apply `knowledge/30-engine/osint-operational-patterns.md`.
 - Implement `Photon` & `Maigret` integration for Layer 5 (Marketing Intelligence) and Layer 7 (Application Delivery).
+- **CRITICAL FIX:** Implementasikan logic simpanan ke `.json` di `data/processed/osint_results/` bagi setiap hasil verifikasi untuk tujuan audit masa hadapan.
 
 **Reviewer Note:** I will monitor the coordinate handling strictly to prevent (lat, lon) regressions.

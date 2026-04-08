@@ -9,6 +9,7 @@ Rules:
 """
 
 import os
+import json
 import logging
 from pathlib import Path
 from datetime import datetime
@@ -103,8 +104,13 @@ class OSINTOrchestrator:
             results["status"] = "AUTOMATED_VALIDATION_COMPLETE"
 
         # Save results
-        output_file = self.output_dir / f"flood_verification_{location_name}_{date}.json"
-        # (Implementation of JSON saving here if needed, but for now we return the dict)
+        safe_location = location_name.replace(" ", "_").replace(",", "")
+        output_file = self.output_dir / f"flood_verification_{safe_location}_{date}.json"
+        
+        with open(output_file, "w") as f:
+            json.dump(results, f, indent=4)
+        
+        logger.info(f"Verification results saved to {output_file}")
         
         return results
 
@@ -168,8 +174,8 @@ Sila sahkan jika data SAR ({sar_ratio}) bertepatan dengan laporan lapangan. Adak
 **Response Required:** ACK / REJECT
 """
         hitl_file = self.hitl_dir / "antigravity.md"
-        # Append to inbox
-        with open(hitl_file, "a") as f:
+        # Append to inbox using UTF-8 to prevent encoding issues (Lesson #220)
+        with open(hitl_file, "a", encoding="utf-8") as f:
             f.write("\n---\n")
             f.write(content)
         

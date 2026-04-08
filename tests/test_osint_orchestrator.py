@@ -18,7 +18,9 @@ def test_verify_flood_event_hitl_trigger(mock_orchestrator):
     mock_orchestrator.tavily.search.return_value = [{"url": "http://test.com", "content": "Banjir di Sri Muda"}]
     
     bbox = (101.52, 3.01, 101.56, 3.05)
-    results = mock_orchestrator.verify_flood_event(bbox, "2021-12-19", "Sri Muda")
+    location = "Sri_Muda_Test"
+    date = "2021-12-19"
+    results = mock_orchestrator.verify_flood_event(bbox, date, location)
     
     assert results["hitl_required"] is True
     assert results["status"] == "PENDING_HUMAN_REVIEW"
@@ -27,6 +29,14 @@ def test_verify_flood_event_hitl_trigger(mock_orchestrator):
     # Check if HITL request was written
     hitl_file = Path("agent_comms/inbox/antigravity.md")
     assert hitl_file.exists()
+    
+    # Check if JSON file was saved
+    output_file = Path(f"data/processed/osint_results/flood_verification_{location}_{date}.json")
+    assert output_file.exists()
+    
+    # Cleanup
+    if output_file.exists():
+        output_file.unlink()
 
 def test_profile_lead_intelligence(mock_orchestrator):
     mock_orchestrator.tavily.search.return_value = [{"url": "http://profile.com"}]

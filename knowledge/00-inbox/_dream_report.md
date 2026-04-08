@@ -6,33 +6,32 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-08T17:06:35.400461`
+**Generated At:** `2026-04-08T18:28:38.184386`
 **Vault Health Score:** `96/100`
 
 ## 📊 Orientation Overview
-- **Total Inbox Files:** 55
-- **Active Categories:** 83
+- **Total Inbox Files:** 56
+- **Active Categories:** 86
 
 ### Categories Distribution
 - `research`: 16
 - `inbox`: 6
 - `pipeline`: 5
 - `junie-cli`: 5
+- `architecture`: 4
 - `junie`: 4
 - `pattern`: 4
 - `nemotron`: 4
-- `architecture`: 3
 - `evaluation`: 3
 - `strategic`: 3
 - `api`: 3
 - `ollama`: 3
-- `meta`: 2
-- `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
 - `memory`: 2
 - `ai-os`: 2
 - `RAG`: 2
+- `self-improvement`: 2
 - `infrastructure`: 2
 - `acting-lead`: 2
 - `skills`: 2
@@ -42,6 +41,8 @@ status: dream-report
 - `autoresearch`: 2
 - `optimization`: 2
 - `patterns`: 2
+- `meta`: 2
+- `workflow`: 2
 - `agent-upgrade`: 2
 - `nvidia`: 2
 - `cloud`: 2
@@ -61,6 +62,9 @@ status: dream-report
 - `capability-mapping`: 1
 - `vision`: 1
 - `event-driven`: 1
+- `agentic-design`: 1
+- `sica`: 1
+- `learning`: 1
 - `ci`: 1
 - `headless`: 1
 - `backup`: 1
@@ -72,7 +76,6 @@ status: dream-report
 - `cli`: 1
 - `verification`: 1
 - `eap`: 1
-- `self-improvement`: 1
 - `training`: 1
 - `automation`: 1
 - `performance`: 1
@@ -117,5 +120,5 @@ status: dream-report
 | benchmark-nemotron-vs-step35.md | 0.30 | 961 | 17 | ❌ |
 | claude-leak-part2.md | 0.30 | 340 | 6 | ❌ |
 | falaktech-ai-os-vision.md | 0.30 | 1210 | 7 | ❌ |
+| gold-nuggets-agentic-design-patterns.md | 0.30 | 385 | 0 | ❌ |
 | junie-cli-complete-skill-inventory.md | 0.30 | 2130 | 7 | ❌ |
-| junie-cli-deep-research.md | 0.30 | 1203 | 7 | ❌ |

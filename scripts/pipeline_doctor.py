@@ -271,12 +271,51 @@ class PipelineDoctor:
         
         return CheckResult("SCRIPT HEALTH", status, " | ".join(issues))
 
+    def calculate_utility_score(self) -> float:
+        """
+        Calculates the Utility Score (Layer 6).
+        Formula: (Tests Pass Rate * 0.5) + (Vault Health * 0.3) + (Git Cleanliness * 0.2).
+        """
+        # 1. Tests Pass Rate (0.5)
+        # We'll run a subset of critical tests or just check pytest output if we were in a CI
+        # For this script, we'll try to get the last test status from TASK_BOARD.md
+        task_board = self.root / "TASK_BOARD.md"
+        test_rate = 1.0 # Default to 1.0 if not found
+        if task_board.exists():
+            tb_content = task_board.read_text(encoding="utf-8")
+            match = re.search(r"(\d+)/(\d+) \(\d+P\)", tb_content)
+            if match:
+                passed, total = map(int, match.groups())
+                test_rate = passed / total if total > 0 else 1.0
+
+        # 2. Vault Health (0.3)
+        # Try to get it from _dream_report.md
+        vault_health = 0.8 # Default to 0.8
+        dream_report = self.vault_inbox / "_dream_report.md"
+        if dream_report.exists():
+            content = dream_report.read_text(encoding="utf-8")
+            match = re.search(r"Vault Health: (\d+)/100", content)
+            if match:
+                vault_health = int(match.group(1)) / 100
+
+        # 3. Git Cleanliness (0.2)
+        # Based on uncommitted files. 0 files = 1.0 score, 10+ files = 0.0 score.
+        res = self._run_cmd(["git", "status", "--short"])
+        uncommitted = len(res.stdout.strip().split("\n")) if res.stdout.strip() else 0
+        git_cleanliness = max(0.0, 1.0 - (uncommitted / 10.0))
+
+        score = (test_rate * 0.5) + (vault_health * 0.3) + (git_cleanliness * 0.2)
+        return round(score, 2)
+
     def diagnose(self) -> DiagnosisReport:
         """Runs all checks and generates a report."""
         report = DiagnosisReport(
             timestamp=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             overall_health="HEALTHY"
         )
+        
+        # Calculate Utility Score
+        utility_score = self.calculate_utility_score()
         
         checks = [
             self.check_coordination_freshness(),
@@ -288,6 +327,14 @@ class PipelineDoctor:
         ]
         
         report.checks = checks
+        
+        # SICA Optimization Check (Layer 1 Trigger)
+        if utility_score < 0.8:
+            report.overall_health = "WARNING"
+            report.prescriptions.append(Prescription(
+                issue=f"[SICA_OPTIMIZATION_REQUIRED] Utility Score is {utility_score} (< 0.8)",
+                recommendation="Perform autonomous optimization cycle to improve system performance."
+            ))
         
         # Determine overall health
         fails = [c for c in checks if c.status == "FAIL"]
@@ -349,6 +396,13 @@ def main():
     doctor.save_report(report)
     
     print(f"\n[PIPELINE DOCTOR] Diagnosis: {report.overall_health}")
+    
+    # Display Utility Score
+    # Find the report from the caller or recalculate if needed, 
+    # but here we can just get it from the report object if we add it there.
+    # For now, let's just calculate it again for display or pass it in report.
+    u_score = doctor.calculate_utility_score()
+    print(f"[@calculate_utility_score] Utility Score: {u_score}")
     
     # Use simplified icons for Windows console compatibility
     status_icons = {

@@ -1,3 +1,10 @@
+### Lesson #237 — Utility Score & Autonomous Triggers (Sesi 75)
+**Tarikh:** 2026-04-08 | **Sesi:** 75
+**Penemuan:** Pengukuran kesihatan sistem secara kualitatif (PASS/FAIL) tidak mencukupi untuk memacu pembelajaran kendiri. Satu metrik kuantitatif (Utility Score) diperlukan untuk menilai keberkesanan ejen secara objektif berdasarkan gabungan Ketepatan Ujian, Kesihatan Vault, dan Kebersihan Git.
+**Peraturan:** 1) Gunakan fungsi `@calculate_utility_score` dalam `pipeline_doctor.py` untuk mendapatkan skor prestasi. 2) Jika skor < 0.8, cetuskan amaran `SICA_OPTIMIZATION_REQUIRED` untuk memulakan kitaran pembaikan arsitektur.
+**Kesan:** Menyediakan asas data bagi evolusi sistem secara autonomi dan mengurangkan kebergantungan kepada penilaian manusia.
+**Keterukan:** Tinggi (Autonomi)
+
 ### Lesson #236 — Context Engineering vs. Context Bloat (Sesi 74)
 **Tarikh:** 2026-04-08 | **Sesi:** 74
 **Penemuan:** Memberi ejen konteks yang besar tidak menjamin prestasi yang lebih baik jika maklumat tersebut tidak "dibungkus" (packaged) dengan betul. "Context Rot" berlaku apabila maklumat basi atau tidak relevan mengganggu perhatian ejen.

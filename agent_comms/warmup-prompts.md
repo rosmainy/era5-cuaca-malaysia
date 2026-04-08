@@ -82,21 +82,45 @@ Prompt version: v5.1 (2026-04-08)
 ## 3. Gemini CLI (Terminal 2 — PowerShell)
 SESSION START — read these files:
 
-tasks/lessons.md (FIRST — universal learning)
-GEMINI.md (your role)
-agent_comms/lead_directives.md
-TASK_BOARD.md
-agent_comms/inbox/gemini.md (your personal inbox)
+1. tasks/lessons.md (FIRST — universal learning)
+2. GEMINI.md (your role)
+3. agent_comms/lead_directives.md
+4. TASK_BOARD.md
+5. agent_comms/inbox/gemini.md (your personal inbox)
+6. agent_comms/reviewer_feedback.md
+
+FIRST ACTION: Obsidian Link Check (Reviewer Integrity)
+
+Test 1 — REST API (with auth):
+python -c "
+import urllib.request, os
+from dotenv import load_dotenv
+load_dotenv()
+key = os.getenv('OBSIDIAN_API_KEY', '')
+req = urllib.request.Request('http://localhost:27123/vault/', headers={'Authorization': f'Bearer {key}'})
+try:
+    r = urllib.request.urlopen(req, timeout=5)
+    print('Obsidian REST: CONNECTED')
+except Exception as e:
+    print(f'Obsidian REST: FAILED - use direct file ({e})')
+"
+
+Test 2 — Vault direct read:
+Read file: knowledge/README.md (first 10 lines)
+
 Reply with:
 
-Role: Reviewer + Research (Pipeline v5.0)
-Sprint status: [from TASK_BOARD.md]
-Inbox: [X pending messages / empty]
-MCP Tools: 32 (26 GitHub + 6 Tavily)
-Ready: YES/NO
-⛔ STOP HERE. Wait for Lead to assign task.
+- Role: Dual Reviewer + Auditor (Pipeline v5.1)
+- Sprint status: [from TASK_BOARD.md]
+- Obsidian REST API: [CONNECTED/FAILED]
+- Vault direct read: [CONNECTED/FAILED]
+- Inbox: [X pending messages / empty]
+- MCP Tools: 32 (26 GitHub + 6 Tavily)
+- Ready: YES/NO
 
-Prompt version: v46 (2026-04-02)
+⛔ STOP HERE. Wait for Lead to assign review or audit task.
+
+Prompt version: v5.1 (2026-04-08)
 
 ---
 ## 4. Lead Agent (Antigravity IDE)

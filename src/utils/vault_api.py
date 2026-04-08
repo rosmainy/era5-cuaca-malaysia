@@ -25,11 +25,11 @@ class VaultApiClient:
             vault_path: Relative path to the local knowledge directory for fallback.
         """
         self.base_url = base_url.rstrip("/")
-        self.token = os.getenv("OBSIDIAN_REST_TOKEN", "")
+        self.token = os.getenv("OBSIDIAN_API_KEY", "")
         self.vault_path = Path(vault_path)
         
         if not self.token:
-            logger.warning("OBSIDIAN_REST_TOKEN not found in environment variables.")
+            logger.warning("OBSIDIAN_API_KEY not found in environment variables.")
 
     def _get_headers(self) -> Dict[str, str]:
         """Returns the headers required for API authentication.

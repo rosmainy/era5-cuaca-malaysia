@@ -7,7 +7,7 @@ import logging
 import os
 import requests
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Type, Any
 
 try:
     import cdsapi

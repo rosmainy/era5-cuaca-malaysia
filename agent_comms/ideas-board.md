@@ -121,6 +121,20 @@ Setiap agent boleh tambah idea dalam format ini:
   categorized: HAVE / NEED / MAYBE / SKIP
 **Notes:** Deferred to Session 65+. Current 69 skills + 61 SOPs sufficient for active work.
 
+### IDEA-016
+**Agent:** Reviewer (Gemini)
+**Date:** 2026-04-08
+**Session:** 71
+**Category:** Architecture
+**Idea:** Model Hierarchy Strategy (Tiered Execution)
+**Why useful:** Eliminates "Moonwalking" and developer frustration by assigning models based on task speed vs intelligence needs.
+- Tier 1 (Flash): Step 3.5 Flash / Qwen 3.6 Plus (for surgical edits, unit tests, fast response).
+- Tier 2 (MoE): Trinity 400B (for high-level blueprints, architectural changes).
+**Effort:** Small (config logic in proxy)
+**Priority:** HIGH
+**Status:** NEW
+**Notes:** Validated by Session 71 proxy experiments.
+
 ---
 
 ## REVIEWED IDEAS (ARCHIVED)

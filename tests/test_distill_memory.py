@@ -35,7 +35,12 @@ def test_distill_memory_success(tmp_path):
         {
             "timestamp": "2026-04-04T18:00:00",
             "task": "Test Task",
-            "trace": {"thought": "Processing test task"}
+            "trace": {
+                "intent": "Processing test task",
+                "links": ["file1.py", "file2.py"],
+                "archive": "Technical logs here",
+                "outcome": "Successfully processed task"
+            }
         }
     ]
     
@@ -53,8 +58,10 @@ def test_distill_memory_success(tmp_path):
     
     md_content = md_files[0].read_text(encoding="utf-8")
     assert "type: distilled-memory" in md_content
-    assert "Test Task" in md_content
-    assert "Processing test task" in md_content
+    assert "**Atomic:** Processing test task" in md_content
+    assert "**Associative:** file1.py, file2.py" in md_content
+    assert "**Archive:** Technical logs here" in md_content
+    assert "**Knowledge:** Successfully processed task" in md_content
     
     # Check if input file was reset
     reset_data = json.loads(input_file.read_text(encoding="utf-8"))

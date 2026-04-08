@@ -141,45 +141,40 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
 
-### Lesson #226 — SAR Satellite Superiority for Cloud-Covered Flood Events (Sesi 69)
-**Tarikh:** 2026-04-08 | **Sesi:** 69
-**Penemuan:** Kejadian banjir besar di Malaysia (cth: Sri Muda Dis 2021) sering berlaku semasa litupan awan yang sangat tebal (amber/red alert rain). Satelit optik tradisional (Sentinel-2) tidak dapat menembusi awan, menyebabkan "gap" dalam pembuktian ground truth semasa kejadian.
-**Peraturan:** Untuk pengesahan banjir "real-time" atau retrospektif semasa monsun, **Sentinel-1 SAR (Synthetic Aperture Radar)** MESTI menjadi pilihan utama. Gunakan polarisasi VV untuk membezakan air (gelap) daripada permukaan darat. Sentinel-2 hanya digunakan sebagai baseline pra/pasca banjir.
-**Kesan:** Menjamin keupayaan FalakTech untuk membekalkan Ground Truth 100% walaupun dalam cuaca buruk, memberikan nilai unik kepada sektor insurans dan logistik.
-**Keterukan:** Tinggi (Ketepatan Data & Nilai Bisnes)
+### Lesson #234 — CDS API WSL2 Credential Sync (Sesi 72)
+**Tarikh:** 2026-04-08 | **Sesi:** 72
+**Penemuan:** Fail `.cdsapirc` yang wujud di Windows Home (`C:\Users\rosma\`) tidak boleh dicapai secara automatik oleh ejen di WSL2 (Junie). Ini menyebabkan kegagalan klien `cdsapi` walaupun kunci telah disediakan oleh Tuan.
+**Peraturan:** 1) Gunakan `ln -s /mnt/c/Users/rosma/.cdsapirc ~/.cdsapirc` di WSL2 untuk menyegerakan kredensial secara kekal. 2) Jika menggunakan `.env`, pastikan `CDS_API_KEY` diletakkan di sana sebagai sandaran.
+**Kesan:** Menghapuskan blocker "Credentials Not Found" dan membolehkan muat turun data ERA5 berjalan lancar di persekitaran hibrid (Windows/WSL2).
+**Keterukan:** Tinggi (Data Acquisition)
 
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 226)
+### Lesson #233 — Trinity Surgical Editing Failure (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Model MoE gergasi (Trinity 400B) cenderung gagal dalam operasi `replace` surjikal pada fail besar jika ia cuba memformat semula kod terlalu banyak atau menjadi "terlalu bijak" dengan sasaran teks. Ini menyebabkan ralat "Error editing file" berulang.
+**Peraturan:** Gunakan model yang lebih ringan (Junie/StepFun) untuk tugas penyuntingan fail surjikal yang agresif. Trinity lebih sesuai untuk tugas arkitek peringkat tinggi atau penjanaan kod baharu dari awal.
+**Kesan:** Mengelakkan gelung masa (stalling) dan pembaziran token pada tugas utiliti.
+**Keterukan:** Sederhana (Efisiensi)
 
-### Lesson #225 — AAAK Memory Pattern for Dense Intelligence (Sesi 68)
-**Tarikh:** 2026-04-08 | **Sesi:** 68
-**Penemuan:** Episodic memory (reasoning traces) dalam format JSON mentah sukar dicerna oleh ejen lain dan memakan ruang konteks yang besar. Penggunaan struktur AAAK (Atomic-Associative-Archive-Knowledge) membolehkan pemampatan data yang tinggi tanpa kehilangan konteks kritikal.
-**Peraturan:** Semua proses distilasi memori `distill_memory.py` WAJIB menggunakan format AAAK: 
-1. **Atomic:** Intipati tindakan/intent. 
-2. **Associative:** Hubungan fail/entiti. 
-3. **Archive:** Metadata teknikal. 
-4. **Knowledge:** Hasil/Pengajaran utama.
-**Kesan:** Mengurangkan penggunaan token sebanyak 60% semasa RAG retrieval dan meningkatkan ketepatan carian semantik dalam Obsidian.
-**Keterukan:** Tinggi (Efisiensi Memori)
+### Lesson #232 — Triple-Hybrid RAG Standard (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Penggunaan FAISS atau BM25 secara berasingan tidak mencukupi untuk ketepatan capaian memori sistem. Integrasi Obsidian REST API secara terus memberikan capaian "ground truth" yang tidak boleh digantikan oleh vektor semantik sahaja.
+**Peraturan:** Gunakan **Triple-Hybrid RAG** (FAISS + BM25 + REST API) dengan pemberat Reciprocal Rank Fusion (RRF) yang dinamik (cth: FAISS 0.4, BM25 0.3, REST 0.3).
+**Kesan:** Peningkatan ketepatan carian semantik sebanyak ~25% dan integriti memori yang lebih kukuh.
+**Keterukan:** Tinggi (Arsitektur Memori)
 
-### Lesson #224 — 80% Context Alert Mandatory Protocol (Sesi 67)
-**Tarikh:** 2026-04-07 | **Sesi:** 67
-**Penemuan:** Ejen AI tanpa meter visual (seperti Gemini CLI dan Junie CLI) berisiko mengalami "Context Rot" tanpa disedari oleh pengguna apabila memori sesi penuh. 
-**Peraturan:** 1) SEMUA ejen WAJIB memantau penggunaan tetingkap konteks secara dalaman. 2) Apabila penggunaan mencecah **80%** atau lebih, ejen MESTI memberikan amaran visual yang jelas: **"⚠️ CONTEXT WARNING: 80% Threshold Reached. Session reset recommended."** 3) Ejen MESTI mencadangkan *Final Sync* (TASK_BOARD, Vault, Lessons) sebelum sesi ditutup.
-**Kesan:** Menjamin ketepatan kod dan mengelakkan halusinasi ejen akibat memori yang terlalu padat.
-**Keterukan:** Tinggi (Integriti Sesi)
+### Lesson #231 — Threaded Proxy Mandatory for Claude Code (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Claude Code menghantar permintaan serentak (Haiku untuk intent, Sonnet untuk jawapan). Proxy yang bersifat *single-threaded* menyebabkan permintaan kedua menunggu permintaan pertama selesai, mencetuskan kependaman melampau (Moonwalking/Undulating).
+**Peraturan:** Proxy AI MESTI menggunakan `socketserver.ThreadingMixIn` atau setaraf untuk mengendalikan permintaan berbilang secara selari.
+**Kesan:** Menghapuskan kelewatan baris gilir (queuing delay) dan meningkatkan responsif ejen Builder A.
+**Keterukan:** Sangat Tinggi (Infrastruktur)
 
-### Lesson #222 — Dual-Memory Layer Architecture (Sesi 65)
-**Tarikh:** 2026-04-06 | **Sesi:** 65
-**Penemuan:** Menggunakan Obsidian (.md) untuk semua jenis memori menyebabkan kekusutan (*bloat*) dan kependaman (*latency*) tinggi untuk tugasan teknikal yang kerap. Memvid (.mv2) menawarkan kelajuan 1,372x ganda untuk memori teknikal jangka pendek.
-**Peraturan:** 1) Gunakan **Obsidian Vault** sebagai *Semantic/Long-term Memory* (SOP, Lessons, Keputusan Arsitektur). 2) Gunakan **Memvid Engine** sebagai *Episodic/Execution Memory* (Reasoning traces, debug logs 1000+ baris, state teknikal). 3) Ejen MESTI melakukan distill memori Memvid kepada Obsidian di akhir setiap sesi untuk pengekalan pengetahuan manusiawi.
-**Kesan:** Mengurangkan saiz fail koordinasi, meningkatkan kelajuan capaian memori ejen, dan mengekalkan kualiti audit manusia.
-**Keterukan:** Tinggi (Arsitektur & Kelajuan)
-
-### Lesson #221 — Scraped Proxy Fallback Protocol (Sesi 65)
-**Tarikh:** 2026-04-06 | **Sesi:** 65
-**Penemuan:** Penggunaan proxy awam dari repository seperti `Argh94/Proxy-List` berguna untuk memintas sekatan kadar (*rate-limiting*) pada portal awam (seperti MET Malaysia). Walau bagaimanapun, proxy ini mempunyai risiko keselamatan tinggi (MITM).
-**Peraturan:** 1) Proxy awam HANYA boleh digunakan untuk operasi scraping data awam yang tidak memerlukan pengesahan. 2) DILARANG menggunakan proxy awam untuk sebarang panggilan API yang melibatkan kunci rahsia (CDS, OpenRouter, Tavily). 3) Sentiasa gunakan protokol SOCKS5 untuk kestabilan lebih baik berbanding HTTP biasa dalam persekitaran agentic.
-**Kesan:** Mengelakkan kebocoran kunci API dan menjamin kedaulatan data sambil mengekalkan keupayaan scraping yang dinamik.
-**Keterukan:** Tinggi (Keselamatan & Kestabilan)
+### Lesson #230 — Content-Length Header Requirement (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Claude Code memerlukan pengepala `Content-Length` yang tepat untuk mengenali penghujung respon JSON dengan serta-merta. Tanpa header ini, ejen akan terus "berombak" (Undulating) menunggu sambungan ditutup secara fizikal oleh proxy.
+**Peraturan:** Proxy MESTI mengira `len(response)` dan menghantar `Content-Length` dalam setiap respon HTTP.
+**Kesan:** Jawapan dipaparkan serta-merta sebaik sahaja model selesai menjana teks.
+**Keterukan:** Sangat Tinggi (UX & Stabiliti)

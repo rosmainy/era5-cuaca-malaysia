@@ -18,7 +18,7 @@ class TestVaultApiClient(unittest.TestCase):
         self.test_file.write_text("Local content", encoding="utf-8")
         
         # Mock environment variable
-        self.env_patcher = patch.dict(os.environ, {"OBSIDIAN_REST_TOKEN": "test-token"})
+        self.env_patcher = patch.dict(os.environ, {"OBSIDIAN_API_KEY": "test-token"})
         self.env_patcher.start()
         
         self.client = VaultApiClient(base_url=self.base_url, vault_path=self.vault_path)

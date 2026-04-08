@@ -90,8 +90,18 @@ class HybridVaultSearch:
         # Hybrid: combine all available via RRF
         faiss_results = self._faiss_search(query, top_k * 2) if self._faiss else []
         bm25_results = self._bm25_search(query, top_k * 2) if self._bm25 else []
-        obsidian_results = self._obsidian.search(query, top_k * 2) if self._obsidian.is_available() else []
         
+        # Obsidian results (REST API)
+        obsidian_results = []
+        try:
+            if self._obsidian.is_available():
+                obsidian_results = self._obsidian.search(query, top_k * 2)
+            else:
+                logger.info("Obsidian REST API offline. Skipping REST results in hybrid.")
+        except Exception as e:
+            logger.error(f"Failed to fetch Obsidian REST results: {e}")
+        
+        # Triple-Hybrid Fusion
         return self._rrf_fusion_tri(faiss_results, bm25_results, obsidian_results, k=60, weights=weights)[:top_k]
 
     def _rrf_fusion_tri(

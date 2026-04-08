@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-08T00:55:34.035880`
+**Generated At:** `2026-04-08T17:06:35.400461`
 **Vault Health Score:** `96/100`
 
 ## 📊 Orientation Overview
@@ -109,13 +109,13 @@ status: dream-report
 ## 📋 Ranked File Signals (Top 10)
 | File | Score | Words | Days Stale | Actionable |
 | :--- | :---: | :---: | :---: | :---: |
-| claude-code-leak-architecture.md | 0.90 | 387 | 5 | ✅ |
-| enterprise-agent-typology-analysis.md | 0.40 | 501 | 1 | ❌ |
-| falaktech-ai-os-vision.md | 0.40 | 1210 | 6 | ❌ |
-| junie-self-improvement-roadmap.md | 0.40 | 804 | 6 | ❌ |
+| claude-code-leak-architecture.md | 0.90 | 387 | 6 | ✅ |
+| enterprise-agent-typology-analysis.md | 0.40 | 501 | 2 | ❌ |
 | osint-intelligence-brief-logistics-insurance.md | 0.40 | 528 | 0 | ❌ |
-| trinity-vs-gemini3.1.md | 0.40 | 549 | 1 | ❌ |
+| trinity-vs-gemini3.1.md | 0.40 | 549 | 2 | ❌ |
 | agent-role-mapping-v6.md | 0.30 | 254 | 1 | ❌ |
-| benchmark-nemotron-vs-step35.md | 0.30 | 961 | 16 | ❌ |
-| claude-leak-part2.md | 0.30 | 340 | 5 | ❌ |
-| junie-acting-lead-evaluation.md | 0.30 | 459 | 6 | ❌ |
+| benchmark-nemotron-vs-step35.md | 0.30 | 961 | 17 | ❌ |
+| claude-leak-part2.md | 0.30 | 340 | 6 | ❌ |
+| falaktech-ai-os-vision.md | 0.30 | 1210 | 7 | ❌ |
+| junie-cli-complete-skill-inventory.md | 0.30 | 2130 | 7 | ❌ |
+| junie-cli-deep-research.md | 0.30 | 1203 | 7 | ❌ |

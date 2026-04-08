@@ -1,22 +1,27 @@
 # 💎 CLAUDE WEB LEAD — STATIC CONTEXT
-**Sesi Terkini:** Session 68 (7 April 2026)
-**Status:** 🟢 READY FOR OSINT IMPLEMENTATION
-**Fokus:** OSINT Probes & Marketing Brief
+**Sesi Terkini:** Session 71 (8 April 2026)
+**Status:** ✅ RAG PRECISION & AAAK MEMORY COMPLETE
+**Fokus:** ERA5 Production Run & Credentials
 
 ---
 
 ## 📊 METRICS SYNC
 | Metric | Count | Source of Truth |
 | :--- | :--- | :--- |
-| Lessons | 224 | tasks/lessons.md |
-| Vault Files | 352 | knowledge/README.md |
-| Test Status | 167P | TASK_BOARD.md |
+| Lessons | 233 | tasks/lessons.md |
+| Vault Files | 141 | knowledge/README.md |
+| Test Status | 169P | TASK_BOARD.md |
 
 ---
 
-## 🏎️ SPRINT 68: INTELLIGENCE APPLICATION
-1. **Target:** Perform deep OSINT on a target company.
-2. **ERA5:** Validate flood data via satellite fetch.
-3. **Marketing:** Convert OSINT findings into sales intelligence.
-4. **Architecture:** Integrate MemPalace (AAAK Compression & Contradiction Detection).
-5. **Literature Review:** Analyze "Agentic Design Patterns" via Google Drive link.
+## 🏎️ SPRINT 71: RAG & MEMORY INTEGRITY
+1. **RAG:** Implement Triple-Hybrid search (FAISS+BM25+REST).
+2. **AAAK:** Activate episodic memory compression pattern.
+3. **WSL2:** Resolve 40101 authorization issues for Obsidian.
+4. **Proxy:** Upgrade proxy_v3.py to v3.6 (Threading + Trinity).
+
+---
+
+## 🏎️ SPRINT 72 (NEXT): DATA PRODUCTION
+1. **ERA5:** Finalize credentials and start Malaysia 2021-2025 download.
+2. **Research:** Deep dive into Agentic Design Patterns.

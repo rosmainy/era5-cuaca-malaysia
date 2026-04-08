@@ -37,3 +37,7 @@ __pycache__/
 # GSD session-level planning artifacts
 .planning/
 *.map
+
+# Data
+data/raw/*.nc
+data/processed/*.tif

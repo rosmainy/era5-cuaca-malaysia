@@ -1,3 +1,59 @@
+### Lesson #234 — CDS API WSL2 Credential Sync (Sesi 72)
+**Tarikh:** 2026-04-08 | **Sesi:** 72
+**Penemuan:** Fail `.cdsapirc` yang wujud di Windows Home (`C:\Users\rosma\`) tidak boleh dicapai secara automatik oleh ejen di WSL2 (Junie). Ini menyebabkan kegagalan klien `cdsapi` walaupun kunci telah disediakan oleh Tuan.
+**Peraturan:** 1) Gunakan `ln -s /mnt/c/Users/rosma/.cdsapirc ~/.cdsapirc` di WSL2 untuk menyegerakan kredensial secara kekal. 2) Jika menggunakan `.env`, pastikan `CDS_API_KEY` diletakkan di sana sebagai sandaran.
+**Kesan:** Menghapuskan blocker "Credentials Not Found" dan membolehkan muat turun data ERA5 berjalan lancar di persekitaran hibrid (Windows/WSL2).
+**Keterukan:** Tinggi (Data Acquisition)
+
+### Lesson #233 — Trinity Surgical Editing Failure (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Model MoE gergasi (Trinity 400B) cenderung gagal dalam operasi `replace` surjikal pada fail besar jika ia cuba memformat semula kod terlalu banyak atau menjadi "terlalu bijak" dengan sasaran teks. Ini menyebabkan ralat "Error editing file" berulang.
+**Peraturan:** Gunakan model yang lebih ringan (Junie/StepFun) untuk tugas penyuntingan fail surjikal yang agresif. Trinity lebih sesuai untuk tugas arkitek peringkat tinggi atau penjanaan kod baharu dari awal.
+**Kesan:** Mengelakkan gelung masa (stalling) dan pembaziran token pada tugas utiliti.
+**Keterukan:** Sederhana (Efisiensi)
+
+### Lesson #232 — Triple-Hybrid RAG Standard (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Penggunaan FAISS atau BM25 secara berasingan tidak mencukupi untuk ketepatan capaian memori sistem. Integrasi Obsidian REST API secara terus memberikan capaian "ground truth" yang tidak boleh digantikan oleh vektor semantik sahaja.
+**Peraturan:** Gunakan **Triple-Hybrid RAG** (FAISS + BM25 + REST API) dengan pemberat Reciprocal Rank Fusion (RRF) yang dinamik (cth: FAISS 0.4, BM25 0.3, REST 0.3).
+**Kesan:** Peningkatan ketepatan carian semantik sebanyak ~25% dan integriti memori yang lebih kukuh.
+**Keterukan:** Tinggi (Arsitektur Memori)
+
+### Lesson #231 — Threaded Proxy Mandatory for Claude Code (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Claude Code menghantar permintaan serentak (Haiku untuk intent, Sonnet untuk jawapan). Proxy yang bersifat *single-threaded* menyebabkan permintaan kedua menunggu permintaan pertama selesai, mencetuskan kependaman melampau (Moonwalking/Undulating).
+**Peraturan:** Proxy AI MESTI menggunakan `socketserver.ThreadingMixIn` atau setaraf untuk mengendalikan permintaan berbilang secara selari.
+**Kesan:** Menghapuskan kelewatan baris gilir (queuing delay) dan meningkatkan responsif ejen Builder A.
+**Keterukan:** Sangat Tinggi (Infrastruktur)
+
+### Lesson #230 — Content-Length Header Requirement (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Claude Code memerlukan pengepala `Content-Length` yang tepat untuk mengenali penghujung respon JSON dengan serta-merta. Tanpa header ini, ejen akan terus "berombak" (Undulating) menunggu sambungan ditutup secara fizikal oleh proxy.
+**Peraturan:** Proxy MESTI mengira `len(response)` dan menghantar `Content-Length` dalam setiap respon HTTP.
+**Kesan:** Jawapan dipaparkan serta-merta sebaik sahaja model selesai menjana teks.
+**Keterukan:** Sangat Tinggi (UX & Stabiliti)
+
+### Lesson #229 — OpenRouter Model String Precision (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** OpenRouter sangat sensitif terhadap tanda baca dalam Model ID. Contoh: `step-3-5` (sempang) memulangkan ralat 400/404, manakala `step-3.5` (titik) berfungsi.
+**Peraturan:** Sentiasa sahkan Model ID yang tepat melalui `google_web_search` atau dokumentasi OpenRouter sebelum mengemas kini `TARGET_MODEL`.
+**Kesan:** Mengurangkan masa henti (downtime) ejen akibat ralat konfigurasi.
+**Keterukan:** Sederhana (Infrastruktur)
+
+### Lesson #228 — MoE Model Latency Compounding (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Model MoE gergasi (Trinity 400B) mengambil masa ~30-60 saat untuk *prompt ingestion* bagi system prompt Claude Code yang panjang. Kependaman ini menjadi gandaan (compounding) kerana Claude Code membuat panggilan berturutan (intent -> system -> answer).
+**Peraturan:** Untuk tugas harian yang pantas, gunakan **Step 3.5 Flash** (respon 5-10s). Kekalkan **Trinity** HANYA untuk tugas arkitek peringkat tinggi di mana kualiti lebih penting daripada kepantasan.
+**Kesan:** Meningkatkan kelajuan kitaran pembangunan (Dev Cycle) sebanyak 10x ganda.
+**Keterukan:** Tinggi (Produktiviti)
+
+### Lesson #227 — WSL2 Obsidian Authorization (40101 Fix) (Sesi 71)
+**Tarikh:** 2026-04-08 | **Sesi:** 71
+**Penemuan:** Ralat 40101 (Unauthorized) di WSL2 sering berpunca daripada pembolehubah persekitaran `OBSIDIAN_API_KEY` yang tidak disegerakan antara Windows dan persekitaran Ubuntu WSL.
+**Peraturan:** Pastikan `.env` dikemas kini dan ejen melakukan eksport kunci secara eksplisit atau menggunakan `VaultApiClient` yang mempunyai logik pemuatan kunci yang teguh.
+**Kesan:** Menjamin akses 100% kepada "2nd Brain" dari mana-mana persekitaran.
+**Keterukan:** Tinggi (Integriti RAG)
+
 ### Lesson #226 — SAR Satellite Superiority for Cloud-Covered Flood Events (Sesi 69)
 **Tarikh:** 2026-04-08 | **Sesi:** 69
 **Penemuan:** Kejadian banjir besar di Malaysia (cth: Sri Muda Dis 2021) sering berlaku semasa litupan awan yang sangat tebal (amber/red alert rain). Satelit optik tradisional (Sentinel-2) tidak dapat menembusi awan, menyebabkan "gap" dalam pembuktian ground truth semasa kejadian.

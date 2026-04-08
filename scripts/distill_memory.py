@@ -25,25 +25,28 @@ class AAAKCompressor:
         
         blocks = []
         for i, trace in enumerate(traces, 1):
-            timestamp = trace.get('timestamp', 'N/A')
+            timestamp = trace.get('timestamp', datetime.now().isoformat())
             task = trace.get('task', 'N/A')
             raw_trace = trace.get('trace', {})
             
             # Atomic: Core action/intent
             intent = raw_trace.get('intent', 'Unknown Intent')
             
-            # Associative: Links to other entities/files
+            # Associative: Links to other entities/files/sessions
             links = raw_trace.get('links', [])
             
-            # Archive: The actual compressed knowledge
-            knowledge = raw_trace.get('outcome', 'No outcome recorded.')
+            # Archive: Metadata teknikal (logs, tools used)
+            archive = raw_trace.get('archive', 'No technical metadata.')
+            
+            # Knowledge: Hasil/Pengajaran utama
+            outcome = raw_trace.get('outcome', 'No outcome recorded.')
             
             block = (
                 f"### [AAAK-{timestamp.split('T')[0]}-{i:03d}]\n"
                 f"- **Atomic:** {intent}\n"
-                f"- **Task:** {task}\n"
                 f"- **Associative:** {', '.join(links) if links else 'None'}\n"
-                f"- **Knowledge:** {knowledge}\n"
+                f"- **Archive:** {archive}\n"
+                f"- **Knowledge:** {outcome}\n"
             )
             blocks.append(block)
             

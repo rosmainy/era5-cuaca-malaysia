@@ -41,3 +41,4 @@ __pycache__/
 # Data
 data/raw/*.nc
 data/processed/*.tif
+*.bak

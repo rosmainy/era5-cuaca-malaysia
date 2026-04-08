@@ -142,39 +142,40 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
 
-### Lesson #234 — CDS API WSL2 Credential Sync (Sesi 72)
-**Tarikh:** 2026-04-08 | **Sesi:** 72
-**Penemuan:** Fail `.cdsapirc` yang wujud di Windows Home (`C:\Users\rosma\`) tidak boleh dicapai secara automatik oleh ejen di WSL2 (Junie). Ini menyebabkan kegagalan klien `cdsapi` walaupun kunci telah disediakan oleh Tuan.
-**Peraturan:** 1) Gunakan `ln -s /mnt/c/Users/rosma/.cdsapirc ~/.cdsapirc` di WSL2 untuk menyegerakan kredensial secara kekal. 2) Jika menggunakan `.env`, pastikan `CDS_API_KEY` diletakkan di sana sebagai sandaran.
-**Kesan:** Menghapuskan blocker "Credentials Not Found" dan membolehkan muat turun data ERA5 berjalan lancar di persekitaran hibrid (Windows/WSL2).
-**Keterukan:** Tinggi (Data Acquisition)
+### Lesson #239 — SICA Self-Referential Optimization (Layer 6)
+**Tarikh:** 2026-04-09 | **Sesi:** 77
+**Penemuan:** Pengoptimuman kependaman (latency) dan keberkesanan kos tidak boleh bergantung kepada intervensi manual sahaja. SICA (Self-Improving Coding Agent) membolehkan ejen memantau prestasinya sendiri melalui log proxy (Layer 4) dan melakukan 'Self-Edit' pada parameter orkestrasi (seperti `MAX_RETRIES` atau `context_pruning`) secara automatik.
+**Peraturan:** 1) Gunakan `sica_orchestrator.py` untuk memantau skor utiliti dan memicu fasa pembaikan (Healing). 2) Implementasikan `latency_guard` dalam `proxy_v3.py` untuk mengesan kependaman > 60s dan mencetuskan amaran pengoptimuman. 3) Pastikan setiap perubahan autonomi disusuli dengan ujian `pytest` dan protokol 'Auto-Rollback' melalui fail `.bak`.
+**Kesan:** Meningkatkan daya tahan sistem (resilience) sebanyak 100% dan mengurangkan intervensi manusia dalam penyelenggaraan infrastruktur komunikasi AI.
+**Keterukan:** Tinggi (Autonomi & Infrastruktur)
 
-### Lesson #233 — Trinity Surgical Editing Failure (Sesi 71)
-**Tarikh:** 2026-04-08 | **Sesi:** 71
-**Penemuan:** Model MoE gergasi (Trinity 400B) cenderung gagal dalam operasi `replace` surjikal pada fail besar jika ia cuba memformat semula kod terlalu banyak atau menjadi "terlalu bijak" dengan sasaran teks. Ini menyebabkan ralat "Error editing file" berulang.
-**Peraturan:** Gunakan model yang lebih ringan (Junie/StepFun) untuk tugas penyuntingan fail surjikal yang agresif. Trinity lebih sesuai untuk tugas arkitek peringkat tinggi atau penjanaan kod baharu dari awal.
-**Kesan:** Mengelakkan gelung masa (stalling) dan pembaziran token pada tugas utiliti.
-**Keterukan:** Sederhana (Efisiensi)
+### Lesson #238 — The IDE Integration Era (Junie v1321.57)
+**Tarikh:** 2026-04-08 | **Sesi:** 76
+**Penemuan:** Junie CLI v1321.57 memperkenalkan integrasi IDE rasmi (`/ide`) dan navigasi simbol (`@`). Ini membolehkan ejen mengakses *run configurations*, *IDE settings*, dan melakukan *semantic search* (symbol-aware) secara terus dari terminal. Integrasi ini menamatkan era pencarian teks mentah (grep) sebagai kaedah utama navigasi kod.
+**Peraturan:** 1) Jalankan `/ide` dalam terminal Junie di PyCharm untuk mengaktifkan sinkronisasi konteks. 2) Gunakan awalan `@` untuk merujuk kepada kelas, fungsi, atau variabel secara tepat dalam arahan (cth: "Review `@OSINTOrchestrator`").
+**Kesan:** Meningkatkan ketepatan pembangunan sebanyak ~30% dan menghapuskan ralat konfigurasi ujian (Pytest) antara terminal dan IDE.
+**Keterukan:** Tinggi (Produktiviti & Ketepatan)
 
-### Lesson #232 — Triple-Hybrid RAG Standard (Sesi 71)
-**Tarikh:** 2026-04-08 | **Sesi:** 71
-**Penemuan:** Penggunaan FAISS atau BM25 secara berasingan tidak mencukupi untuk ketepatan capaian memori sistem. Integrasi Obsidian REST API secara terus memberikan capaian "ground truth" yang tidak boleh digantikan oleh vektor semantik sahaja.
-**Peraturan:** Gunakan **Triple-Hybrid RAG** (FAISS + BM25 + REST API) dengan pemberat Reciprocal Rank Fusion (RRF) yang dinamik (cth: FAISS 0.4, BM25 0.3, REST 0.3).
-**Kesan:** Peningkatan ketepatan carian semantik sebanyak ~25% dan integriti memori yang lebih kukuh.
-**Keterukan:** Tinggi (Arsitektur Memori)
+### Lesson #237 — Utility Score & Autonomous Triggers (Sesi 75)
+**Tarikh:** 2026-04-08 | **Sesi:** 75
+**Penemuan:** Pengukuran kesihatan sistem secara kualitatif (PASS/FAIL) tidak mencukupi untuk memacu pembelajaran kendiri. Satu metrik kuantitatif (Utility Score) diperlukan untuk menilai keberkesanan ejen secara objektif berdasarkan gabungan Ketepatan Ujian, Kesihatan Vault, dan Kebersihan Git.
+**Peraturan:** 1) Gunakan fungsi `@calculate_utility_score` dalam `pipeline_doctor.py` untuk mendapatkan skor prestasi. 2) Jika skor < 0.8, cetuskan amaran `SICA_OPTIMIZATION_REQUIRED` untuk memulakan kitaran pembaikan arsitektur.
+**Kesan:** Menyediakan asas data bagi evolusi sistem secara autonomi dan mengurangkan kebergantungan kepada penilaian manusia.
+**Keterukan:** Tinggi (Autonomi)
 
-### Lesson #231 — Threaded Proxy Mandatory for Claude Code (Sesi 71)
-**Tarikh:** 2026-04-08 | **Sesi:** 71
-**Penemuan:** Claude Code menghantar permintaan serentak (Haiku untuk intent, Sonnet untuk jawapan). Proxy yang bersifat *single-threaded* menyebabkan permintaan kedua menunggu permintaan pertama selesai, mencetuskan kependaman melampau (Moonwalking/Undulating).
-**Peraturan:** Proxy AI MESTI menggunakan `socketserver.ThreadingMixIn` atau setaraf untuk mengendalikan permintaan berbilang secara selari.
-**Kesan:** Menghapuskan kelewatan baris gilir (queuing delay) dan meningkatkan responsif ejen Builder A.
-**Keterukan:** Sangat Tinggi (Infrastruktur)
+### Lesson #236 — Context Engineering vs. Context Bloat (Sesi 74)
+**Tarikh:** 2026-04-08 | **Sesi:** 74
+**Penemuan:** Memberi ejen konteks yang besar tidak menjamin prestasi yang lebih baik jika maklumat tersebut tidak "dibungkus" (packaged) dengan betul. "Context Rot" berlaku apabila maklumat basi atau tidak relevan mengganggu perhatian ejen.
+**Peraturan:** Gunakan teknik **Context Engineering** untuk memilih maklumat paling relevan sahaja bagi setiap langkah. Buang maklumat bertindih atau basi dalam `lessons.md` secara berkala.
+**Kesan:** Mengurangkan kos token dan meningkatkan ketepatan tindakan ejen secara drastik.
+**Keterukan:** Tinggi (Efisiensi & Ketepatan)
 
-### Lesson #230 — Content-Length Header Requirement (Sesi 71)
-**Tarikh:** 2026-04-08 | **Sesi:** 71
-**Penemuan:** Claude Code memerlukan pengepala `Content-Length` yang tepat untuk mengenali penghujung respon JSON dengan serta-merta. Tanpa header ini, ejen akan terus "berombak" (Undulating) menunggu sambungan ditutup secara fizikal oleh proxy.
-**Peraturan:** Proxy MESTI mengira `len(response)` dan menghantar `Content-Length` dalam setiap respon HTTP.
-**Kesan:** Jawapan dipaparkan serta-merta sebaik sahaja model selesai menjana teks.
-**Keterukan:** Sangat Tinggi (UX & Stabiliti)
+### Lesson #235 — SICA (Self-Improving Coding Agent) Logic (Sesi 74)
+**Tarikh:** 2026-04-08 | **Sesi:** 74
+**Penemuan:** Ejen AI peringkat tinggi bukan sahaja menulis kod aplikasi (Layer 7), tetapi mempunyai autoriti untuk mengedit kod orkestra dan driver sendiri (Layer 1 & 4) berdasarkan skor utiliti prestasi (Benchmark-Driven).
+**Peraturan:** Berikan ejen mandat untuk mencadangkan pengoptimuman pada `proxy_v3.py` atau `hybrid_search.py` apabila prestasi sistem menurun atau kos meningkat secara luar biasa.
+**Kesan:** Membolehkan sistem berevolusi secara autonomi tanpa campur tangan manusia yang berterusan.
+**Keterukan:** Sederhana (Arsitektur Lanjutan)

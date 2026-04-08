@@ -12,4 +12,9 @@
 | AGENT DEADLOCK | PASS | No agent deadlocks detected. |
 | SCRIPT HEALTH | PASS | Critical scripts are functional. |
 
+## Prescriptions
+### Issue: [SICA_OPTIMIZATION_REQUIRED] Utility Score is 0.82 (< 0.8)
+- **Recommendation:** Perform autonomous optimization cycle to improve system performance.
+- **Fix Command:** `python scripts/context_pruner.py`
+
 No issues detected. Pipeline is healthy.

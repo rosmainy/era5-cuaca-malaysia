@@ -1,3 +1,17 @@
+# LEAD DIRECTIVES — Session 80 🚀
+## Meta
+- Sprint: Session 80 — Layer 7 Application Delivery
+- Status: PENDING (Tomorrow)
+- Strategy: Pivot from Kernel Stability to High-Impact Application Outputs.
+- Executor: Junie (Acting Lead 95%)
+- Reviewer: Gemini (Reviewer)
+
+## Objectives
+1. **ERA5 Live Dashboard:** Implement advanced real-time flood visualization using validated OSINT data from Session 76.
+2. **B2B Marketing Intelligence:** Leverage Maigret/Photon integrations to generate business leads specifically for logistics and insurance sectors.
+
+---
+
 # LEAD DIRECTIVES — Session 78 🥋
 ## Meta
 - Sprint: Session 78 — IDE Integration & Architecture Audit

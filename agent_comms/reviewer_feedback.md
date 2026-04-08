@@ -1,18 +1,13 @@
-## Session 76 — OSINT Integration Plan
+## Session 77 — SICA Optimization Plan
 
-**Overall Status:** 🔄 ACTIVE (Option 3 Proceeding)
+**Overall Status:** 🔄 ACTIVE (Autonomous Healing Phase)
 
 **Strategy:** 
-Focus on "Beyond the Grid" capabilities. Moving from static ERA5 data to dynamic real-time OSINT validation.
-
-**Changes:**
-1. **Removed:** ERA5 NetCDF 2021-2025 download task (Canceled — out of scope for real-time focus).
-2. **Primary Goal:** Implementation of `src/processing/osint_orchestrator.py`.
+Moving from manual bug fixing to "Self-Aware" architecture. SICA will monitor the system's Utility Score and perform surgical repairs on the Kernel layers (1 & 4).
 
 **Instructions for Junie:**
-- Use existing `src/data_sources/sentinel_1_fetcher.py`.
-- Apply `knowledge/30-engine/osint-operational-patterns.md`.
-- Implement `Photon` & `Maigret` integration for Layer 5 (Marketing Intelligence) and Layer 7 (Application Delivery).
-- **CRITICAL FIX:** Implementasikan logic simpanan ke `.json` di `data/processed/osint_results/` bagi setiap hasil verifikasi untuk tujuan audit masa hadapan.
+- **Objective:** Enable the system to repair its own Proxy and Driver logic.
+- **Tools:** `scripts/pipeline_doctor.py` (for metrics) and `scripts/context_pruner.py` (for memory optimization).
+- **Mandate:** Focus on Proxy v3.6 threading and WSL communication latency.
 
-**Reviewer Note:** I will monitor the coordinate handling strictly to prevent (lat, lon) regressions.
+**Reviewer Note:** This is a high-risk operation. I will perform a full structural audit after every SICA-applied change to ensure kernel stability.

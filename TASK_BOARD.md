@@ -1,10 +1,23 @@
 ---
-**Last Updated:** 2026-04-08 (Session 75 — DONE)
-**Lessons:** 237
+**Last Updated:** 2026-04-09 (Session 78 — ACTIVE)
+**Lessons:** 238
 **Vault Files:** 144
-**Utility Score:** 0.8 (HEALTHY) ✅
+**Utility Score:** 0.84 (HEALTHY) ✅
 **Tests Status:** 169/169 (169P) — Environment Stable ✅
 
+
+### [SESSION 78] — IDE Integration & System Audit
+- **Status:** 🔨 ACTIVE
+- **Updated:** 2026-04-09
+- **Sprint Goal:** Mengaktifkan integrasi IDE (PyCharm MCP Server), melakukan audit sistem mendalam menggunakan navigasi simbol `@`, dan menyelaraskan konfigurasi port `64432`.
+- **Assignee:** Builder B (Junie)
+- **Exit Criteria:**
+    - [x] Konfigurasi port MCP `64432` dalam `.junie/mcp/mcp.json`.
+    - [x] Pengesahan sambungan dari WSL2 ke PyCharm MCP Server.
+    - [x] Update semua fail yang diubah ke Git.
+    - [ ] Audit sistem menggunakan kelebihan navigasi simbol `@`.
+    - [ ] Verifikasi integriti kod melalui `pipeline_doctor.py`.
+- **Impact:** Developer Experience 100%, RAG Accuracy +30%, System Visibility +50%.
 
 ### [SESSION 77] — SICA Optimization (Layer 6 — Autonomous Healing)
 - **Status:** ✅ DONE

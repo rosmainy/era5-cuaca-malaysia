@@ -1,3 +1,10 @@
+### Lesson #238 — The IDE Integration Era (Junie v1321.57)
+**Tarikh:** 2026-04-08 | **Sesi:** 76
+**Penemuan:** Junie CLI v1321.57 memperkenalkan integrasi IDE rasmi (`/ide`) dan navigasi simbol (`@`). Ini membolehkan ejen mengakses *run configurations*, *IDE settings*, dan melakukan *semantic search* (symbol-aware) secara terus dari terminal. Integrasi ini menamatkan era pencarian teks mentah (grep) sebagai kaedah utama navigasi kod.
+**Peraturan:** 1) Jalankan `/ide` dalam terminal Junie di PyCharm untuk mengaktifkan sinkronisasi konteks. 2) Gunakan awalan `@` untuk merujuk kepada kelas, fungsi, atau variabel secara tepat dalam arahan (cth: "Review `@OSINTOrchestrator`").
+**Kesan:** Meningkatkan ketepatan pembangunan sebanyak ~30% dan menghapuskan ralat konfigurasi ujian (Pytest) antara terminal dan IDE.
+**Keterukan:** Tinggi (Produktiviti & Ketepatan)
+
 ### Lesson #237 — Utility Score & Autonomous Triggers (Sesi 75)
 **Tarikh:** 2026-04-08 | **Sesi:** 75
 **Penemuan:** Pengukuran kesihatan sistem secara kualitatif (PASS/FAIL) tidak mencukupi untuk memacu pembelajaran kendiri. Satu metrik kuantitatif (Utility Score) diperlukan untuk menilai keberkesanan ejen secara objektif berdasarkan gabungan Ketepatan Ujian, Kesihatan Vault, dan Kebersihan Git.

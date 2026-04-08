@@ -11,20 +11,32 @@ from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Optional, List, Tuple
 
-from dotenv import load_dotenv
-import numpy as np
-from sentinelhub import (
-    SHConfig,
-    SentinelHubRequest,
-    DataCollection,
-    BBox,
-    CRS,
-    MimeType,
-    bbox_to_dimensions
-)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
-# Load environment variables
-load_dotenv()
+import numpy as np
+try:
+    from sentinelhub import (
+        SHConfig,
+        SentinelHubRequest,
+        DataCollection,
+        BBox,
+        CRS,
+        MimeType,
+        bbox_to_dimensions
+    )
+except ImportError:
+    # Fallback for environments without sentinelhub (e.g. CI/CD or bare WSL)
+    SHConfig = MagicMock if 'MagicMock' in globals() else object
+    SentinelHubRequest = object
+    DataCollection = object
+    BBox = object
+    CRS = object
+    MimeType = object
+    bbox_to_dimensions = lambda x, resolution: (100, 100)
 
 logger = logging.getLogger(__name__)
 

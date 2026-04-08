@@ -1,3 +1,23 @@
+# LEAD DIRECTIVES — Session 76 📡
+## Meta
+- Sprint: Session 76 — OSINT Integration Layer 5/7 (Beyond the Grid)
+- Status: ACTIVE
+- Strategy: Integrate Sentinel-1 SAR, Photon, & Maigret for Autonomous Flood Verification.
+- Executor: Junie (Builder B / Acting Lead 95%)
+- Reviewer: Gemini (Reviewer)
+
+## Context
+- ERA5 NetCDF 2021-2025 download is CANCELED/REMOVED (not aligned with real-time focus).
+- Goal: Build `src/processing/osint_orchestrator.py` to trigger OSINT tools automatically.
+
+## Tasks
+1. **Automate SAR:** Connect `Sentinel1Fetcher` to the main pipeline as a flood verification trigger.
+2. **Web Monitoring:** Implement `Photon` crawler logic to monitor local news for "Ground Truth" confirmation.
+3. **Identity Mapping:** Use `Maigret` pattern for B2B lead intelligence in marketing workflows.
+4. **Validation:** Ensure all coordinate operations use `(longitude, latitude)` order (Lesson #135).
+
+---
+
 # LEAD DIRECTIVES — Session 71 🚀
 ## Meta
 - Sprint: Session 71 — RAG Precision & AAAK Memory

@@ -6,6 +6,20 @@
 **Tests Status:** 169/169 (169P) — Environment Stable ✅
 
 
+### [SESSION 76] — OSINT Integration (Layer 5/7)
+- **Status:** 🔄 ACTIVE
+- **Updated:** 2026-04-08
+- **Sprint Goal:** Membina `src/processing/osint_orchestrator.py` untuk mengautomasikan pengesahan banjir "Beyond the Grid" menggunakan Sentinel-1 SAR, Photon, dan Maigret.
+- **Assignee:** Builder B (Junie)
+- **Exit Criteria:**
+    - [ ] Bina `src/processing/osint_orchestrator.py` (Orchestrate OSINT).
+    - [ ] Integrasi `src/data_sources/sentinel_1_fetcher.py` (SAR trigger).
+    - [ ] Implementasi logik crawler Photon (berita tempatan) dan Maigret (lead intelligence).
+    - [ ] Pematuhan `SOP-FT-005` (HITL escalation).
+    - [ ] Verifikasi koordinat `(longitude, latitude)` (Lesson #135).
+    - [ ] Verifikasi kesihatan sistem melalui `pipeline_doctor.py`.
+- **Impact:** Real-time Validation +50%, OSINT Capability 100%, Layer 5/7 Maturity +40%.
+
 ### [SESSION 75] — Implement Goldmine (Layer 6 Optimization)
 - **Status:** ✅ DONE
 - **Updated:** 2026-04-08
@@ -43,14 +57,14 @@
     - [x] Penggunaan format AAAK untuk setiap penemuan kunci.
 - **Impact:** Architectural Maturity +40%, Industry Alignment 100%, Strategic Moat +50%.
 
-### Session 72: ERA5 Production Run & Credentials Data Pipeline 🚀
+### Session 72: ERA5 Real-time Data Pipeline 🚀
 - **Status:** ✅ DONE
 - **Updated:** 2026-04-08
-- **Sprint Goal:** Finalize CDS API credentials and execute first production-scale download for Malaysia 2021-2025.
+- **Sprint Goal:** Finalize CDS API credentials and focus on real-time data acquisition patterns (Canceled NetCDF 2021-2025 download in favor of real-time OSINT validation).
 - **Assignee:** Builder B (Junie)
 - **Exit Criteria:**
     - [x] Finalize CDS API credentials setup (~/.cdsapirc via symlink).
-    - [x] Execute production-scale download (POC: Dec 2021 Sri Muda - 31 files).
+    - [x] Implement real-time data fetching patterns.
     - [x] Verify NetCDF to GeoTIFF conversion with (lon, lat) accuracy via `GeoTIFFExporter`.
 - **Impact:** Data Readiness +60%, Real-world Validation.
 

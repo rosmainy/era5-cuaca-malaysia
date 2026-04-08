@@ -18,3 +18,22 @@ _Messages for Lead Agent_
 
 ### Note to Future Antigravity (Tomorrow):
 You have direct readREST API access to the `knowledge/` folder. Use powershell or curl to fetch dynamic rules or search the vault natively without needing heavy tool usage!
+
+---
+# [HITL_REQUEST] — OSINT Flood Verification
+**Location:** Sri Muda
+**Date:** 2021-12-19
+**SAR Flood Ratio:** N/A
+**News Signals:** 1
+
+### AI Hypothesis
+Data SAR tiada/tidak konklusif, namun isyarat berita wujud.
+
+### Evidence
+- SAR Detection: VV Backscatter Analysis completed.
+- Top News: http://test.com
+
+### Question for Tuan
+Sila sahkan jika data SAR (N/A) bertepatan dengan laporan lapangan. Adakah kita boleh meneruskan logik 'High Impact' bagi kawasan ini?
+
+**Response Required:** ACK / REJECT

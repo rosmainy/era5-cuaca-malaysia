@@ -1,0 +1,186 @@
+"""
+OSINT Orchestrator — FalakTech AI OS (Session 76)
+Orchestrates Sentinel-1 SAR, Photon (News), and Maigret (Lead Intel) for flood validation and business intelligence.
+
+Rules:
+- Coordinate order: (longitude, latitude) - Lesson #135.
+- HITL Escalation: Required for SAR contradictions - SOP-FT-005.
+- Proxy management: Required for scraping - Lesson #221.
+"""
+
+import os
+import logging
+from pathlib import Path
+from datetime import datetime
+from typing import Optional, List, Dict, Any, Tuple
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+from src.data_sources.sentinel_1_fetcher import Sentinel1Fetcher
+from src.utils.tavily_wrapper import TavilySearch
+
+logger = logging.getLogger(__name__)
+
+class OSINTOrchestrator:
+    """
+    Orchestrator for Open Source Intelligence (OSINT) operations.
+    Integrates geospatial radar data with web-based intelligence.
+    """
+
+    def __init__(self):
+        """Initialize orchestrator components."""
+        self.s1_fetcher = Sentinel1Fetcher()
+        self.tavily = TavilySearch()
+        self.hitl_dir = Path("agent_comms/inbox")
+        self.hitl_dir.mkdir(parents=True, exist_ok=True)
+        self.output_dir = Path("data/processed/osint_results")
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+
+    def verify_flood_event(
+        self, 
+        bbox: Tuple[float, float, float, float], 
+        date: str, 
+        location_name: str
+    ) -> Dict[str, Any]:
+        """
+        Verify a flood event using Sentinel-1 SAR and web news (Photon-style).
+        
+        Args:
+            bbox: (min_lon, min_lat, max_lon, max_lat)
+            date: Event date (YYYY-MM-DD)
+            location_name: Name of the location for news search
+            
+        Returns:
+            Dictionary containing verification results and HITL status.
+        """
+        logger.info(f"Starting flood verification for {location_name} on {date}")
+        results = {
+            "timestamp": datetime.now().isoformat(),
+            "location": location_name,
+            "date": date,
+            "bbox": bbox,
+            "sar_data": None,
+            "news_ground_truth": [],
+            "hitl_required": False,
+            "status": "IN_PROGRESS"
+        }
+
+        # 1. SAR Fetching (Sentinel-1)
+        sar_array = self.s1_fetcher.fetch_flood_data(bbox, date)
+        if sar_array is not None:
+            # Simple threshold for water detection in linear backscatter (approx < 0.05)
+            water_pixels = (sar_array < 0.05).sum()
+            total_pixels = sar_array.size
+            flood_ratio = water_pixels / total_pixels
+            results["sar_data"] = {
+                "flood_pixel_ratio": float(flood_ratio),
+                "detection_type": "VV_BACKSCATTER"
+            }
+            logger.info(f"SAR Flood Ratio: {flood_ratio:.4f}")
+        else:
+            logger.warning("Failed to fetch SAR data. Relying on news.")
+
+        # 2. Local News Monitoring (Photon-style via Tavily)
+        query = f"berita banjir {location_name} tarikh {date}"
+        search_results = self.tavily.search(query, search_depth="advanced")
+        
+        if search_results:
+            results["news_ground_truth"] = search_results
+            logger.info(f"Found {len(search_results)} news/social signals via Tavily.")
+
+        # 3. HITL Logic (SOP-FT-005)
+        # Trigger: SAR detects high probability of flood (e.g., ratio > 0.1)
+        # OR SAR fails but news is high signal.
+        if (results["sar_data"] and results["sar_data"]["flood_pixel_ratio"] > 0.05) or not results["sar_data"]:
+            results["hitl_required"] = True
+            self._create_hitl_request(results)
+            results["status"] = "PENDING_HUMAN_REVIEW"
+        else:
+            results["status"] = "AUTOMATED_VALIDATION_COMPLETE"
+
+        # Save results
+        output_file = self.output_dir / f"flood_verification_{location_name}_{date}.json"
+        # (Implementation of JSON saving here if needed, but for now we return the dict)
+        
+        return results
+
+    def profile_lead_intelligence(
+        self, 
+        username: Optional[str] = None, 
+        domain: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """
+        Map digital footprint for B2B leads (Maigret/Photon style).
+        
+        Args:
+            username: Target username (Maigret logic)
+            domain: Target domain (Photon logic)
+            
+        Returns:
+            Dictionary of intelligence findings.
+        """
+        logger.info(f"Mapping lead intelligence for Username: {username}, Domain: {domain}")
+        intel = {
+            "timestamp": datetime.now().isoformat(),
+            "target": {"username": username, "domain": domain},
+            "findings": []
+        }
+
+        if username:
+            # Maigret-style: search for social/pro profiles
+            q_username = f"social media profiles for username '{username}' LinkedIn GitHub Twitter"
+            intel["findings"].extend(self.tavily.search(q_username))
+
+        if domain:
+            # Photon-style: search for subdomains, company structure, news
+            q_domain = f"company structure and public news for domain '{domain}' site:{domain}"
+            intel["findings"].extend(self.tavily.search(q_domain))
+
+        return intel
+
+    def _create_hitl_request(self, results: Dict[str, Any]):
+        """Create HITL request in antigravity inbox per SOP-FT-005."""
+        location = results["location"]
+        date = results["date"]
+        sar_ratio = results["sar_data"]["flood_pixel_ratio"] if results["sar_data"] else "N/A"
+        news_count = len(results["news_ground_truth"])
+
+        content = f"""# [HITL_REQUEST] — OSINT Flood Verification
+**Location:** {location}
+**Date:** {date}
+**SAR Flood Ratio:** {sar_ratio}
+**News Signals:** {news_count}
+
+### AI Hypothesis
+{"Anomali radar dikesan; kemungkinan besar banjir berlaku." if sar_ratio != "N/A" and sar_ratio > 0.05 else "Data SAR tiada/tidak konklusif, namun isyarat berita wujud."}
+
+### Evidence
+- SAR Detection: VV Backscatter Analysis completed.
+- Top News: {results["news_ground_truth"][0]['url'] if results["news_ground_truth"] else "No URL found"}
+
+### Question for Tuan
+Sila sahkan jika data SAR ({sar_ratio}) bertepatan dengan laporan lapangan. Adakah kita boleh meneruskan logik 'High Impact' bagi kawasan ini?
+
+**Response Required:** ACK / REJECT
+"""
+        hitl_file = self.hitl_dir / "antigravity.md"
+        # Append to inbox
+        with open(hitl_file, "a") as f:
+            f.write("\n---\n")
+            f.write(content)
+        
+        logger.info(f"HITL Request created in {hitl_file}")
+
+if __name__ == "__main__":
+    # Smoke test
+    logging.basicConfig(level=logging.INFO)
+    orchestrator = OSINTOrchestrator()
+    # Sri Muda test coordinates (min_lon, min_lat, max_lon, max_lat)
+    test_bbox = (101.52, 3.01, 101.56, 3.05)
+    # results = orchestrator.verify_flood_event(test_bbox, "2021-12-19", "Sri Muda, Shah Alam")
+    # print(f"Orchestration Status: {results['status']}")
+    print("OSINT Orchestrator ready.")

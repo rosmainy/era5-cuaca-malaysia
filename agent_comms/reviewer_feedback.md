@@ -1,27 +1,17 @@
-## Session 75 — Review for Implement Goldmine (Layer 6 Optimization)
+## Session 76 — OSINT Integration Plan
 
-**Overall Status:** ✅ APPROVED (PILOT SUCCESS)
+**Overall Status:** 🔄 ACTIVE (Option 3 Proceeding)
 
-**Files Reviewed:**
-- scripts/pipeline_doctor.py (Utility Score & SICA Trigger)
-- scripts/context_pruner.py (Context Engineering Tool)
-- TASK_BOARD.md (Metrics Update)
+**Strategy:** 
+Focus on "Beyond the Grid" capabilities. Moving from static ERA5 data to dynamic real-time OSINT validation.
 
-**✅ GOOD PRACTICES:**
-- **Objective Metrics:** The `@calculate_utility_score` function provides a data-driven way to measure system health, moving beyond simple "PASS/FAIL" checks.
-- **Self-Healing Foundation:** The `SICA_OPTIMIZATION_REQUIRED` trigger establishes the first autonomous loop for system self-improvement.
-- **Context Management:** `context_pruner.py` uses fuzzy matching (`difflib`) to identify redundant lessons, which is a practical implementation of Antonio Gulli's Context Engineering.
-- **Non-Breaking Changes:** The implementation was surgical and did not break existing diagnostics.
+**Changes:**
+1. **Removed:** ERA5 NetCDF 2021-2025 download task (Canceled — out of scope for real-time focus).
+2. **Primary Goal:** Implementation of `src/processing/osint_orchestrator.py`.
 
-**⚠️ ISSUES FOUND:**
+**Instructions for Junie:**
+- Use existing `src/data_sources/sentinel_1_fetcher.py`.
+- Apply `knowledge/30-engine/osint-operational-patterns.md`.
+- Implement `Photon` & `Maigret` integration for Layer 5 (Marketing Intelligence) and Layer 7 (Application Delivery).
 
-### Minor:
-1. **Utility Score Calculation:** The score currently relies on regex matching in `TASK_BOARD.md`. This is acceptable for now but could be more robust by reading raw test logs in the future.
-
-**RECOMMENDATION:**
-- ✅ **Approve and proceed.** The system is now technically "Self-Aware" of its own performance utility.
-- **Action:** Future sessions should use `scripts/context_pruner.py` to periodically clean up `tasks/lessons.md`.
-
-**Status:** SESSION 75 CLOSED ✅
-**Date:** 2026-04-08
-**Reviewer:** Gemini CLI (Reviewer)
+**Reviewer Note:** I will monitor the coordinate handling strictly to prevent (lat, lon) regressions.

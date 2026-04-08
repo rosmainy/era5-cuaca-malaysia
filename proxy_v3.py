@@ -26,11 +26,22 @@ class ProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def do_POST(self) -> None:
-        start_time = time.time()
+        # Latency Logging (Session 77 - SICA Optimization)
+        self.request_start = time.time()
         length = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(length))
 
         model_requested = body.get("model", "")
+        # Automatic context pruning for system messages (Layer 6 SICA)
+        system_msg = body.get("system", "")
+        if isinstance(system_msg, list):
+            system_msg = " ".join(s.get("text", "") for s in system_msg if isinstance(s, dict))
+        
+        # Max 2000 chars for system prompt to reduce latency
+        if len(system_msg) > 2000:
+            print(f"[SICA] Pruning system prompt from {len(system_msg)} to 2000 chars.")
+            system_msg = system_msg[:1000] + "... [Pruned by SICA] ..." + system_msg[-1000:]
+            
         print(f"\n[REQ] {model_requested} -> {TARGET_MODEL}")
 
         # Basic Anthropic to OpenAI Conversion
@@ -75,9 +86,6 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 elif text_parts:
                     openai_messages.append({"role": role, "content": " ".join(text_parts)})
 
-        system_msg = body.get("system", "")
-        if isinstance(system_msg, list):
-            system_msg = " ".join(s.get("text", "") for s in system_msg if isinstance(s, dict))
         if system_msg: openai_messages.insert(0, {"role": "system", "content": system_msg})
 
         openai_body = {
@@ -112,8 +120,12 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 resp = urllib.request.urlopen(req, context=ctx, timeout=180) # Increased timeout for Trinity
                 result = json.loads(resp.read())
                 
-                elapsed = time.time() - start_time
+                elapsed = time.time() - self.request_start
                 print(f" DONE ({elapsed:.2f}s)")
+
+                # SICA Latency Guard: Log extreme latency (> 60s)
+                if elapsed > 60:
+                    print(f"[SICA_ALERT] High Latency detected: {elapsed:.2f}s. Model {TARGET_MODEL} optimization recommended.")
 
                 choice = result["choices"][0]
                 message = choice.get("message", {})

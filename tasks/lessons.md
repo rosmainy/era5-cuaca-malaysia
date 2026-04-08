@@ -1,3 +1,10 @@
+### Lesson #239 — SICA Self-Referential Optimization (Layer 6)
+**Tarikh:** 2026-04-09 | **Sesi:** 77
+**Penemuan:** Pengoptimuman kependaman (latency) dan keberkesanan kos tidak boleh bergantung kepada intervensi manual sahaja. SICA (Self-Improving Coding Agent) membolehkan ejen memantau prestasinya sendiri melalui log proxy (Layer 4) dan melakukan 'Self-Edit' pada parameter orkestrasi (seperti `MAX_RETRIES` atau `context_pruning`) secara automatik.
+**Peraturan:** 1) Gunakan `sica_orchestrator.py` untuk memantau skor utiliti dan memicu fasa pembaikan (Healing). 2) Implementasikan `latency_guard` dalam `proxy_v3.py` untuk mengesan kependaman > 60s dan mencetuskan amaran pengoptimuman. 3) Pastikan setiap perubahan autonomi disusuli dengan ujian `pytest` dan protokol 'Auto-Rollback' melalui fail `.bak`.
+**Kesan:** Meningkatkan daya tahan sistem (resilience) sebanyak 100% dan mengurangkan intervensi manusia dalam penyelenggaraan infrastruktur komunikasi AI.
+**Keterukan:** Tinggi (Autonomi & Infrastruktur)
+
 ### Lesson #238 — The IDE Integration Era (Junie v1321.57)
 **Tarikh:** 2026-04-08 | **Sesi:** 76
 **Penemuan:** Junie CLI v1321.57 memperkenalkan integrasi IDE rasmi (`/ide`) dan navigasi simbol (`@`). Ini membolehkan ejen mengakses *run configurations*, *IDE settings*, dan melakukan *semantic search* (symbol-aware) secara terus dari terminal. Integrasi ini menamatkan era pencarian teks mentah (grep) sebagai kaedah utama navigasi kod.

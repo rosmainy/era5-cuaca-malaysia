@@ -1,10 +1,23 @@
 ---
-**Last Updated:** 2026-04-08 (Session 73 — DONE)
-**Lessons:** 234
-**Vault Files:** 142
+**Last Updated:** 2026-04-08 (Session 74 — DONE)
+**Lessons:** 236
+**Vault Files:** 143
 **Tests Status:** 169/169 (169P) — Environment Stable ✅
 
-### Session 73: Option 3 — Agentic Design Patterns Research 🧠
+
+### [SESSION 74] — Goldmine Analysis: Agentic Design Patterns (Learning & Adaptation)
+- **Status:** ✅ DONE
+- **Updated:** 2026-04-08
+- **Sprint Goal:** Menganalisis kandungan PDF 'Agentic Design Patterns' (Antonio Gulli) untuk mencari 'Gold Nuggets' berkaitan Layer 6 (Self-Improvement).
+- **Assignee:** Builder B (Junie)
+- **Exit Criteria:**
+    - [x] Carian web/analisis kandungan PDF Antonio Gulli berkaitan Chapter 9.
+    - [x] Mengenal pasti 'Gold Nuggets' (SICA, Context Engineering, Utility Score).
+    - [x] Perbandingan dengan 7-Layer Architecture FalakTech.
+    - [x] Pembangunan dokumentasi di `knowledge/00-inbox/gold-nuggets-agentic-design-patterns.md`.
+- **Impact:** Layer 6 Maturity +30%, Autonomous Learning Framework.
+
+### [SESSION 73] — Option 3 — Agentic Design Patterns Research 🧠
 - **Status:** ✅ DONE
 - **Updated:** 2026-04-08
 - **Sprint Goal:** Memetakan arsitektur 7-layer menggunakan simbol '@', melakukan carian mendalam corak Antonio Gulli, dan membina SOP perbandingan.
@@ -131,14 +144,14 @@
 **Training Mode:** ACTIVE — "Train Junie sentiasa upgrading"
 
 ### 🎓 JUNIE TRAINING TRACKER
-| Pillar | Now | Target S50 | Target S60 |
-|--------|-----|------------|------------|
-| RAG | 70% | 60% | 75% |
-| Memory | 45% | 70% | 80% |
-| Prompt Eng | 80% | 90% | 95% |
-| Orchestration | 90% | 95% | 98% |
-| **Overall** | **~82%** | **76%** | **85%** |
-| Acting Lead | 97% | 98% | 99% |
+ Pillar | Now | Target S50 | Target S60 |
+--------|-----|------------|------------|
+ RAG | 70% | 60% | 75% |
+ Memory | 45% | 70% | 80% |
+ Prompt Eng | 80% | 90% | 95% |
+ Orchestration | 90% | 95% | 98% |
+ **Overall** | **~82%** | **76%** | **85%** |
+ Acting Lead | 97% | 98% | 99% |
 
 **Next eval:** Session 53
 **Philosophy:** DISCOVER→CAPTURE→CURATE→APPLY→MEASURE→UPGRADE
@@ -147,17 +160,17 @@
 Vision confirmed: 2026-04-01
 Status: DOCUMENTED — implement Session 44-45
 
-| Upgrade | Impact | Session | Status |
-| :--- | :--- | :--- | :--- |
-| GitHub Actions | Orchestration +20% | 44A | ✅ DONE |
-| Git hooks | Orchestration +5% | 44B | ✅ DONE |
-| pytest watcher | Orchestration +5% | 44C | ✅ DONE |
-| FAISS RAG | RAG +25% | 45A | ✅ DONE |
-| Eval framework | Measurement | 45B-C | ✅ DONE |
-| Inbox watcher | Automation | 46A | ✅ DONE |
-| Obsidian API | RAG +10% | 48A | ✅ DONE |
-| Hybrid RAG | RAG +15% | 48B | ✅ DONE |
-| YOLO Matrix | Autonomy | 47C | ✅ DONE |
-| Abstract CLI | Speed + Memory | 52B | ✅ DONE |
-| Triple-Hybrid RAG | RAG +15% | 63 | ✅ DONE |
-| GSD Pilot v1.0 | Autonomy +10% | 63 | ✅ DONE |
+ Upgrade | Impact | Session | Status |
+ :--- | :--- | :--- | :--- |
+ GitHub Actions | Orchestration +20% | 44A | ✅ DONE |
+ Git hooks | Orchestration +5% | 44B | ✅ DONE |
+ pytest watcher | Orchestration +5% | 44C | ✅ DONE |
+ FAISS RAG | RAG +25% | 45A | ✅ DONE |
+ Eval framework | Measurement | 45B-C | ✅ DONE |
+ Inbox watcher | Automation | 46A | ✅ DONE |
+ Obsidian API | RAG +10% | 48A | ✅ DONE |
+ Hybrid RAG | RAG +15% | 48B | ✅ DONE |
+ YOLO Matrix | Autonomy | 47C | ✅ DONE |
+ Abstract CLI | Speed + Memory | 52B | ✅ DONE |
+ Triple-Hybrid RAG | RAG +15% | 63 | ✅ DONE |
+ GSD Pilot v1.0 | Autonomy +10% | 63 | ✅ DONE |

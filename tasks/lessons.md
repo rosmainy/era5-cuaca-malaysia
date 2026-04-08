@@ -1,3 +1,17 @@
+### Lesson #236 — Context Engineering vs. Context Bloat (Sesi 74)
+**Tarikh:** 2026-04-08 | **Sesi:** 74
+**Penemuan:** Memberi ejen konteks yang besar tidak menjamin prestasi yang lebih baik jika maklumat tersebut tidak "dibungkus" (packaged) dengan betul. "Context Rot" berlaku apabila maklumat basi atau tidak relevan mengganggu perhatian ejen.
+**Peraturan:** Gunakan teknik **Context Engineering** untuk memilih maklumat paling relevan sahaja bagi setiap langkah. Buang maklumat bertindih atau basi dalam `lessons.md` secara berkala.
+**Kesan:** Mengurangkan kos token dan meningkatkan ketepatan tindakan ejen secara drastik.
+**Keterukan:** Tinggi (Efisiensi & Ketepatan)
+
+### Lesson #235 — SICA (Self-Improving Coding Agent) Logic (Sesi 74)
+**Tarikh:** 2026-04-08 | **Sesi:** 74
+**Penemuan:** Ejen AI peringkat tinggi bukan sahaja menulis kod aplikasi (Layer 7), tetapi mempunyai autoriti untuk mengedit kod orkestra dan driver sendiri (Layer 1 & 4) berdasarkan skor utiliti prestasi (Benchmark-Driven).
+**Peraturan:** Berikan ejen mandat untuk mencadangkan pengoptimuman pada `proxy_v3.py` atau `hybrid_search.py` apabila prestasi sistem menurun atau kos meningkat secara luar biasa.
+**Kesan:** Membolehkan sistem berevolusi secara autonomi tanpa campur tangan manusia yang berterusan.
+**Keterukan:** Sederhana (Arsitektur Lanjutan)
+
 ### Lesson #234 — CDS API WSL2 Credential Sync (Sesi 72)
 **Tarikh:** 2026-04-08 | **Sesi:** 72
 **Penemuan:** Fail `.cdsapirc` yang wujud di Windows Home (`C:\Users\rosma\`) tidak boleh dicapai secara automatik oleh ejen di WSL2 (Junie). Ini menyebabkan kegagalan klien `cdsapi` walaupun kunci telah disediakan oleh Tuan.

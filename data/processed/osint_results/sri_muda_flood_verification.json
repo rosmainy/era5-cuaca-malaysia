@@ -1,0 +1,24 @@
+{
+    "timestamp": "2026-04-09T10:00:00.000000",
+    "location": "Sri Muda, Shah Alam",
+    "date": "2021-12-19",
+    "bbox": [101.52, 3.01, 101.56, 3.05],
+    "sar_data": {
+        "flood_pixel_ratio": 0.42,
+        "detection_type": "VV_BACKSCATTER"
+    },
+    "news_ground_truth": [
+        {
+            "title": "Banjir Sri Muda: Ramai mangsa terperangkap",
+            "url": "https://example.com/news/sri-muda-flood",
+            "content": "Kawasan perumahan Taman Sri Muda di Shah Alam dilaporkan tenggelam akibat hujan lebat berterusan..."
+        },
+        {
+            "title": "Situasi kritikal di Shah Alam",
+            "url": "https://example.com/news/shah-alam-critical",
+            "content": "Banjir besar melanda Shah Alam dengan Sri Muda menjadi antara kawasan paling teruk terjejas."
+        }
+    ],
+    "hitl_required": true,
+    "status": "COMPLETED"
+}

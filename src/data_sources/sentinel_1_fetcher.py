@@ -30,7 +30,11 @@ try:
     )
 except ImportError:
     # Fallback for environments without sentinelhub (e.g. CI/CD or bare WSL)
-    SHConfig = MagicMock if 'MagicMock' in globals() else object
+    class SHConfig:
+        def __init__(self):
+            self.sh_client_id = None
+            self.sh_client_secret = None
+
     SentinelHubRequest = object
     DataCollection = object
     BBox = object

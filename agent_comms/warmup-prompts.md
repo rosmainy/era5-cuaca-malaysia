@@ -55,13 +55,23 @@ TASK_BOARD.md
 agent_comms/builder_output.md
 THEN check your inbox: 4. agent_comms/inbox/claude-code.md
 
-FIRST ACTION: Obsidian Link Check + Pipeline Health
+FIRST ACTION: Obsidian Link Check
 
-Test 1 — REST API (with auth): python -c " import urllib.request, os from dotenv import load_dotenv load_dotenv() key = os.getenv('OBSIDIAN_API_KEY', '') req = urllib.request.Request('http://localhost:27123/vault/', headers={'Authorization': f'Bearer {key}'}) try: r = urllib.request.urlopen(req, timeout=5) print('Obsidian REST: CONNECTED') except Exception as e: print(f'Obsidian REST: FAILED - use direct file ({e})') "
+Test 1 — REST API (with auth):
+python -c "
+import urllib.request, os
+from dotenv import load_dotenv
+load_dotenv()
+key = os.getenv('OBSIDIAN_API_KEY', '')
+req = urllib.request.Request('http://localhost:27123/vault/', headers={'Authorization': f'Bearer {key}'})
+try:
+    r = urllib.request.urlopen(req, timeout=5)
+    print('Obsidian REST: CONNECTED')
+except Exception as e:
+    print(f'Obsidian REST: FAILED - use direct file ({e})')
+"
 
 Test 2 — Direct vault read: Read file: knowledge/10-agents/pipeline-v5-roles.md (first 20 lines)
-
-Test 3 — Pipeline Health (NEW Session 46+): python scripts/pipeline_doctor.py
 
 Reply with:
 
@@ -69,7 +79,6 @@ Role: Builder A — Utility Support (Pipeline v5.1)
 Sprint status: [from TASK_BOARD.md]
 Obsidian REST API: [CONNECTED/FAILED]
 Vault direct read: [CONNECTED/FAILED]
-Pipeline Health: [HEALTHY/WARNING/CRITICAL]
 Inbox: [X pending messages / empty]
 Ready: YES/NO
 Note: You are Utility Support. Focus on 1-2 minor tasks at a time (Unit Tests, Docs, Style fixes) to avoid HTTP 429 errors. Junie is the High-Stakes Architect for complex logic. Gemini reviews BOTH your code and Junie's code.

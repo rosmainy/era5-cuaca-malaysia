@@ -2,13 +2,15 @@ import json
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Optional, Any
+from typing import Dict, Optional, Any, List, Tuple
 
 import folium
+from folium.raster_layers import ImageOverlay
 from src.utils.constants import (
     MALAYSIA_CENTER,
     DEFAULT_ZOOM,
-    OUTPUT_DIR
+    OUTPUT_DIR,
+    MALAYSIA_BBOX
 )
 from src.processing.radar_processor import RadarProcessor
 
@@ -27,7 +29,7 @@ class MapGenerator:
         try:
             with open(geojson_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-            
+
             # Optimization: Precision reduction for coordinates
             # Level 4 is usually enough for web maps (~11m accuracy)
             import copy
@@ -60,9 +62,10 @@ class MapGenerator:
         return data
 
     def create_precipitation_map(
-        self, 
-        state_precip: Dict[str, float], 
-        title: str = "Radar Hujan Malaysia"
+        self,
+        state_precip: Dict[str, float],
+        title: str = "Radar Hujan Malaysia",
+        image_overlay: Optional[Dict[str, Any]] = None
     ) -> folium.Map:
         """
         Create a Folium map showing precipitation by state.
@@ -70,13 +73,14 @@ class MapGenerator:
         Args:
             state_precip: Dictionary mapping state names to precipitation in mm.
             title: Title for the map.
+            image_overlay: Optional dict with 'image_path' and 'bounds'.
 
         Returns:
             A folium.Map object.
         """
         import copy
         geojson_to_use = copy.deepcopy(self.geojson_data)
-        
+
         for feature in geojson_to_use['features']:
             state_name = feature['properties'].get('name')
             precip = state_precip.get(state_name, 0.0)
@@ -119,11 +123,85 @@ class MapGenerator:
             )
         ).add_to(m)
 
+        # Add image overlay if provided (e.g., ERA5 TIF or SAR image)
+        if image_overlay:
+            self._add_image_overlay(m, image_overlay)
+
         # Add Legend
         legend_html = self._create_legend_html(title)
         m.get_root().html.add_child(folium.Element(legend_html))
 
         return m
+
+    def _add_image_overlay(self, m: folium.Map, overlay_data: Dict[str, Any]) -> None:
+        """Add an image overlay to the map."""
+        import base64
+        image_path = Path(overlay_data.get('image_path'))
+        bounds = overlay_data.get('bounds') # [[lat_min, lon_min], [lat_max, lon_max]]
+        name = overlay_data.get('name', 'Satellite/ERA5 Overlay')
+        opacity = overlay_data.get('opacity', 0.6)
+
+        if not image_path.exists():
+            logger.warning(f"Overlay image not found: {image_path}")
+            return
+
+        try:
+            # If it's a TIF, we might need to convert it to PNG for display
+            # For now, assume we have a way to get a displayable image
+            # If it ends with .tif, we use a placeholder or log warning if not handled
+            display_path = image_path
+            if image_path.suffix.lower() in ['.tif', '.tiff']:
+                # Basic conversion to PNG for display if needed
+                # (Actual implementation would use rasterio/PIL)
+                logger.info(f"Converting TIFF {image_path.name} to displayable format...")
+                display_path = self._convert_tif_to_png(image_path)
+
+            with open(display_path, "rb") as f:
+                encoded = base64.b64encode(f.read()).decode()
+
+            data_url = f"data:image/png;base64,{encoded}"
+
+            ImageOverlay(
+                data_url,
+                bounds=bounds,
+                origin='upper',
+                opacity=opacity,
+                name=name,
+                interactive=True,
+                cross_origin=False,
+                zindex=1
+            ).add_to(m)
+
+            logger.info(f"Added image overlay: {name} from {display_path.name}")
+
+        except Exception as e:
+            logger.error(f"Failed to add image overlay: {e}")
+
+    def _convert_tif_to_png(self, tif_path: Path) -> Path:
+        """Simple TIFF to PNG conversion for visualization."""
+        import rasterio
+        import numpy as np
+        from PIL import Image
+
+        png_path = tif_path.with_suffix('.png')
+        if png_path.exists():
+            return png_path
+
+        try:
+            with rasterio.open(tif_path) as src:
+                data = src.read(1)
+                # Normalize data for visualization (0-255)
+                if data.max() > data.min():
+                    data_norm = ((data - data.min()) / (data.max() - data.min()) * 255).astype(np.uint8)
+                else:
+                    data_norm = np.zeros(data.shape, dtype=np.uint8)
+
+                img = Image.fromarray(data_norm)
+                img.save(png_path)
+                return png_path
+        except Exception as e:
+            logger.error(f"TIFF conversion failed: {e}")
+            return tif_path # Fallback (will likely fail in Folium if not PNG)
 
     def save_html(self, folium_map: folium.Map, output_path: Optional[Path] = None) -> Path:
         """

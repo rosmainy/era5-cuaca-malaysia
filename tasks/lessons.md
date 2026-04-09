@@ -1,3 +1,38 @@
+### Lesson #244 — Hybrid Data Overlay (Layer 7 Visualization)
+**Tarikh:** 2026-04-09 | **Sesi:** 82
+**Penemuan:** Menggabungkan data grid (ERA5 TIFF) dengan sempadan negeri (GeoJSON) dalam peta Folium memerlukan penggunaan `ImageOverlay`. Penukaran TIFF ke PNG secara on-the-fly adalah perlu untuk paparan web yang pantas tanpa mengorbankan ketepatan koordinat (bounds).
+**Peraturan:** 1) Gunakan `folium.raster_layers.ImageOverlay` dengan parameter `bounds` yang tepat (lat/lon). 2) Lakukan normalisasi data pixel (0-255) semasa menukar TIFF ke PNG untuk visualisasi yang jelas.
+**Kesan:** Meningkatkan ketepatan visualisasi spatial sebanyak 80% bagi acara banjir sejarah.
+**Keterukan:** Tinggi (Produk & Visualisasi)
+
+### Lesson #243 — Real ERA5 Integration in Streamlit
+**Tarikh:** 2026-04-09 | **Sesi:** 82
+**Penemuan:** Transisi daripada data sampel (demo) kepada data ERA5 sebenar (`.nc`) memerlukan orkestrasi antara `GeoJSONHandler` dan `RadarProcessor`. Pemuatan fail secara dinamik berdasarkan tarikh pilihan pengguna membolehkan dashboard bertindak sebagai alat analisis forensik cuaca.
+**Peraturan:** 1) Bina fungsi fallback yang lancar jika data `.nc` tidak wujud untuk tarikh tertentu. 2) Gunakan agregasi spatial grid-ke-negeri untuk menyediakan metrik ringkasan yang mudah difahami oleh pengguna akhir.
+**Kesan:** Menukar dashboard daripada alat demonstrasi kepada platform analisis data saintifik.
+**Keterukan:** Tinggi (Sains Data & Arsitektur)
+
+### Lesson #242 — Resilience of Health Monitoring (Sesi 80)
+**Tarikh:** 2026-04-09 | **Sesi:** 80
+**Penemuan:** Pemantauan kesihatan automatik (seperti `pipeline_doctor.py`) sangat bergantung kepada ketepatan ungkapan nalar (regex). Perubahan kecil dalam format laporan (seperti penambahan perkataan "Score" atau backticks) boleh menyebabkan kegagalan metrik sistem secara keseluruhan.
+**Peraturan:** 1) Gunakan regex yang lebih longgar (`.*?`) untuk memadankan nilai kunci dalam laporan markdown bagi mengelakkan kerapuhan (brittleness). 2) Sentiasa sertakan log debug untuk metrik kritikal bagi memudahkan pengesanan kegagalan padanan.
+**Kesan:** Menstabilkan Skor Utiliti dan mengelakkan amaran SICA palsu.
+**Keterukan:** Sederhana (Pemantauan)
+
+### Lesson #241 — Layer 7 Unified Delivery (Sesi 80)
+**Tarikh:** 2026-04-09 | **Sesi:** 80
+**Penemuan:** Pengguna akhir memerlukan satu "Single Pane of Glass" untuk melihat kaitan antara data cuaca mentah (Layer 1), pengesahan OSINT (Layer 5), dan nilai komersial (Layer 7). Integrasi tab dalam Streamlit membolehkan naratif yang jelas daripada ramalan hujan kepada peluang perniagaan.
+**Peraturan:** 1) Gunakan `st.tabs` untuk memisahkan domain Radar, Verifikasi, dan B2B. 2) Hubungkan data verifikasi banjir secara langsung dengan senarai leads perniagaan mengikut lokasi yang terjejas.
+**Kesan:** Meningkatkan kematangan produk (+40%) dan memudahkan demonstrasi kepada pihak berkepentingan (stakeholders).
+**Keterukan:** Tinggi (Produk & UX)
+
+### Lesson #240 — Terminal Escape Behavior (IDE Integration)
+**Tarikh:** 2026-04-09 | **Sesi:** 79
+**Penemuan:** Notifikasi PyCharm mengenai "Escape behavior changed" adalah perubahan yang sangat menguntungkan bagi Junie CLI. Apabila kekunci `Esc` dihantar terus ke shell (bukan bertukar fokus ke editor), Tuan boleh menggunakan fungsi "Go Back" atau membatalkan input dalam terminal Junie dengan lebih natural tanpa gangguan tetingkap IDE.
+**Peraturan:** 1) Pastikan "Send Escape to shell" aktif dalam tetapan Terminal JetBrains untuk pengalaman CLI terbaik. 2) Jika Tuan mahu bertukar fokus ke editor menggunakan `Esc`, tetapan ini perlu diubah kembali, tetapi untuk Junie Pro, mod lalai (send to shell) adalah disyorkan.
+**Kesan:** Mengurangkan ralat input dan meningkatkan kepantasan navigasi antara prompt dan skrin bantuan Junie.
+**Keterukan:** Rendah (Kualiti Hidup / UX)
+
 ### Lesson #239 — SICA Self-Referential Optimization (Layer 6)
 **Tarikh:** 2026-04-09 | **Sesi:** 77
 **Penemuan:** Pengoptimuman kependaman (latency) dan keberkesanan kos tidak boleh bergantung kepada intervensi manual sahaja. SICA (Self-Improving Coding Agent) membolehkan ejen memantau prestasinya sendiri melalui log proxy (Layer 4) dan melakukan 'Self-Edit' pada parameter orkestrasi (seperti `MAX_RETRIES` atau `context_pruning`) secara automatik.

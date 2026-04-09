@@ -294,7 +294,8 @@ class PipelineDoctor:
         dream_report = self.vault_inbox / "_dream_report.md"
         if dream_report.exists():
             content = dream_report.read_text(encoding="utf-8")
-            match = re.search(r"Vault Health: (\d+)/100", content)
+            # More robust match for **Vault Health Score:** `96/100` or similar
+            match = re.search(r"Vault Health.*?:.*?(\d+)/100", content)
             if match:
                 vault_health = int(match.group(1)) / 100
 

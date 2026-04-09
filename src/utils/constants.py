@@ -48,6 +48,9 @@ MALAYSIA_STATES = [
     "W.P. Labuan", "W.P. Putrajaya"
 ]
 
+# Mapping for state names to themselves (used for UI selection)
+STATE_NAMES = {name: name for name in MALAYSIA_STATES}
+
 # State codes (2-3 letter abbreviations)
 STATE_CODES = {
     "Johor": "JHR",

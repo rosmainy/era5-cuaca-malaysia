@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-09T01:35:39.510023`
+**Generated At:** `2026-04-09T16:16:48.422808`
 **Vault Health Score:** `96/100`
 
 ## 📊 Orientation Overview
@@ -26,6 +26,8 @@ status: dream-report
 - `strategic`: 3
 - `api`: 3
 - `ollama`: 3
+- `meta`: 2
+- `workflow`: 2
 - `power-up`: 2
 - `agent`: 2
 - `memory`: 2
@@ -41,8 +43,6 @@ status: dream-report
 - `autoresearch`: 2
 - `optimization`: 2
 - `patterns`: 2
-- `meta`: 2
-- `workflow`: 2
 - `agent-upgrade`: 2
 - `nvidia`: 2
 - `cloud`: 2
@@ -112,13 +112,13 @@ status: dream-report
 ## 📋 Ranked File Signals (Top 10)
 | File | Score | Words | Days Stale | Actionable |
 | :--- | :---: | :---: | :---: | :---: |
-| claude-code-leak-architecture.md | 0.90 | 387 | 6 | ✅ |
+| claude-code-leak-architecture.md | 0.80 | 387 | 7 | ✅ |
 | enterprise-agent-typology-analysis.md | 0.40 | 501 | 2 | ❌ |
 | osint-intelligence-brief-logistics-insurance.md | 0.40 | 528 | 1 | ❌ |
 | trinity-vs-gemini3.1.md | 0.40 | 549 | 2 | ❌ |
 | agent-role-mapping-v6.md | 0.30 | 254 | 2 | ❌ |
 | benchmark-nemotron-vs-step35.md | 0.30 | 961 | 18 | ❌ |
-| claude-leak-part2.md | 0.30 | 340 | 6 | ❌ |
-| falaktech-ai-os-vision.md | 0.30 | 1210 | 7 | ❌ |
+| falaktech-ai-os-vision.md | 0.30 | 1210 | 8 | ❌ |
 | gold-nuggets-agentic-design-patterns.md | 0.30 | 385 | 0 | ❌ |
 | junie-cli-complete-skill-inventory.md | 0.30 | 2130 | 8 | ❌ |
+| junie-cli-deep-research.md | 0.30 | 1203 | 8 | ❌ |

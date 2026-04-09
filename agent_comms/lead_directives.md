@@ -1,3 +1,19 @@
+# LEAD DIRECTIVES — Session 83 🚀
+## Meta
+- Sprint: Session 83 — Real-time Production & Automated Reporting
+- Status: 🚀 ACTIVE
+- Strategy: Transisi dari data sejarah kepada kitaran harian ERA5 & pelaporan automatik.
+- Executor: Junie (Acting Lead 95%)
+- Reviewer: Gemini (Reviewer)
+
+## Objectives
+1. **Data Production:** Menetapkan corak muat turun harian ERA5 untuk Malaysia (L1).
+2. **Email Automation:** Membina `src/utils/report_mailer.py` untuk amaran harian (L7).
+3. **Credential Guard:** Memuktamadkan penyelarasan `.env` antara Windows/WSL2 (L0).
+4. **RAG Audit:** Menilai semula ketepatan Triple-Hybrid RAG dengan data masa nyata.
+
+---
+
 # LEAD DIRECTIVES — Session 82 🌊
 ## Meta
 - Sprint: Session 82 — ERA5 Live Dashboard & Sri Muda Visualization

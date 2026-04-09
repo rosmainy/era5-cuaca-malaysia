@@ -17,24 +17,46 @@ class AsyncMemoryGuardrail:
     """Monitor memory usage during asynchronous operations."""
     
     @staticmethod
-    def check_memory(threshold_mb: int = 500):
-        """Check if current process memory usage exceeds threshold."""
+    def check_memory(threshold_mb: int = 500, label: str = "Process"):
+        """Check if current process memory usage exceeds threshold.
+        
+        Args:
+            threshold_mb: Maximum allowed memory in MB.
+            label: Label for logging (e.g., "NetCDF Task").
+        """
         process = psutil.Process(os.getpid())
         mem_mb = process.memory_info().rss / (1024 * 1024)
+        
+        # Log every time memory is over 50% of threshold
+        if mem_mb > (threshold_mb * 0.5):
+            logger.info(f"📊 [{label}] Current memory usage: {mem_mb:.2f} MB / {threshold_mb} MB")
+
         if mem_mb > threshold_mb:
-            logger.warning(f"⚠️ [MEMORY-GUARDRAIL] High memory usage: {mem_mb:.2f} MB")
+            logger.warning(f"⚠️ [MEMORY-GUARDRAIL] High memory usage for {label}: {mem_mb:.2f} MB / {threshold_mb} MB")
             return False
         return True
 
-def async_memory_guard(threshold_mb: int = 500):
-    """Decorator to apply memory guardrail to async functions."""
+def async_memory_guard(threshold_mb: int = 500, label: str = "Async Task"):
+    """Decorator to apply memory guardrail to async functions.
+    
+    Special consideration for NetCDF data processing (usually requires > 1GB).
+    """
     def decorator(func: Callable[..., Coroutine[Any, Any, Any]]):
         @functools.wraps(func)
         async def wrapper(*args, **kwargs):
-            if not AsyncMemoryGuardrail.check_memory(threshold_mb):
-                logger.info(f"[MEMORY-GUARDRAIL] Throttling async task {func.__name__} due to memory pressure.")
+            # Check if processing NetCDF (heuristic)
+            is_netcdf = any(".nc" in str(arg) for arg in args) or any(".nc" in str(val) for val in kwargs.values())
+            effective_threshold = threshold_mb * 2 if is_netcdf else threshold_mb
+            effective_label = f"{label} (NetCDF-Heavy)" if is_netcdf else label
+
+            if not AsyncMemoryGuardrail.check_memory(effective_threshold, effective_label):
+                logger.info(f"[MEMORY-GUARDRAIL] Throttling {effective_label} {func.__name__} due to memory pressure.")
                 # Force a small sleep to allow GC or other tasks to finish
                 await asyncio.sleep(1)
+                # Retry once after sleep
+                if not AsyncMemoryGuardrail.check_memory(effective_threshold, effective_label):
+                     logger.error(f"🚨 [MEMORY-GUARDRAIL] CRITICAL: Memory threshold exceeded for {effective_label}. Execution risk.")
+                     # In strict mode, we could raise an error here.
             
             return await func(*args, **kwargs)
         return wrapper

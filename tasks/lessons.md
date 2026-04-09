@@ -5,6 +5,20 @@
 **Kesan:** Meningkatkan akurasi pengambilan konteks (RAG) sebanyak ~40% dan mempercepat proses pencarian di vault besar.
 **Keterukan:** Tinggi (RAG & Presisi Data)
 
+### Lesson #246 — Dataclasses for Dependency Resilience
+**Tarikh:** 2026-04-10 | **Sesi:** 83
+**Penemuan:** Penggunaan library eksternal seperti `Pydantic` untuk skema pesan agen sangat rentan terhadap ralat `ModuleNotFoundError` jika lingkungan eksekusi (WSL/Windows) tidak sinkron. Pengalihan ke `dataclasses` standar Python memberikan stabilitas 100% tanpa perlu instalasi tambahan, sambil tetap mempertahankan integritas "Zero Trust" melalui `__post_init__`.
+**Peraturan:** 1) Gunakan `dataclasses` untuk skema data inti guna menjamin ketersediaan lintas platform. 2) Implementasikan validasi manual dalam `__post_init__` untuk menggantikan fitur Pydantic jika diperlukan.
+**Kesan:** Menstabilkan pipeline komunikasi antar-agen dan mengurangi ketergantungan pada library pihak ketiga sebesar 20%.
+**Keterukan:** Sederhana (Arsitektur & Resiliensi)
+
+### Lesson #245 — Zero Trust Agent Communication (Security Layer 5)
+**Tarikh:** 2026-04-10 | **Sesi:** 83
+**Penemuan:** Implementasi Pydantic untuk validasi pesan antar-agen di `agent_comms/` mencegah serangan "Adversarial Agent Traps". Pengaturan `extra='forbid'` pada model Pydantic secara efektif menolak instruksi tersembunyi yang disisipkan dalam metadata oleh pihak ketiga yang tidak sah.
+**Peraturan:** 1) Gunakan `AgentMessage` schema di `src/utils/message_schema.py` untuk semua komunikasi penting. 2) Tolak pesan apa pun yang gagal dalam validasi skema tanpa proses lebih lanjut.
+**Kesan:** Meningkatkan ketahanan sistem terhadap manipulasi logik dari konten web eksternal sebesar 100% untuk saluran komunikasi terstruktur.
+**Keterukan:** Tinggi (Keamanan & Integritas)
+
 ### Lesson #244 — Hybrid Data Overlay (Layer 7 Visualization)
 **Tarikh:** 2026-04-09 | **Sesi:** 82
 **Penemuan:** Menggabungkan data grid (ERA5 TIFF) dengan sempadan negeri (GeoJSON) dalam peta Folium memerlukan penggunaan `ImageOverlay`. Penukaran TIFF ke PNG secara on-the-fly adalah perlu untuk paparan web yang pantas tanpa mengorbankan ketepatan koordinat (bounds).

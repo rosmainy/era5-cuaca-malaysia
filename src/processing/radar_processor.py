@@ -150,11 +150,16 @@ class RadarProcessor:
         logger.info(f"Data range: {float(tp_mm.min()):.3f} to {float(tp_mm.max()):.3f} mm")
         logger.info(f"Dimensions: {list(tp_mm.dims)}")
 
-        # If time dimension exists, aggregate over time to get temporal average
-        if 'time' in tp_mm.dims:
-            logger.info("Averaging over time dimension")
-            tp_mm = tp_mm.mean(dim='time')
-            logger.info(f"After time averaging - shape: {tp_mm.shape}")
+        # If any dimensions other than latitude/longitude exist, average them (e.g., time, valid_time, number)
+        spatial_dims = {'latitude', 'longitude'}
+        reduce_dims = [d for d in tp_mm.dims if d not in spatial_dims]
+        
+        if reduce_dims:
+            logger.info(f"Reducing dimensions: {reduce_dims}")
+            # Use sum() for precipitation to get Total Daily Accumulation (mm/day)
+            # ERA5 'tp' in hourly steps is the amount accumulated over that hour.
+            tp_mm = tp_mm.sum(dim=reduce_dims)
+            logger.info(f"After reduction (sum) - shape: {tp_mm.shape}")
 
         # Get coordinate arrays (2D after time processing)
         lats = tp_mm.latitude.values

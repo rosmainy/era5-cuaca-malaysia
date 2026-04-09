@@ -363,6 +363,33 @@ def create_export_options(precipitation: dict[str, float], selected_date: date) 
         )
 
 
+def create_automated_reports_panel() -> None:
+    """Create panel for automated daily reports."""
+    st.header("📋 Laporan Automatik (Layer 7)")
+    st.markdown("---")
+    
+    reports_dir = Path("reports/daily")
+    if not reports_dir.exists():
+        st.info("Tiada laporan automatik ditemui.")
+        return
+        
+    report_files = sorted(list(reports_dir.glob("*.md")), reverse=True)
+    if not report_files:
+        st.info("Sistem belum menjana sebarang laporan harian.")
+        return
+        
+    selected_report = st.selectbox(
+        "Pilih Laporan Harian:", 
+        options=report_files, 
+        format_func=lambda x: x.name.replace("weather_summary_", "").replace(".md", "")
+    )
+    
+    if selected_report:
+        with open(selected_report, "r", encoding="utf-8") as f:
+            content = f.read()
+            st.markdown(content)
+
+
 def create_osint_panel() -> None:
     """Create panel for OSINT flood verification."""
     st.header("📡 Pengesahan Banjir (OSINT)")
@@ -573,11 +600,12 @@ def main() -> None:
     st.markdown("---")
 
     # Tabs
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "Radar Hujan", 
         "Pengesahan Banjir (OSINT)", 
         "Peluang Perniagaan (B2B)",
-        "Analisis Sri Muda (2021)"
+        "Analisis Sri Muda (2021)",
+        "Laporan Automatik (L7)"
     ])
 
     # Get user selections
@@ -658,6 +686,9 @@ def main() -> None:
         
     with tab4:
         create_sri_muda_panel()
+
+    with tab5:
+        create_automated_reports_panel()
 
     # Footer
     st.markdown("---")

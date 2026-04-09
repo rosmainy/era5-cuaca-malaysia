@@ -8,6 +8,7 @@ from typing import List, Dict, Any, Optional
 from rank_bm25 import BM25Okapi
 from src.utils.faiss_vault_search import FaissVaultSearch
 from src.utils.obsidian_search import ObsidianVaultSearch
+from src.utils.vault_api import VaultApiClient
 
 logger = logging.getLogger(__name__)
 
@@ -59,12 +60,18 @@ class HybridVaultSearch:
             except Exception as e:
                 logger.warning(f"Failed to load BM25 index: {e}")
 
-        # Obsidian REST search
+        # Obsidian REST search & Client
+        self._vault_client = VaultApiClient(base_url=obsidian_base_url)
         self._obsidian = ObsidianVaultSearch(base_url=obsidian_base_url)
-        if self._obsidian.is_available():
-            logger.info("Obsidian REST API connected successfully")
+        
+        if self._vault_client.is_available():
+            logger.info("Obsidian REST API connected successfully (Precision Boost ACTIVE)")
         else:
             logger.info("Obsidian REST API is currently offline (fallback to FAISS+BM25)")
+
+    def get_content(self, path: str) -> Optional[str]:
+        """Fetch content for a result, preferring live Obsidian API for precision."""
+        return self._vault_client.get_file_content(path)
 
     def search(
         self, query: str, top_k: int = 5, method: str = "hybrid", weights: Optional[Dict[str, float]] = None

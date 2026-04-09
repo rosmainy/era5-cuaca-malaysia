@@ -46,55 +46,87 @@ class VaultApiClient:
         the file directly from the local filesystem.
 
         Args:
-            filepath: The relative path to the file within the vault.
+            filepath: The relative path to the file. Can include 'knowledge/' prefix.
 
         Returns:
             The content of the file as a string, or None if it cannot be retrieved.
         """
-        # Ensure filepath doesn't start with / for API
+        # Normalize path: Obsidian API expects paths relative to vault root.
+        # If path starts with 'knowledge/', remove it for the API call.
         api_filepath = filepath.lstrip("/")
+        if api_filepath.startswith("knowledge/"):
+            api_filepath = api_filepath[len("knowledge/"):]
+        
         url = f"{self.base_url}/vault/{api_filepath}"
         
         try:
             if self.token:
                 response = requests.get(url, headers=self._get_headers(), timeout=5)
                 if response.status_code == 200:
-                    logger.info(f"Successfully retrieved {filepath} via API.")
+                    logger.info(f"Successfully retrieved {api_filepath} via API.")
                     return response.text
                 else:
-                    logger.warning(f"API returned status {response.status_code} for {filepath}.")
+                    logger.warning(f"API returned status {response.status_code} for {api_filepath}.")
             else:
                 logger.debug("Skipping API call due to missing token.")
         except requests.RequestException as e:
-            logger.error(f"API Connection Error for {filepath}: {e}")
+            logger.error(f"API Connection Error for {api_filepath}: {e}")
 
-        # Fallback to local file read
-        return self._fallback_read(filepath)
+        # Fallback to local file read (using the normalized path)
+        return self._fallback_read(api_filepath)
 
-    def search_vault(self, query: str) -> List[Dict[str, Any]]:
-        """Searches the vault using the Obsidian search API.
+    def search_vault(self, query: str, top_k: int = 10) -> List[Dict[str, Any]]:
+        """Searches the vault using the Obsidian fuzzy search API (simple).
 
         Args:
             query: The search query string.
+            top_k: Number of results to return.
 
         Returns:
             A list of search results. Returns an empty list on failure.
+            Format: [{"path": "...", "score": 12.3, "context": "..."}, ...]
         """
-        url = f"{self.base_url}/search/"
+        # Using the discovered simple search endpoint: POST /search/simple/?query=...
+        url = f"{self.base_url}/search/simple/"
         params = {"query": query}
         
         try:
             if self.token:
-                response = requests.get(url, headers=self._get_headers(), params=params, timeout=10)
+                # Local REST API documentation recommends POST for fuzzy search
+                response = requests.post(url, headers=self._get_headers(), params=params, timeout=10)
                 if response.status_code == 200:
-                    return response.json()
+                    results = response.json()
+                    processed = []
+                    for i, res in enumerate(results[:top_k]):
+                        processed.append({
+                            "path": res.get("filename", ""),
+                            "name": os.path.basename(res.get("filename", "")),
+                            "score": res.get("score", 1.0 / (i + 1)),
+                            "rank": i,
+                            "context": res.get("context", ""),
+                            "source": "obsidian_rest"
+                        })
+                    return processed
                 else:
-                    logger.warning(f"Search API returned status {response.status_code}.")
+                    logger.warning(f"Search API returned status {response.status_code}: {response.text}")
         except requests.RequestException as e:
             logger.error(f"Search API Connection Error: {e}")
             
-        logger.info("Search API unavailable. No local fallback implemented for complex search.")
         return []
+
+    def is_available(self) -> bool:
+        """Checks if the Obsidian REST API is reachable and authenticated.
+
+        Returns:
+            True if the API is available, False otherwise.
+        """
+        if not self.token:
+            return False
+        try:
+            response = requests.get(f"{self.base_url}/", headers=self._get_headers(), timeout=3)
+            return response.status_code == 200
+        except requests.RequestException:
+            return False
 
     def _fallback_read(self, filepath: str) -> Optional[str]:
         """Reads a file directly from the local filesystem as a fallback.

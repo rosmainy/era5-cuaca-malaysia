@@ -21,6 +21,8 @@ try:
 except ImportError:
     HAS_YAML = False
 
+from src.utils.vault_api import VaultApiClient
+
 VAULT_PATH = Path("knowledge")
 OBSIDIAN_REST_URL = "http://127.0.0.1:27123"
 
@@ -31,22 +33,8 @@ class VaultReader:
     Provides static methods for accessing the knowledge vault.
     Supports local file read with optional REST API fallback for warm-up.
     """
-
-    @staticmethod
-    def _get_api_key() -> Optional[str]:
-        """Get Obsidian API key from environment or .env file."""
-        api_key = os.environ.get("OBSIDIAN_API_KEY")
-        if not api_key:
-            try:
-                env_path = Path(".env")
-                if env_path.exists():
-                    with open(env_path, "r") as f:
-                        for line in f:
-                            if line.strip().startswith("OBSIDIAN_API_KEY="):
-                                return line.strip().split("=", 1)[1].strip('"').strip("'")
-            except Exception:
-                pass
-        return api_key
+    
+    _client = VaultApiClient(base_url=OBSIDIAN_REST_URL)
 
     @staticmethod
     def _rest_get(path: str) -> Optional[str]:
@@ -56,24 +44,9 @@ class VaultReader:
             path: Vault relative path (e.g., "30-engine/pipeline-v2-6.md")
             
         Returns:
-            File content as string, or None on failure (3s timeout).
+            File content as string, or None on failure.
         """
-        api_key = VaultReader._get_api_key()
-        if not api_key:
-            return None
-
-        url = f"{OBSIDIAN_REST_URL}/vault/{path.lstrip('/')}"
-        req = urllib.request.Request(
-            url,
-            headers={"Authorization": f"Bearer {api_key}"}
-        )
-
-        try:
-            with urllib.request.urlopen(req, timeout=3) as response:
-                return response.read().decode("utf-8")
-        except Exception:
-            # Silent fallback per architecture
-            return None
+        return VaultReader._client.get_file_content(path)
 
     @staticmethod
     def read_note(filename: str, prefer_rest: bool = False) -> Dict[str, Any]:
@@ -178,18 +151,28 @@ class VaultReader:
         return sorted(notes)
 
     @staticmethod
-    def search_notes(query: str) -> List[str]:
+    def search_notes(query: str, use_api: bool = True) -> List[str]:
         """Search vault notes by keyword.
 
         Args:
             query: Search term (case-insensitive)
+            use_api: Use Obsidian Search API for better results (Precision Boost)
 
         Returns:
             List of matching note filenames (relative paths, no .md)
-
-        Note:
-            Searches entire vault recursively. May be slow on large vaults.
         """
+        if use_api and VaultReader._client.is_available():
+            results = VaultReader._client.search_vault(query)
+            # Normalize results to match the local search format (relative paths without .md)
+            processed = []
+            for r in results:
+                path = r["path"]
+                if path.endswith(".md"):
+                    path = path[:-3]
+                processed.append(path)
+            return sorted(set(processed))
+
+        # Local fallback search (slower)
         results = []
         query_lower = query.lower()
 

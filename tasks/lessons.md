@@ -1,3 +1,10 @@
+### Lesson #248 — ERA5 Automated Production Pipeline (Layer 7)
+**Tarikh:** 2026-04-10 | **Sesi:** 83
+**Penemuan:** Mengautomasikan sintesis data cuaca (ERA5) dengan bukti lapangan (OSINT) memerlukan orkestrator pusat (`ProductionOrchestrator`) yang mampu mengendalikan perbezaan format tarikh dan ketersediaan data secara asinkronus. Integrasi laporan Markdown secara dinamik dalam Dashboard Streamlit membolehkan penyampaian Layer 7 yang "audit-ready" bagi pengguna akhir.
+**Peraturan:** 1) Gunakan `ProductionOrchestrator` untuk menyelaraskan `RadarProcessor` dan `OSINTOrchestrator`. 2) Pastikan wujud mekanisme fallback jika data verifikasi OSINT belum tersedia untuk tarikh tertentu. 3) Simpan laporan harian dalam struktur folder `reports/daily/` yang teratur.
+**Kesan:** Menukar dashboard daripada alat visualisasi statik kepada sistem amaran awal yang proaktif dengan bukti verifikasi automatik.
+**Keterukan:** Tinggi (Produk & Automasi)
+
 ### Lesson #245 — RAG Precision Boost (Obsidian REST API Integration)
 **Tarikh:** 2026-04-10 | **Sesi:** 83
 **Penemuan:** Penggunaan endpoint `POST /search/simple/?query=...` pada Obsidian Local REST API 3.6.1 memberikan hasil pencarian fuzzy yang lebih akurat daripada pencarian keyword lokal (BM25) karena ia melakukan pengindeksan konten asli di latar belakang. Integrasi "Live RAG" dengan mengambil konten langsung dari API Obsidian (memangkas awalan path `knowledge/`) memastikan model AI selalu mendapatkan data paling mutakhir dari vault, bahkan sebelum file di-commit ke disk.
@@ -12,7 +19,7 @@
 **Kesan:** Menstabilkan pipeline komunikasi antar-agen dan mengurangi ketergantungan pada library pihak ketiga sebesar 20%.
 **Keterukan:** Sederhana (Arsitektur & Resiliensi)
 
-### Lesson #245 — Zero Trust Agent Communication (Security Layer 5)
+### Lesson #247 — Zero Trust Agent Communication (Security Layer 5)
 **Tarikh:** 2026-04-10 | **Sesi:** 83
 **Penemuan:** Implementasi Pydantic untuk validasi pesan antar-agen di `agent_comms/` mencegah serangan "Adversarial Agent Traps". Pengaturan `extra='forbid'` pada model Pydantic secara efektif menolak instruksi tersembunyi yang disisipkan dalam metadata oleh pihak ketiga yang tidak sah.
 **Peraturan:** 1) Gunakan `AgentMessage` schema di `src/utils/message_schema.py` untuk semua komunikasi penting. 2) Tolak pesan apa pun yang gagal dalam validasi skema tanpa proses lebih lanjut.
@@ -152,7 +159,7 @@
 **Kesan:** Menjamin keupayaan FalakTech untuk membekalkan Ground Truth 100% walaupun dalam cuaca buruk, memberikan nilai unik kepada sektor insurans dan logistik.
 **Keterukan:** Tinggi (Ketepatan Data & Nilai Bisnes)
 
-# 📚 LESSONS LEARNED — Persistent Rules (Total: 226)
+# 📚 LESSONS LEARNED — Persistent Rules (Total: 248)
 
 ### Lesson #222 — Dual-Memory Layer Architecture (Sesi 65)
 **Tarikh:** 2026-04-06 | **Sesi:** 65
@@ -1039,7 +1046,7 @@ Until GSD installed: keep sprints SHORT and FOCUSED
 ---
 
 **LAST UPDATED:** 2026-03-30 (Session 40 COMPLETE)
-**TOTAL LESSONS:** 158
+**TOTAL LESSONS:** 248
 
 | 2026-03-31 | #159: GSD installs at project level (.claude/gsd/) — NOT global. | Command: npx get-shit-done-cc@latest --local. Verified: Session 41A, commit d146ebf |
 | 2026-03-31 | #160: GSD "inherit" profile respects proxy_v3.py routing. | Subagents inherit ANTHROPIC_BASE_URL automatically. MiniMax M2.5 accessible via GSD at $0 cost. |

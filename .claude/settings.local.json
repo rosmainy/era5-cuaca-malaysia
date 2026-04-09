@@ -75,7 +75,10 @@
       "Bash(rm -f __TRACKED_VAR__/.claude/cache/gsd-update-check.json)",
       "Bash(rm -f __TRACKED_VAR__/.config/opencode/cache/gsd-update-check.json)",
       "Bash(rm -f __TRACKED_VAR__/.opencode/cache/gsd-update-check.json)",
-      "Bash(rm -f __TRACKED_VAR__/.gemini/cache/gsd-update-check.json)"
+      "Bash(rm -f __TRACKED_VAR__/.gemini/cache/gsd-update-check.json)",
+      "Bash(npm install:*)",
+      "Bash(bun:*)",
+      "Bash(bunx any-buddy@latest:*)"
     ]
   },
   "enabledMcpjsonServers": [

@@ -215,6 +215,36 @@ class RadarProcessor:
 
         return state_averages
 
+    def validate_spatial_integrity(self, state_averages: Dict[str, float]) -> Dict[str, Any]:
+        """
+        SICA Phase 3: Spatial-Temporal Integrity and Consistency Analysis.
+        Detects outliers and spatial anomalies in precipitation data.
+        """
+        logger.info("Running SICA Phase 3: Spatial Integrity Validation")
+        
+        if not state_averages:
+            return {"status": "SKIPPED", "reason": "No data"}
+
+        values = list(state_averages.values())
+        mean_val = sum(values) / len(values)
+        
+        # Simple outlier detection (Z-score > 3 or 3x mean for rain)
+        anomalies = []
+        for state, val in state_averages.items():
+            if val > 500: # Extreme rain (>500mm/day is rare even in monsoon)
+                anomalies.append({"state": state, "value": val, "type": "EXTREME_OUTLIER"})
+            elif val > (mean_val * 2) and val > 50: # Much higher than neighbors
+                anomalies.append({"state": state, "value": val, "type": "SPATIAL_ANOMALY"})
+
+        integrity_score = 1.0 - (len(anomalies) / len(state_averages))
+        
+        return {
+            "status": "PASS" if integrity_score > 0.8 else "WARNING",
+            "integrity_score": round(integrity_score, 2),
+            "anomalies": anomalies,
+            "validation_timestamp": datetime.now().isoformat()
+        }
+
     def get_radar_data(self, netcdf_path: Path) -> Dict[str, Dict[str, Any]]:
         """
         Main method: Load ERA5 data and return state-level radar format.
@@ -244,12 +274,17 @@ class RadarProcessor:
         # Aggregate by state
         state_averages = self.aggregate_by_state(dataset)
 
+        # SICA Phase 3 Validation
+        sica_report = self.validate_spatial_integrity(state_averages)
+
         # Common metadata for all states in this processing run
         common_metadata = {
             "model_version": self.model_version,
             "processing_timestamp": datetime.now().isoformat(),
             "source_file": netcdf_path.name,
-            "aggregation_type": "Daily Total (sum over time)"
+            "aggregation_type": "Daily Total (sum over time)",
+            "sica_integrity_status": sica_report["status"],
+            "sica_score": sica_report["integrity_score"]
         }
 
         # Build final result using dataclasses (Lesson #246)

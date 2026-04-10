@@ -50,6 +50,48 @@ class KairosHandler(FileSystemEventHandler):
         self.agent_comms_path = self.root_path / "agent_comms"
         self.task_board_path = self.root_path / "TASK_BOARD.md"
 
+    def perform_auto_healing(self, health_status: dict):
+        """Executes auto-healing logic based on health status (Layer 5)."""
+        logger.info("[KAIROS-HEAL] Checking for auto-healing opportunities...")
+        
+        # 1. Disk Cleanup (Old logs/temp)
+        if not health_status.get("disk_ok", True):
+            logger.warning("[KAIROS-HEAL] Low disk space detected. Cleaning up logs...")
+            # Cleanup logs older than 7 days if possible, or just truncate large ones
+            log_files = list(Path("logs").glob("*.log")) + [Path("kairos.log")]
+            for log in log_files:
+                if log.exists() and log.stat().st_size > 10 * 1024 * 1024: # 10MB
+                    logger.info(f"[KAIROS-HEAL] Truncating large log file: {log}")
+                    log.write_text("", encoding="utf-8")
+
+        # 2. Proxy Check (Self-healing proxy_v3.py if not responding)
+        # Check if proxy_v3.py is running (standard port 8000 usually, but let's check process)
+        proxy_running = False
+        for proc in psutil.process_iter(['pid', 'name', 'cmdline']):
+            if proc.info['cmdline'] and "proxy_v3.py" in " ".join(proc.info['cmdline']):
+                proxy_running = True
+                break
+        
+        if not proxy_running:
+            logger.warning("[KAIROS-HEAL] proxy_v3.py NOT RUNNING. Attempting restart...")
+            try:
+                # Use subprocess.Popen to start it in background
+                subprocess.Popen([sys.executable, "proxy_v3.py"], 
+                                 stdout=subprocess.DEVNULL, 
+                                 stderr=subprocess.DEVNULL,
+                                 start_new_session=True)
+                logger.info("[KAIROS-HEAL] proxy_v3.py restart command issued.")
+            except Exception as e:
+                logger.error(f"[KAIROS-HEAL] Failed to restart proxy: {e}")
+
+        # 3. Lesson/Guideline Sync (Ensure intelligence integrity)
+        if health_status.get("contradictions"):
+            logger.info("[KAIROS-HEAL] Contradictions found. Syncing guidelines to restore integrity.")
+            try:
+                subprocess.run([sys.executable, "scripts/sync_junie_guidelines.py"], check=False)
+            except Exception as e:
+                logger.error(f"[KAIROS-HEAL] Sync failure: {e}")
+
     def check_health(self):
         """Execute a health check cycle."""
         logger.info("--- KAIROS Health Check Cycle Started ---")
@@ -105,6 +147,10 @@ class KairosHandler(FileSystemEventHandler):
             json.dump(status, f, indent=4)
         
         logger.info(f"Health Check Completed. Status: {status['system_integrity']}")
+        
+        # Trigger Auto-healing if needed (Layer 5)
+        self.perform_auto_healing(status)
+        
         return status
 
     def on_modified(self, event):

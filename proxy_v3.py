@@ -1,6 +1,6 @@
 """
-OpenRouter Proxy v3.7 (MiniMax Optimized)
-- Uses MiniMax M2.5 (free)
+OpenRouter Proxy v3.8 (StepFun Optimized)
+- Uses Step 3.5 Flash (free)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
 """
@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Dict, List
 
 # TARGET MODEL
-TARGET_MODEL = "minimax/minimax-m2.5"
+TARGET_MODEL = "step-ai/step-3.5-flash:free"
 MAX_RETRIES = 2
 
 class ThreadedHTTPServer(socketserver.ThreadingMixIn, HTTPServer):
@@ -198,8 +198,8 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.7 (MiniMax Optimized) ===")
-    print(f"Listening on http://localhost:{PORT}")
+    print(f"=== OpenRouter Proxy v3.8 (StepFun Optimized) ===")
+    print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")
-    ThreadedHTTPServer(("localhost", PORT), ProxyHandler).serve_forever()
+    ThreadedHTTPServer(("127.0.0.1", PORT), ProxyHandler).serve_forever()

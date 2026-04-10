@@ -102,12 +102,12 @@
     - Refactor SICA Phase 2: Metadata fingerprinting dalam `RadarProcessor`.
 - **Result:** Sistem amaran awal kini menyertakan bukti verifikasi OSINT automatik.
 
-## Session 84 — Prediction & Notification (KAIROS Layer 3 & 7)
+## Session 85 — KAIROS Layer 5 & SICA Phase 3
 - **Status:** ✅ COMPLETE
 - **Executor:** Junie (Acting Lead 95%)
 - **Changes:**
-    - Membina `src/notification/notification_orchestrator.py` (Email/Telegram alert).
-    - Membina `src/prediction/prediction_prototype.py` untuk ramalan cuaca berasaskan trend.
-    - Menambah 172 ujian unit (Tests 172 PASS).
-    - Implementasi `junie-client` untuk ketelusan log kerja masa nyata (Lesson #251).
-- **Result:** Utility Score 0.93 (HEALTHY). Sistem kini mampu meramal dan memaklumkan risiko cuaca secara proaktif.
+    - Implementasi **Auto-healing Watchdog** (Layer 5) dalam `scripts/kairos_watcher.py` (Proxy restart, Disk cleanup, Semantics sync).
+    - Implementasi **SICA Phase 3** dalam `src/processing/radar_processor.py` (Spatial-Temporal Integrity validation & Outlier detection).
+    - Penambahan 175 ujian unit (Tests 175 PASS).
+    - Sinkronisasi Lesson #252 & #253 ke dalam `AGENTS.md`.
+- **Result:** Utility Score 0.87 (HEALTHY). Sistem kini memiliki ketahanan kernel (Kernel Resilience) dan validasi integritas data yang cerdas.

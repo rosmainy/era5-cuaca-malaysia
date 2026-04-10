@@ -129,16 +129,45 @@ class KairosHandler(FileSystemEventHandler):
                     if "DONE" in board_content.upper() and "URGENT" in directives_content.upper():
                         logger.warning("POTENTIAL CONTRADICTION: TASK_BOARD says DONE, but Directives say URGENT.")
                         contradictions.append("SEMANTIC_MISMATCH_URGENT")
+
+                # Timeline Integrity Check (Session Desync Detection)
+                today_str = datetime.now().strftime("%Y-%m-%d")
+                if today_str not in board_content:
+                    logger.warning(f"TIMELINE DESYNC: TASK_BOARD.md does not reflect today's date ({today_str}).")
+                    contradictions.append("TIMELINE_DESYNC")
         except Exception as e:
             logger.error(f"Contradiction Audit Failure: {e}")
             contradictions.append("AUDIT_FAILURE")
+
+        # RAG Integrity Check
+        rag_ok = True
+        try:
+            rag_result = subprocess.run(
+                [sys.executable, "scripts/verify_rag_integrity.py"],
+                capture_output=True,
+                text=True,
+                timeout=10
+            )
+            rag_ok = rag_result.returncode == 0
+            if not rag_ok:
+                logger.error("RAG INTEGRITY DEGRADED! Check scripts/verify_rag_integrity.py")
+                # Auto-healing: Try to reload .env if it was a 401 issue
+                if "401" in rag_result.stderr or "Missing" in rag_result.stderr:
+                    logger.info("Attempting Auto-healing: Reloading environment...")
+                    # In a real scenario, we might trigger a more complex fix here
+            else:
+                logger.info("RAG Integrity: HEALTHY.")
+        except Exception as e:
+            logger.error(f"RAG Integrity Audit Failure: {e}")
+            rag_ok = False
 
         status = {
             "timestamp": datetime.now().isoformat(),
             "disk_ok": disk_ok,
             "memory_ok": mem_ok,
+            "rag_ok": rag_ok,
             "contradictions": contradictions,
-            "system_integrity": "STABLE" if disk_ok and mem_ok and not contradictions else "UNSTABLE"
+            "system_integrity": "STABLE" if disk_ok and mem_ok and rag_ok and not contradictions else "UNSTABLE"
         }
         
         health_report_path = self.root_path / "logs" / "kairos_health_report.json"

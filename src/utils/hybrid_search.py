@@ -73,6 +73,62 @@ class HybridVaultSearch:
         """Fetch content for a result, preferring live Obsidian API for precision."""
         return self._vault_client.get_file_content(path)
 
+    def _normalize_path(self, path: str) -> str:
+        """Normalize path to ensure consistency across search providers."""
+        if path.startswith("./"):
+            path = path[2:]
+        if not path.startswith("knowledge/"):
+            # Check if adding knowledge/ makes it a valid path in the project
+            # or if it's already a relative path from vault root
+            potential_path = os.path.join("knowledge", path)
+            # We assume if it doesn't start with knowledge/, it's a vault-relative path
+            return potential_path
+        return path
+
+    def _rrf_fusion(
+        self,
+        results_with_weights: List[tuple[List[Dict[str, Any]], float]],
+        k: int = 60,
+    ) -> List[Dict[str, Any]]:
+        """Perform Reciprocal Rank Fusion on multiple result sets.
+
+        Args:
+            results_with_weights: List of (results_list, weight) tuples.
+            k: RRF smoothing constant.
+
+        Returns:
+            Fused results sorted by score.
+        """
+        combined_scores: Dict[str, float] = {}
+        path_to_result: Dict[str, Dict[str, Any]] = {}
+
+        for results, weight in results_with_weights:
+            for r in results:
+                raw_path = r.get("path", "")
+                norm_path = self._normalize_path(raw_path)
+                
+                # Calculate RRF score contribution
+                rank = r.get("rank", 0)
+                score = weight * (1.0 / (k + rank))
+                
+                combined_scores[norm_path] = combined_scores.get(norm_path, 0.0) + score
+                
+                if norm_path not in path_to_result:
+                    # Keep the first result metadata we find, but update path to normalized
+                    path_to_result[norm_path] = r.copy()
+                    path_to_result[norm_path]["path"] = norm_path
+                    # Ensure name is updated if it was just a filename
+                    if "name" not in path_to_result[norm_path] or not path_to_result[norm_path]["name"]:
+                         path_to_result[norm_path]["name"] = os.path.basename(norm_path)
+
+        # Sort by score descending
+        sorted_paths = sorted(combined_scores.keys(), key=lambda x: combined_scores[x], reverse=True)
+        
+        return [
+            {**path_to_result[p], "score": combined_scores[p], "rank": i}
+            for i, p in enumerate(sorted_paths)
+        ]
+
     def search(
         self, query: str, top_k: int = 5, method: str = "hybrid", weights: Optional[Dict[str, float]] = None
     ) -> List[Dict[str, Any]]:
@@ -82,7 +138,7 @@ class HybridVaultSearch:
             query: Search query string.
             top_k: Number of results to return.
             method: Search method - 'faiss', 'bm25', 'obsidian' or 'hybrid'.
-            weights: Optional weights for hybrid method, e.g., {'faiss': 0.5, 'bm25': 0.3, 'obsidian': 0.2}.
+            weights: Optional weights for hybrid method.
 
         Returns:
             List of result dicts with keys: path, name, score, rank.
@@ -95,117 +151,32 @@ class HybridVaultSearch:
             return self._obsidian.search(query, top_k)
 
         # Hybrid: combine all available via RRF
-        faiss_results = self._faiss_search(query, top_k * 2) if self._faiss else []
-        bm25_results = self._bm25_search(query, top_k * 2) if self._bm25 else []
+        sources = []
         
-        # Obsidian results (REST API)
-        obsidian_results = []
+        # 1. FAISS
+        if self._faiss:
+            w = weights.get("faiss", 0.4) if weights else 0.4
+            sources.append((self._faiss_search(query, top_k * 2), w))
+            
+        # 2. BM25
+        if self._bm25:
+            w = weights.get("bm25", 0.3) if weights else 0.3
+            sources.append((self._bm25_search(query, top_k * 2), w))
+            
+        # 3. Obsidian REST
         try:
             if self._obsidian.is_available():
-                obsidian_results = self._obsidian.search(query, top_k * 2)
+                w = weights.get("obsidian", 0.3) if weights else 0.3
+                sources.append((self._obsidian.search(query, top_k * 2), w))
             else:
                 logger.info("Obsidian REST API offline. Skipping REST results in hybrid.")
         except Exception as e:
             logger.error(f"Failed to fetch Obsidian REST results: {e}")
-        
-        # Triple-Hybrid Fusion
-        return self._rrf_fusion_tri(faiss_results, bm25_results, obsidian_results, k=60, weights=weights)[:top_k]
 
-    def _rrf_fusion_tri(
-        self, 
-        faiss_results: List[Dict], 
-        bm25_results: List[Dict], 
-        obsidian_results: List[Dict],
-        k: int = 60, 
-        weights: Optional[Dict[str, float]] = None
-    ) -> List[Dict[str, Any]]:
-        """Combine results from three sources using Weighted RRF."""
-        w_faiss = weights.get('faiss', 0.4) if weights else 0.4
-        w_bm25 = weights.get('bm25', 0.3) if weights else 0.3
-        w_obsidian = weights.get('obsidian', 0.3) if weights else 0.3
-        
-        combined_scores: Dict[str, float] = {}
-        path_to_result: Dict[str, Dict] = {}
-        
-        # Sources and their respective weights
-        sources = [
-            (faiss_results, w_faiss),
-            (bm25_results, w_bm25),
-            (obsidian_results, w_obsidian)
-        ]
-        
-        for results, weight in sources:
-            for r in results:
-                # Key normalization: obsidian might return relative paths from vault root
-                # whereas FAISS/BM25 might use knowledge/ prefix. 
-                # We normalize to ensure matches.
-                key = r["path"]
-                if not key.startswith("knowledge/") and not key.startswith("./knowledge/"):
-                     # Check if it should have knowledge/ prefix
-                     # (Simple heuristic for this project)
-                     if os.path.exists(os.path.join("knowledge", key)):
-                         key = os.path.join("knowledge", key)
-
-                combined_scores[key] = combined_scores.get(key, 0.0) + weight * (1.0 / (k + r["rank"]))
-                if key not in path_to_result:
-                    path_to_result[key] = r.copy()
-                    path_to_result[key]["path"] = key # Use normalized path
-        
-        sorted_keys = sorted(combined_scores.keys(), key=lambda x: combined_scores[x], reverse=True)
-        return [{**path_to_result[path], "score": combined_scores[path], "rank": i}
-                for i, path in enumerate(sorted_keys)]
-
-    def _rrf_fusion(
-        self, faiss_results: List[Dict], bm25_results: List[Dict], k: int = 60, weights: Optional[Dict[str, float]] = None
-    ) -> List[Dict[str, Any]]:
-        """Combine results using Reciprocal Rank Fusion or Weighted Scoring.
-        
-        Args:
-            faiss_results: Results from FAISS search.
-            bm25_results: Results from BM25 search.
-            k: Smoothing constant for RRF.
-            weights: Optional weights for each method, e.g., {'faiss': 0.7, 'bm25': 0.3}.
-        """
-        if weights:
-            # Weighted Scoring implementation
-            combined_scores: Dict[str, float] = {}
-            path_to_result: Dict[str, Dict] = {}
+        if not sources:
+            return []
             
-            # Normalize FAISS scores (distances usually) - higher is better for this logic
-            # Note: FAISS distances in FaissVaultSearch are L2 by default, so lower is better.
-            # We need to invert them or use ranks if we want a generic weighted approach.
-            # For simplicity, we'll use weighted RRF if weights are provided.
-            w_faiss = weights.get('faiss', 0.5)
-            w_bm25 = weights.get('bm25', 0.5)
-            
-            for r in faiss_results:
-                key = r["path"]
-                combined_scores[key] = combined_scores.get(key, 0.0) + w_faiss * (1.0 / (k + r["rank"]))
-                path_to_result[key] = r
-                
-            for r in bm25_results:
-                key = r["path"]
-                combined_scores[key] = combined_scores.get(key, 0.0) + w_bm25 * (1.0 / (k + r["rank"]))
-                if key not in path_to_result:
-                    path_to_result[key] = r
-            
-            sorted_keys = sorted(combined_scores.keys(), key=lambda x: combined_scores[x], reverse=True)
-            return [{**path_to_result[path], "score": combined_scores[path], "rank": i}
-                    for i, path in enumerate(sorted_keys)]
-
-        # Default RRF Fusion
-        rrf_scores: Dict[str, float] = {}
-        path_to_result: Dict[str, Dict] = {r["path"]: r for r in faiss_results}
-
-        for r in faiss_results + bm25_results:
-            key = r["path"]
-            rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (k + r["rank"])
-            if key not in path_to_result:
-                path_to_result[key] = r
-
-        sorted_keys = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
-        return [{**path_to_result[path], "score": rrf_scores[path], "rank": i}
-                for i, path in enumerate(sorted_keys)]
+        return self._rrf_fusion(sources, k=60)[:top_k]
 
     def _faiss_search(self, query: str, top_k: int) -> List[Dict[str, Any]]:
         """Perform FAISS semantic search."""
@@ -252,55 +223,3 @@ class HybridVaultSearch:
         except Exception as e:
             logger.error(f"BM25 search failed: {e}")
             return []
-
-    def _rrf_fusion(
-        self, faiss_results: List[Dict], bm25_results: List[Dict], k: int = 60, weights: Optional[Dict[str, float]] = None
-    ) -> List[Dict[str, Any]]:
-        """Combine results using Reciprocal Rank Fusion or Weighted Scoring.
-        
-        Args:
-            faiss_results: Results from FAISS search.
-            bm25_results: Results from BM25 search.
-            k: Smoothing constant for RRF.
-            weights: Optional weights for each method, e.g., {'faiss': 0.7, 'bm25': 0.3}.
-        """
-        if weights:
-            # Weighted Scoring implementation
-            combined_scores: Dict[str, float] = {}
-            path_to_result: Dict[str, Dict] = {}
-            
-            # Normalize FAISS scores (distances usually) - higher is better for this logic
-            # Note: FAISS distances in FaissVaultSearch are L2 by default, so lower is better.
-            # We need to invert them or use ranks if we want a generic weighted approach.
-            # For simplicity, we'll use weighted RRF if weights are provided.
-            w_faiss = weights.get('faiss', 0.5)
-            w_bm25 = weights.get('bm25', 0.5)
-            
-            for r in faiss_results:
-                key = r["path"]
-                combined_scores[key] = combined_scores.get(key, 0.0) + w_faiss * (1.0 / (k + r["rank"]))
-                path_to_result[key] = r
-                
-            for r in bm25_results:
-                key = r["path"]
-                combined_scores[key] = combined_scores.get(key, 0.0) + w_bm25 * (1.0 / (k + r["rank"]))
-                if key not in path_to_result:
-                    path_to_result[key] = r
-            
-            sorted_keys = sorted(combined_scores.keys(), key=lambda x: combined_scores[x], reverse=True)
-            return [{**path_to_result[path], "score": combined_scores[path], "rank": i}
-                    for i, path in enumerate(sorted_keys)]
-
-        # Default RRF Fusion
-        rrf_scores: Dict[str, float] = {}
-        path_to_result: Dict[str, Dict] = {r["path"]: r for r in faiss_results}
-
-        for r in faiss_results + bm25_results:
-            key = r["path"]
-            rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (k + r["rank"])
-            if key not in path_to_result:
-                path_to_result[key] = r
-
-        sorted_keys = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
-        return [{**path_to_result[path], "score": rrf_scores[path], "rank": i}
-                for i, path in enumerate(sorted_keys)]

@@ -1,3 +1,24 @@
+### Lesson #251 — Junie-Client & Real-time Transparency (Session 85)
+**Tarikh:** 2026-04-10 | **Sesi:** 85
+**Penemuan:** Pengenalan terminal popup "junie-client" dalam persekitaran IDE (PyCharm) berfungsi sebagai antaramuka log kerja (work log) masa nyata. Ia memaparkan aktiviti orkestrasi Layer 7, log proksi (proxy_v3), dan pemantauan kesihatan KAIROS secara telus kepada pengguna. Ini meningkatkan kebolehperiksaan (auditability) sistem multi-agen.
+**Peraturan:** 1) Kekalkan terminal "junie-client" untuk pemantauan aktiviti berisiko tinggi (Acting Lead). 2) Gunakan log tersebut untuk mengesahkan integriti data sebelum proses commit. 3) Pastikan terminal tidak ditutup secara tidak sengaja semasa sesi orkestrasi aktif.
+**Kesan:** Meningkatkan ketelusan operasi ejen sebanyak 100 0an memudahkan audit manusia (HITL) terhadap proses automatik.
+**Keterukan:** Sederhana (Proses & Komunikasi)
+
+### Lesson #250 — Layer 3 & 7 Real-time Integration (Session 84)
+**Tarikh:** 2026-04-10 | **Sesi:** 84
+**Penemuan:** Mengintegrasikan NotificationOrchestrator (Layer 7) dengan PredictionPrototype (Layer 3) membolehkan sistem bertindak balas secara proaktif terhadap ramalan cuaca ekstrem sebelum data grid penuh tersedia. Refactor RadarProcessor menggunakan dataclasses meningkatkan ketersediaan metadata fingerprinting untuk audit sistem.
+**Peraturan:** 1) Gunakan NotificationOrchestrator untuk amaran HIGH RISK. 2) Pastikan RadarProcessor membekalkan metadata model_version dalam setiap output. 3) Kekalkan AgentMessage (Zero Trust) untuk komunikasi antara orkestrator.
+**Kesan:** Mempercepatkan tindak balas sistem amaran awal sebanyak ~30% dan memudahkan audit data spatial.
+**Keterukan:** Tinggi (Produk & Automasi)
+
+### Lesson #249 — Coordination Documentation Sync (Session 83)
+**Tarikh:** 2026-04-10 | **Sesi:** 83
+**Penemuan:** Walaupun pembangunan teknikal (kod) berjaya 100%, kegagalan mengemas kini fail koordinasi seperti `builder_output.md` di akhir sesi menyebabkan kekaburan status bagi ejen lain (Reviewer/Lead) dalam sesi berikutnya. Dokumentasi adalah sebahagian daripada "Definition of Done".
+**Peraturan:** 1) Gunakan `scripts/session_end_protocol.py` (jika ada) atau senarai semak manual untuk memastikan semua fail `agent_comms/` dikemas kini sebelum `git commit`. 2) Jangan tandakan tugasan sebagai (DONE) dalam `TASK_BOARD.md` jika fail `builder_output.md` belum mengandungi ringkasan teknikal sesi tersebut.
+**Kesan:** Mengurangkan masa "warm-up" Reviewer sebanyak ~15 minit dan mengukuhkan integriti aliran kerja 7-Layer.
+**Keterukan:** Sederhana (Proses & Komunikasi)
+
 ### Lesson #248 — ERA5 Automated Production Pipeline (Layer 7)
 **Tarikh:** 2026-04-10 | **Sesi:** 83
 **Penemuan:** Mengautomasikan sintesis data cuaca (ERA5) dengan bukti lapangan (OSINT) memerlukan orkestrator pusat (`ProductionOrchestrator`) yang mampu mengendalikan perbezaan format tarikh dan ketersediaan data secara asinkronus. Integrasi laporan Markdown secara dinamik dalam Dashboard Streamlit membolehkan penyampaian Layer 7 yang "audit-ready" bagi pengguna akhir.

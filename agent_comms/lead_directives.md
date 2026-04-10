@@ -1,7 +1,38 @@
+# LEAD DIRECTIVES — Session 85 🚀
+## Meta
+- Sprint: Session 85 — KAIROS Layer 5 Advanced Integration
+- Status: 🚀 ACTIVE
+- Strategy: Meningkatkan keupayaan automasi penyembuhan (auto-healing) dan ketelusan log masa nyata.
+- Executor: Junie (Acting Lead 95%)
+- Reviewer: Gemini (Reviewer)
+
+## Objectives
+1. **Health Watchdog (L5):** Meningkatkan logik penyembuhan berasaskan trend Sesi 84.
+2. **SICA Phase 3 (L6):** Melengkapkan refactor untuk semua modul `src/processing`.
+3. **Real-time Transparency:** ✅ ACHIEVED. Mengaktifkan `junie-client` untuk pengawasan Tuan.
+
+---
+
+# LEAD DIRECTIVES — Session 84 🚀
+## Meta
+- Sprint: Session 84 — Real-time Prediction & Notification
+- Status: ✅ SUCCESSFUL
+- Strategy: Membangunkan sistem amaran awal proaktif menggunakan KAIROS Layer 3 & 7.
+- Executor: Junie (Acting Lead 95%)
+- Reviewer: Gemini (Reviewer)
+
+## Objectives
+1. **Notification Engine (L7):** ✅ ACHIEVED. Membina `NotificationOrchestrator` (Email/Telegram).
+2. **Prediction Prototype (L3):** ✅ ACHIEVED. Kerangka ramalan cuaca masa nyata menggunakan trend ERA5.
+3. **SICA Phase 2 (L6):** ✅ ACHIEVED. Refactoring autonomi modul `RadarProcessor` dengan metadata fingerprinting.
+4. **Transparency:** ✅ ACHIEVED. Implementasi `junie-client` untuk audit kerja masa nyata (Lesson #251).
+
+---
+
 # LEAD DIRECTIVES — Session 83 🚀
 ## Meta
 - Sprint: Session 83 — Real-time Production & Automated Reporting
-- Status: 🚀 ACTIVE
+- Status: ✅ SUCCESSFUL
 - Strategy: Transisi dari data sejarah kepada kitaran harian ERA5 & pelaporan automatik.
 - Executor: Junie (Acting Lead 95%)
 - Reviewer: Gemini (Reviewer)

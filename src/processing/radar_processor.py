@@ -2,11 +2,14 @@
 Radar Data Processor for ERA5 Precipitation.
 
 Aggregates precipitation data by Malaysian state and classifies intensity.
+Updated for Session 84 (SICA Phase 2) with Metadata Fingerprinting and Dataclasses.
 """
 
 import logging
 from pathlib import Path
-from typing import Dict, Any
+from typing import Dict, Any, Optional
+from datetime import datetime
+from dataclasses import dataclass, field, asdict
 
 import xarray as xr
 
@@ -15,6 +18,14 @@ from ..utils.constants import COLOR_MAP, INTENSITY_SCALE
 
 logger = logging.getLogger(__name__)
 
+@dataclass
+class RadarStateResult:
+    """Dataclass for state-level precipitation results (Lesson #246)."""
+    state_name: str
+    precip_mm: float
+    intensity: str
+    color: str
+    metadata: Dict[str, Any] = field(default_factory=dict)
 
 class RadarProcessor:
     """
@@ -216,7 +227,8 @@ class RadarProcessor:
                 state_name: {
                     "precip_mm": float,     # Average precipitation in mm
                     "intensity": str,       # Intensity category
-                    "color": str            # Hex color code
+                    "color": str,           # Hex color code
+                    "metadata": Dict        # Fingerprinting (Lesson #inbox-junie)
                 }
             }
 
@@ -232,17 +244,30 @@ class RadarProcessor:
         # Aggregate by state
         state_averages = self.aggregate_by_state(dataset)
 
-        # Build final result with intensity and color
+        # Common metadata for all states in this processing run
+        common_metadata = {
+            "model_version": self.model_version,
+            "processing_timestamp": datetime.now().isoformat(),
+            "source_file": netcdf_path.name,
+            "aggregation_type": "Daily Total (sum over time)"
+        }
+
+        # Build final result using dataclasses (Lesson #246)
         result: Dict[str, Dict[str, Any]] = {}
         for state_name, precip_mm in state_averages.items():
             intensity = self._classify_intensity(precip_mm)
             color = self._get_color(intensity)
 
-            result[state_name] = {
-                "precip_mm": round(precip_mm, 2),
-                "intensity": intensity,
-                "color": color
-            }
+            state_result = RadarStateResult(
+                state_name=state_name,
+                precip_mm=round(precip_mm, 2),
+                intensity=intensity,
+                color=color,
+                metadata=common_metadata.copy()
+            )
+
+            # Convert to dictionary for backward compatibility (Layer 7 dashboard)
+            result[state_name] = asdict(state_result)
 
             logger.debug(
                 f"{state_name}: {precip_mm:.2f} mm → {intensity} ({color})"

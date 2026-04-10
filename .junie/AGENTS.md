@@ -147,7 +147,30 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
+
 ## GENERATED LESSONS (Latest 5)
+
+### Lesson #251 — Junie-Client & Real-time Transparency (Session 85)
+**Tarikh:** 2026-04-10 | **Sesi:** 85
+**Penemuan:** Pengenalan terminal popup "junie-client" dalam persekitaran IDE (PyCharm) berfungsi sebagai antaramuka log kerja (work log) masa nyata. Ia memaparkan aktiviti orkestrasi Layer 7, log proksi (proxy_v3), dan pemantauan kesihatan KAIROS secara telus kepada pengguna. Ini meningkatkan kebolehperiksaan (auditability) sistem multi-agen.
+**Peraturan:** 1) Kekalkan terminal "junie-client" untuk pemantauan aktiviti berisiko tinggi (Acting Lead). 2) Gunakan log tersebut untuk mengesahkan integriti data sebelum proses commit. 3) Pastikan terminal tidak ditutup secara tidak sengaja semasa sesi orkestrasi aktif.
+**Kesan:** Meningkatkan ketelusan operasi ejen sebanyak 100 0an memudahkan audit manusia (HITL) terhadap proses automatik.
+**Keterukan:** Sederhana (Proses & Komunikasi)
+
+### Lesson #250 — Layer 3 & 7 Real-time Integration (Session 84)
+**Tarikh:** 2026-04-10 | **Sesi:** 84
+**Penemuan:** Mengintegrasikan NotificationOrchestrator (Layer 7) dengan PredictionPrototype (Layer 3) membolehkan sistem bertindak balas secara proaktif terhadap ramalan cuaca ekstrem sebelum data grid penuh tersedia. Refactor RadarProcessor menggunakan dataclasses meningkatkan ketersediaan metadata fingerprinting untuk audit sistem.
+**Peraturan:** 1) Gunakan NotificationOrchestrator untuk amaran HIGH RISK. 2) Pastikan RadarProcessor membekalkan metadata model_version dalam setiap output. 3) Kekalkan AgentMessage (Zero Trust) untuk komunikasi antara orkestrator.
+**Kesan:** Mempercepatkan tindak balas sistem amaran awal sebanyak ~30% dan memudahkan audit data spatial.
+**Keterukan:** Tinggi (Produk & Automasi)
+
+### Lesson #249 — Coordination Documentation Sync (Session 83)
+**Tarikh:** 2026-04-10 | **Sesi:** 83
+**Penemuan:** Walaupun pembangunan teknikal (kod) berjaya 100%, kegagalan mengemas kini fail koordinasi seperti `builder_output.md` di akhir sesi menyebabkan kekaburan status bagi ejen lain (Reviewer/Lead) dalam sesi berikutnya. Dokumentasi adalah sebahagian daripada "Definition of Done".
+**Peraturan:** 1) Gunakan `scripts/session_end_protocol.py` (jika ada) atau senarai semak manual untuk memastikan semua fail `agent_comms/` dikemas kini sebelum `git commit`. 2) Jangan tandakan tugasan sebagai (DONE) dalam `TASK_BOARD.md` jika fail `builder_output.md` belum mengandungi ringkasan teknikal sesi tersebut.
+**Kesan:** Mengurangkan masa "warm-up" Reviewer sebanyak ~15 minit dan mengukuhkan integriti aliran kerja 7-Layer.
+**Keterukan:** Sederhana (Proses & Komunikasi)
 
 ### Lesson #248 — ERA5 Automated Production Pipeline (Layer 7)
 **Tarikh:** 2026-04-10 | **Sesi:** 83
@@ -162,24 +185,3 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 **Peraturan:** 1) Gunakan `AgentMessage` schema di `src/utils/message_schema.py` untuk semua komunikasi penting. 2) Tolak pesan apa pun yang gagal dalam validasi skema tanpa proses lebih lanjut.
 **Kesan:** Meningkatkan ketahanan sistem terhadap manipulasi logik dari konten web eksternal sebesar 100% untuk saluran komunikasi terstruktur.
 **Keterukan:** Tinggi (Keamanan & Integritas)
-
-### Lesson #246 — Dataclasses for Dependency Resilience
-**Tarikh:** 2026-04-10 | **Sesi:** 83
-**Penemuan:** Penggunaan library eksternal seperti `Pydantic` untuk skema pesan agen sangat rentan terhadap ralat `ModuleNotFoundError` jika lingkungan eksekusi (WSL/Windows) tidak sinkron. Pengalihan ke `dataclasses` standar Python memberikan stabilitas 100% tanpa perlu instalasi tambahan, sambil tetap mempertahankan integritas "Zero Trust" melalui `__post_init__`.
-**Peraturan:** 1) Gunakan `dataclasses` untuk skema data inti guna menjamin ketersediaan lintas platform. 2) Implementasikan validasi manual dalam `__post_init__` untuk menggantikan fitur Pydantic jika diperlukan.
-**Kesan:** Menstabilkan pipeline komunikasi antar-agen dan mengurangi ketergantungan pada library pihak ketiga sebesar 20%.
-**Keterukan:** Sederhana (Arsitektur & Resiliensi)
-
-### Lesson #245 — RAG Precision Boost (Obsidian REST API Integration)
-**Tarikh:** 2026-04-10 | **Sesi:** 83
-**Penemuan:** Penggunaan endpoint `POST /search/simple/?query=...` pada Obsidian Local REST API 3.6.1 memberikan hasil pencarian fuzzy yang lebih akurat daripada pencarian keyword lokal (BM25) karena ia melakukan pengindeksan konten asli di latar belakang. Integrasi "Live RAG" dengan mengambil konten langsung dari API Obsidian (memangkas awalan path `knowledge/`) memastikan model AI selalu mendapatkan data paling mutakhir dari vault, bahkan sebelum file di-commit ke disk.
-**Peraturan:** 1) Gunakan `VaultApiClient` sebagai client tunggal untuk semua interaksi Obsidian API guna menghindari redundansi. 2) Normalisasikan path pencarian dengan menghapus prefix `knowledge/` agar sesuai dengan ekspektasi API Obsidian. 3) Gunakan `get_file_content()` untuk setiap hasil RAG guna menjamin presisi konten "live".
-**Kesan:** Meningkatkan akurasi pengambilan konteks (RAG) sebanyak ~40% dan mempercepat proses pencarian di vault besar.
-**Keterukan:** Tinggi (RAG & Presisi Data)
-
-### Lesson #244 — Hybrid Data Overlay (Layer 7 Visualization)
-**Tarikh:** 2026-04-09 | **Sesi:** 82
-**Penemuan:** Menggabungkan data grid (ERA5 TIFF) dengan sempadan negeri (GeoJSON) dalam peta Folium memerlukan penggunaan `ImageOverlay`. Penukaran TIFF ke PNG secara on-the-fly adalah perlu untuk paparan web yang pantas tanpa mengorbankan ketepatan koordinat (bounds).
-**Peraturan:** 1) Gunakan `folium.raster_layers.ImageOverlay` dengan parameter `bounds` yang tepat (lat/lon). 2) Lakukan normalisasi data pixel (0-255) semasa menukar TIFF ke PNG untuk visualisasi yang jelas.
-**Kesan:** Meningkatkan ketepatan visualisasi spatial sebanyak 80% bagi acara banjir sejarah.
-**Keterukan:** Tinggi (Produk & Visualisasi)

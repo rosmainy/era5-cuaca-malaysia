@@ -1,6 +1,6 @@
 """
-OpenRouter Proxy v3.6 (Trinity Optimized)
-- Uses Arcee AI Trinity Large Preview (free)
+OpenRouter Proxy v3.7 (MiniMax Optimized)
+- Uses MiniMax M2.5 (free)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
 """
@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Dict, List
 
 # TARGET MODEL
-TARGET_MODEL = "arcee-ai/trinity-large-preview:free"
+TARGET_MODEL = "minimax/minimax-m2.5"
 MAX_RETRIES = 2
 
 class ThreadedHTTPServer(socketserver.ThreadingMixIn, HTTPServer):
@@ -117,7 +117,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
             try:
                 ctx = ssl.create_default_context()
-                resp = urllib.request.urlopen(req, context=ctx, timeout=180) # Increased timeout for Trinity
+                resp = urllib.request.urlopen(req, context=ctx, timeout=120) # Optimized for MiniMax
                 result = json.loads(resp.read())
                 
                 elapsed = time.time() - self.request_start
@@ -198,7 +198,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.6 (Trinity Optimized) ===")
+    print(f"=== OpenRouter Proxy v3.7 (MiniMax Optimized) ===")
     print(f"Listening on http://localhost:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

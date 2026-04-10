@@ -197,7 +197,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None: pass
 
 if __name__ == "__main__":
-    PORT = 4000
+    PORT = 4005
     print(f"=== OpenRouter Proxy v3.8 (StepFun Optimized) ===")
     print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")

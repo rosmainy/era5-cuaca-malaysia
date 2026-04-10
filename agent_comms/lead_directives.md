@@ -1,7 +1,7 @@
-# LEAD DIRECTIVES — Session 85 🚀
+# LEAD DIRECTIVES — Session 85 ✅
 ## Meta
 - Sprint: Session 85 — KAIROS Layer 5 Advanced Integration
-- Status: 🚀 ACTIVE
+- Status: 🚀 DONE ✅
 - Strategy: Meningkatkan keupayaan automasi penyembuhan (auto-healing) dan ketelusan log masa nyata.
 - Executor: Junie (Acting Lead 95%)
 - Reviewer: Gemini (Reviewer)
@@ -97,7 +97,7 @@
 # LEAD DIRECTIVES — Session 76 📡
 ## Meta
 - Sprint: Session 76 — OSINT Integration Layer 5/7 (Beyond the Grid)
-- Status: ACTIVE
+- Status: DONE ✅
 - Strategy: Integrate Sentinel-1 SAR, Photon, & Maigret for Autonomous Flood Verification.
 - Executor: Junie (Builder B / Acting Lead 95%)
 - Reviewer: Gemini (Reviewer)

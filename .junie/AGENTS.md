@@ -150,6 +150,7 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
 
 ### Lesson #253 — SICA Phase 3: Spatial-Temporal Integrity (Session 85)

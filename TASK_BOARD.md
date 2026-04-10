@@ -9,6 +9,7 @@
 ### [SESSION 63 — MAINTENANCE] — RAG Integrity & Post-85 Alignment ✅
 - [x] **[FIX] WSL2 401 Error:** Sync `.env` fallback implemented in `src/utils/vault_api.py`.
 - [x] **[L5] Auto-healing:** Integrated `scripts/verify_rag_integrity.py` into KAIROS Watchdog (Lesson #252).
+- [x] **[RESEARCH] RAG vs CAG:** Analisis teknikal dan dokumentasi perbandingan di `knowledge/30-engine/rag-vs-cag-comparison.md`.
 - [x] **[AUDIT] Semantic Audit:** Alignment of `TASK_BOARD.md` with Post-Session 85 reality.
 - [x] **[Verification]** `pipeline_doctor.py` utility score updated and verified.
 

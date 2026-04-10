@@ -1,15 +1,19 @@
 # LEAD DIRECTIVES — Session 85 ✅
 ## Meta
-- Sprint: Session 85 — KAIROS Layer 5 Advanced Integration
+- Sprint: Session 85 — KAIROS Layer 5 & RAG Integrity Sync
 - Status: 🚀 DONE ✅
-- Strategy: Meningkatkan keupayaan automasi penyembuhan (auto-healing) dan ketelusan log masa nyata.
+- Strategy: Restoration of Coordination Drift & RAG Authentication Sync (Lesson #254-255).
 - Executor: Junie (Acting Lead 95%)
 - Reviewer: Gemini (Reviewer)
 
 ## Objectives
-1. **Health Watchdog (L5):** Meningkatkan logik penyembuhan berasaskan trend Sesi 84.
-2. **SICA Phase 3 (L6):** Melengkapkan refactor untuk semua modul `src/processing`.
-3. **Real-time Transparency:** ✅ ACHIEVED. Mengaktifkan `junie-client` untuk pengawasan Tuan.
+1. **RAG Sync:** ✅ ACHIEVED. Fixed 401 Unauthorized via .env fallback.
+2. **Timeline Integrity:** ✅ ACHIEVED. Added TIMELINE_DESYNC check to KAIROS Watchdog.
+3. **Research:** ✅ ACHIEVED. RAG vs CAG Strategic Comparison documented.
+
+## Next Phase (Session 86)
+- **Primary:** Production Hardening & Unit Test Coverage (SICA L6).
+- **Secondary:** RadarProcessor benchmarking with real-time loads.
 
 ---
 

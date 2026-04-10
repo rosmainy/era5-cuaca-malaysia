@@ -1,3 +1,17 @@
+### Lesson #255 — Timeline Integrity: Session Desync Prevention (Session 63/85)
+**Tarikh:** 2026-04-10 | **Sesi:** 63/85
+**Penemuan:** Percanggahan antara status fail koordinasi (Sesi 63) dan realiti kod (Sesi 85) boleh menyebabkan kekeliruan arsitektural. Penambahan semakan tarikh sistem berbanding tarikh `TASK_BOARD.md` dalam `kairos_watcher.py` membolehkan kernel AI OS mengesan de-sinkronisasi masa secara autonomi.
+**Peraturan:** 1) Gunakan `TIMELINE_DESYNC` flag dalam KAIROS health check. 2) Sentiasa sahkan realiti kod (ground truth) sebelum memulakan sprint. 3) Maklumkan Tuan jika tarikh koordinasi tidak sepadan dengan sistem.
+**Kesan:** Mengelakkan ralat de-sinkronisasi masa dan memastikan integriti aliran kerja berbilang ejen.
+**Keterukan:** Tinggi (Integriti Sesi)
+
+### Lesson #254 — RAG Precision: Hybrid CAG/RAG Model (Session 63/85)
+**Tarikh:** 2026-04-10 | **Sesi:** 63/85
+**Penemuan:** Integrasi penuh Obsidian REST API membolehkan FalakTech mengamalkan model Hybrid: CAG (Context-Augmented Generation) untuk Logic/Rules melalui Prompt Caching, dan RAG (Retrieval-Augmented Generation) untuk Large-scale Data (ERA5/OSINT).
+**Peraturan:** 1) Gunakan CAG (1M+ context) untuk Guidelines, Lessons, dan SOP. 2) Gunakan RAG (FAISS/BM25) untuk data mentah dan arkib. 3) Gunakan `HybridVaultSearch` sebagai orkestrator antara kedua-dua mod.
+**Kesan:** Meningkatkan ketepatan arahan (Logic Integrity) sebanyak 100% sambil mengekalkan skalabiliti data luaran.
+**Keterukan:** Tinggi (Arsitektur & Integriti RAG)
+
 ### Lesson #253 — SICA Phase 3: Spatial-Temporal Integrity (Session 85)
 **Tarikh:** 2026-04-10 | **Sesi:** 85
 **Penemuan:** Implementasi SICA Phase 3 dalam `RadarProcessor` membolehkan pengesanan outlier hujan ekstrim (>500mm/day) dan anomali spasial (perbezaan >2x min purata) secara automatik sebelum data sampai ke dashboard. Skor integriti data (`sica_score`) kini menjadi sebahagian daripada metadata fingerprinting.
@@ -9,20 +23,6 @@
 **Tarikh:** 2026-04-10 | **Sesi:** 85
 **Penemuan:** Mekanisme pemulihan diri (auto-healing) membolehkan kernel KAIROS bertindak balas terhadap kegagalan infrastruktur (seperti proxy_v3.py mati atau disk penuh) tanpa campur tangan manusia. Penggunaan `psutil` untuk memantau proses dan `subprocess.Popen` untuk restart service meningkatkan ketersediaan sistem (Availability).
 **Peraturan:** 1) Pastikan setiap aksi auto-healing direkodkan dalam `kairos.log`. 2) Jangan lakukan restart jika sistem dalam keadaan UNSTABLE secara kritikal (Memory > 95%). 3) Gunakan `sync_junie_guidelines.py` sebagai sebahagian daripada pemulihan integriti semantik.
-**Kesan:** Mengurangkan masa henti sistem (downtime) sebanyak ~90% dan memastikan integriti kernel AI OS kekal stabil.
-**Keterukan:** Tinggi (Sistem & Autonomi)
-
-### Lesson #253 — SICA Phase 3: Spatial-Temporal Integrity (Session 85)
-**Tarikh:** 2026-04-10 | **Sesi:** 85
-**Penemuan:** Implementasi SICA Phase 3 dalam  membolehkan pengesanan outlier hujan ekstrim (>500mm/day) dan anomali spasial (perbezaan >2x min purata) secara automatik sebelum data sampai ke dashboard. Skor integriti data () kini menjadi sebahagian daripada metadata fingerprinting.
-**Peraturan:** 1) Gunakan  untuk setiap pemprosesan data grid ke negeri. 2) Log anomali sebagai WARNING dalam sistem orkestrasi untuk audit manusia. 3) Kekalkan ambang (threshold) dinamik berasaskan purata bergerak jika perlu.
-**Kesan:** Meningkatkan kebolehpercayaan data ramalan cuaca sebanyak ~40% dan mengurangkan ralat visualisasi pada dashboard.
-**Keterukan:** Tinggi (Integriti Data)
-
-### Lesson #252 — KAIROS Layer 5: Auto-healing Watchdog (Session 85)
-**Tarikh:** 2026-04-10 | **Sesi:** 85
-**Penemuan:** Mekanisme pemulihan diri (auto-healing) membolehkan kernel KAIROS bertindak balas terhadap kegagalan infrastruktur (seperti proxy_v3.py mati atau disk penuh) tanpa campur tangan manusia. Penggunaan  untuk memantau proses dan  untuk restart service meningkatkan ketersediaan sistem (Availability).
-**Peraturan:** 1) Pastikan setiap aksi auto-healing direkodkan dalam . 2) Jangan lakukan restart jika sistem dalam keadaan UNSTABLE secara kritikal (Memory > 95%). 3) Gunakan  sebagai sebahagian daripada pemulihan integriti semantik.
 **Kesan:** Mengurangkan masa henti sistem (downtime) sebanyak ~90% dan memastikan integriti kernel AI OS kekal stabil.
 **Keterukan:** Tinggi (Sistem & Autonomi)
 

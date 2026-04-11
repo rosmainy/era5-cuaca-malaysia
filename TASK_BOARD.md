@@ -2,17 +2,19 @@
 **Last Updated:** 2026-04-11 (Session 64 — Sri Muda Backtesting) ✅
 **Lessons:** 261 (Updated v3.9.6)
 **Vault Files:** 147
-**Utility Score:** 0.95 (STABLE & CLOSED) ✅
+**Utility Score:** 0.91 (STABLE & CLOSED) ✅
 **Tests Status:** 186/186 (100% Pass) ✅
 
 ---
 ### [SESSION 64 — BACKTESTING] — [DONE] Sri Muda Analysis 🏗️
 - [x] **[PROXY] OpenRouter v3.9.6:** Full UI, Identity Force (Opus) & Max Auth Simulation (v3.9.6).
+- [x] **[FIX] Settings Schema:** Menyelaraskan URL \$schema dengan skema rasmi (v2.1.101).
 - [x] **[KNOWLEDGE] Lesson #261:** Dokumentasi "Max Status" & Model Identity Force untuk UI.
 - [x] **[VAULT] Infrastructure Sync:** Mengemaskini `cost-effective-model-switching.md` dengan piawaian v3.9.
 - [ ] **[DATA] ERA5 Processing:** Run `RadarProcessor` for Sri Muda period (Dec 17-20, 2021).
 - [ ] **[OSINT] News Signal Extraction:** Automate local news scraping for flood confirmation in urban enclaves.
 - [ ] **[VALIDATION] Triple-Hybrid Proof:** Verify "OSINT Override" logic using Sri Muda as the primary case study.
+
 - [ ] **[VISUAL] Map Export:** Generate daily intensity maps for the backtesting period.
 
 ### [SESSION 63 — STRATEGIC] — [DONE] SAR & OSINT Resolution ✅

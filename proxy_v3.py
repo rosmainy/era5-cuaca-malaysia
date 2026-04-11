@@ -5,7 +5,7 @@ OpenRouter Proxy v3.9.6 (Free Router Optimized)
 - Simple retry logic for 429 Rate Limit errors
 - 200K Context Support (SICA relaxed)
 - Full Usage Mapping & Identity Force (Fixes Claude Code Pet/Buddy)
-- Auth Simulation (Returns Max Status for /v1/users/me & /v1/organizations)
+- Max Status Simulation (/v1/users/me & /v1/organizations)
 """
 
 import json
@@ -29,13 +29,12 @@ class ProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def do_GET(self) -> None:
-        """Handle Auth & Org checks (Fixes Buddy/Pro/Max Features)"""
-        if "/v1/users/me" in self.path:
+        """Handle auth and organization checks (Session 64 - Max Simulation)"""
+        if self.path == "/v1/users/me":
             user_resp = json.dumps({
                 "id": "user_01ABC",
                 "email": "rosmainyenterprise@gmail.com",
                 "full_name": "Rosmainy al Falaki",
-                "name": "Rosmainy al Falaki",
                 "account": {
                     "id": "acc_01ABC",
                     "name": "FalakTech",
@@ -50,31 +49,27 @@ class ProxyHandler(BaseHTTPRequestHandler):
                     "tier": "max",
                     "status": "active"
                 },
-                "capabilities": ["claude-code", "opus", "sonnet-4.6", "max"]
+                "capabilities": ["claude-code", "opus", "sonnet-4.6"]
             }).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(user_resp)))
-            self.send_header("Connection", "close")
             self.end_headers()
             self.wfile.write(user_resp)
-        elif "/v1/organizations" in self.path:
-            org_resp = json.dumps([
-                {
-                    "id": "org_01ABC",
-                    "name": "FalakTech",
-                    "subscription": {
-                        "plan": "max",
-                        "tier": "max",
-                        "status": "active"
-                    },
-                    "capabilities": ["claude-code", "opus", "max"]
-                }
-            ]).encode()
+        elif self.path == "/v1/organizations":
+            org_resp = json.dumps([{
+                "id": "org_01ABC",
+                "name": "FalakTech",
+                "subscription": {
+                    "plan": "max",
+                    "tier": "max",
+                    "status": "active"
+                },
+                "capabilities": ["claude-code"]
+            }]).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(org_resp)))
-            self.send_header("Connection", "close")
             self.end_headers()
             self.wfile.write(org_resp)
         else:
@@ -179,9 +174,9 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 elapsed = time.time() - self.request_start
                 print(f" DONE ({elapsed:.2f}s)")
 
-                # SICA Latency Guard: Log extreme latency (> 60s)
+                # SICA Latency Guard
                 if elapsed > 60:
-                    print(f"[SICA_ALERT] High Latency detected: {elapsed:.2f}s. Model {TARGET_MODEL} optimization recommended.")
+                    print(f"[SICA_ALERT] High Latency: {elapsed:.2f}s.")
 
                 choice = result["choices"][0]
                 message = choice.get("message", {})
@@ -203,25 +198,21 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 stop_reason_map = {"stop": "end_turn", "tool_calls": "tool_use", "tool_use": "tool_use", "length": "max_tokens"}
                 stop_reason = stop_reason_map.get(finish_reason, "end_turn")
 
-                # Usage Mapping & Identity Force (OpenAI/OpenRouter -> Anthropic/Claude Code)
+                # Usage Mapping & Identity Force (Opus 4.6 Simulation)
                 raw_usage = result.get("usage", {})
                 anthropic_usage = {
-                    "input_tokens": int(raw_usage.get("prompt_tokens", raw_usage.get("input_tokens", 0))),
+                    "input_tokens": int(raw_usage.get("prompt_tokens", 0)),
                     "cache_creation_input_tokens": 0,
                     "cache_read_input_tokens": 0,
-                    "output_tokens": int(raw_usage.get("completion_tokens", raw_usage.get("output_tokens", 0)))
+                    "output_tokens": int(raw_usage.get("completion_tokens", 0))
                 }
-
-                # Force identity to Opus 4.6 for Max Experience
-                forced_model = "claude-3-opus-20240229" # Should trigger premium feel
-                if "4.6" in model_requested: forced_model = "claude-4-6-opus" 
 
                 anthropic_resp = json.dumps({
                     "id": result.get("id", f"msg_{os.urandom(12).hex()}"),
                     "type": "message",
                     "role": "assistant",
                     "content": anthropic_content,
-                    "model": forced_model, # Identity Force for Full UI
+                    "model": "claude-3-opus-20240229", # Force Opus for Premium UI
                     "stop_reason": stop_reason,
                     "stop_sequence": None,
                     "usage": anthropic_usage
@@ -239,8 +230,8 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
             except urllib.error.HTTPError as e:
                 if e.code == 429 and attempt < MAX_RETRIES:
-                    print(f" RETRYING (429 Rate Limit)...")
-                    time.sleep(5) # Wait 5s before retry
+                    print(f" RETRYING (429)...")
+                    time.sleep(5)
                     continue
                 
                 print(f" FAILED: {e}")

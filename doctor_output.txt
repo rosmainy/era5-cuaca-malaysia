@@ -1,0 +1,60 @@
+[?2004h[?1004h[>0q[c[?2026h
+────────────────────────────────────────────────────────────────────────────────
+  Checking installation status…[?2026l[?2026h
+────────────────────────────────────────────────────────────────────────────────
+  Diagnostics
+  └ Currently running: npm-global (2.1.74)
+  └ Path: /usr/bin/node
+  └ Invoked: /mnt/c/Users/rosma/AppData/Roaming/npm/node_modules/@anthropic-ai
+  /claude-code/cli.js
+  └ Config install method: unknown
+  └ Search: OK (vendor)
+  Updates
+  └ Auto-updates: enabled
+  └ Update permissions: Yes
+  └ Auto-update channel: latest
+  Press Enter to continue…[?2026l[?2026h
+────────────────────────────────────────────────────────────────────────────────
+  Diagnostics
+  └ Currently running: npm-global (2.1.74)
+  └ Path: /usr/bin/node
+  └ Invoked: /mnt/c/Users/rosma/AppData/Roaming/npm/node_modules/@anthropic-ai
+  /claude-code/cli.js
+  └ Config install method: unknown
+  └ Search: OK (vendor)
+  Updates
+  └ Auto-updates: enabled
+  └ Update permissions: Yes
+  └ Auto-update channel: latest
+  Press Enter to continue…[?2026l[?2026h
+────────────────────────────────────────────────────────────────────────────────
+  Diagnostics
+  └ Currently running: npm-global (2.1.74)
+  └ Path: /usr/bin/node
+  └ Invoked: /mnt/c/Users/rosma/AppData/Roaming/npm/node_modules/@anthropic-ai
+  /claude-code/cli.js
+  └ Config install method: unknown
+  └ Search: OK (vendor)
+  Updates
+  └ Auto-updates: enabled
+  └ Update permissions: Yes
+  └ Auto-update channel: latest
+  └ Stable version: 2.1.91
+  └ Latest version: 2.1.101
+  Press Enter to continue…[?2026l[?2026h
+────────────────────────────────────────────────────────────────────────────────
+  Diagnostics
+  └ Currently running: npm-global (2.1.74)
+  └ Path: /usr/bin/node
+  └ Invoked: /mnt/c/Users/rosma/AppData/Roaming/npm/node_modules/@anthropic-ai
+  /claude-code/cli.js
+  └ Config install method: unknown
+  └ Search: OK (vendor)
+  Updates
+  └ Auto-updates: enabled
+  └ Update permissions: Yes
+  └ Auto-update channel: latest
+  └ Stable version: 2.1.91
+  └ Latest version: 2.1.101
+  Press Enter to continue…[?2026l[?2026h
+[?2026l[?1004l[?2004l

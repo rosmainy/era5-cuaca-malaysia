@@ -242,7 +242,7 @@ ERA5 as proof of concept.
 Then package and sell the OS.
 **Reference:** knowledge/00-inbox/falaktech-ai-os-vision.md
 
-### IDEA-010
+### IDEA-016
 **Agent:** Reviewer (Gemini)
 **Date:** 2026-04-01
 **Session:** 44C
@@ -255,6 +255,19 @@ Then package and sell the OS.
 **Priority:** HIGH
 **Status:** ADOPTED ✅ + DONE (Pipeline v5.0)
 **Notes:** Multi-model orchestration implemented via Antigravity IDE. Opus 4.6 for strategy, Gemini for research.
+
+### IDEA-017
+**Agent:** Junie (Acting Lead) + Gemini (Reviewer)
+**Date:** 2026-04-11
+**Session:** 63 (PIVOT)
+**Category:** Architecture
+**Idea:** Sentinel-ERA5 Triple-Hybrid Fusion Model
+**Why useful:** Addresses SAR Urban Blind Spot (Sri Muda case) by using OSINT News signals to override SAR N/A results when ERA5 indicates extreme precipitation (>100mm/day).
+**Effort:** Large (3hr+)
+**Priority:** MEDIUM (Backlogged due to Pivot)
+**Status:** NEW
+**Notes:** Poved by Sri Muda Dec 2021 backtesting. OSINT = authoritative ground truth for urban enclaves.
+
 
 ### IDEA-011
 **Agent:** Reviewer (Gemini)

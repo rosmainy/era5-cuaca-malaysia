@@ -154,7 +154,16 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
+
 ## GENERATED LESSONS (Latest 5)
+
+### Lesson #258 — Triple-Agent Connectivity & Proxy v3.9 Logic (Sesi 64)
+**Tarikh:** 2026-04-11 | **Sesi:** 64
+**Penemuan:** Analisis ralat "Can not parse response" dan "400 Bad Request" mendedahkan batasan integrasi antara IDE (PyCharm/Matterhorn) dan model AI. Keberkesanan `proxy_v3.py` (v3.9) sebagai jambatan (Port 4000) khusus untuk Claude Code (Builder A) membolehkan penggunaan model `openrouter/free` (200K context) secara stabil pada kos $0. Junie (Lead) dan Gemini (Reviewer) tidak menggunakan proksi ini secara terus tetapi mendapat manfaat daripada kestabilan ekosistem dan pengoptimuman SICA (Context Pruning).
+**Peraturan:** 1) Gunakan `proxy_v3.py` (v3.9) untuk menterjemah protokol Anthropic ke OpenAI bagi Claude Code. 2) Kekalkan had *pruning* SICA pada 100,000 aksara untuk menyokong konteks besar tanpa ralat parsing. 3) Lakukan `read_file` sebelum `replace_text_in_file` untuk mengelakkan ralat padanan aksara (exact match). 4) Sahkan ketersediaan alat (*toolset*) dalam mod ejen sebelum panggilan fungsi dilakukan.
+**Kesan:** Menstabilkan komunikasi multi-agen, menghapuskan ralat parsing JSON, dan mengekalkan prinsip $0 Cost dengan keupayaan konteks 200K.
+**Keterukan:** Tinggi (Integriti Komunikasi & Arsitektur)
 
 ### Lesson #257 — The Cognitive Moat: FalakTech vs. National Agencies (Session 63)
 **Tarikh:** 2026-04-11 | **Sesi:** 63
@@ -183,10 +192,3 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 **Peraturan:** 1) Gunakan CAG (1M+ context) untuk Guidelines, Lessons, dan SOP. 2) Gunakan RAG (FAISS/BM25) untuk data mentah dan arkib. 3) Gunakan `HybridVaultSearch` sebagai orkestrator antara kedua-dua mod.
 **Kesan:** Meningkatkan ketepatan arahan (Logic Integrity) sebanyak 100% sambil mengekalkan skalabiliti data luaran.
 **Keterukan:** Tinggi (Arsitektur & Integriti RAG)
-
-### Lesson #253 — SICA Phase 3: Spatial-Temporal Integrity (Session 85)
-**Tarikh:** 2026-04-10 | **Sesi:** 85
-**Penemuan:** Implementasi SICA Phase 3 dalam `RadarProcessor` membolehkan pengesanan outlier hujan ekstrim (>500mm/day) dan anomali spasial (perbezaan >2x min purata) secara automatik sebelum data sampai ke dashboard. Skor integriti data (`sica_score`) kini menjadi sebahagian daripada metadata fingerprinting.
-**Peraturan:** 1) Gunakan `validate_spatial_integrity` untuk setiap pemprosesan data grid ke negeri. 2) Log anomali sebagai WARNING dalam sistem orkestrasi untuk audit manusia. 3) Kekalkan ambang (threshold) dinamik berasaskan purata bergerak jika perlu.
-**Kesan:** Meningkatkan kebolehpercayaan data ramalan cuaca sebanyak ~40% dan mengurangkan ralat visualisasi pada dashboard.
-**Keterukan:** Tinggi (Integriti Data)

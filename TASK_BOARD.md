@@ -1,13 +1,15 @@
 ---
-**Last Updated:** 2026-04-11 (Session 63 — Strategic Audit & PIVOT) ✅
-**Lessons:** 257
-**Vault Files:** 147 (Visible) / 369 (Total)
+**Last Updated:** 2026-04-11 (Session 64 — Sri Muda Backtesting) ✅
+**Lessons:** 258
+**Vault Files:** 147
 **Utility Score:** 0.95 (STABLE) ✅
-**Tests Status:** 186/186 (186P) — Session 63 DONE ✅
+**Tests Status:** 186/186 (100% Pass) ✅
 
 ---
 ### [SESSION 64 — BACKTESTING] — [IN PROGRESS] Sri Muda Analysis 🏗️
-- [x] **[FIX] OpenRouter Proxy v3.9:** Tukar model kepada `openrouter/free` (200K Context) dan port `4000`.
+- [x] **[PROXY] OpenRouter v3.9:** Dioptimumkan untuk `openrouter/free` (200K Context) dan port `4000`.
+- [x] **[KNOWLEDGE] Lesson #258:** Dokumentasi logik penyambungan Triple-Agent & Proxy v3.9.
+- [x] **[VAULT] Infrastructure Sync:** Mengemaskini `cost-effective-model-switching.md` dengan piawaian v3.9.
 - [ ] **[DATA] ERA5 Processing:** Run `RadarProcessor` for Sri Muda period (Dec 17-20, 2021).
 - [ ] **[OSINT] News Signal Extraction:** Automate local news scraping for flood confirmation in urban enclaves.
 - [ ] **[VALIDATION] Triple-Hybrid Proof:** Verify "OSINT Override" logic using Sri Muda as the primary case study.

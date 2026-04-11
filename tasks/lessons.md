@@ -1,3 +1,10 @@
+### Lesson #258 — Triple-Agent Connectivity & Proxy v3.9 Logic (Sesi 64)
+**Tarikh:** 2026-04-11 | **Sesi:** 64
+**Penemuan:** Analisis ralat "Can not parse response" dan "400 Bad Request" mendedahkan batasan integrasi antara IDE (PyCharm/Matterhorn) dan model AI. Keberkesanan `proxy_v3.py` (v3.9) sebagai jambatan (Port 4000) khusus untuk Claude Code (Builder A) membolehkan penggunaan model `openrouter/free` (200K context) secara stabil pada kos $0. Junie (Lead) dan Gemini (Reviewer) tidak menggunakan proksi ini secara terus tetapi mendapat manfaat daripada kestabilan ekosistem dan pengoptimuman SICA (Context Pruning).
+**Peraturan:** 1) Gunakan `proxy_v3.py` (v3.9) untuk menterjemah protokol Anthropic ke OpenAI bagi Claude Code. 2) Kekalkan had *pruning* SICA pada 100,000 aksara untuk menyokong konteks besar tanpa ralat parsing. 3) Lakukan `read_file` sebelum `replace_text_in_file` untuk mengelakkan ralat padanan aksara (exact match). 4) Sahkan ketersediaan alat (*toolset*) dalam mod ejen sebelum panggilan fungsi dilakukan.
+**Kesan:** Menstabilkan komunikasi multi-agen, menghapuskan ralat parsing JSON, dan mengekalkan prinsip $0 Cost dengan keupayaan konteks 200K.
+**Keterukan:** Tinggi (Integriti Komunikasi & Arsitektur)
+
 ### Lesson #257 — The Cognitive Moat: FalakTech vs. National Agencies (Session 63)
 **Tarikh:** 2026-04-11 | **Sesi:** 63
 **Penemuan:** Perbandingan strategik mendedahkan bahawa kekuatan FalakTech AI OS bukan pada kuasa pengkomputeran mentah (Raw Power) seperti MET Malaysia (100 TFLOPs), tetapi pada "Cognitive Power". Penggunaan orkestrator AI untuk menyelesaikan ralat sensor (seperti SAR Urban Blind Spot melalui OSINT Override) dan akumulasi pengetahuan dalam Knowledge Vault (145+ fail) membina benteng (moat) yang unik.

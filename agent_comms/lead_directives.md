@@ -1,19 +1,19 @@
-# LEAD DIRECTIVES — Session 85 ✅
+# LEAD DIRECTIVES — Session 63 (PIVOT) 🚀
 ## Meta
-- Sprint: Session 85 — KAIROS Layer 5 & RAG Integrity Sync
-- Status: 🚀 DONE ✅
-- Strategy: Restoration of Coordination Drift & RAG Authentication Sync (Lesson #254-255).
+- Sprint: Session 63 — Weather Engine Stabilization (Back to Basics)
+- Status: 🛠️ ACTIVE
+- Strategy: Stabilize the core ERA5 Radar Engine before scaling complex OSINT/SAR fusion models.
 - Executor: Junie (Acting Lead 95%)
 - Reviewer: Gemini (Reviewer)
 
 ## Objectives
-1. **RAG Sync:** ✅ ACHIEVED. Fixed 401 Unauthorized via .env fallback.
-2. **Timeline Integrity:** ✅ ACHIEVED. Added TIMELINE_DESYNC check to KAIROS Watchdog.
-3. **Research:** ✅ ACHIEVED. RAG vs CAG Strategic Comparison documented.
+1. **Radar Engine Stabilization:** ✅ PENDING. Fokus kepada `RadarProcessor` data aggregation & unit test fixes.
+2. **Data Integrity Audit:** ✅ PENDING. Sahkan logik `sum()` vs `mean()` untuk pengiraan curah hujan harian (mm/day).
+3. **Knowledge Freeze:** ❄️ HOLD. Pembangunan `SentinelEra5FusionModel` ditangguhkan. Pindahkan ke backlog `ideas-board.md`.
 
-## Next Phase (Session 86)
-- **Primary:** Production Hardening & Unit Test Coverage (SICA L6).
-- **Secondary:** RadarProcessor benchmarking with real-time loads.
+## Next Phase (Session 64)
+- **Primary:** Production-ready RadarProcessor with 100% scientific accuracy.
+- **Secondary:** Automated NetCDF loading benchmarks.
 
 ---
 

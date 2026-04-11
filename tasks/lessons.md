@@ -1,3 +1,10 @@
+### Lesson #259 — Token Usage Mapping: Fixing Claude Code UI (Sesi 64)
+**Tarikh:** 2026-04-11 | **Sesi:** 64
+**Penemuan:** Kehilangan meter bar penggunaan konteks dan fitur UI (Rich Status Line) dalam Claude Code berpunca daripada ketidakserasian format JSON `usage`. OpenRouter (format OpenAI) menghantar `prompt_tokens`, manakala Claude Code (format Anthropic) menjangkakan `input_tokens`. Tanpa pemetaan ini, UI Claude Code gagal memaparkan data penggunaan sumber.
+**Peraturan:** 1) Proksi hibrid (Anthropic-to-OpenAI) MESTI melakukan pemetaan token: `prompt_tokens` -> `input_tokens` dan `completion_tokens` -> `output_tokens`. 2) Pastikan `~/.claude/settings.json` diletakkan dalam persekitaran hos (Windows) untuk Claude Code Windows PowerShell. 3) Mulakan semula pelayan proksi selepas perubahan logik respons JSON.
+**Kesan:** Memulihkan keupayaan pemantauan konteks real-time dalam terminal Claude Code dan mengaktifkan semula fitur UI 'Rich Mode'.
+**Keterukan:** Sederhana (Developer Experience & Visibility)
+
 ### Lesson #258 — Triple-Agent Connectivity & Proxy v3.9 Logic (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
 **Penemuan:** Analisis ralat "Can not parse response" dan "400 Bad Request" mendedahkan batasan integrasi antara IDE (PyCharm/Matterhorn) dan model AI. Keberkesanan `proxy_v3.py` (v3.9) sebagai jambatan (Port 4000) khusus untuk Claude Code (Builder A) membolehkan penggunaan model `openrouter/free` (200K context) secara stabil pada kos $0. Junie (Lead) dan Gemini (Reviewer) tidak menggunakan proksi ini secara terus tetapi mendapat manfaat daripada kestabilan ekosistem dan pengoptimuman SICA (Context Pruning).

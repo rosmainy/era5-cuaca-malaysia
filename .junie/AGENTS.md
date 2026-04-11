@@ -156,7 +156,16 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
+
 ## GENERATED LESSONS (Latest 5)
+
+### Lesson #259 — Token Usage Mapping: Fixing Claude Code UI (Sesi 64)
+**Tarikh:** 2026-04-11 | **Sesi:** 64
+**Penemuan:** Kehilangan meter bar penggunaan konteks dan fitur UI (Rich Status Line) dalam Claude Code berpunca daripada ketidakserasian format JSON `usage`. OpenRouter (format OpenAI) menghantar `prompt_tokens`, manakala Claude Code (format Anthropic) menjangkakan `input_tokens`. Tanpa pemetaan ini, UI Claude Code gagal memaparkan data penggunaan sumber.
+**Peraturan:** 1) Proksi hibrid (Anthropic-to-OpenAI) MESTI melakukan pemetaan token: `prompt_tokens` -> `input_tokens` dan `completion_tokens` -> `output_tokens`. 2) Pastikan `~/.claude/settings.json` diletakkan dalam persekitaran hos (Windows) untuk Claude Code Windows PowerShell. 3) Mulakan semula pelayan proksi selepas perubahan logik respons JSON.
+**Kesan:** Memulihkan keupayaan pemantauan konteks real-time dalam terminal Claude Code dan mengaktifkan semula fitur UI 'Rich Mode'.
+**Keterukan:** Sederhana (Developer Experience & Visibility)
 
 ### Lesson #258 — Triple-Agent Connectivity & Proxy v3.9 Logic (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
@@ -185,10 +194,3 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 **Peraturan:** 1) Gunakan `TIMELINE_DESYNC` flag dalam KAIROS health check. 2) Sentiasa sahkan realiti kod (ground truth) sebelum memulakan sprint. 3) Maklumkan Tuan jika tarikh koordinasi tidak sepadan dengan sistem.
 **Kesan:** Mengelakkan ralat de-sinkronisasi masa dan memastikan integriti aliran kerja berbilang ejen.
 **Keterukan:** Tinggi (Integriti Sesi)
-
-### Lesson #254 — RAG Precision: Hybrid CAG/RAG Model (Session 63/85)
-**Tarikh:** 2026-04-10 | **Sesi:** 63/85
-**Penemuan:** Integrasi penuh Obsidian REST API membolehkan FalakTech mengamalkan model Hybrid: CAG (Context-Augmented Generation) untuk Logic/Rules melalui Prompt Caching, dan RAG (Retrieval-Augmented Generation) untuk Large-scale Data (ERA5/OSINT).
-**Peraturan:** 1) Gunakan CAG (1M+ context) untuk Guidelines, Lessons, dan SOP. 2) Gunakan RAG (FAISS/BM25) untuk data mentah dan arkib. 3) Gunakan `HybridVaultSearch` sebagai orkestrator antara kedua-dua mod.
-**Kesan:** Meningkatkan ketepatan arahan (Logic Integrity) sebanyak 100% sambil mengekalkan skalabiliti data luaran.
-**Keterukan:** Tinggi (Arsitektur & Integriti RAG)

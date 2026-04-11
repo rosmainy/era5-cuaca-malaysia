@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-11T18:29:17.350684`
+**Generated At:** `2026-04-11T19:10:53.584326`
 **Vault Health Score:** `96/100`
 
 ## 📊 Orientation Overview
@@ -116,7 +116,7 @@ status: dream-report
 | enterprise-agent-typology-analysis.md | 0.40 | 501 | 5 | ❌ |
 | osint-intelligence-brief-logistics-insurance.md | 0.40 | 528 | 3 | ❌ |
 | trinity-vs-gemini3.1.md | 0.40 | 549 | 5 | ❌ |
-| agent-role-mapping-v6.md | 0.30 | 254 | 4 | ❌ |
+| agent-role-mapping-v6.md | 0.30 | 254 | 5 | ❌ |
 | benchmark-nemotron-vs-step35.md | 0.30 | 961 | 20 | ❌ |
 | falaktech-ai-os-vision.md | 0.30 | 1210 | 10 | ❌ |
 | gold-nuggets-agentic-design-patterns.md | 0.30 | 385 | 3 | ❌ |

@@ -1,9 +1,9 @@
-### Lesson #259 — Token Usage Mapping: Fixing Claude Code UI (Sesi 64)
+### Lesson #259 — Full Token Mapping: Fixing Claude Code UI (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
-**Penemuan:** Kehilangan meter bar penggunaan konteks dan fitur UI (Rich Status Line) dalam Claude Code berpunca daripada ketidakserasian format JSON `usage`. OpenRouter (format OpenAI) menghantar `prompt_tokens`, manakala Claude Code (format Anthropic) menjangkakan `input_tokens`. Tanpa pemetaan ini, UI Claude Code gagal memaparkan data penggunaan sumber.
-**Peraturan:** 1) Proksi hibrid (Anthropic-to-OpenAI) MESTI melakukan pemetaan token: `prompt_tokens` -> `input_tokens` dan `completion_tokens` -> `output_tokens`. 2) Pastikan `~/.claude/settings.json` diletakkan dalam persekitaran hos (Windows) untuk Claude Code Windows PowerShell. 3) Mulakan semula pelayan proksi selepas perubahan logik respons JSON.
-**Kesan:** Memulihkan keupayaan pemantauan konteks real-time dalam terminal Claude Code dan mengaktifkan semula fitur UI 'Rich Mode'.
-**Keterukan:** Sederhana (Developer Experience & Visibility)
+**Penemuan:** Kehilangan fitur UI seperti meter bar dan 'pet/buddy' dalam Claude Code disebabkan oleh skema JSON `usage` yang tidak lengkap. Selain `input_tokens` dan `output_tokens`, Claude Code juga menjangkakan medan `cache_creation_input_tokens` dan `cache_read_input_tokens` walaupun bernilai 0 untuk mengaktifkan fitur 'Rich Mode' sepenuhnya.
+**Peraturan:** 1) Proksi hibrid MESTI memetakan objek `usage` secara penuh mengikut skema Anthropic: `input_tokens`, `output_tokens`, `cache_creation_input_tokens`, dan `cache_read_input_tokens`. 2) Gunakan `proxy_v3.py` (v3.9.2) untuk memastikan kestabilan UI.
+**Kesan:** Memulihkan meter bar dan fitur 'pet/buddy' dalam terminal Claude Code.
+**Keterukan:** Sederhana (Developer Experience)
 
 ### Lesson #258 — Triple-Agent Connectivity & Proxy v3.9 Logic (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64

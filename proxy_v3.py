@@ -1,10 +1,10 @@
 """
-OpenRouter Proxy v3.9.1 (Free Router Optimized)
+OpenRouter Proxy v3.9.2 (Free Router Optimized)
 - Uses openrouter/free (random free models)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
 - 200K Context Support (SICA relaxed)
-- Added Token Usage Mapping (Fixes Claude Code Meter Bar)
+- Full Usage Mapping (Fixes Claude Code Meter Bar & UI Buddy)
 """
 
 import json
@@ -153,6 +153,8 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 raw_usage = result.get("usage", {})
                 anthropic_usage = {
                     "input_tokens": raw_usage.get("prompt_tokens", raw_usage.get("input_tokens", 0)),
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
                     "output_tokens": raw_usage.get("completion_tokens", raw_usage.get("output_tokens", 0))
                 }
 
@@ -207,7 +209,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.9.1 (Free Router Optimized) ===")
+    print(f"=== OpenRouter Proxy v3.9.2 (Free Router Optimized) ===")
     print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

@@ -1,16 +1,17 @@
 ---
 **Last Updated:** 2026-04-11 (Session 64 — Sri Muda Backtesting) ✅
-**Lessons:** 261 (Updated v3.9.6)
+**Lessons:** 262
 **Vault Files:** 147
-**Utility Score:** 0.95 (STABLE & CLOSED) ✅
+**Utility Score:** 0.93 (HEALTHY) ✅
 **Tests Status:** 186/186 (100% Pass) ✅
 
 ---
-### [SESSION 64 — BACKTESTING] — [DONE] Sri Muda Analysis 🏗️
-- [x] **[PROXY] OpenRouter v3.9.6:** Full UI, Identity Force (Opus) & Max Auth Simulation (v3.9.6).
-- [x] **[FIX] Settings Schema:** Menyelaraskan URL \$schema dengan skema rasmi (v2.1.101).
-- [x] **[KNOWLEDGE] Lesson #261:** Dokumentasi "Max Status" & Model Identity Force untuk UI.
+### [SESSION 64 — BACKTESTING] — [DONE] Sri Muda Infrastructure ✅
+- [x] **[PROXY] OpenRouter v3.9.7:** Full UI, Identity Force (Opus) & Max Auth Simulation (v3.9.7).
+- [x] **[FIX] Settings Schema:** Menyelaraskan URL $schema dengan skema rasmi (v2.1.101).
+- [x] **[KNOWLEDGE] Lesson #262:** Dokumentasi "Max Status" & Auth Simulation (Sesi 64).
 - [x] **[VAULT] Infrastructure Sync:** Mengemaskini `cost-effective-model-switching.md` dengan piawaian v3.9.
+- [ ] **[UI] Pet/Buddy Recovery:** Fitur pet/buddy masih dalam siasatan (Label visual masih "API Usage Billing").
 - [ ] **[DATA] ERA5 Processing:** Run `RadarProcessor` for Sri Muda period (Dec 17-20, 2021).
 - [ ] **[OSINT] News Signal Extraction:** Automate local news scraping for flood confirmation in urban enclaves.
 - [ ] **[VALIDATION] Triple-Hybrid Proof:** Verify "OSINT Override" logic using Sri Muda as the primary case study.

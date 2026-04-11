@@ -6,6 +6,12 @@
 **Tests Status:** 186/186 (186P) — Session 63 DONE ✅
 
 ---
+### [SESSION 64 — BACKTESTING] — [IN PROGRESS] Sri Muda Analysis 🏗️
+- [ ] **[DATA] ERA5 Processing:** Run `RadarProcessor` for Sri Muda period (Dec 17-20, 2021).
+- [ ] **[OSINT] News Signal Extraction:** Automate local news scraping for flood confirmation in urban enclaves.
+- [ ] **[VALIDATION] Triple-Hybrid Proof:** Verify "OSINT Override" logic using Sri Muda as the primary case study.
+- [ ] **[VISUAL] Map Export:** Generate daily intensity maps for the backtesting period.
+
 ### [SESSION 63 — STRATEGIC] — [DONE] SAR & OSINT Resolution ✅
 - [x] **[SOP] Triple-Hybrid Fusion:** Defined ERA5 + SAR + OSINT model in `Lesson #256`.
 - [x] **[HITL] Acting Lead Review:** Documented resolution of Sri Muda SAR blind spot in `antigravity.md` (ACK BY REVIEWER).

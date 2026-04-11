@@ -12,34 +12,34 @@ def test_import_radar_processor():
     assert True
 
 def test_classify_intensity_no_rain():
-    """0.05mm should be 'No Rain'."""
+    """0.5mm should be 'No Rain' (Daily)."""
     handler = GeoJSONHandler()
     processor = RadarProcessor(handler)
-    assert processor._classify_intensity(0.05) == "No Rain"
+    assert processor._classify_intensity(0.5) == "No Rain"
 
 def test_classify_intensity_light():
-    """1.0mm should be 'Light'."""
+    """5.0mm should be 'Light' (Daily)."""
     handler = GeoJSONHandler()
     processor = RadarProcessor(handler)
-    assert processor._classify_intensity(1.0) == "Light"
+    assert processor._classify_intensity(5.0) == "Light"
 
 def test_classify_intensity_moderate():
-    """5.0mm should be 'Moderate'."""
+    """20.0mm should be 'Moderate' (Daily)."""
     handler = GeoJSONHandler()
     processor = RadarProcessor(handler)
-    assert processor._classify_intensity(5.0) == "Moderate"
+    assert processor._classify_intensity(20.0) == "Moderate"
 
 def test_classify_intensity_heavy():
-    """10.0mm should be 'Heavy'."""
+    """50.0mm should be 'Heavy' (Daily)."""
     handler = GeoJSONHandler()
     processor = RadarProcessor(handler)
-    assert processor._classify_intensity(10.0) == "Heavy"
+    assert processor._classify_intensity(50.0) == "Heavy"
 
 def test_classify_intensity_very_heavy():
-    """20.0mm should be 'Very Heavy'."""
+    """100.0mm should be 'Very Heavy' (Daily)."""
     handler = GeoJSONHandler()
     processor = RadarProcessor(handler)
-    assert processor._classify_intensity(20.0) == "Very Heavy"
+    assert processor._classify_intensity(100.0) == "Very Heavy"
 
 def test_metres_to_mm_conversion():
     """Verify that x1000 logic exists in code (via aggregate_by_state simulation)."""
@@ -97,23 +97,32 @@ def test_load_era5_data_missing_tp_variable():
 
 
 def test_classify_intensity_edge_cases():
-    """Test intensity classification at boundary values."""
-    from src.utils.constants import INTENSITY_SCALE
-
+    """Test intensity classification at boundary values (Daily)."""
     handler = GeoJSONHandler()
     processor = RadarProcessor(handler)
 
-    # Get thresholds from constants
-    # (0, 0.1): "No Rain", (0.1, 2.5): "Light", (2.5, 7.5): "Moderate", (7.5, 15): "Heavy", (15, inf): "Very Heavy"
+    # Daily Thresholds: (0, 1): "No Rain", (1, 10): "Light", (10, 30): "Moderate", (30, 60): "Heavy", (60, inf): "Very Heavy"
     assert processor._classify_intensity(0.0) == "No Rain"
-    assert processor._classify_intensity(0.05) == "No Rain"
-    assert processor._classify_intensity(0.1) == "Light"
-    assert processor._classify_intensity(2.4) == "Light"
-    assert processor._classify_intensity(2.5) == "Moderate"
-    assert processor._classify_intensity(7.4) == "Moderate"
-    assert processor._classify_intensity(7.5) == "Heavy"
-    assert processor._classify_intensity(14.9) == "Heavy"
-    assert processor._classify_intensity(15.0) == "Very Heavy"
+    assert processor._classify_intensity(0.5) == "No Rain"
+    assert processor._classify_intensity(1.0) == "Light"
+    assert processor._classify_intensity(9.9) == "Light"
+    assert processor._classify_intensity(10.0) == "Moderate"
+    assert processor._classify_intensity(29.9) == "Moderate"
+    assert processor._classify_intensity(30.0) == "Heavy"
+    assert processor._classify_intensity(59.9) == "Heavy"
+    assert processor._classify_intensity(60.0) == "Very Heavy"
+
+def test_classify_intensity_hourly_mode():
+    """Test intensity classification in hourly mode."""
+    handler = GeoJSONHandler()
+    processor = RadarProcessor(handler)
+
+    # Hourly Thresholds: (0, 0.1): "No Rain", (0.1, 2.5): "Light", (2.5, 7.5): "Moderate", (7.5, 15): "Heavy", (15, inf): "Very Heavy"
+    assert processor._classify_intensity(0.05, hourly=True) == "No Rain"
+    assert processor._classify_intensity(1.0, hourly=True) == "Light"
+    assert processor._classify_intensity(5.0, hourly=True) == "Moderate"
+    assert processor._classify_intensity(10.0, hourly=True) == "Heavy"
+    assert processor._classify_intensity(20.0, hourly=True) == "Very Heavy"
 
 
 def test_get_color_returns_hex():
@@ -127,15 +136,15 @@ def test_get_color_returns_hex():
 
 
 def test_get_color_matches_intensity():
-    """Test that get_color returns correct color for each intensity."""
+    """Test that get_color returns correct color for each intensity (Daily)."""
     handler = GeoJSONHandler()
     processor = RadarProcessor(handler)
 
     from src.utils.constants import COLOR_MAP
-    # Test a few intensity levels
-    color_moderate = processor.get_color(5.0)
+    # Test a few intensity levels (Daily: Light 1-10, Moderate 10-30, Heavy 30-60)
+    color_moderate = processor.get_color(20.0)
     assert color_moderate == COLOR_MAP["Moderate"]
-    color_heavy = processor.get_color(10.0)
+    color_heavy = processor.get_color(50.0)
     assert color_heavy == COLOR_MAP["Heavy"]
 
 
@@ -183,3 +192,30 @@ def test_aggregate_by_state_time_dimension():
     # Should SUM the time dimension (Daily Accumulation): (1+2+3) = 6.0m = 6000mm
     for precip_mm in result.values():
         assert precip_mm == 6000.0
+
+def test_validate_spatial_integrity_with_osint():
+    """Test SICA Phase 3 with OSINT override logic."""
+    handler = GeoJSONHandler()
+    processor = RadarProcessor(handler)
+
+    # Create dummy averages where Selangor is an anomaly
+    averages = {
+        "Selangor": 200.0,  # High rain (Moderate is 10-30, Heavy 30-60)
+        "Pahang": 10.0,
+        "Johor": 15.0
+    }
+
+    # Case 1: No OSINT data (Selangor should be an anomaly)
+    report = processor.validate_spatial_integrity(averages)
+    assert any(a["state"] == "Selangor" for a in report["anomalies"])
+    assert report["integrity_score"] < 1.0
+
+    # Case 2: OSINT data verifies Selangor flood
+    osint_data = {
+        "Selangor": {"signal": 1, "confidence": 0.9}
+    }
+    report_verified = processor.validate_spatial_integrity(averages, osint_data)
+    # Selangor should no longer be an anomaly
+    assert not any(a["state"] == "Selangor" for a in report_verified["anomalies"])
+    assert report_verified["integrity_score"] == 1.0
+    assert report_verified["osint_integrated"] is True

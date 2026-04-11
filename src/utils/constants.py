@@ -87,13 +87,26 @@ ERA5_TIMEFORMAT = "hourly"
 PRECIPITATION_THRESHOLD = 0.1  # Below this = no rain
 
 # Radar intensity categories (mm/hour ranges)
-INTENSITY_SCALE = {
+INTENSITY_SCALE_HOURLY = {
     (0, 0.1): "No Rain",
     (0.1, 2.5): "Light",      # 0.1-2.5 mm/hr
     (2.5, 7.5): "Moderate",   # 2.5-7.5 mm/hr
     (7.5, 15): "Heavy",       # 7.5-15 mm/hr
     (15, float('inf')): "Very Heavy"  # >15 mm/hr
 }
+
+# Radar intensity categories (mm/day ranges) - Based on JMM/MET Malaysia standards
+# Ref: 1-10mm (Light), 11-30mm (Moderate), 31-60mm (Heavy), >60mm (Very Heavy/Extreme)
+INTENSITY_SCALE_DAILY = {
+    (0, 1.0): "No Rain",
+    (1.0, 10.0): "Light",
+    (10.0, 30.0): "Moderate",
+    (30.0, 60.0): "Heavy",
+    (60.0, float('inf')): "Very Heavy"
+}
+
+# Legacy support
+INTENSITY_SCALE = INTENSITY_SCALE_HOURLY
 
 # ════════════════════════════════════════════════════════════════════════════════
 # VISUALIZATION SETTINGS

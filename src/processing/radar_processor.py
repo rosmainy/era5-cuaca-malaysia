@@ -14,7 +14,7 @@ from dataclasses import dataclass, field, asdict
 import xarray as xr
 
 from .geojson_handler import GeoJSONHandler
-from ..utils.constants import COLOR_MAP, INTENSITY_SCALE
+from ..utils.constants import COLOR_MAP, INTENSITY_SCALE_DAILY, INTENSITY_SCALE_HOURLY
 
 logger = logging.getLogger(__name__)
 
@@ -90,17 +90,19 @@ class RadarProcessor:
         return dataset
 
     @staticmethod
-    def _classify_intensity(precip_mm: float) -> str:
+    def _classify_intensity(precip_mm: float, hourly: bool = False) -> str:
         """
         Classify precipitation intensity based on mm value.
 
         Args:
             precip_mm: Precipitation amount in millimeters
+            hourly: If True, use hourly thresholds, else daily
 
         Returns:
             Intensity category string (e.g., "Light", "Heavy", "Very Heavy")
         """
-        for (min_val, max_val), label in INTENSITY_SCALE.items():
+        scale = INTENSITY_SCALE_HOURLY if hourly else INTENSITY_SCALE_DAILY
+        for (min_val, max_val), label in scale.items():
             if min_val <= precip_mm < max_val:
                 return label
 
@@ -109,18 +111,19 @@ class RadarProcessor:
         return "No Rain"
 
     @staticmethod
-    def get_color(precip_mm: float) -> str:
+    def get_color(precip_mm: float, hourly: bool = False) -> str:
         """
         Get color based on precipitation levels.
 
         Args:
             precip_mm: Precipitation amount in millimeters
+            hourly: If True, use hourly thresholds, else daily
 
         Returns:
             Hex color string
         """
         # First classify intensity
-        intensity = RadarProcessor._classify_intensity(precip_mm)
+        intensity = RadarProcessor._classify_intensity(precip_mm, hourly)
         # Then get color from map
         return COLOR_MAP.get(intensity, "#FFFFFF")
 
@@ -215,10 +218,11 @@ class RadarProcessor:
 
         return state_averages
 
-    def validate_spatial_integrity(self, state_averages: Dict[str, float]) -> Dict[str, Any]:
+    def validate_spatial_integrity(self, state_averages: Dict[str, float], osint_data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
         SICA Phase 3: Spatial-Temporal Integrity and Consistency Analysis.
         Detects outliers and spatial anomalies in precipitation data.
+        Now includes OSINT Confidence Score integration (Lesson #256).
         """
         logger.info("Running SICA Phase 3: Spatial Integrity Validation")
         
@@ -231,10 +235,29 @@ class RadarProcessor:
         # Simple outlier detection (Z-score > 3 or 3x mean for rain)
         anomalies = []
         for state, val in state_averages.items():
+            is_anomaly = False
+            anomaly_type = None
+
             if val > 500: # Extreme rain (>500mm/day is rare even in monsoon)
-                anomalies.append({"state": state, "value": val, "type": "EXTREME_OUTLIER"})
+                is_anomaly = True
+                anomaly_type = "EXTREME_OUTLIER"
             elif val > (mean_val * 2) and val > 50: # Much higher than neighbors
-                anomalies.append({"state": state, "value": val, "type": "SPATIAL_ANOMALY"})
+                is_anomaly = True
+                anomaly_type = "SPATIAL_ANOMALY"
+
+            # OSINT Override Logic (Lesson #256)
+            if is_anomaly and osint_data:
+                # Check if OSINT confirms the heavy rain/flood
+                osint_signal = osint_data.get(state, {}).get("signal", 0)
+                osint_confidence = osint_data.get(state, {}).get("confidence", 0.0)
+                
+                if osint_signal == 1 and osint_confidence > 0.7:
+                    logger.info(f"OSINT Override: {state} anomaly verified by ground truth signals")
+                    # Downgrade from anomaly to "VERIFIED_EXTREME"
+                    is_anomaly = False 
+            
+            if is_anomaly:
+                anomalies.append({"state": state, "value": val, "type": anomaly_type})
 
         integrity_score = 1.0 - (len(anomalies) / len(state_averages))
         
@@ -242,15 +265,17 @@ class RadarProcessor:
             "status": "PASS" if integrity_score > 0.8 else "WARNING",
             "integrity_score": round(integrity_score, 2),
             "anomalies": anomalies,
+            "osint_integrated": osint_data is not None,
             "validation_timestamp": datetime.now().isoformat()
         }
 
-    def get_radar_data(self, netcdf_path: Path) -> Dict[str, Dict[str, Any]]:
+    def get_radar_data(self, netcdf_path: Path, osint_data: Optional[Dict[str, Any]] = None) -> Dict[str, Dict[str, Any]]:
         """
         Main method: Load ERA5 data and return state-level radar format.
 
         Args:
             netcdf_path: Path to ERA5 NetCDF file
+            osint_data: Optional OSINT verification data per state
 
         Returns:
             Dictionary: {
@@ -258,13 +283,9 @@ class RadarProcessor:
                     "precip_mm": float,     # Average precipitation in mm
                     "intensity": str,       # Intensity category
                     "color": str,           # Hex color code
-                    "metadata": Dict        # Fingerprinting (Lesson #inbox-junie)
+                    "metadata": Dict        # Fingerprinting
                 }
             }
-
-        Raises:
-            FileNotFoundError: If NetCDF file missing
-            ValueError: If data format invalid
         """
         logger.info(f"Generating radar data for {netcdf_path.name}")
 
@@ -274,8 +295,8 @@ class RadarProcessor:
         # Aggregate by state
         state_averages = self.aggregate_by_state(dataset)
 
-        # SICA Phase 3 Validation
-        sica_report = self.validate_spatial_integrity(state_averages)
+        # SICA Phase 3 Validation (with OSINT integration)
+        sica_report = self.validate_spatial_integrity(state_averages, osint_data)
 
         # Common metadata for all states in this processing run
         common_metadata = {
@@ -284,13 +305,15 @@ class RadarProcessor:
             "source_file": netcdf_path.name,
             "aggregation_type": "Daily Total (sum over time)",
             "sica_integrity_status": sica_report["status"],
-            "sica_score": sica_report["integrity_score"]
+            "sica_score": sica_report["integrity_score"],
+            "osint_verified": sica_report["osint_integrated"]
         }
 
         # Build final result using dataclasses (Lesson #246)
         result: Dict[str, Dict[str, Any]] = {}
         for state_name, precip_mm in state_averages.items():
-            intensity = self._classify_intensity(precip_mm)
+            # Use daily thresholds for daily aggregation
+            intensity = self._classify_intensity(precip_mm, hourly=False)
             color = self._get_color(intensity)
 
             state_result = RadarStateResult(
@@ -301,7 +324,7 @@ class RadarProcessor:
                 metadata=common_metadata.copy()
             )
 
-            # Convert to dictionary for backward compatibility (Layer 7 dashboard)
+            # Convert to dictionary for backward compatibility
             result[state_name] = asdict(state_result)
 
             logger.debug(

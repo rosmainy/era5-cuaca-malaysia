@@ -180,6 +180,6 @@ def test_aggregate_by_state_time_dimension():
     )
 
     result = processor.aggregate_by_state(ds)
-    # Should average the time dimension: (1+2+3)/3 = 2.0m = 2000mm
+    # Should SUM the time dimension (Daily Accumulation): (1+2+3) = 6.0m = 6000mm
     for precip_mm in result.values():
-        assert precip_mm == 2000.0
+        assert precip_mm == 6000.0

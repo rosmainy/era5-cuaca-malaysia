@@ -1,17 +1,20 @@
 ---
-**Last Updated:** 2026-04-10 (Session 63 — Maintenance & Audit) ✅
-**Lessons:** 254
-**Vault Files:** 143 (Visible) / 369 (Total)
-**Utility Score:** 0.87 (HEALTHY) ✅
-**Tests Status:** 175/175 (175P) — Session 85 Verified ✅
+**Last Updated:** 2026-04-11 (Session 63 — Maintenance & Audit) ✅
+**Lessons:** 255
+**Vault Files:** 144 (Visible) / 369 (Total)
+**Utility Score:** 0.93 (HEALTHY) ✅
+**Tests Status:** 179/179 (179P) — Session 63 Verified ✅
 
 
 ### [SESSION 63 — MAINTENANCE] — RAG Integrity & Post-85 Alignment ✅
 - [x] **[FIX] WSL2 401 Error:** Sync `.env` fallback implemented in `src/utils/vault_api.py`.
+- [x] **[FIX] RAG Regression:** Resolved `AttributeError: _get_api_key` in `VaultReader` and updated unit tests.
+- [x] **[FIX] Radar Engine:** Updated `RadarProcessor` tests to reflect Daily Accumulation logic (sum vs mean).
+- [x] **[FIX] Search Precision:** Increased `top_k=100` for Obsidian REST API to ensure pattern discovery.
 - [x] **[L5] Auto-healing:** Integrated `scripts/verify_rag_integrity.py` into KAIROS Watchdog (Lesson #252).
 - [x] **[RESEARCH] RAG vs CAG:** Analisis teknikal dan dokumentasi perbandingan di `knowledge/30-engine/rag-vs-cag-comparison.md`.
-- [x] **[AUDIT] Semantic Audit:** Alignment of `TASK_BOARD.md` with Post-Session 85 reality.
-- [x] **[Verification]** `pipeline_doctor.py` utility score updated and verified.
+- [x] **[AUDIT] Semantic Audit:** Alignment of `TASK_BOARD.md` with Session 63 reality.
+- [x] **[Verification]** `pipeline_doctor.py` utility score updated and verified (0.93).
 
 ### [SESSION 85] — [DONE] KAIROS Layer 5 Advanced Integration ✅
 - [x] **[L5] KAIROS Health Watchdog:** Implementasi Auto-healing logic (Proxy restart, Log cleanup).

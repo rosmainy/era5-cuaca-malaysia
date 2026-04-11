@@ -70,28 +70,29 @@ class TestVaultApiClient(unittest.TestCase):
         self.assertEqual(content, "Local content")
         mock_get.assert_called_once()
 
-    @patch('requests.get')
-    def test_search_vault_success(self, mock_get):
+    @patch('requests.post')
+    def test_search_vault_success(self, mock_post):
         """Tests successful vault search via API."""
         mock_response = MagicMock()
         mock_response.status_code = 200
-        mock_response.json.return_value = [{"path": "note.md", "score": 1.0}]
-        mock_get.return_value = mock_response
+        # The simple search API returns 'filename' instead of 'path'
+        mock_response.json.return_value = [{"filename": "note.md", "score": 1.0}]
+        mock_post.return_value = mock_response
 
         results = self.client.search_vault("query")
         
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0]["path"], "note.md")
-        mock_get.assert_called_once()
+        mock_post.assert_called_once()
         # Verify search endpoint and params
-        args, kwargs = mock_get.call_args
-        self.assertIn(f"{self.base_url}/search/", args[0])
+        args, kwargs = mock_post.call_args
+        self.assertIn(f"{self.base_url}/search/simple/", args[0])
         self.assertEqual(kwargs['params']['query'], "query")
 
-    @patch('requests.get')
-    def test_search_vault_failure(self, mock_get):
+    @patch('requests.post')
+    def test_search_vault_failure(self, mock_post):
         """Tests search failure (returns empty list)."""
-        mock_get.side_effect = requests.ConnectionError("Connection refused")
+        mock_post.side_effect = requests.ConnectionError("Connection refused")
 
         results = self.client.search_vault("query")
         

@@ -88,7 +88,7 @@ class VaultApiClient:
         # Fallback to local file read (using the normalized path)
         return self._fallback_read(api_filepath)
 
-    def search_vault(self, query: str, top_k: int = 10) -> List[Dict[str, Any]]:
+    def search_vault(self, query: str, top_k: int = 100) -> List[Dict[str, Any]]:
         """Searches the vault using the Obsidian fuzzy search API (simple).
 
         Args:

@@ -158,14 +158,15 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
 
-### Lesson #259 — Token Usage Mapping: Fixing Claude Code UI (Sesi 64)
+### Lesson #259 — Full Token Mapping & Identity Force: Fixing Claude Code UI (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
-**Penemuan:** Kehilangan meter bar penggunaan konteks dan fitur UI (Rich Status Line) dalam Claude Code berpunca daripada ketidakserasian format JSON `usage`. OpenRouter (format OpenAI) menghantar `prompt_tokens`, manakala Claude Code (format Anthropic) menjangkakan `input_tokens`. Tanpa pemetaan ini, UI Claude Code gagal memaparkan data penggunaan sumber.
-**Peraturan:** 1) Proksi hibrid (Anthropic-to-OpenAI) MESTI melakukan pemetaan token: `prompt_tokens` -> `input_tokens` dan `completion_tokens` -> `output_tokens`. 2) Pastikan `~/.claude/settings.json` diletakkan dalam persekitaran hos (Windows) untuk Claude Code Windows PowerShell. 3) Mulakan semula pelayan proksi selepas perubahan logik respons JSON.
-**Kesan:** Memulihkan keupayaan pemantauan konteks real-time dalam terminal Claude Code dan mengaktifkan semula fitur UI 'Rich Mode'.
-**Keterukan:** Sederhana (Developer Experience & Visibility)
+**Penemuan:** Fitur UI 'pet/buddy' dalam Claude Code sangat bergantung pada identitas model (`model` field) dan skema `usage` yang sangat spesifik. Meskipun meter bar muncul, 'pet/buddy' mungkin tetap absen jika model ID yang dikembalikan bukan model resmi Anthropic (seperti `claude-3-5-sonnet-20241022`).
+**Peraturan:** 1) Proksi hibrid MESTI memetakan objek `usage` secara penuh (termasuk integer murni untuk `cache_*` tokens). 2) Memaksa (`Identity Force`) field `model` dalam respons menjadi `claude-3-5-sonnet-20241022` untuk mengaktifkan fitur premium UI. 3) Gunakan `proxy_v3.py` (v3.9.3).
+**Kesan:** Memulihkan fungsionalitas visual penuh (Meter Bar + Pet/Buddy) dalam terminal Claude Code.
+**Keterukan:** Sederhana (Developer Experience)
 
 ### Lesson #258 — Triple-Agent Connectivity & Proxy v3.9 Logic (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64

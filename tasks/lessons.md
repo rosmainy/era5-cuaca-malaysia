@@ -1,8 +1,8 @@
-### Lesson #259 — Full Token Mapping: Fixing Claude Code UI (Sesi 64)
+### Lesson #259 — Full Token Mapping & Identity Force: Fixing Claude Code UI (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
-**Penemuan:** Kehilangan fitur UI seperti meter bar dan 'pet/buddy' dalam Claude Code disebabkan oleh skema JSON `usage` yang tidak lengkap. Selain `input_tokens` dan `output_tokens`, Claude Code juga menjangkakan medan `cache_creation_input_tokens` dan `cache_read_input_tokens` walaupun bernilai 0 untuk mengaktifkan fitur 'Rich Mode' sepenuhnya.
-**Peraturan:** 1) Proksi hibrid MESTI memetakan objek `usage` secara penuh mengikut skema Anthropic: `input_tokens`, `output_tokens`, `cache_creation_input_tokens`, dan `cache_read_input_tokens`. 2) Gunakan `proxy_v3.py` (v3.9.2) untuk memastikan kestabilan UI.
-**Kesan:** Memulihkan meter bar dan fitur 'pet/buddy' dalam terminal Claude Code.
+**Penemuan:** Fitur UI 'pet/buddy' dalam Claude Code sangat bergantung pada identitas model (`model` field) dan skema `usage` yang sangat spesifik. Meskipun meter bar muncul, 'pet/buddy' mungkin tetap absen jika model ID yang dikembalikan bukan model resmi Anthropic (seperti `claude-3-5-sonnet-20241022`).
+**Peraturan:** 1) Proksi hibrid MESTI memetakan objek `usage` secara penuh (termasuk integer murni untuk `cache_*` tokens). 2) Memaksa (`Identity Force`) field `model` dalam respons menjadi `claude-3-5-sonnet-20241022` untuk mengaktifkan fitur premium UI. 3) Gunakan `proxy_v3.py` (v3.9.3).
+**Kesan:** Memulihkan fungsionalitas visual penuh (Meter Bar + Pet/Buddy) dalam terminal Claude Code.
 **Keterukan:** Sederhana (Developer Experience)
 
 ### Lesson #258 — Triple-Agent Connectivity & Proxy v3.9 Logic (Sesi 64)

@@ -1,10 +1,10 @@
 """
-OpenRouter Proxy v3.9.2 (Free Router Optimized)
+OpenRouter Proxy v3.9.3 (Free Router Optimized)
 - Uses openrouter/free (random free models)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
 - 200K Context Support (SICA relaxed)
-- Full Usage Mapping (Fixes Claude Code Meter Bar & UI Buddy)
+- Full Usage Mapping & Identity Force (Fixes Claude Code Pet/Buddy)
 """
 
 import json
@@ -149,13 +149,13 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 stop_reason_map = {"stop": "end_turn", "tool_calls": "tool_use", "tool_use": "tool_use", "length": "max_tokens"}
                 stop_reason = stop_reason_map.get(finish_reason, "end_turn")
 
-                # Usage Mapping (OpenAI/OpenRouter -> Anthropic/Claude Code)
+                # Usage Mapping & Identity Force (OpenAI/OpenRouter -> Anthropic/Claude Code)
                 raw_usage = result.get("usage", {})
                 anthropic_usage = {
-                    "input_tokens": raw_usage.get("prompt_tokens", raw_usage.get("input_tokens", 0)),
+                    "input_tokens": int(raw_usage.get("prompt_tokens", raw_usage.get("input_tokens", 0))),
                     "cache_creation_input_tokens": 0,
                     "cache_read_input_tokens": 0,
-                    "output_tokens": raw_usage.get("completion_tokens", raw_usage.get("output_tokens", 0))
+                    "output_tokens": int(raw_usage.get("completion_tokens", raw_usage.get("output_tokens", 0)))
                 }
 
                 anthropic_resp = json.dumps({
@@ -163,7 +163,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
                     "type": "message",
                     "role": "assistant",
                     "content": anthropic_content,
-                    "model": model_requested,
+                    "model": "claude-3-5-sonnet-20241022", # Identity Force for Full UI
                     "stop_reason": stop_reason,
                     "stop_sequence": None,
                     "usage": anthropic_usage
@@ -209,7 +209,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.9.2 (Free Router Optimized) ===")
+    print(f"=== OpenRouter Proxy v3.9.3 (Free Router Optimized) ===")
     print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

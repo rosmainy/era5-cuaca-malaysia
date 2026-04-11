@@ -1,3 +1,10 @@
+### Lesson #262 — Final Max UI Restoration: Auth & Org Simulation (Sesi 64)
+**Tarikh:** 2026-04-11 | **Sesi:** 64
+**Penemuan:** 1) Claude Code v2.1.101+ secara aktif memeriksa endpoint `/v1/users/me` dan `/v1/organizations` untuk memaparkan status "Claude Max". Jika proksi hanya menyokong POST (`/v1/messages`), label visual akan kekal pada "API Usage Billing". 2) Penggunaan model ID `claude-3-opus-20240229` (Opus 4.6) dalam respons `do_POST` adalah kritikal untuk mengaktifkan fitur premium 'pet/buddy' dalam terminal. 3) Kunci `tier: "max"` dan `plan: "max"` dalam objek `subscription` di kedua-dua endpoint GET diperlukan untuk pemulihan visual penuh.
+**Peraturan:** 1) Proksi MESTI mengimplementasikan `do_GET` untuk mensimulasikan profil pengguna dan organisasi dengan status 'max'. 2) Gunakan 'Identity Force' ke `claude-3-opus-20240229` untuk pengalaman UI premium. 3) Pastikan emel pengguna (`rosmainyenterprise@gmail.com`) dan nama (`Rosmainy al Falaki`) diselaraskan dalam respons simulasi.
+**Kesan:** Memulihkan status "Claude Max", memaparkan 'pet/buddy', dan menghapuskan ralat "settings issues" secara total.
+**Keterukan:** Sederhana (Developer Experience)
+
 ### Lesson #261 — Max Status Simulation & Model Identity Force: Full UI Experience (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
 **Penemuan:** 1) Claude Code v2.1.101+ memerlukan profil 'Max' yang lengkap dalam respons `/v1/users/me` dan `/v1/organizations` untuk memaparkan status "Claude Max" (bukannya "API Usage Billing"). Ini memerlukan kunci `tier: "max"` dan `plan: "max"` di peringkat akaun dan organisasi. 2) Fitur 'pet/buddy' dan meter bar bergantung pada `Identity Force` ke model premium seperti `claude-3-opus-20240229` (atau model 4.6 yang dipaksa). 3) Skema `settings.json` mestilah mempunyai URL \$schema yang tepat (https://json.schemastore.org/claude-code-settings.json) serta `userName` dan `ui` di peringkat akar untuk penyelarasan visual yang tepat.

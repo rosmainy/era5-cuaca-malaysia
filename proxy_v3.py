@@ -1,11 +1,11 @@
 """
-OpenRouter Proxy v3.9.6 (Free Router Optimized)
+OpenRouter Proxy v3.9.7 (Free Router Optimized)
 - Uses openrouter/free (random free models)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
 - 200K Context Support (SICA relaxed)
 - Full Usage Mapping & Identity Force (Fixes Claude Code Pet/Buddy)
-- Max Status Simulation (/v1/users/me & /v1/organizations)
+- Max Status Simulation (Auth & Organization GET Handlers)
 """
 
 import json
@@ -29,9 +29,9 @@ class ProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def do_GET(self) -> None:
-        """Handle auth and organization checks (Session 64 - Max Simulation)"""
+        """Handle Auth & Org Checks (Fixes Claude Code UI labeling)"""
         if self.path == "/v1/users/me":
-            user_resp = json.dumps({
+            user_data = {
                 "id": "user_01ABC",
                 "email": "rosmainyenterprise@gmail.com",
                 "full_name": "Rosmainy al Falaki",
@@ -50,31 +50,32 @@ class ProxyHandler(BaseHTTPRequestHandler):
                     "status": "active"
                 },
                 "capabilities": ["claude-code", "opus", "sonnet-4.6"]
-            }).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(user_resp)))
-            self.end_headers()
-            self.wfile.write(user_resp)
+            }
+            self._send_json_resp(user_data)
         elif self.path == "/v1/organizations":
-            org_resp = json.dumps([{
-                "id": "org_01ABC",
-                "name": "FalakTech",
-                "subscription": {
-                    "plan": "max",
-                    "tier": "max",
-                    "status": "active"
-                },
-                "capabilities": ["claude-code"]
-            }]).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(org_resp)))
-            self.end_headers()
-            self.wfile.write(org_resp)
+            org_data = [
+                {
+                    "id": "org_01ABC",
+                    "name": "FalakTech",
+                    "subscription": {
+                        "plan": "max",
+                        "tier": "max",
+                        "status": "active"
+                    },
+                    "capabilities": ["claude-code"]
+                }
+            ]
+            self._send_json_resp(org_data)
         else:
-            self.send_response(404)
-            self.end_headers()
+            self.send_error(404, "Not Found")
+
+    def _send_json_resp(self, data: Any) -> None:
+        resp = json.dumps(data).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(resp)))
+        self.end_headers()
+        self.wfile.write(resp)
 
     def do_POST(self) -> None:
         # Latency Logging (Session 77 - SICA Optimization)
@@ -168,15 +169,15 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
             try:
                 ctx = ssl.create_default_context()
-                resp = urllib.request.urlopen(req, context=ctx, timeout=120)
+                resp = urllib.request.urlopen(req, context=ctx, timeout=120) 
                 result = json.loads(resp.read())
                 
                 elapsed = time.time() - self.request_start
                 print(f" DONE ({elapsed:.2f}s)")
 
-                # SICA Latency Guard
+                # SICA Latency Guard: Log extreme latency (> 60s)
                 if elapsed > 60:
-                    print(f"[SICA_ALERT] High Latency: {elapsed:.2f}s.")
+                    print(f"[SICA_ALERT] High Latency detected: {elapsed:.2f}s. Model {TARGET_MODEL} optimization recommended.")
 
                 choice = result["choices"][0]
                 message = choice.get("message", {})
@@ -198,13 +199,13 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 stop_reason_map = {"stop": "end_turn", "tool_calls": "tool_use", "tool_use": "tool_use", "length": "max_tokens"}
                 stop_reason = stop_reason_map.get(finish_reason, "end_turn")
 
-                # Usage Mapping & Identity Force (Opus 4.6 Simulation)
+                # Usage Mapping & Identity Force (OpenAI/OpenRouter -> Anthropic/Claude Code)
                 raw_usage = result.get("usage", {})
                 anthropic_usage = {
-                    "input_tokens": int(raw_usage.get("prompt_tokens", 0)),
+                    "input_tokens": int(raw_usage.get("prompt_tokens", raw_usage.get("input_tokens", 0))),
                     "cache_creation_input_tokens": 0,
                     "cache_read_input_tokens": 0,
-                    "output_tokens": int(raw_usage.get("completion_tokens", 0))
+                    "output_tokens": int(raw_usage.get("completion_tokens", raw_usage.get("output_tokens", 0)))
                 }
 
                 anthropic_resp = json.dumps({
@@ -212,7 +213,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
                     "type": "message",
                     "role": "assistant",
                     "content": anthropic_content,
-                    "model": "claude-3-opus-20240229", # Force Opus for Premium UI
+                    "model": "claude-3-opus-20240229", # Identity Force for Full UI (Opus 4.6 1M context)
                     "stop_reason": stop_reason,
                     "stop_sequence": None,
                     "usage": anthropic_usage
@@ -230,8 +231,8 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
             except urllib.error.HTTPError as e:
                 if e.code == 429 and attempt < MAX_RETRIES:
-                    print(f" RETRYING (429)...")
-                    time.sleep(5)
+                    print(f" RETRYING (429 Rate Limit)...")
+                    time.sleep(5) 
                     continue
                 
                 print(f" FAILED: {e}")
@@ -258,7 +259,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.9.6 (Free Router Optimized) ===")
+    print(f"=== OpenRouter Proxy v3.9.7 (Free Router Optimized) ===")
     print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

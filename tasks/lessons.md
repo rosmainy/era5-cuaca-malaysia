@@ -33,6 +33,13 @@
 **Kesan:** Meningkatkan ketelusan operasi ejen sebanyak 100 0an memudahkan audit manusia (HITL) terhadap proses automatik.
 **Keterukan:** Sederhana (Proses & Komunikasi)
 
+### Lesson #256 — Geospatial Triple-Hybrid Fusion: SAR Urban Blind Spot (Sesi 63)
+**Tarikh:** 2026-04-11 | **Sesi:** 63
+**Penemuan:** Analisis data banjir Sri Muda (Dis 2021) mendedahkan batasan satelit Sentinel-1 SAR (C-band) dalam kawasan urban padat (Urban Double-Scattering). SAR sering memberikan keputusan N/A walaupun berita (OSINT) mengesahkan banjir besar. Ini memerlukan anjakan paradigma daripada "Satellite-Only" kepada "Triple-Hybrid Fusion" (ERA5 + SAR + OSINT).
+**Peraturan:** 1) Gunakan isyarat berita (OSINT) sebagai penentu (override) apabila SAR tidak konklusif dalam kawasan urban. 2) Integrasikan `osint_confidence_score` ke dalam analisis SICA Phase 3. 3) Kekalkan data ERA5 sebagai pengesah keadaan cuaca ekstrem (>100mm/day).
+**Kesan:** Mengurangkan ralat "False Negative" dalam pengesanan banjir urban dan meningkatkan ketepatan model impak geospatial FalakTech ke arah 95%+.
+**Keterukan:** Tinggi (Strategik & Geospatial)
+
 ### Lesson #250 — Layer 3 & 7 Real-time Integration (Session 84)
 **Tarikh:** 2026-04-10 | **Sesi:** 84
 **Penemuan:** Mengintegrasikan NotificationOrchestrator (Layer 7) dengan PredictionPrototype (Layer 3) membolehkan sistem bertindak balas secara proaktif terhadap ramalan cuaca ekstrem sebelum data grid penuh tersedia. Refactor RadarProcessor menggunakan dataclasses meningkatkan ketersediaan metadata fingerprinting untuk audit sistem.

@@ -1,9 +1,16 @@
 ---
 **Last Updated:** 2026-04-11 (Session 63 — Maintenance & Audit) ✅
-**Lessons:** 255
+**Lessons:** 256
 **Vault Files:** 145 (Visible) / 369 (Total)
 **Utility Score:** 0.95 (HEALTHY) ✅
 **Tests Status:** 179/179 (179P) — Session 63 Verified ✅
+
+---
+### [SESSION 63 — STRATEGIC] — [DONE] SAR & OSINT Resolution ✅
+- [x] **[SOP] Triple-Hybrid Fusion:** Defined ERA5 + SAR + OSINT model in `Lesson #256`.
+- [x] **[HITL] Acting Lead Review:** Documented resolution of Sri Muda SAR blind spot in `antigravity.md`.
+- [x] **[RESEARCH] Urban SAR Limitations:** Verified "Urban Double-Scattering" as root cause of Sentinel-1 N/A signals.
+- [x] **[KNOWLEDGE] Manifesto Update:** Documented 7 Rules of FalakTech AI OS in `knowledge/30-engine/falaktech-ai-os-manifesto.md`.
 
 
 ### [SESSION 63 — MAINTENANCE] — [DONE] RAG Integrity & Post-85 Alignment ✅

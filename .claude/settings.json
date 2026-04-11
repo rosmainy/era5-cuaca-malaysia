@@ -1,4 +1,10 @@
 {
+  "$schema": "https://code.claude.com/schema/settings.json",
+  "userName": "Rosmainy al Falaki",
+  "ui": {
+    "enableRichStatusLine": true,
+    "petEnabled": true
+  },
   "hooks": {
     "PostToolUse": [
       {

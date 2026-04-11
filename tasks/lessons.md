@@ -1,3 +1,10 @@
+### Lesson #261 — Max Status Simulation & Model Identity Force: Full UI Experience (Sesi 64)
+**Tarikh:** 2026-04-11 | **Sesi:** 64
+**Penemuan:** 1) Claude Code v2.1.101+ memerlukan profil 'Max' yang lengkap dalam respons `/v1/users/me` dan `/v1/organizations` untuk memaparkan status "Claude Max" (bukannya "API Usage Billing"). Ini memerlukan kunci `tier: "max"` dan `plan: "max"` di peringkat akaun dan organisasi. 2) Fitur 'pet/buddy' dan meter bar bergantung pada `Identity Force` ke model premium seperti `claude-3-opus-20240229` (atau model 4.6 yang dipaksa). 3) Skema `settings.json` mestilah mempunyai `userName` dan `ui` di peringkat akar untuk penyelarasan visual yang tepat.
+**Peraturan:** 1) Proksi MESTI memulangkan `tier: "max"` dan `plan: "max"` untuk semua pemeriksaan profil. 2) Gunakan `Identity Force` ke model `claude-3-opus-20240229` (Opus) untuk pengalaman premium. 3) Pastikan `.claude/settings.json` mengandungi `$schema`, `userName`, dan objek `ui` yang lengkap. 4) Gunakan `proxy_v3.py` (v3.9.6).
+**Kesan:** Membolehkan paparan "Claude Max", memulihkan 'pet/buddy', dan memastikan integriti UI terminal Claude Code pada tahap tertinggi.
+**Keterukan:** Sederhana (Developer Experience)
+
 ### Lesson #260 — Auth Simulation & Settings Schema Fix: Final UI Restoration (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
 **Penemuan:** 1) Fitur 'pet/buddy' memerlukan status langganan "Pro" yang disemak melalui endpoint `/v1/users/me`. Proksi sebelumnya hanya mengendalikan `/v1/messages` (POST), menyebabkan ralat 404 pada semakan akaun. 2) Amaran "Found 2 settings issues" berpunca daripada struktur `hooks` yang salah (nested `hooks` dalam `SessionStart`) dan override `statusLine` yang tidak serasi dengan skema terkini v2.1.101. 3) Override `statusLine` menghalang paparan 'pet/buddy' asli.

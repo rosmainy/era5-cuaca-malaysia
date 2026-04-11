@@ -1,14 +1,14 @@
 ---
 **Last Updated:** 2026-04-11 (Session 64 — Sri Muda Backtesting) ✅
-**Lessons:** 260 (Updated v3.9.5)
+**Lessons:** 261 (Updated v3.9.6)
 **Vault Files:** 147
 **Utility Score:** 0.95 (STABLE & CLOSED) ✅
 **Tests Status:** 186/186 (100% Pass) ✅
 
 ---
 ### [SESSION 64 — BACKTESTING] — [DONE] Sri Muda Analysis 🏗️
-- [x] **[PROXY] OpenRouter v3.9.5:** Full UI, Identity Force & Pro Auth Simulation (v3.9.5).
-- [x] **[KNOWLEDGE] Lesson #258:** Dokumentasi logik penyambungan Triple-Agent & Proxy v3.9.
+- [x] **[PROXY] OpenRouter v3.9.6:** Full UI, Identity Force (Opus) & Max Auth Simulation (v3.9.6).
+- [x] **[KNOWLEDGE] Lesson #261:** Dokumentasi "Max Status" & Model Identity Force untuk UI.
 - [x] **[VAULT] Infrastructure Sync:** Mengemaskini `cost-effective-model-switching.md` dengan piawaian v3.9.
 - [ ] **[DATA] ERA5 Processing:** Run `RadarProcessor` for Sri Muda period (Dec 17-20, 2021).
 - [ ] **[OSINT] News Signal Extraction:** Automate local news scraping for flood confirmation in urban enclaves.

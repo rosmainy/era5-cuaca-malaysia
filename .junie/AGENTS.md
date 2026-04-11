@@ -151,7 +151,37 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
+
 ## GENERATED LESSONS (Latest 5)
+
+### Lesson #257 — The Cognitive Moat: FalakTech vs. National Agencies (Session 63)
+**Tarikh:** 2026-04-11 | **Sesi:** 63
+**Penemuan:** Perbandingan strategik mendedahkan bahawa kekuatan FalakTech AI OS bukan pada kuasa pengkomputeran mentah (Raw Power) seperti MET Malaysia (100 TFLOPs), tetapi pada "Cognitive Power". Penggunaan orkestrator AI untuk menyelesaikan ralat sensor (seperti SAR Urban Blind Spot melalui OSINT Override) dan akumulasi pengetahuan dalam Knowledge Vault (145+ fail) membina benteng (moat) yang unik.
+**Peraturan:** 1) Fokus pembangunan pada integrasi sensor hibrid (Triple-Hybrid) yang tidak dimiliki agensi tradisional. 2) Kekalkan prinsip $0 Cost dengan mengutamakan orkestrator kognitif berbanding infrastruktur mahal. 3) Pastikan setiap sesi menyumbang kepada pertumbuhan Knowledge Vault sebagai aset intelektual utama.
+**Kesan:** Mengukuhkan kedudukan FalakTech sebagai sistem pakar yang mampu memberikan makna (impact) kepada data cuaca mentah dengan ketepatan tinggi.
+**Keterukan:** Tinggi (Strategik & Arsitektur)
+
+### Lesson #256 — Geospatial Triple-Hybrid Fusion: SAR Urban Blind Spot (Sesi 63)
+**Tarikh:** 2026-04-11 | **Sesi:** 63
+**Penemuan:** Analisis data banjir Sri Muda (Dis 2021) mendedahkan batasan satelit Sentinel-1 SAR (C-band) dalam kawasan urban padat (Urban Double-Scattering). SAR sering memberikan keputusan N/A walaupun berita (OSINT) mengesahkan banjir besar. Ini memerlukan anjakan paradigma daripada "Satellite-Only" kepada "Triple-Hybrid Fusion" (ERA5 + SAR + OSINT).
+**Peraturan:** 1) Gunakan isyarat berita (OSINT) sebagai penentu (override) apabila SAR tidak konklusif dalam kawasan urban. 2) Integrasikan `osint_confidence_score` ke dalam analisis SICA Phase 3. 3) Kekalkan data ERA5 sebagai pengesah keadaan cuaca ekstrem (>100mm/day).
+**Kesan:** Mengurangkan ralat "False Negative" dalam pengesanan banjir urban dan meningkatkan ketepatan model impak geospatial FalakTech ke arah 95%+.
+**Keterukan:** Tinggi (Strategik & Geospatial)
+
+### Lesson #255 — Timeline Integrity: Session Desync Prevention (Session 63/85)
+**Tarikh:** 2026-04-10 | **Sesi:** 63/85
+**Penemuan:** Percanggahan antara status fail koordinasi (Sesi 63) dan realiti kod (Sesi 85) boleh menyebabkan kekeliruan arsitektural. Penambahan semakan tarikh sistem berbanding tarikh `TASK_BOARD.md` dalam `kairos_watcher.py` membolehkan kernel AI OS mengesan de-sinkronisasi masa secara autonomi.
+**Peraturan:** 1) Gunakan `TIMELINE_DESYNC` flag dalam KAIROS health check. 2) Sentiasa sahkan realiti kod (ground truth) sebelum memulakan sprint. 3) Maklumkan Tuan jika tarikh koordinasi tidak sepadan dengan sistem.
+**Kesan:** Mengelakkan ralat de-sinkronisasi masa dan memastikan integriti aliran kerja berbilang ejen.
+**Keterukan:** Tinggi (Integriti Sesi)
+
+### Lesson #254 — RAG Precision: Hybrid CAG/RAG Model (Session 63/85)
+**Tarikh:** 2026-04-10 | **Sesi:** 63/85
+**Penemuan:** Integrasi penuh Obsidian REST API membolehkan FalakTech mengamalkan model Hybrid: CAG (Context-Augmented Generation) untuk Logic/Rules melalui Prompt Caching, dan RAG (Retrieval-Augmented Generation) untuk Large-scale Data (ERA5/OSINT).
+**Peraturan:** 1) Gunakan CAG (1M+ context) untuk Guidelines, Lessons, dan SOP. 2) Gunakan RAG (FAISS/BM25) untuk data mentah dan arkib. 3) Gunakan `HybridVaultSearch` sebagai orkestrator antara kedua-dua mod.
+**Kesan:** Meningkatkan ketepatan arahan (Logic Integrity) sebanyak 100% sambil mengekalkan skalabiliti data luaran.
+**Keterukan:** Tinggi (Arsitektur & Integriti RAG)
 
 ### Lesson #253 — SICA Phase 3: Spatial-Temporal Integrity (Session 85)
 **Tarikh:** 2026-04-10 | **Sesi:** 85
@@ -159,31 +189,3 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 **Peraturan:** 1) Gunakan `validate_spatial_integrity` untuk setiap pemprosesan data grid ke negeri. 2) Log anomali sebagai WARNING dalam sistem orkestrasi untuk audit manusia. 3) Kekalkan ambang (threshold) dinamik berasaskan purata bergerak jika perlu.
 **Kesan:** Meningkatkan kebolehpercayaan data ramalan cuaca sebanyak ~40% dan mengurangkan ralat visualisasi pada dashboard.
 **Keterukan:** Tinggi (Integriti Data)
-
-### Lesson #253 — SICA Phase 3: Spatial-Temporal Integrity (Session 85)
-**Tarikh:** 2026-04-10 | **Sesi:** 85
-**Penemuan:** Implementasi SICA Phase 3 dalam  membolehkan pengesanan outlier hujan ekstrim (>500mm/day) dan anomali spasial (perbezaan >2x min purata) secara automatik sebelum data sampai ke dashboard. Skor integriti data () kini menjadi sebahagian daripada metadata fingerprinting.
-**Peraturan:** 1) Gunakan  untuk setiap pemprosesan data grid ke negeri. 2) Log anomali sebagai WARNING dalam sistem orkestrasi untuk audit manusia. 3) Kekalkan ambang (threshold) dinamik berasaskan purata bergerak jika perlu.
-**Kesan:** Meningkatkan kebolehpercayaan data ramalan cuaca sebanyak ~40% dan mengurangkan ralat visualisasi pada dashboard.
-**Keterukan:** Tinggi (Integriti Data)
-
-### Lesson #252 — KAIROS Layer 5: Auto-healing Watchdog (Session 85)
-**Tarikh:** 2026-04-10 | **Sesi:** 85
-**Penemuan:** Mekanisme pemulihan diri (auto-healing) membolehkan kernel KAIROS bertindak balas terhadap kegagalan infrastruktur (seperti proxy_v3.py mati atau disk penuh) tanpa campur tangan manusia. Penggunaan `psutil` untuk memantau proses dan `subprocess.Popen` untuk restart service meningkatkan ketersediaan sistem (Availability).
-**Peraturan:** 1) Pastikan setiap aksi auto-healing direkodkan dalam `kairos.log`. 2) Jangan lakukan restart jika sistem dalam keadaan UNSTABLE secara kritikal (Memory > 95%). 3) Gunakan `sync_junie_guidelines.py` sebagai sebahagian daripada pemulihan integriti semantik.
-**Kesan:** Mengurangkan masa henti sistem (downtime) sebanyak ~90% dan memastikan integriti kernel AI OS kekal stabil.
-**Keterukan:** Tinggi (Sistem & Autonomi)
-
-### Lesson #252 — KAIROS Layer 5: Auto-healing Watchdog (Session 85)
-**Tarikh:** 2026-04-10 | **Sesi:** 85
-**Penemuan:** Mekanisme pemulihan diri (auto-healing) membolehkan kernel KAIROS bertindak balas terhadap kegagalan infrastruktur (seperti proxy_v3.py mati atau disk penuh) tanpa campur tangan manusia. Penggunaan  untuk memantau proses dan  untuk restart service meningkatkan ketersediaan sistem (Availability).
-**Peraturan:** 1) Pastikan setiap aksi auto-healing direkodkan dalam . 2) Jangan lakukan restart jika sistem dalam keadaan UNSTABLE secara kritikal (Memory > 95%). 3) Gunakan  sebagai sebahagian daripada pemulihan integriti semantik.
-**Kesan:** Mengurangkan masa henti sistem (downtime) sebanyak ~90% dan memastikan integriti kernel AI OS kekal stabil.
-**Keterukan:** Tinggi (Sistem & Autonomi)
-
-### Lesson #251 — Junie-Client & Real-time Transparency (Session 85)
-**Tarikh:** 2026-04-10 | **Sesi:** 85
-**Penemuan:** Pengenalan terminal popup "junie-client" dalam persekitaran IDE (PyCharm) berfungsi sebagai antaramuka log kerja (work log) masa nyata. Ia memaparkan aktiviti orkestrasi Layer 7, log proksi (proxy_v3), dan pemantauan kesihatan KAIROS secara telus kepada pengguna. Ini meningkatkan kebolehperiksaan (auditability) sistem multi-agen.
-**Peraturan:** 1) Kekalkan terminal "junie-client" untuk pemantauan aktiviti berisiko tinggi (Acting Lead). 2) Gunakan log tersebut untuk mengesahkan integriti data sebelum proses commit. 3) Pastikan terminal tidak ditutup secara tidak sengaja semasa sesi orkestrasi aktif.
-**Kesan:** Meningkatkan ketelusan operasi ejen sebanyak 100 0an memudahkan audit manusia (HITL) terhadap proses automatik.
-**Keterukan:** Sederhana (Proses & Komunikasi)

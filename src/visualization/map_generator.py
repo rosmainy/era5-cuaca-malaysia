@@ -224,14 +224,14 @@ class MapGenerator:
 
     @staticmethod
     def _get_intensity_label(precip_mm: float) -> str:
-        """Get BM intensity label based on precipitation levels."""
-        if precip_mm < 0.1:
+        """Get BM intensity label based on precipitation levels (Daily Scale)."""
+        if precip_mm < 1.0:
             return "Tiada"
-        elif precip_mm <= 2.5:
+        elif precip_mm < 10.0:
             return "Ringan"
-        elif precip_mm <= 7.5:
+        elif precip_mm < 30.0:
             return "Sederhana"
-        elif precip_mm <= 15.0:
+        elif precip_mm < 60.0:
             return "Lebat"
         else:
             return "Sangat Lebat"

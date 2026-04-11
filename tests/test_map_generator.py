@@ -19,21 +19,25 @@ def test_create_map_returns_folium():
     assert isinstance(m, folium.Map)
 
 def test_get_color_all_levels():
-    """Test get_color for all precipitation levels."""
+    """Test get_color for all precipitation levels (Daily Scale)."""
     # Using the static method directly from RadarProcessor
+    # Scale: 0-1 (No Rain), 1-10 (Light), 10-30 (Moderate), 30-60 (Heavy), >60 (Very Heavy)
     assert RadarProcessor.get_color(0.0) == COLOR_MAP["No Rain"]
+    assert RadarProcessor.get_color(0.5) == COLOR_MAP["No Rain"]
     assert RadarProcessor.get_color(1.5) == COLOR_MAP["Light"]
-    assert RadarProcessor.get_color(5.0) == COLOR_MAP["Moderate"]
-    assert RadarProcessor.get_color(10.0) == COLOR_MAP["Heavy"]
-    assert RadarProcessor.get_color(25.0) == COLOR_MAP["Very Heavy"]
+    assert RadarProcessor.get_color(15.0) == COLOR_MAP["Moderate"]
+    assert RadarProcessor.get_color(45.0) == COLOR_MAP["Heavy"]
+    assert RadarProcessor.get_color(75.0) == COLOR_MAP["Very Heavy"]
 
 def test_get_intensity_label():
-    """Test _get_intensity_label for BM labels."""
+    """Test _get_intensity_label for BM labels (Daily Scale)."""
+    # Scale: 0-1 (Tiada), 1-10 (Ringan), 10-30 (Sederhana), 30-60 (Lebat), >60 (Sangat Lebat)
     assert MapGenerator._get_intensity_label(0.0) == "Tiada"
+    assert MapGenerator._get_intensity_label(0.5) == "Tiada"
     assert MapGenerator._get_intensity_label(1.5) == "Ringan"
-    assert MapGenerator._get_intensity_label(5.0) == "Sederhana"
-    assert MapGenerator._get_intensity_label(10.0) == "Lebat"
-    assert MapGenerator._get_intensity_label(25.0) == "Sangat Lebat"
+    assert MapGenerator._get_intensity_label(15.0) == "Sederhana"
+    assert MapGenerator._get_intensity_label(45.0) == "Lebat"
+    assert MapGenerator._get_intensity_label(75.0) == "Sangat Lebat"
 
 def test_save_html_creates_file(tmp_path):
     """Test that save_html creates an HTML file."""

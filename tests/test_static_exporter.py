@@ -107,18 +107,19 @@ def test_all_states_have_data(tmp_path):
 
 
 def test_color_thresholds():
-    """Test that color selection matches expected thresholds."""
+    """Test that color selection matches expected thresholds (Daily Scale)."""
+    # Scale: 0-1 (No Rain), 1-10 (Light), 10-30 (Moderate), 30-60 (Heavy), >60 (Very Heavy)
     test_cases = [
         (0.0, "No Rain"),
-        (0.05, "No Rain"),
-        (0.1, "Light"),
+        (0.5, "No Rain"),
         (1.5, "Light"),
-        (2.5, "Moderate"),  # New threshold is [2.5, 7.5) for Moderate
-        (5.0, "Moderate"),
-        (7.5, "Heavy"),     # New threshold is [7.5, 15) for Heavy
-        (10.0, "Heavy"),
-        (15.0, "Very Heavy"), # New threshold is >= 15 for Very Heavy
-        (50.0, "Very Heavy"),
+        (5.0, "Light"),
+        (15.0, "Moderate"),
+        (25.0, "Moderate"),
+        (35.0, "Heavy"),
+        (55.0, "Heavy"),
+        (65.0, "Very Heavy"),
+        (100.0, "Very Heavy"),
     ]
 
     for precip, expected_label in test_cases:

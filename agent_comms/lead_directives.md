@@ -1,19 +1,30 @@
-# LEAD DIRECTIVES — Session 63 (PIVOT) 🚀
+# LEAD DIRECTIVES — Session 63 (STABILIZATION) 🚀
 ## Meta
 - Sprint: Session 63 — Weather Engine Stabilization (Back to Basics)
-- Status: 🛠️ ACTIVE
+- Status: 🚧 IN PROGRESS (Fixing Regressions)
 - Strategy: Stabilize the core ERA5 Radar Engine before scaling complex OSINT/SAR fusion models.
 - Executor: Junie (Acting Lead 95%)
 - Reviewer: Gemini (Reviewer)
 
-## Objectives
-1. **Radar Engine Stabilization:** ✅ PENDING. Fokus kepada `RadarProcessor` data aggregation & unit test fixes.
-2. **Data Integrity Audit:** ✅ PENDING. Sahkan logik `sum()` vs `mean()` untuk pengiraan curah hujan harian (mm/day).
-3. **Knowledge Freeze:** ❄️ HOLD. Pembangunan `SentinelEra5FusionModel` ditangguhkan. Pindahkan ke backlog `ideas-board.md`.
+## Pelan Pecutan Terperinci (Detailed Sprint Plan)
+### Tugasan 1: Pembaikan Regresi Ujian Unit (Keutamaan Tertinggi)
+- **Sub-tugasan:**
+    - Kemaskini `tests/test_map_generator.py` (Assert warna `INTENSITY_SCALE_DAILY`).
+    - Kemaskini `tests/test_static_exporter.py` (Betulkan threshold 0.1mm).
+- **Impak:** Pipeline hijau (186/186 pass).
+- **Kriteria Keluar:** `pytest` lulus 100%.
 
-## Next Phase (Session 64)
-- **Primary:** Production-ready RadarProcessor with 100% scientific accuracy.
-- **Secondary:** Automated NetCDF loading benchmarks.
+### Tugasan 2: Penyelarasan Logik RadarProcessor
+- **Sub-tugasan:**
+    - Sahkan logik `sum()` & Metadata Fingerprinting.
+- **Impak:** Ketepatan saintifik 100%.
+- **Kriteria Keluar:** Metadata mengandungi `model_version`.
+
+### Tugasan 3: Audit Integriti (SICA Phase 3)
+- **Sub-tugasan:**
+    - Jalankan `pipeline_doctor.py` (Utility Score > 0.90).
+- **Impak:** Sistem sihat & optimum.
+- **Kriteria Keluar:** Laporan HEALTHY.
 
 ---
 

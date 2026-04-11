@@ -310,3 +310,22 @@ Data SAR tiada/tidak konklusif, namun isyarat berita wujud.
 Sila sahkan jika data SAR (N/A) bertepatan dengan laporan lapangan. Adakah kita boleh meneruskan logik 'High Impact' bagi kawasan ini?
 
 **Response Required:** ACK / REJECT
+
+---
+# [HITL_REQUEST] — OSINT Flood Verification
+**Location:** Sri_Muda_Test
+**Date:** 2021-12-19
+**SAR Flood Ratio:** N/A
+**News Signals:** 1
+
+### AI Hypothesis
+Data SAR tiada/tidak konklusif, namun isyarat berita wujud.
+
+### Evidence
+- SAR Detection: VV Backscatter Analysis completed.
+- Top News: http://test.com
+
+### Question for Tuan
+Sila sahkan jika data SAR (N/A) bertepatan dengan laporan lapangan. Adakah kita boleh meneruskan logik 'High Impact' bagi kawasan ini?
+
+**Response Required:** ACK / REJECT

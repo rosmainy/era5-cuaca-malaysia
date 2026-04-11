@@ -1,8 +1,9 @@
 """
-OpenRouter Proxy v3.8 (StepFun Optimized)
-- Uses Step 3.5 Flash (free)
+OpenRouter Proxy v3.9 (Free Router Optimized)
+- Uses openrouter/free (random free models)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
+- 200K Context Support (SICA relaxed)
 """
 
 import json
@@ -16,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Dict, List
 
 # TARGET MODEL
-TARGET_MODEL = "step-ai/step-3.5-flash:free"
+TARGET_MODEL = "openrouter/free"
 MAX_RETRIES = 2
 
 class ThreadedHTTPServer(socketserver.ThreadingMixIn, HTTPServer):
@@ -37,10 +38,10 @@ class ProxyHandler(BaseHTTPRequestHandler):
         if isinstance(system_msg, list):
             system_msg = " ".join(s.get("text", "") for s in system_msg if isinstance(s, dict))
         
-        # Max 2000 chars for system prompt to reduce latency
-        if len(system_msg) > 2000:
-            print(f"[SICA] Pruning system prompt from {len(system_msg)} to 2000 chars.")
-            system_msg = system_msg[:1000] + "... [Pruned by SICA] ..." + system_msg[-1000:]
+        # Max 100,000 chars for system prompt (200K context support)
+        if len(system_msg) > 100000:
+            print(f"[SICA] Pruning system prompt from {len(system_msg)} to 100,000 chars.")
+            system_msg = system_msg[:50000] + "... [Pruned by SICA] ..." + system_msg[-50000:]
             
         print(f"\n[REQ] {model_requested} -> {TARGET_MODEL}")
 
@@ -197,8 +198,8 @@ class ProxyHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None: pass
 
 if __name__ == "__main__":
-    PORT = 4005
-    print(f"=== OpenRouter Proxy v3.8 (StepFun Optimized) ===")
+    PORT = 4000
+    print(f"=== OpenRouter Proxy v3.9 (Free Router Optimized) ===")
     print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

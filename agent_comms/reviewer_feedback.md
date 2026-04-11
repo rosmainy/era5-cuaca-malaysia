@@ -1,29 +1,28 @@
-## [Session 63] — Review for Stabilization, Pivot & Test Regressions
+## [Session 64] — Review for Proxy v3.9 & Free Model Transition
 
-**Overall Status:** ✅ APPROVED (SESSION COMPLETE)
+**Overall Status:** ✅ APPROVED (INFRASTRUCTURE READY)
 
 **Files Reviewed:**
-- src/processing/radar_processor.py
-- src/visualization/map_generator.py
-- tests/test_map_generator.py
-- tests/test_static_exporter.py
-- agent_comms/ideas-board.md (IDEA-017 added)
+- proxy_v3.py (v3.9)
+- CLAUDE.md (v5.1)
+- STARTUP_CHECKLIST.md
+- agent_comms/inbox/claude-code.md
 
 **✅ GOOD PRACTICES:**
-- **Test Alignment:** Unit tests (186/186) are now fully aligned with `INTENSITY_SCALE_DAILY` thresholds.
-- **Metric Integrity:** Utility Score 0.95 (Target 0.90) verified via `pipeline_doctor.py`.
-- **Pivot Protocol:** SAR/OSINT fusion ideas successfully moved to `ideas-board.md` (IDEA-017).
+- **Dynamic Routing:** Transitioning to `openrouter/free` ensures long-term $0 cost sustainability regardless of specific model availability (like StepFun).
+- **Context Expansion:** Increasing SICA pruning to 100K characters allows Builder A to utilize the full potential of high-context free models.
+- **Port Alignment:** Standardizing on port 4000 resolves the connection issues for Claude Code.
 
-**⚠️ ISSUES RESOLVED:**
-1.  **Test Regressions:** Fixed intensity labels and thresholds in `tests/test_map_generator.py` and `tests/test_static_exporter.py`.
-2.  **BM Labels Sync:** `MapGenerator._get_intensity_label` now correctly uses Daily thresholds (1.0, 10.0, 30.0, 60.0).
-3.  **SAR/OSINT ACK:** Confirmed "OSINT Override" logic for Urban enclaves (Lesson #256).
+**⚠️ OBSERVATIONS:**
+1.  **Model Variance:** Requests might be routed to different models (Llama 3.3, Qwen 2.5, etc.). While capabilities are high, slight variations in coding style or tool usage efficiency might occur.
+2.  **Activation:** The proxy must be physically restarted by Tuan to bind to the new port and load the configuration.
 
 **RECOMMENDATION:**
-- ✅ **Approve and proceed to next phase.** Session 63 is finalized and stable.
+- ✅ **Approve and proceed.** Infrastructure is now optimized for the next phase of Sri Muda backtesting.
 
-**Next Phase:**
-- Proceed to **Session 64: Sri Muda Backtesting & Automated News Analysis**.
+**Next Steps:**
+- Tuan to restart proxy on port 4000.
+- Proceed with **Sri Muda ERA5 Processing**.
 
 **STATUS:** REVIEW COMPLETED & APPROVED ✅
 

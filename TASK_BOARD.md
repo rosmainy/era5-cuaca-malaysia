@@ -7,6 +7,7 @@
 
 ---
 ### [SESSION 64 — BACKTESTING] — [IN PROGRESS] Sri Muda Analysis 🏗️
+- [x] **[FIX] OpenRouter Proxy v3.9:** Tukar model kepada `openrouter/free` (200K Context) dan port `4000`.
 - [ ] **[DATA] ERA5 Processing:** Run `RadarProcessor` for Sri Muda period (Dec 17-20, 2021).
 - [ ] **[OSINT] News Signal Extraction:** Automate local news scraping for flood confirmation in urban enclaves.
 - [ ] **[VALIDATION] Triple-Hybrid Proof:** Verify "OSINT Override" logic using Sri Muda as the primary case study.

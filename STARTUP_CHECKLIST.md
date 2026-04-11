@@ -4,7 +4,7 @@
 1. Terminal 1: Junie → Read .junie/guidelines.md
 2. Terminal 2: Claude Code → Read CLAUDE.md, TASK_BOARD.md
 3. Terminal 3: Gemini CLI → Read GEMINI.md
-4. Terminal 4: Stepfun Proxy → python proxy_v3.py
+4. Terminal 4: OpenRouter Proxy → python proxy_v3.py
 5. Terminal 5: PowerShell → Admin commands
 
 ## First Task (MVP-01):

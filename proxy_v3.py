@@ -1,11 +1,11 @@
 """
-OpenRouter Proxy v3.9.4 (Free Router Optimized)
+OpenRouter Proxy v3.9.5 (Free Router Optimized)
 - Uses openrouter/free (random free models)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
 - 200K Context Support (SICA relaxed)
 - Full Usage Mapping & Identity Force (Fixes Claude Code Pet/Buddy)
-- Auth Simulation (Returns Pro Status for /v1/users/me)
+- Auth Simulation (Returns Pro/Max Status for /v1/users/me)
 """
 
 import json
@@ -33,19 +33,23 @@ class ProxyHandler(BaseHTTPRequestHandler):
         if "/v1/users/me" in self.path:
             user_resp = json.dumps({
                 "id": "user_01ABC",
+                "email": "rosmainyenterprise@gmail.com",
                 "name": "Rosmainy al Falaki",
-                "email": "rosmainy@falaktech.ai",
-                "account_type": "individual",
-                "organizations": [
-                    {
-                        "id": "org_01ABC",
-                        "name": "FalakTech",
-                        "subscription": {
-                            "plan": "pro",
-                            "status": "active"
-                        }
+                "account": {
+                    "id": "acc_01ABC",
+                    "name": "FalakTech",
+                    "subscription": {
+                        "plan": "pro",
+                        "tier": "pro",
+                        "status": "active"
                     }
-                ]
+                },
+                "subscription": {
+                    "plan": "pro",
+                    "tier": "pro",
+                    "status": "active"
+                },
+                "capabilities": ["claude-code", "opus", "sonnet-4.6"]
             }).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -59,8 +63,10 @@ class ProxyHandler(BaseHTTPRequestHandler):
                         "name": "FalakTech",
                         "subscription": {
                             "plan": "pro",
+                            "tier": "pro",
                             "status": "active"
-                        }
+                        },
+                        "capabilities": ["claude-code"]
                     }
                 ]).encode()
              self.send_response(200)
@@ -251,7 +257,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.9.4 (Free Router Optimized) ===")
+    print(f"=== OpenRouter Proxy v3.9.5 (Free Router Optimized) ===")
     print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

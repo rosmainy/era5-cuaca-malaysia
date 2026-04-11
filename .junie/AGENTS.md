@@ -163,6 +163,7 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
 
 ### Lesson #262 — Final Max UI Restoration: Auth & Org Simulation (Sesi 64)

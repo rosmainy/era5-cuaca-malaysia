@@ -1,12 +1,15 @@
 ---
 title: FalakTech Core Philosophy
-date: 2026-04-01
-session: 44C
-tags: [philosophy, architecture, competitive-advantage]
+date: 2026-04-11
+session: 63
+tags: [philosophy, architecture, competitive-advantage, manifesto]
 status: canonical
 ---
 
 # FalakTech Core Philosophy
+
+## Core Pillars: The Manifesto
+The foundation of the FalakTech AI OS is governed by the [FalakTech AI OS Manifesto](falaktech-ai-os-manifesto.md) (Session 63), which formalizes the core operational rules.
 
 ## Primary Pattern: File Tree Abstraction
 

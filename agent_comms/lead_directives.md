@@ -1,3 +1,35 @@
+# LEAD DIRECTIVES — Session 67 (OSINT DEEP RESEARCH) 📡
+## Meta
+- Sprint: Session 67 — Adversarial Validation & SAR Automation
+- Status: 🚧 IN PROGRESS (Integration Phase)
+- Strategy: Mengesahkan integriti logik penapisan urban (Dynamic Penalty) dan memulakan integrasi multimodal.
+- Executor: Junie (Acting Lead 95%)
+- Reviewer: Gemini (Reviewer)
+
+## Pelan Pecutan Terperinci (Detailed Sprint Plan)
+### Tugasan 1: Pengesahan Logik Penapisan Urban
+- **Sub-tugasan:**
+    - Simulasi CBD Kuala Lumpur (KLCC Area). ✅
+    - Verifikasi Dynamic Penalty (0.2) untuk menepis *double-scattering*. ✅
+- **Impak:** Pengurangan ralat *False Positive* di kawasan bandar.
+- **Kriteria Keluar:** Gemini memberikan `🟢 FULL GREEN LIGHT`. ✅
+
+### Tugasan 2: Integrasi Visual Multimodal
+- **Sub-tugasan:**
+    - Aktifkan `scripts/clipboard_watcher.py`.
+    - Bina jambatan antara terminal dan tangkapan skrin OSINT.
+- **Impak:** Membolehkan audit visual dalam alur kerja multimodal.
+- **Kriteria Keluar:** Skrin media sosial dikesan dalam clipboard.
+
+### Tugasan 3: Dokumentasi & Pelaporan
+- **Sub-tugasan:**
+    - Sediakan draf `reports/osint_adversarial_v1.pdf`.
+    - Kemaskini `tasks/lessons.md` (Lesson #269). ✅
+- **Impak:** Dokumentasi formal kejayaan penapisan *urban noise*.
+- **Kriteria Keluar:** Fail PDF dijana.
+
+---
+
 # LEAD DIRECTIVES — Session 63 (STABILIZATION) 🚀
 ## Meta
 - Sprint: Session 63 — Weather Engine Stabilization (Back to Basics)

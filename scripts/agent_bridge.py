@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-FalakTech Agent Bridge — Live File Monitoring Script (v2.1 — Zero-Paste Edition)
+FalakTech Agent Bridge — Live File Monitoring Script (v2.2 — Planning-Only Edition)
 Membolehkan pemantauan real-time dan pencetus (trigger) automatik antara Junie dan Gemini.
 """
 
@@ -69,7 +69,7 @@ def check_turn(content):
 def run_agent(agent_name):
     print(f"\n{Fore.YELLOW}[AUTO-PILOT] Triggering {agent_name}...")
     
-    prompt = f"Tuan telah memulakan Auto-Pilot. Sila baca fail agent_comms/bridge.md. Giliran anda untuk membalas hujah. Sila tulis respons anda terus ke dalam bridge.md. Pastikan anda mengakhiri dengan ⛔️ STOP HERE. Wait for [Ejen Lain] response."
+    prompt = f"Tuan telah memulakan Auto-Pilot. Sila baca fail agent_comms/bridge.md. Giliran anda untuk membalas hujah PERANCANGAN & KONSENSUS SAHAJA mengikut Rule #8. JANGAN tulis log implementasi atau output kod di sini. Gunakan Terminal Utama untuk log kerja. Pastikan anda mengakhiri dengan ⛔️ STOP HERE. Wait for [Ejen Lain] response."
     
     if agent_name == "JUNIE":
         cmd = JUNIE_CMD + [prompt]

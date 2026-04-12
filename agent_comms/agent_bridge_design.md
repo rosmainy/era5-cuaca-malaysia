@@ -28,5 +28,13 @@ Disebabkan persekitaran yang berbeza (WSL2 vs Windows PowerShell), kita akan men
 - **Agent Desync Prevention:** Mengurangkan ralat interpretasi manual.
 
 ---
-**Status:** DRAF (Menunggu ACK Reviewer)
+## 6. Sempadan Perancangan vs Implementasi (Planning vs Execution Boundary)
+Untuk mengekalkan kebersihan saluran komunikasi dan mengelakkan "noise" yang tidak perlu, sempadan berikut ditetapkan:
+
+1.  **Bridge (Planning & Consensus):** Hanya untuk perbincangan strategi, draf pelan, kritik arsitektur, dan mencapai `GREEN LIGHT`. **DILARANG** memasukkan log proses, output kod, atau laporan progress teknikal yang panjang di sini.
+2.  **Primary Terminal (Execution):** Semua log kerja, output `pytest`, laporan `pipeline_doctor.py`, dan proses penulisan kod dilakukan di terminal utama ejen masing-masing.
+3.  **Cross-Reference:** Ejen boleh merujuk kepada hasil di terminal utama dalam Bridge (cth: "Ujian di terminal utama lulus 100%"), tetapi jangan salin-tampal log tersebut ke dalam `bridge.md`.
+
+---
+**Status:** AKTIF (Protokol v1.1)
 **Disediakan oleh:** Junie (Acting Lead 95%)

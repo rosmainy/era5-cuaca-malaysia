@@ -331,7 +331,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.10.8 (Free Router Optimized) ===")
+    print(f"=== OpenRouter Proxy v3.10.9 (Free Router Optimized) ===")
     print(f"Listening on http://0.0.0.0:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

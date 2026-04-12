@@ -20,3 +20,6 @@ Rules for editing files in `src/processing/`.
 #### Radar Processing
 - **Thresholds.** Use intensity thresholds from constants for radar data classification.
 - **Harmonization.** Thresholds should be consistent across constants, processors, and visualizers.
+- **Ensemble Aggregation (Lesson #266).** Use `mean(dim='number')` for ensemble members before time aggregation to avoid 10x error.
+- **Dynamic Dispatcher (Session 66).** Detect `cell_methods` attribute to decide between `sum()` and `mean()` for time dimensions.
+- **SICA Phase 3 (Lesson #253).** Validate spatial integrity (outliers >500mm or 2x mean) and integrate OSINT signals for verification.

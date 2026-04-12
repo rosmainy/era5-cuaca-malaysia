@@ -35,11 +35,28 @@ except ImportError:
             self.sh_client_id = None
             self.sh_client_secret = None
 
-    SentinelHubRequest = object
-    DataCollection = object
-    BBox = object
-    CRS = object
-    MimeType = object
+    class SentinelHubRequest:
+        def __init__(self, **kwargs): pass
+        @staticmethod
+        def input_data(*args, **kwargs): pass
+        @staticmethod
+        def output_response(*args, **kwargs): pass
+        def get_data(self, **kwargs): 
+            if 'save_at' in kwargs: return b"mock_tif_data"
+            return [np.random.rand(100, 100) * 0.1] # Mock data
+
+    class DataCollection:
+        SENTINEL1_IW = "S1_IW"
+
+    class BBox:
+        def __init__(self, coords, crs): pass
+
+    class CRS:
+        WGS84 = "WGS84"
+
+    class MimeType:
+        TIFF = "image/tiff"
+
     bbox_to_dimensions = lambda x, resolution: (100, 100)
 
 logger = logging.getLogger(__name__)

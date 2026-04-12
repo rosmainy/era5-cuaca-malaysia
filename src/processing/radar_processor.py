@@ -50,6 +50,7 @@ class RadarProcessor:
         self.geojson_handler = geojson_handler
         self.geometries = geojson_handler.get_all_geometries()
         self.model_version = model_version
+        self.aggregation_strategy = "" # Record strategy for metadata
         logger.info(f"RadarProcessor {self.model_version} initialized with {len(self.geometries)} state geometries")
 
     def load_era5_data(self, netcdf_path: Path) -> xr.Dataset:
@@ -140,6 +141,33 @@ class RadarProcessor:
         """
         return COLOR_MAP.get(intensity, "#FFFFFF")
 
+    def _detect_aggregation_method(self, variable: xr.DataArray, dimension: str) -> str:
+        """
+        SICA Level 3: Dynamic Dispatcher.
+        Detects recommended aggregation method from metadata attributes.
+        
+        Args:
+            variable: xarray DataArray to check
+            dimension: Dimension name (e.g., 'time')
+            
+        Returns:
+            'sum' or 'mean'
+        """
+        cell_methods = variable.attrs.get('cell_methods', '')
+        
+        # Check if this specific dimension has a method in cell_methods
+        # Format: "dimension: method"
+        if f"{dimension}: sum" in cell_methods:
+            return 'sum'
+        if f"{dimension}: mean" in cell_methods:
+            return 'mean'
+            
+        # Fallback based on variable name
+        if variable.name == 'tp' and dimension == 'time':
+            return 'sum' # ERA5 'tp' is accumulated
+            
+        return 'mean' # Default to mean for safety
+
     def aggregate_by_state(self, dataset: xr.Dataset) -> Dict[str, float]:
         """
         Aggregate precipitation values by state.
@@ -169,15 +197,28 @@ class RadarProcessor:
         
         # SICA Level 3: Smart Reduction (Gemini CLI Directive)
         # 1. Handle ensemble members ('number') via mean() to avoid 10x multiplication error
+        strategy = []
         if 'number' in tp_mm.dims:
             logger.info("Reducing ensemble members (number) via mean()")
             tp_mm = tp_mm.mean(dim='number')
+            strategy.append("ensemble:mean")
 
-        # 2. Handle remaining dimensions (like 'time') via sum() for daily accumulation
+        # 2. Handle remaining dimensions (like 'time') via Dynamic Dispatcher
         reduce_dims = [d for d in tp_mm.dims if d not in spatial_dims]
+        for dim in reduce_dims:
+            method = self._detect_aggregation_method(tp_mm, dim)
+            logger.info(f"Reducing dimension {dim} via {method}() (Dynamic Dispatch)")
+            
+            if method == 'sum':
+                tp_mm = tp_mm.sum(dim=dim)
+            else:
+                tp_mm = tp_mm.mean(dim=dim)
+            strategy.append(f"{dim}:{method}")
+
+        self.aggregation_strategy = " -> ".join(strategy) if strategy else "direct"
+        logger.info(f"Aggregation Strategy: {self.aggregation_strategy}")
+        
         if reduce_dims:
-            logger.info(f"Reducing remaining dimensions ({reduce_dims}) via sum()")
-            tp_mm = tp_mm.sum(dim=reduce_dims)
             logger.info(f"After reduction - shape: {tp_mm.shape}")
 
         # Get coordinate arrays (2D after time processing)
@@ -308,7 +349,8 @@ class RadarProcessor:
             "model_version": self.model_version,
             "processing_timestamp": datetime.now().isoformat(),
             "source_file": netcdf_path.name,
-            "aggregation_type": "Daily Total (sum over time)",
+            "aggregation_type": "Daily Total",
+            "aggregation_strategy": self.aggregation_strategy,
             "sica_integrity_status": sica_report["status"],
             "sica_score": sica_report["integrity_score"],
             "osint_verified": sica_report["osint_integrated"]
@@ -337,4 +379,41 @@ class RadarProcessor:
             )
 
         logger.info(f"Completed radar data for {len(result)} states")
+        # Export audit payload (Lesson #266)
+        self.export_audit_payload(result)
         return result
+
+    def export_audit_payload(self, state_data: Dict[str, Dict[str, Any]], output_path: Optional[Path] = None):
+        """
+        Export processing audit payload for multimodal verification.
+        Saves a summary of state-level data to reports/audit_payload.json.
+        """
+        import json
+        
+        if output_path is None:
+            output_path = Path("reports/audit_payload.json")
+            
+        # Extract values for summary
+        precip_values = [d["precip_mm"] for d in state_data.values()]
+        
+        payload = {
+            "timestamp": datetime.now().isoformat(),
+            "model_version": self.model_version,
+            "aggregation_strategy": self.aggregation_strategy,
+            "summary": {
+                "min": min(precip_values) if precip_values else 0,
+                "max": max(precip_values) if precip_values else 0,
+                "mean": round(sum(precip_values) / len(precip_values), 2) if precip_values else 0,
+                "state_count": len(state_data)
+            },
+            "state_data": {state: {"precip": d["precip_mm"], "intensity": d["intensity"]} 
+                          for state, d in state_data.items()}
+        }
+        
+        try:
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(output_path, 'w') as f:
+                json.dump(payload, f, indent=4)
+            logger.info(f"Audit payload exported to {output_path}")
+        except Exception as e:
+            logger.error(f"Failed to export audit payload: {e}")

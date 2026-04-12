@@ -22,6 +22,7 @@ except ImportError:
     pass
 
 from src.data_sources.sentinel_1_fetcher import Sentinel1Fetcher
+from src.processing.sar_verify import SARVerifier
 from src.utils.tavily_wrapper import TavilySearch
 
 logger = logging.getLogger(__name__)
@@ -35,6 +36,7 @@ class OSINTOrchestrator:
     def __init__(self):
         """Initialize orchestrator components."""
         self.s1_fetcher = Sentinel1Fetcher()
+        self.sar_verifier = SARVerifier(fetcher=self.s1_fetcher)
         self.tavily = TavilySearch()
         self.hitl_dir = Path("agent_comms/inbox")
         self.hitl_dir.mkdir(parents=True, exist_ok=True)
@@ -70,20 +72,19 @@ class OSINTOrchestrator:
             "status": "IN_PROGRESS"
         }
 
-        # 1. SAR Fetching (Sentinel-1)
-        sar_array = self.s1_fetcher.fetch_flood_data(bbox, date)
-        if sar_array is not None:
-            # Simple threshold for water detection in linear backscatter (approx < 0.05)
-            water_pixels = (sar_array < 0.05).sum()
-            total_pixels = sar_array.size
-            flood_ratio = water_pixels / total_pixels
-            results["sar_data"] = {
-                "flood_pixel_ratio": float(flood_ratio),
-                "detection_type": "VV_BACKSCATTER"
-            }
-            logger.info(f"SAR Flood Ratio: {flood_ratio:.4f}")
+        # 1. SAR Fetching & Verification (Sentinel-1)
+        # Land Use Logic (Session 67)
+        if "Kuala Lumpur" in location_name or "CBD" in location_name:
+            land_use = "CBD"
+        elif "Shah Alam" in location_name or "Sri Muda" in location_name:
+            land_use = "RESIDENTIAL"
         else:
-            logger.warning("Failed to fetch SAR data. Relying on news.")
+            land_use = "RURAL"
+            
+        sar_results = self.sar_verifier.analyze_location(bbox, date, land_use=land_use)
+        
+        results["sar_data"] = sar_results
+        logger.info(f"SAR confidence: {sar_results['sar_confidence']}")
 
         # 2. Local News Monitoring (Photon-style via Tavily)
         query = f"berita banjir {location_name} tarikh {date}"
@@ -93,15 +94,33 @@ class OSINTOrchestrator:
             results["news_ground_truth"] = search_results
             logger.info(f"Found {len(search_results)} news/social signals via Tavily.")
 
-        # 3. HITL Logic (SOP-FT-005)
-        # Trigger: SAR detects high probability of flood (e.g., ratio > 0.1)
-        # OR SAR fails but news is high signal.
-        if (results["sar_data"] and results["sar_data"]["flood_pixel_ratio"] > 0.05) or not results["sar_data"]:
+        # 3. Confidence Weightage Logic (Session 67)
+        # Weightage: SAR 80%, Official News 60%, Social Media 30%
+        # Calculate combined confidence
+        sar_score = sar_results.get("sar_confidence", 0) * (0.8 if sar_results.get("flood_detected") else 0.1)
+        
+        # News score calculation based on results found
+        news_score = 0.0
+        if search_results:
+            # Check for official sources (mock list)
+            official_sources = ["bernama.com", "bharian.com.my", "sinarharian.com.my", "astroawani.com"]
+            has_official = any(any(src in r['url'] for src in official_sources) for r in search_results)
+            news_score = 0.6 if has_official else 0.3
+            
+        combined_score = (sar_score + news_score) / 1.4  # Normalized
+        results["combined_confidence_score"] = float(combined_score)
+        logger.info(f"Combined OSINT Confidence Score: {combined_score:.4f}")
+
+        # 4. HITL Logic (SOP-FT-005)
+        # Trigger: SAR and News contradict, or scores are in the "Grey Zone" (0.4 - 0.7)
+        if 0.4 < combined_score < 0.7:
             results["hitl_required"] = True
             self._create_hitl_request(results)
             results["status"] = "PENDING_HUMAN_REVIEW"
-        else:
+        elif combined_score >= 0.7:
             results["status"] = "AUTOMATED_VALIDATION_COMPLETE"
+        else:
+            results["status"] = "LOW_CONFIDENCE_SIGNAL"
 
         # Save results
         safe_location = location_name.replace(" ", "_").replace(",", "")

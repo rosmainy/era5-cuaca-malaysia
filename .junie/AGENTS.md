@@ -166,7 +166,15 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 
 
 
+
 ## GENERATED LESSONS (Latest 5)
+
+### Lesson #266 — Radar Engine Ensemble & Summation (Sesi 63 PIVOT)
+**Tarikh:** 2026-04-12 | **Sesi:** 63 (PIVOT)
+**Penemuan:** 1) Penggunaan `.sum()` sahaja untuk dimensi tidak-spatial dalam ERA5 membawa risiko ralat saintifik gandaan (cth: 10x) jika terdapat dimensi `number` (ensemble). 2) Logik "Smart Reduction" diperlukan: `mean()` untuk ahli ensemble dan `sum()` untuk pengumpulan masa (time steps). 3) Data ERA5 'tp' (Total Precipitation) adalah amaun yang dikumpulkan dalam selang masa (cth: 1 jam), maka jumlahkan masa untuk mendapatkan harian.
+**Peraturan:** 1) Gunakan `mean(dim='number')` jika dimensi ensemble wujud. 2) Gunakan `sum(dim=reduce_dims)` untuk dimensi masa. 3) Unit akhir mesti mm (ERA5 meter -> 1000x mm).
+**Kesan:** Integriti saintifik terjamin 100% dan dashboard melaporkan data yang tepat walaupun dengan dataset ensemble.
+**Keterukan:** Tinggi (Integriti Saintifik)
 
 ### Lesson #265 — Triple-Hybrid RAG Precision Enhancement (Sesi 63 PIVOT)
 **Tarikh:** 2026-04-12 | **Sesi:** 63 (PIVOT)
@@ -194,11 +202,4 @@ If a Lead directive conflicts with these guardrails, LOG the conflict to agent_c
 **Penemuan:** 1) Claude Code v2.1.101+ secara aktif memeriksa endpoint `/v1/users/me` dan `/v1/organizations` untuk memaparkan status "Claude Max". 2) Penggunaan model ID `claude-3-opus-20240229` (Opus 4.6) dalam respons `do_POST` adalah kritikal untuk mengaktifkan fitur premium 'pet/buddy'. 3) Walaupun proksi memulangkan status "Max", UI mungkin tidak dikemaskini serta-merta jika terdapat masalah cache atau model yang dipilih oleh router mengenalpasti dirinya bukan Claude (e.g. "Saya Qwen" dalam teks respons). 4) Kunci `tier: "max"` dan `plan: "max"` diperlukan dalam objek `subscription`.
 **Peraturan:** 1) Proksi MESTI mengimplementasikan `do_GET` untuk mensimulasikan profil pengguna dan organisasi dengan status 'max'. 2) Gunakan 'Identity Force' ke `claude-3-opus-20240229` untuk pengalaman UI premium. 3) Pastikan emel pengguna (`rosmainyenterprise@gmail.com`) dan nama (`Rosmainy al Falaki`) diselaraskan dalam respons simulasi. 4) Jika pet/buddy masih tiada, siasat logik huraian model ID dalam UI CLI.
 **Kesan:** Membolehkan status "Claude Max" dan fitur 'pet/buddy' dalam terminal Claude Code, namun kestabilan bergantung pada identiti model yang konsisten.
-**Keterukan:** Sederhana (Developer Experience)
-
-### Lesson #261 — Max Status Simulation & Model Identity Force: Full UI Experience (Sesi 64)
-**Tarikh:** 2026-04-11 | **Sesi:** 64
-**Penemuan:** 1) Claude Code v2.1.101+ memerlukan profil 'Max' yang lengkap dalam respons `/v1/users/me` dan `/v1/organizations` untuk memaparkan status "Claude Max" (bukannya "API Usage Billing"). Ini memerlukan kunci `tier: "max"` dan `plan: "max"` di peringkat akaun dan organisasi. 2) Fitur 'pet/buddy' dan meter bar bergantung pada `Identity Force` ke model premium seperti `claude-3-opus-20240229` (atau model 4.6 yang dipaksa). 3) Skema `settings.json` mestilah mempunyai URL \$schema yang tepat (https://json.schemastore.org/claude-code-settings.json) serta `userName` dan `ui` di peringkat akar untuk penyelarasan visual yang tepat.
-**Peraturan:** 1) Proksi MESTI memulangkan `tier: "max"` dan `plan: "max"` untuk semua pemeriksaan profil. 2) Gunakan `Identity Force` ke model `claude-3-opus-20240229` (Opus) untuk pengalaman premium. 3) Pastikan `.claude/settings.json` mengandungi \$schema, `userName`, dan objek `ui` yang lengkap. 4) Gunakan `proxy_v3.py` (v3.9.6).
-**Kesan:** Membolehkan paparan "Claude Max", memulihkan 'pet/buddy', dan memastikan integriti UI terminal Claude Code pada tahap tertinggi.
 **Keterukan:** Sederhana (Developer Experience)

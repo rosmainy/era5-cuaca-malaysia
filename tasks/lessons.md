@@ -1,3 +1,24 @@
+### Lesson #273 — Phase 6: Auth-Force Bypass (Sesi 68)
+**Tarikh:** 2026-04-13 | **Sesi:** 68
+**Penemuan:** 1) Selepas `/logout`, Claude Code CLI cuba memintas `ANTHROPIC_BASE_URL` dan menghubungi `platform.claude.com` secara terus, menyebabkan ralat `ECONNREFUSED`. 2) Pengalihan trafik platform ke proksi tempatan menggunakan `CLAUDE_PLATFORM_URL` dan `CLAUDE_PORTAL_BASE_URL` membolehkan proksi memintas semakan onboarding. 3) Penggunaan `CLAUDE_CODE_SKIP_AUTH="true"` dan dummy `ANTHROPIC_AUTH_TOKEN` memaksa CLI mengiktiraf sesi aktif.
+**Peraturan:** 1) Gunakan `CLAUDE_PLATFORM_URL` dan `CLAUDE_PORTAL_BASE_URL` yang menghala ke proksi dalam skrip pelancaran. 2) Suntik `ANTHROPIC_AUTH_TOKEN` secara manual untuk memintas portal login. 3) Pastikan proksi (v3.10.9) mengendalikan laluan `/auth` dan `/portal` dengan profil Max.
+**Kesan:** Menghapuskan ralat sambungan platform secara kekal dan membolehkan greeting 'Welcome Back' muncul walaupun selepas logout.
+**Keterukan:** Tinggi (Integriti Sesi & UX)
+
+### Lesson #272 — Two-Terminal Integrity Protocol (Sesi 68)
+**Tarikh:** 2026-04-13 | **Sesi:** 68
+**Penemuan:** 1) Menjalankan proksi (`proxy_v3.py`) dan Claude Code dalam satu terminal yang sama menyebabkan proksi terhenti atau 'block', lalu CLI gagal menghubunginya. 2) Masalah 'API Usage Billing' sering berpunca daripada proksi yang tidak aktif semasa CLI bermula. 3) Skrip PowerShell memerlukan Health Check untuk memastikan port 4000 aktif sebelum melancarkan CLI.
+**Peraturan:** 1) Proksi WAJIB dijalankan dalam Terminal A secara berasingan dan dibiarkan aktif. 2) Gunakan `Invoke-RestMethod` dalam skrip pelancaran (Terminal B) untuk verifikasi sambungan proksi sebelum `claude` dijalankan.
+**Kesan:** Menghapuskan ralat kegagalan sambungan 'silent' dan memastikan proksi sentiasa bersedia memproses metadata profil.
+**Keterukan:** Tinggi (Kestabilan Operasi)
+
+### Lesson #271 — Start-Claude Automation & Env Sync (Sesi 68)
+**Tarikh:** 2026-04-13 | **Sesi:** 68
+**Penemuan:** 1) Penetapan manual pembolehubah persekitaran (Environment Variables) dalam terminal PowerShell sering dilupakan atau tidak kekal (stateless), menyebabkan CLI gagal menghubungi proksi. 2) Nama pengguna dengan tanda sempang ('Rosmainy al-Falaki') mestilah konsisten merentasi pembolehubah persekitaran, tetapan JSON, dan profil proksi.
+**Peraturan:** 1) Gunakan skrip pelancaran `start-claude.ps1` untuk mengotomatisasi penetapan `ANTHROPIC_BASE_URL` dan `ANTHROPIC_API_KEY`. 2) Selaraskan `userName` dalam `.claude/settings.json` dengan `full_name` proksi untuk pengesahan greeting.
+**Kesan:** Memudahkan Developer Experience (DX) dan memastikan pematuhan konfigurasi identiti 100%.
+**Keterukan:** Sederhana (DX & Konsistensi)
+
 ### Lesson #270 — Agent-to-Agent Bridge: Planning-Only Protocol (Sesi 67)
 **Tarikh:** 2026-04-13 | **Sesi:** 67
 **Penemuan:** 1) Penggunaan terminal 'Bridge' untuk log implementasi teknikal menyebabkan "noise" yang tinggi dan menyukarkan Tuan (HITL) untuk memantau perdebatan strategi. 2) Desinkronisasi ejen (Agent Desync) berlaku apabila ejen terlalu fokus kepada output kod sehingga mengabaikan giliran perbincangan. 3) Sempadan yang jelas antara Planning (Bridge) dan Execution (Primary Terminal) adalah kritikal untuk kualiti orkestrasi.

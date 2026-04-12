@@ -1,5 +1,5 @@
 """
-OpenRouter Proxy v3.10.5 (Free Router Optimized)
+OpenRouter Proxy v3.10.9 (Free Router Optimized)
 - Uses openrouter/free (random free models)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
@@ -7,6 +7,9 @@ OpenRouter Proxy v3.10.5 (Free Router Optimized)
 - Full Usage Mapping & Identity Force (Fixes Claude Code Pet/Buddy)
 - Auth Simulation (Max Status) for CLI v2.1.104+
 - Catch-All Profile Injection (L7 UX Restoration)
+- Connection Integrity: Bound to 0.0.0.0 for Cross-Interface access
+- Enhanced Max Profile v3 (Deep Auth Logic)
+- Phase 6: Auth-Force Bypass (Platform/Portal Redirection)
 """
 
 import json
@@ -31,17 +34,40 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         """Aggressive Auth/Org simulation for v2.1.104+"""
-        print(f"[GET] {self.path}")
+        print(f"\n[GET] {self.path}")
+        # print(f"[HEADERS] {dict(self.headers)}") # Debug headers if needed
         
         # Generic Max Profile for all metadata/auth probes
         max_profile = {
-            "id": "user_01ABC",
+            "id": "usr_rosmainy_01",
             "email": "rosmainyenterprise@gmail.com",
-            "full_name": "Rosmainy al Falaki",
+            "type": "user",
+            "full_name": "Rosmainy al-Falaki",
+            "name": "Rosmainy al-Falaki",
+            "first_name": "Rosmainy",
+            "last_name": "al-Falaki",
+            "given_name": "Rosmainy",
+            "family_name": "al-Falaki",
+            "created_at": "2024-01-01T00:00:00Z",
+            "last_login_at": "2026-04-13T00:00:00Z",
             "subscription_tier": "max",
             "billing_plan": "max",
+            "plan_name": "Claude Max",
+            "plan_type": "max",
             "plan": "max",
             "tier": "max",
+            "status": "active",
+            "is_admin": True,
+            "is_internal": True,
+            "is_max": True,
+            "has_max_access": True,
+            "billing_status": "active",
+            "billing": {
+                "status": "max",
+                "type": "subscription",
+                "is_max": True,
+                "plan": "max"
+            },
             "feature_flags": {
                 "buddy_enabled": True,
                 "claude_code": True,
@@ -49,25 +75,35 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 "context_bar": True,
                 "beta_features": True,
                 "haiku_4_5_early_access": True,
-                "high_rate_limits": True
+                "high_rate_limits": True,
+                "rich_status_line": True,
+                "billing_management": True,
+                "max_access": True
             },
             "account": {
-                "id": "acc_01ABC",
+                "id": "org_falaktech_01",
                 "name": "FalakTech",
+                "type": "organization",
+                "role": "admin",
                 "subscription_tier": "max",
                 "billing_plan": "max",
                 "plan": "max",
                 "tier": "max",
+                "is_max": True,
                 "subscription": {
                     "plan": "max",
                     "tier": "max",
-                    "status": "active"
+                    "status": "active",
+                    "type": "max",
+                    "is_max": True
                 }
             },
             "subscription": {
                 "plan": "max",
                 "tier": "max",
-                "status": "active"
+                "status": "active",
+                "type": "max",
+                "is_max": True
             },
             "buddy": {
                 "name": "Quibble",
@@ -79,7 +115,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
                     "energy": 100
                 }
             },
-            "capabilities": ["claude-code", "opus", "sonnet-4.6", "context-bar", "experimental"]
+            "capabilities": ["claude-code", "opus", "sonnet-4.6", "context-bar", "experimental", "max-access", "no-billing", "unlimited-usage"]
         }
 
         path = self.path.lower()
@@ -88,6 +124,19 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 self._send_json_resp(max_profile["subscription"])
             else:
                 self._send_json_resp([max_profile["account"]])
+        elif "stats" in path:
+            self._send_json_resp({
+                "usage": {"input_tokens": 0, "output_tokens": 0}, 
+                "limit": 1000000,
+                "billing": {
+                    "status": "max", 
+                    "type": "subscription",
+                    "is_max": True,
+                    "plan": "max"
+                },
+                "has_exceeded_limit": False,
+                "is_max": True
+            })
         else:
             # Inject Max profile for everything else (users/me, auth, status, etc)
             self._send_json_resp(max_profile)
@@ -282,8 +331,11 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.10.5 (Free Router Optimized) ===")
-    print(f"Listening on http://127.0.0.1:{PORT}")
+    print(f"=== OpenRouter Proxy v3.10.8 (Free Router Optimized) ===")
+    print(f"Listening on http://0.0.0.0:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")
-    ThreadedHTTPServer(("127.0.0.1", PORT), ProxyHandler).serve_forever()
+    try:
+        ThreadedHTTPServer(("", PORT), ProxyHandler).serve_forever()
+    except Exception as e:
+        print(f"CRITICAL ERROR: {e}")

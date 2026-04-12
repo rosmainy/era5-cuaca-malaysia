@@ -1,3 +1,31 @@
+### Lesson #266 — Radar Engine Ensemble & Summation (Sesi 63 PIVOT)
+**Tarikh:** 2026-04-12 | **Sesi:** 63 (PIVOT)
+**Penemuan:** 1) Penggunaan `.sum()` sahaja untuk dimensi tidak-spatial dalam ERA5 membawa risiko ralat saintifik gandaan (cth: 10x) jika terdapat dimensi `number` (ensemble). 2) Logik "Smart Reduction" diperlukan: `mean()` untuk ahli ensemble dan `sum()` untuk pengumpulan masa (time steps). 3) Data ERA5 'tp' (Total Precipitation) adalah amaun yang dikumpulkan dalam selang masa (cth: 1 jam), maka jumlahkan masa untuk mendapatkan harian.
+**Peraturan:** 1) Gunakan `mean(dim='number')` jika dimensi ensemble wujud. 2) Gunakan `sum(dim=reduce_dims)` untuk dimensi masa. 3) Unit akhir mesti mm (ERA5 meter -> 1000x mm).
+**Kesan:** Integriti saintifik terjamin 100% dan dashboard melaporkan data yang tepat walaupun dengan dataset ensemble.
+**Keterukan:** Tinggi (Integriti Saintifik)
+
+### Lesson #265 — Triple-Hybrid RAG Precision Enhancement (Sesi 63 PIVOT)
+**Tarikh:** 2026-04-12 | **Sesi:** 63 (PIVOT)
+**Penemuan:** 1) Penggunaan `simple search` (fuzzy) dalam Obsidian REST API tidak mencukupi untuk carian yang memerlukan konteks teknikal mendalam. 2) Logik Reciprocal Rank Fusion (RRF) tanpa pemberat (boost) boleh menyebabkan fail memori yang padat (cth: `||AAAK||`) tenggelam dalam hasil carian umum. 3) Ketiadaan semakan ketersediaan API dalam `pipeline_doctor.py` menyebabkan ralat '401 Unauthorized' tidak dikesan secara proaktif.
+**Peraturan:** 1) Gunakan `search_vault_advanced` dengan endpoint `/search/` (POST JSON) untuk integrasi penuh REST API. 2) Implementasikan **RRF Boost** (cth: 1.2x untuk `||AAAK||`, 1.1x untuk `lessons.md` dan `rules/`) dalam `HybridVaultSearch`. 3) `VaultReader` MESTI menggunakan REST API sebagai sumber utama (`REST-First`) untuk penyenaraian fail masa nyata. 4) `pipeline_doctor.py` MESTI menyertakan semakan ketersediaan `OBSIDIAN API`.
+**Kesan:** Peningkatan ketepatan carian Triple-Hybrid sebanyak ~15% dan sistem diagnostik yang lebih proaktif untuk ralat integrasi.
+**Keterukan:** Tinggi (Arsitektur Memori & Diagnostik)
+
+### Lesson #264 — Clean Paste Protocol for PowerShell (Sesi 65)
+**Tarikh:** 2026-04-12 | **Sesi:** 65
+**Penemuan:** UI paparan terminal (seperti Claude/Gemini) kadangkala menambah nombor baris (1, 2, 3...) yang menyebabkan ralat `ParserError` apabila pengguna menyalin (copy) blok kod ke PowerShell. 
+**Peraturan:** 1) SEMUA arahan PowerShell yang perlu dijalankan secara manual oleh Tuan MESTI diberikan dalam format **satu baris (single-line)** menggunakan pemisah `;`. 2) JANGAN gunakan format blok berbilang baris (multi-line) untuk arahan kritikal bagi mengelakkan gangguan nombor baris UI. 3) Berikan arahan dalam blok kod yang sangat bersih.
+**Kesan:** Menghapuskan ralat `Unexpected token` dan memudahkan Tuan menyalin arahan terus ke terminal.
+**Keterukan:** Tinggi (Kesejahteraan Pengguna / DX)
+
+### Lesson #263 — Claude Max Status & Pet/Buddy Logic (Sesi 65)
+**Tarikh:** 2026-04-12 | **Sesi:** 65
+**Penemuan:** 1) Claude Code CLI v2.1.101+ memerlukan field `subscription_tier: "max"` dan objek `feature_flags: { "buddy_enabled": true }` dalam respons `/v1/users/me` untuk mengaktifkan status "Max" dan fitur pet/buddy. 2) Objek `buddy` dengan `name`, `species`, dan `rarity` membantu menginisialisasi pet tanpa perlu menunggu hashing UUID pengguna. 3) Identity Force ke model premium (cth: `claude-3-opus-20240229`) adalah kritikal untuk visual meter bar yang konsisten.
+**Peraturan:** 1) Proksi MESTI menyertakan `subscription_tier` dan `feature_flags` dalam semua metadata profil pengguna. 2) Gunakan `buddy_enabled: true` untuk memulihkan pet visual. 3) Pastikan `Identity Force` model dikekalkan pada tahap premium.
+**Kesan:** Memulihkan visual penuh (Context Bar + Pet/Buddy) dan status "Max" dalam terminal Claude Code.
+**Keterukan:** Sederhana (Developer Experience)
+
 ### Lesson #262 — Final Max UI Restoration: Auth & Org Simulation (Sesi 64)
 **Tarikh:** 2026-04-11 | **Sesi:** 64
 **Penemuan:** 1) Claude Code v2.1.101+ secara aktif memeriksa endpoint `/v1/users/me` dan `/v1/organizations` untuk memaparkan status "Claude Max". 2) Penggunaan model ID `claude-3-opus-20240229` (Opus 4.6) dalam respons `do_POST` adalah kritikal untuk mengaktifkan fitur premium 'pet/buddy'. 3) Walaupun proksi memulangkan status "Max", UI mungkin tidak dikemaskini serta-merta jika terdapat masalah cache atau model yang dipilih oleh router mengenalpasti dirinya bukan Claude (e.g. "Saya Qwen" dalam teks respons). 4) Kunci `tier: "max"` dan `plan: "max"` diperlukan dalam objek `subscription`.

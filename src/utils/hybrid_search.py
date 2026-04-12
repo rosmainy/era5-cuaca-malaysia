@@ -75,14 +75,14 @@ class HybridVaultSearch:
 
     def _normalize_path(self, path: str) -> str:
         """Normalize path to ensure consistency across search providers."""
+        # Standardize separators to forward slashes (Unix-style)
+        path = str(path).replace('\\', '/')
+        
         if path.startswith("./"):
             path = path[2:]
         if not path.startswith("knowledge/"):
-            # Check if adding knowledge/ makes it a valid path in the project
-            # or if it's already a relative path from vault root
-            potential_path = os.path.join("knowledge", path)
-            # We assume if it doesn't start with knowledge/, it's a vault-relative path
-            return potential_path
+            # Check if it's already a relative path from vault root
+            return f"knowledge/{path}"
         return path
 
     def _rrf_fusion(
@@ -111,6 +111,15 @@ class HybridVaultSearch:
                 rank = r.get("rank", 0)
                 score = weight * (1.0 / (k + rank))
                 
+                # [BOOST] AAAK (Atomic-Associative-Archive-Knowledge) Memory Distillation
+                # Distilled memory is usually more precise ground truth
+                if "aaak" in norm_path.lower():
+                    score *= 1.2
+                
+                # [BOOST] Lessons and Rules
+                if "lessons.md" in norm_path.lower() or "rules/" in norm_path.lower():
+                    score *= 1.1
+
                 combined_scores[norm_path] = combined_scores.get(norm_path, 0.0) + score
                 
                 if norm_path not in path_to_result:

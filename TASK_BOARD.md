@@ -1,11 +1,36 @@
 ---
-**Last Updated:** 2026-04-11 (Session 64 — Sri Muda Backtesting) ✅
-**Lessons:** 262
+**Last Updated:** 2026-04-12 (Session 63 — PIVOT) ✅
+**Lessons:** 266
 **Vault Files:** 147
 **Utility Score:** 0.93 (HEALTHY) ✅
-**Tests Status:** 186/186 (100% Pass) ✅
+**Tests Status:** 187/187 (100% Pass) ✅
 
 ---
+### [SESSION 63 — PIVOT] — [DONE] Radar Engine Stabilization ✅
+- [x] **[FIX] Smart Reduction:** Implemented conditional logic for ensemble members (`mean`) and time steps (`sum`).
+- [x] **[TEST] Ensemble Audit:** Verified fix with `tests/repro_radar_sum.py` (Ensemble vs Time steps).
+- [x] **[KNOWLEDGE] Lesson #266:** Documented ERA5 ensemble-aware aggregation standard.
+
+### [SESSION 63 — PIVOT] — [DONE] RAG Precision Enhancement ✅
+- [x] **[API] Full REST Integration:** Implemented `search_vault_advanced` & `list_files` in `VaultApiClient`.
+- [x] **[RAG] Triple-Hybrid Boost:** Integrated RRF Boost (1.2x AAAK, 1.1x Lessons/Rules) in `HybridVaultSearch`.
+- [x] **[FIX] 401 Unauthorized:** Integrated `OBSIDIAN API` diagnostic check into `pipeline_doctor.py`.
+- [x] **[BRIDGE] REST-First Listing:** Updated `VaultReader` to prefer REST API for real-time file listing.
+- [x] **[KNOWLEDGE] Lesson #265:** Documented RAG Precision standards for memory integrity.
+
+### [SESSION 65 — UI/UX] — [DONE] Pet/Buddy Recovery ✅
+- [x] **[PROXY] v3.10.5 Upgrade:** Catch-All Profile Injection for Max status simulation.
+- [x] **[FIX] MCP Windows:** Surgical patch for `C:\Users\rosma\.claude.json` (cmd /c npx).
+- [x] **[SOP] Lesson #264:** Clean Paste Protocol for PowerShell (Single-line mandate).
+- [x] **[VERDICT] Buddy N/A:** Fitur Buddy tidak disokong dalam v2.1.104 (Native). Fokus beralih ke Engine.
+
+### [SESSION 65 — ENGINE] — [ACTIVE] Radar Stabilization 🛰️
+- [ ] **[FIX] RadarProcessor:** Betulkan logik `sum()` (Daily Accumulation) (6000.0 vs 2000.0).
+- [ ] **[TEST] Unit Tests:** Pastikan 186/186 pass dengan logik agregasi baru.
+- [ ] **[VAULT] Documentation:** Kemaskini enjin di `knowledge/30-engine/`.
+- **Assignee:** Builder B (Junie) / Reviewer (Gemini)
+- **Priority:** High (Core Integrity)
+
 ### [SESSION 64 — BACKTESTING] — [DONE] Sri Muda Infrastructure ✅
 - [x] **[PROXY] OpenRouter v3.9.7:** Full UI, Identity Force (Opus) & Max Auth Simulation (v3.9.7).
 - [x] **[FIX] Settings Schema:** Menyelaraskan URL $schema dengan skema rasmi (v2.1.101).

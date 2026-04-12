@@ -164,16 +164,21 @@ class RadarProcessor:
         logger.info(f"Data range: {float(tp_mm.min()):.3f} to {float(tp_mm.max()):.3f} mm")
         logger.info(f"Dimensions: {list(tp_mm.dims)}")
 
-        # If any dimensions other than latitude/longitude exist, average them (e.g., time, valid_time, number)
+        # If any dimensions other than latitude/longitude exist, process them
         spatial_dims = {'latitude', 'longitude'}
-        reduce_dims = [d for d in tp_mm.dims if d not in spatial_dims]
         
+        # SICA Level 3: Smart Reduction (Gemini CLI Directive)
+        # 1. Handle ensemble members ('number') via mean() to avoid 10x multiplication error
+        if 'number' in tp_mm.dims:
+            logger.info("Reducing ensemble members (number) via mean()")
+            tp_mm = tp_mm.mean(dim='number')
+
+        # 2. Handle remaining dimensions (like 'time') via sum() for daily accumulation
+        reduce_dims = [d for d in tp_mm.dims if d not in spatial_dims]
         if reduce_dims:
-            logger.info(f"Reducing dimensions: {reduce_dims}")
-            # Use sum() for precipitation to get Total Daily Accumulation (mm/day)
-            # ERA5 'tp' in hourly steps is the amount accumulated over that hour.
+            logger.info(f"Reducing remaining dimensions ({reduce_dims}) via sum()")
             tp_mm = tp_mm.sum(dim=reduce_dims)
-            logger.info(f"After reduction (sum) - shape: {tp_mm.shape}")
+            logger.info(f"After reduction - shape: {tp_mm.shape}")
 
         # Get coordinate arrays (2D after time processing)
         lats = tp_mm.latitude.values

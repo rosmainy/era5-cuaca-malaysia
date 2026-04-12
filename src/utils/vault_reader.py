@@ -139,8 +139,18 @@ class VaultReader:
         Returns:
             Sorted list of note filenames (without .md extension)
         """
-        folder_path = VAULT_PATH / folder
+        # Try REST API first for precision/real-time listing
+        if VaultReader._client.is_available():
+            files = VaultReader._client.list_files(folder)
+            if files:
+                notes = []
+                for f in files:
+                    if f.endswith(".md"):
+                        notes.append(os.path.basename(f)[:-3])
+                return sorted(set(notes))
 
+        # Local fallback
+        folder_path = VAULT_PATH / folder
         if not folder_path.exists():
             return []
 

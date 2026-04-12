@@ -134,12 +134,78 @@ class VaultApiClient:
             True if the API is available, False otherwise.
         """
         if not self.token:
+            logger.error("OBSIDIAN_API_KEY is missing from environment.")
             return False
         try:
             response = requests.get(f"{self.base_url}/", headers=self._get_headers(), timeout=3)
-            return response.status_code == 200
-        except requests.RequestException:
+            if response.status_code == 200:
+                return True
+            elif response.status_code == 401:
+                logger.error("Obsidian API Error: 401 Unauthorized (Check your OBSIDIAN_API_KEY).")
+            else:
+                logger.error(f"Obsidian API Error: {response.status_code} {response.reason}")
             return False
+        except requests.RequestException as e:
+            logger.error(f"Obsidian API Connection Error: {e}")
+            return False
+
+    def search_vault_advanced(self, query_dict: Dict[str, Any], top_k: int = 100) -> List[Dict[str, Any]]:
+        """Searches the vault using the advanced JSON search query.
+
+        Args:
+            query_dict: The search query as a dictionary (JSON compatible).
+            top_k: Number of results to return.
+
+        Returns:
+            A list of search results. Returns an empty list on failure.
+        """
+        url = f"{self.base_url}/search/"
+        
+        try:
+            if self.token:
+                response = requests.post(url, headers=self._get_headers(), json={"query": query_dict}, timeout=10)
+                if response.status_code == 200:
+                    results = response.json()
+                    processed = []
+                    for i, res in enumerate(results[:top_k]):
+                        processed.append({
+                            "path": res.get("filename", ""),
+                            "name": os.path.basename(res.get("filename", "")),
+                            "score": res.get("score", 1.0 / (i + 1)),
+                            "rank": i,
+                            "context": res.get("context", ""),
+                            "source": "obsidian_rest_advanced"
+                        })
+                    return processed
+                else:
+                    logger.warning(f"Advanced Search API returned status {response.status_code}: {response.text}")
+        except requests.RequestException as e:
+            logger.error(f"Advanced Search API Connection Error: {e}")
+            
+        return []
+
+    def list_files(self, folder: str = "") -> List[str]:
+        """Lists files in a specific folder via the REST API.
+
+        Args:
+            folder: The folder path relative to the vault root.
+
+        Returns:
+            A list of filenames (paths relative to vault root).
+        """
+        url = f"{self.base_url}/vault/{folder.lstrip('/')}"
+        
+        try:
+            if self.token:
+                response = requests.get(url, headers=self._get_headers(), timeout=5)
+                if response.status_code == 200:
+                    data = response.json()
+                    if "files" in data:
+                        return data["files"]
+        except requests.RequestException as e:
+            logger.error(f"API List Files Error: {e}")
+            
+        return []
 
     def _fallback_read(self, filepath: str) -> Optional[str]:
         """Reads a file directly from the local filesystem as a fallback.

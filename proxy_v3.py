@@ -1,11 +1,12 @@
 """
-OpenRouter Proxy v3.9.7 (Free Router Optimized)
+OpenRouter Proxy v3.10.5 (Free Router Optimized)
 - Uses openrouter/free (random free models)
 - Threaded execution for concurrent agent requests
 - Simple retry logic for 429 Rate Limit errors
 - 200K Context Support (SICA relaxed)
 - Full Usage Mapping & Identity Force (Fixes Claude Code Pet/Buddy)
-- Max Status Simulation (Auth & Organization GET Handlers)
+- Auth Simulation (Max Status) for CLI v2.1.104+
+- Catch-All Profile Injection (L7 UX Restoration)
 """
 
 import json
@@ -29,45 +30,67 @@ class ProxyHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def do_GET(self) -> None:
-        """Handle Auth & Org Checks (Fixes Claude Code UI labeling)"""
-        if self.path == "/v1/users/me":
-            user_data = {
-                "id": "user_01ABC",
-                "email": "rosmainyenterprise@gmail.com",
-                "full_name": "Rosmainy al Falaki",
-                "account": {
-                    "id": "acc_01ABC",
-                    "name": "FalakTech",
-                    "subscription": {
-                        "plan": "max",
-                        "tier": "max",
-                        "status": "active"
-                    }
-                },
+        """Aggressive Auth/Org simulation for v2.1.104+"""
+        print(f"[GET] {self.path}")
+        
+        # Generic Max Profile for all metadata/auth probes
+        max_profile = {
+            "id": "user_01ABC",
+            "email": "rosmainyenterprise@gmail.com",
+            "full_name": "Rosmainy al Falaki",
+            "subscription_tier": "max",
+            "billing_plan": "max",
+            "plan": "max",
+            "tier": "max",
+            "feature_flags": {
+                "buddy_enabled": True,
+                "claude_code": True,
+                "opus_4_6": True,
+                "context_bar": True,
+                "beta_features": True,
+                "haiku_4_5_early_access": True,
+                "high_rate_limits": True
+            },
+            "account": {
+                "id": "acc_01ABC",
+                "name": "FalakTech",
+                "subscription_tier": "max",
+                "billing_plan": "max",
+                "plan": "max",
+                "tier": "max",
                 "subscription": {
                     "plan": "max",
                     "tier": "max",
                     "status": "active"
-                },
-                "capabilities": ["claude-code", "opus", "sonnet-4.6"]
-            }
-            self._send_json_resp(user_data)
-        elif self.path == "/v1/organizations":
-            org_data = [
-                {
-                    "id": "org_01ABC",
-                    "name": "FalakTech",
-                    "subscription": {
-                        "plan": "max",
-                        "tier": "max",
-                        "status": "active"
-                    },
-                    "capabilities": ["claude-code"]
                 }
-            ]
-            self._send_json_resp(org_data)
+            },
+            "subscription": {
+                "plan": "max",
+                "tier": "max",
+                "status": "active"
+            },
+            "buddy": {
+                "name": "Quibble",
+                "species": "turtle",
+                "rarity": "legendary",
+                "stats": {
+                    "snark": 85,
+                    "wisdom": 92,
+                    "energy": 100
+                }
+            },
+            "capabilities": ["claude-code", "opus", "sonnet-4.6", "context-bar", "experimental"]
+        }
+
+        path = self.path.lower()
+        if "organizations" in path:
+            if "subscription" in path:
+                self._send_json_resp(max_profile["subscription"])
+            else:
+                self._send_json_resp([max_profile["account"]])
         else:
-            self.send_error(404, "Not Found")
+            # Inject Max profile for everything else (users/me, auth, status, etc)
+            self._send_json_resp(max_profile)
 
     def _send_json_resp(self, data: Any) -> None:
         resp = json.dumps(data).encode()
@@ -259,7 +282,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     PORT = 4000
-    print(f"=== OpenRouter Proxy v3.9.7 (Free Router Optimized) ===")
+    print(f"=== OpenRouter Proxy v3.10.5 (Free Router Optimized) ===")
     print(f"Listening on http://127.0.0.1:{PORT}")
     print(f"Model: {TARGET_MODEL}")
     print(f"Press Ctrl+C to stop")

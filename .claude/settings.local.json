@@ -78,10 +78,13 @@
       "Bash(rm -f __TRACKED_VAR__/.gemini/cache/gsd-update-check.json)",
       "Bash(npm install:*)",
       "Bash(bun:*)",
-      "Bash(bunx any-buddy@latest:*)"
+      "Bash(bunx any-buddy@latest:*)",
+      "Bash(claude logout:*)"
     ]
   },
   "enabledMcpjsonServers": [
-    "obsidian"
-  ]
+    "obsidian",
+    "obsidian-mcp"
+  ],
+  "enableAllProjectMcpServers": true
 }

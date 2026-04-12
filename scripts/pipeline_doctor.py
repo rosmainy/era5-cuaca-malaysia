@@ -271,6 +271,18 @@ class PipelineDoctor:
         
         return CheckResult("SCRIPT HEALTH", status, " | ".join(issues))
 
+    def check_obsidian_api(self) -> CheckResult:
+        """Check 7: OBSIDIAN REST API."""
+        cmd = [
+            "python3", "-c",
+            "import sys; from pathlib import Path; sys.path.insert(0, str(Path.cwd() / 'src')); from utils.vault_api import VaultApiClient; client = VaultApiClient(); sys.exit(0 if client.is_available() else 1)"
+        ]
+        res = self._run_cmd(cmd)
+        if res.returncode == 0:
+            return CheckResult("OBSIDIAN API", "PASS", "Obsidian REST API is connected and authenticated.")
+        else:
+            return CheckResult("OBSIDIAN API", "FAIL", "Obsidian REST API is offline or UNAUTHORIZED (40101).", fix_command="Check .env for OBSIDIAN_API_KEY and ensure Obsidian is running with REST API plugin enabled.")
+
     def calculate_utility_score(self) -> float:
         """
         Calculates the Utility Score (Layer 6).
@@ -324,7 +336,8 @@ class PipelineDoctor:
             self.check_lesson_sync(),
             self.check_git_health(),
             self.check_agent_deadlock(),
-            self.check_script_health()
+            self.check_script_health(),
+            self.check_obsidian_api()
         ]
         
         report.checks = checks

@@ -135,6 +135,19 @@ Setiap agent boleh tambah idea dalam format ini:
 **Status:** NEW
 **Notes:** Validated by Session 71 proxy experiments.
 
+### IDEA-017
+**Agent:** Junie (Acting Lead 95%)
+**Date:** 2026-04-11
+**Session:** 64
+**Category:** Architecture
+**Idea:** SentinelEra5FusionModel (Triple-Hybrid Flood Model)
+**Why useful:** Menggabungkan data ERA5 (Precipitation), Sentinel-1 (SAR Surface Water), dan OSINT (Ground Truth) untuk pengesahan banjir yang sangat tepat.
+**Benefit:** Mengatasi blind spot SAR di kawasan bandar (urban double-scattering) menggunakan sinyal OSINT.
+**Effort:** Large (5hr+)
+**Priority:** MEDIUM
+**Status:** NEW (Deferred for Basic Engine Stabilization)
+**Notes:** Dipindahkan dari backlog aktif ke ideas-board atas arahan Tuan (Sesi 63 PIVOT).
+
 ---
 
 ## REVIEWED IDEAS (ARCHIVED)

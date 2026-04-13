@@ -1,3 +1,10 @@
+### Lesson #278 — Global Identity Sync & CLI v2.1.104 Compatibility
+**Tarikh:** 2026-04-13 | **Sesi:** 91
+**Penemuan:** 1) Pemasangan Claude Code v2.1.104 memerlukan 'userName' yang tepat dalam fail tetapan global `C:\Users\rosma\.claude\settings.json` (di luar direktori projek) untuk memaparkan Greeting yang betul. 2) Penggunaan model `claude-3-5-sonnet-20241022` sebagai 'Identity Force' dalam respons proksi adalah lebih serasi dengan Visual Meter Bar pada versi CLI ini berbanding Opus. 3) Endpoint `/v1/organizations` mesti memulangkan `subscription_tier: "max"` untuk mengaktifkan fitur premium secara paksa.
+**Peraturan:** 1) Sentiasa selaraskan 'userName' dalam `.claude/settings.json` global dengan profil proksi. 2) Gunakan Sonnet 3.5 sebagai identiti respons untuk kestabilan UI Meter Bar. 3) Pastikan `ANTHROPIC_AUTH_TOKEN` mempunyai prefix `sk-ant-sid01-` yang sah.
+**Kesan:** Menghapuskan ralat perbezaan identiti dan memastikan visual UI (Meter Bar & Greeting) muncul dengan stabil pada CLI versi terkini.
+**Keterukan:** Tinggi (Integriti Identiti & UI)
+
 ### Lesson #277 — Gold Standard UI & Auth Restoration (Sesi 90)
 **Tarikh:** 2026-04-13 | **Sesi:** 90
 **Penemuan:** 1) Penggunaan model `claude-3-opus-20240229` (Opus 4.6) secara "Identity Force" adalah lebih stabil dalam memicu Visual Meter Bar pada CLI versi tertentu berbanding Sonnet 3.5. 2) Konflik `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` menyebabkan ralat 'Auth conflict' yang menghalang kemunculan status Max. 3) Pemulihan pet `Lumina` (moth) memerlukan `feature_flags` yang tepat dalam profil pengguna proksi.

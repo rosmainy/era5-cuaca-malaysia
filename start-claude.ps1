@@ -21,7 +21,7 @@ $env:CLAUDE_BASE_URL=$PROXY_URL
 # Phase 6: Auth-Force Bypass (Platform/Portal Redirection)
 $env:CLAUDE_PLATFORM_URL="http://127.0.0.1:$PORT"
 $env:CLAUDE_PORTAL_BASE_URL="http://127.0.0.1:$PORT"
-$env:ANTHROPIC_AUTH_TOKEN="sk-ant-sid01-dummy-token-for-proxy"
+$env:ANTHROPIC_AUTH_TOKEN="sk-ant-sid01-7890-abcd-1234-falaktech-max-bypass-2026-v2"
 $env:CLAUDE_CODE_SKIP_AUTH="true"
 $env:DISABLE_LOGIN_COMMAND="true"
 

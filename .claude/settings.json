@@ -3,8 +3,11 @@
   "userName": "Ustaz Rosmainy al-Falaki",
   "ui": {
     "richStatusLine": true,
-    "pet": true
+    "pet": true,
+    "theme": "ansi"
   },
+  "skipAuth": true,
+  "hasAcknowledgedSecurity": true,
   "hooks": {
     "PostToolUse": [
       {

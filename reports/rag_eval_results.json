@@ -1,0 +1,26 @@
+{
+    "hybrid": {
+        "hit_rate_at_1": 0.5,
+        "hit_rate_at_5": 0.6,
+        "mrr": 0.55,
+        "avg_latency": 0.03480985164642334
+    },
+    "faiss": {
+        "hit_rate_at_1": 0.4,
+        "hit_rate_at_5": 0.7,
+        "mrr": 0.525,
+        "avg_latency": 0.015880727767944337
+    },
+    "bm25": {
+        "hit_rate_at_1": 0.4,
+        "hit_rate_at_5": 0.6,
+        "mrr": 0.5,
+        "avg_latency": 0.00032045841217041013
+    },
+    "obsidian": {
+        "hit_rate_at_1": 0.1,
+        "hit_rate_at_5": 0.3,
+        "mrr": 0.2,
+        "avg_latency": 0.012087845802307129
+    }
+}

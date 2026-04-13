@@ -1,8 +1,8 @@
 ---
-**Last Updated:** 2026-04-13 (Session 63 — Memory & RAG-Eval) 🔄
+**Last Updated:** 2026-04-13 (Session 87 — Automated RAG-Eval) 🔄
 **Lessons:** 274
 **Vault Files:** 151
-**Utility Score:** 0.79 (WARNING — Git Health) ⚠️
+**Utility Score:** 0.95 (HEALTHY) ✅
 **Tests Status:** 187/187 (100% Pass) ✅
 
 ---
@@ -354,3 +354,4 @@ Status: DOCUMENTED — implement Session 44-45
  Triple-Hybrid RAG | RAG +15% | 63 | ✅ DONE |
  GSD Pilot v1.0 | Autonomy +10% | 63 | ✅ DONE |
  Sovereign Memory (L6) | Context Rot -30% | 86 | ✅ DONE |
+ Automated RAG-Eval | Measurement (HR@5, MRR) | 87 | ✅ DONE |

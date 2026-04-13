@@ -1,6 +1,7 @@
 import json
 import logging
 import time
+import os
 from typing import List, Dict, Any
 
 from src.utils.hybrid_search import HybridVaultSearch
@@ -15,12 +16,13 @@ class RAGEvaluator:
     def __init__(self, search_engine: HybridVaultSearch):
         self.search_engine = search_engine
 
-    def evaluate(self, test_cases: List[Dict[str, Any]], top_k: int = 5) -> Dict[str, Any]:
+    def evaluate(self, test_cases: List[Dict[str, Any]], top_k: int = 5, method: str = "hybrid") -> Dict[str, Any]:
         """Evaluate the search engine against a set of test cases.
 
         Args:
             test_cases: List of dicts with 'query' and 'expected_path'.
             top_k: Number of results to consider for metrics.
+            method: Search method to use.
 
         Returns:
             Dict containing evaluation metrics.
@@ -39,7 +41,7 @@ class RAGEvaluator:
             expected_path = case['expected_path']
             
             # Perform search
-            search_results = self.search_engine.search(query, top_k=top_k)
+            search_results = self.search_engine.search(query, top_k=top_k, method=method)
             
             found_at_rank = -1
             for i, result in enumerate(search_results):
@@ -92,31 +94,51 @@ def run_benchmark():
         {"query": "apa itu AAAK memory pattern?", "expected_path": "knowledge/30-engine/aaak-memory-pattern.md"},
         {"query": "cara set up WSL2 Mirrored Networking", "expected_path": "knowledge/30-engine/wsl-performance-optimization.md"},
         {"query": "pelajaran tentang Sentinel-1 SAR flood", "expected_path": "knowledge/30-engine/SOP-GIS.md"},
-        {"query": "utility score pipeline doctor", "expected_path": "knowledge/30-engine/rules/rules-testing.md"}, # Placeholder, common rule
+        {"query": "utility score pipeline doctor", "expected_path": "knowledge/30-engine/rules/rules-testing.md"}, # Placeholder
         {"query": "Zero Trust Agent Communication", "expected_path": "knowledge/30-engine/pydantic-validation-pattern.md"},
         {"query": "Context Rot solution GSD", "expected_path": "knowledge/30-engine/gsd-context-management.md"},
         {"query": "Dynamic Dispatcher cell_methods", "expected_path": "knowledge/30-engine/SOP-ERA5.md"},
         {"query": "Urban SAR Dynamic Penalty", "expected_path": "knowledge/30-engine/SOP-GIS.md"}
     ]
     
-    print("\n" + "="*50)
+    methods = ["hybrid", "faiss", "bm25", "obsidian"]
+    all_metrics = {}
+    
+    print("\n" + "="*60)
     print("🚀 FALAKTECH RAG EVALUATION BENCHMARK")
-    print("="*50)
+    print("="*60)
+    print(f"{'Method':<10} | {'Hit@1':<8} | {'Hit@5':<8} | {'MRR':<8} | {'Latency':<8}")
+    print("-" * 60)
     
-    metrics = evaluator.evaluate(test_cases)
+    for method in methods:
+        try:
+            metrics = evaluator.evaluate(test_cases, method=method)
+            all_metrics[method] = {
+                "hit_rate_at_1": metrics["hit_rate_at_1"],
+                "hit_rate_at_5": metrics["hit_rate_at_5"],
+                "mrr": metrics["mrr"],
+                "avg_latency": metrics["avg_latency"]
+            }
+            print(f"{method:<10} | {metrics['hit_rate_at_1']:>7.1%} | {metrics['hit_rate_at_5']:>7.1%} | {metrics['mrr']:>7.4f} | {metrics['avg_latency']:>7.4f}s")
+        except Exception as e:
+            print(f"{method:<10} | FAILED: {str(e)[:40]}")
+
+    print("="*60)
     
-    print(f"Total Test Cases: {metrics['total_cases']}")
-    print(f"Hit Rate @ 1:     {metrics['hit_rate_at_1']:.2%}")
-    print(f"Hit Rate @ 5:     {metrics['hit_rate_at_5']:.2%}")
-    print(f"MRR:              {metrics['mrr']:.4f}")
-    print(f"Avg Latency:      {metrics['avg_latency']:.4f}s")
-    print("="*50)
-    
-    print("\nDetailed Results:")
-    for detail in metrics['details']:
+    # Save results to JSON
+    os.makedirs("reports", exist_ok=True)
+    report_path = "reports/rag_eval_results.json"
+    with open(report_path, "w") as f:
+        json.dump(all_metrics, f, indent=4)
+    print(f"\nReport saved to: {report_path}")
+
+    # Display detailed hybrid results for debugging
+    hybrid_metrics = evaluator.evaluate(test_cases, method="hybrid")
+    print("\nDetailed Hybrid Analysis:")
+    for detail in hybrid_metrics['details']:
         status = "✅" if detail['found_at_rank'] > 0 else "❌"
         rank_str = f"Rank: {detail['found_at_rank']}" if detail['found_at_rank'] > 0 else "NOT FOUND"
-        print(f"{status} Query: {detail['query'][:50]}... -> {rank_str}")
+        print(f"{status} {detail['query'][:50]:<50} -> {rank_str}")
 
 if __name__ == "__main__":
     run_benchmark()

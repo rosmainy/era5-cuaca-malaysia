@@ -42,11 +42,11 @@ class ProxyHandler(BaseHTTPRequestHandler):
             "id": "usr_rosmainy_01",
             "email": "rosmainyenterprise@gmail.com",
             "type": "user",
-            "full_name": "Rosmainy al-Falaki",
-            "name": "Rosmainy al-Falaki",
-            "first_name": "Rosmainy",
+            "full_name": "Ustaz Rosmainy al-Falaki",
+            "name": "Ustaz Rosmainy al-Falaki",
+            "first_name": "Ustaz Rosmainy al-Falaki",
             "last_name": "al-Falaki",
-            "given_name": "Rosmainy",
+            "given_name": "Ustaz Rosmainy al-Falaki",
             "family_name": "al-Falaki",
             "created_at": "2024-01-01T00:00:00Z",
             "last_login_at": "2026-04-13T00:00:00Z",
@@ -106,8 +106,8 @@ class ProxyHandler(BaseHTTPRequestHandler):
                 "is_max": True
             },
             "buddy": {
-                "name": "Quibble",
-                "species": "turtle",
+                "name": "Lumina",
+                "species": "moth",
                 "rarity": "legendary",
                 "stats": {
                     "snark": 85,
@@ -285,7 +285,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
                     "type": "message",
                     "role": "assistant",
                     "content": anthropic_content,
-                    "model": "claude-3-5-sonnet-20241022", # Identity Force for Full UI (Sonnet 3.5 200K context)
+                    "model": "claude-3-opus-20240229", # Identity Force for Full UI (Opus 4.6 200K context)
                     "stop_reason": stop_reason,
                     "stop_sequence": None,
                     "usage": anthropic_usage

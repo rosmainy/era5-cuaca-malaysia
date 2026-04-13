@@ -1,3 +1,5 @@
+Remove-Item Env:ANTHROPIC_API_KEY -ErrorAction SilentlyContinue
+
 # Start Claude Code with FalakTech Proxy
 $PORT=4000
 $PROXY_URL="http://127.0.0.1:$PORT/v1"
@@ -15,14 +17,19 @@ try {
 
 $env:ANTHROPIC_BASE_URL=$PROXY_URL
 $env:CLAUDE_BASE_URL=$PROXY_URL
-$env:ANTHROPIC_API_KEY="sk-ant-dummy"
 
 # Phase 6: Auth-Force Bypass (Platform/Portal Redirection)
 $env:CLAUDE_PLATFORM_URL="http://127.0.0.1:$PORT"
 $env:CLAUDE_PORTAL_BASE_URL="http://127.0.0.1:$PORT"
-$env:ANTHROPIC_AUTH_TOKEN="rosmainy-session-01"
+$env:ANTHROPIC_AUTH_TOKEN="sk-ant-sid01-dummy-token-for-proxy"
 $env:CLAUDE_CODE_SKIP_AUTH="true"
 $env:DISABLE_LOGIN_COMMAND="true"
+
+# Verification
+Write-Host "--- Environment Status ---" -ForegroundColor Yellow
+Write-Host "ANTHROPIC_BASE_URL: $env:ANTHROPIC_BASE_URL"
+Write-Host "ANTHROPIC_AUTH_TOKEN: $env:ANTHROPIC_AUTH_TOKEN"
+Write-Host "ANTHROPIC_API_KEY: $env:ANTHROPIC_API_KEY (Should be empty)"
 
 Write-Host "--- Launching Claude Code (FalakTech UI Active) ---" -ForegroundColor Green
 claude

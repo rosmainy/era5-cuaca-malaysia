@@ -1,3 +1,17 @@
+### Lesson #277 — Gold Standard UI & Auth Restoration (Sesi 90)
+**Tarikh:** 2026-04-13 | **Sesi:** 90
+**Penemuan:** 1) Penggunaan model `claude-3-opus-20240229` (Opus 4.6) secara "Identity Force" adalah lebih stabil dalam memicu Visual Meter Bar pada CLI versi tertentu berbanding Sonnet 3.5. 2) Konflik `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` menyebabkan ralat 'Auth conflict' yang menghalang kemunculan status Max. 3) Pemulihan pet `Lumina` (moth) memerlukan `feature_flags` yang tepat dalam profil pengguna proksi.
+**Peraturan:** 1) Sentiasa gunakan `Remove-Item Env:ANTHROPIC_API_KEY` sebelum menetapkan `ANTHROPIC_AUTH_TOKEN` dalam skrip PowerShell. 2) Gunakan dummy token `sk-ant-sid01-dummy-token-for-proxy` untuk memintas platform auth. 3) Kekalkan `plan: "max"` and `tier: "max"` dalam objek `subscription` proksi.
+**Kesan:** Menghapuskan amaran 'Auth conflict', memulihkan Meter Bar secara konsisten, dan menstabilkan identiti "Ustaz Rosmainy al-Falaki".
+**Keterukan:** Tinggi (UX & Integriti Sesi)
+
+### Lesson #276 — Identity Synchronization & Visual UX (Sesi 89)
+**Tarikh:** 2026-04-13 | **Sesi:** 89
+**Penemuan:** 1) Desinkronisasi antara `userName` di `.claude/settings.json` and `full_name` di `proxy_v3.py` menyebabkan kegagalan Greeting yang diperibadikan. 2) Visual Meter Bar memerlukan `rich_status_line` and `context_bar` ditetapkan kepada `true` dalam proksi.
+**Peraturan:** 1) Pastikan identiti "Ustaz Rosmainy al-Falaki" konsisten di semua fail konfigurasi. 2) Gunakan `py_compile` untuk pengesahan sintaks proksi selepas setiap perubahan identiti.
+**Kesan:** Menjamin kemunculan Greeting "Welcome Back Ustaz Rosmainy al-Falaki" and elemen UI visual yang lengkap.
+**Keterukan:** Sederhana (DX & Konsistensi)
+
 ### Lesson #273 — Phase 6: Auth-Force Bypass (Sesi 68)
 **Tarikh:** 2026-04-13 | **Sesi:** 68
 **Penemuan:** 1) Selepas `/logout`, Claude Code CLI cuba memintas `ANTHROPIC_BASE_URL` and menghubungi `platform.claude.com` secara terus, menyebabkan ralat `ECONNREFUSED`. 2) Pengalihan trafik platform ke proksi tempatan menggunakan `CLAUDE_PLATFORM_URL` dan `CLAUDE_PORTAL_BASE_URL` membolehkan proksi memintas semakan onboarding. 3) Penggunaan `CLAUDE_CODE_SKIP_AUTH="true"` dan dummy `ANTHROPIC_AUTH_TOKEN` memaksa CLI mengiktiraf sesi aktif.

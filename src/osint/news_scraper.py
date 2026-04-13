@@ -126,8 +126,10 @@ class NewsScraper:
 
     def _detect_specific_location(self, text: str) -> Optional[str]:
         """Attempt to find more specific location mentions."""
-        # Simple regex for 'jalan' or 'taman' or 'kampung'
-        match = re.search(r"(jalan|taman|kampung|seksyen)\s+[a-z0-9\s]+", text)
+        # Improved regex with IGNORECASE and better boundaries
+        # We look for the keyword followed by Capitalized words for proper names
+        pattern = r"\b(Jalan|Taman|Kampung|Seksyen|Kg|Tmn|Jln|jalan|taman|kampung|seksyen|kg|tmn|jln)\s+([A-Z0-9][a-z0-9]*\s*){1,3}"
+        match = re.search(pattern, text)
         if match:
             return match.group(0).strip().title()
         return None

@@ -285,7 +285,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
                     "type": "message",
                     "role": "assistant",
                     "content": anthropic_content,
-                    "model": "claude-3-opus-20240229", # Identity Force for Full UI (Opus 4.6 1M context)
+                    "model": "claude-3-5-sonnet-20241022", # Identity Force for Full UI (Sonnet 3.5 200K context)
                     "stop_reason": stop_reason,
                     "stop_sequence": None,
                     "usage": anthropic_usage

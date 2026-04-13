@@ -1,8 +1,8 @@
 ---
-**Last Updated:** 2026-04-13 (Session 87 — Automated RAG-Eval) 🔄
-**Lessons:** 274
-**Vault Files:** 151
-**Utility Score:** 0.95 (HEALTHY) ✅
+**Last Updated:** 2026-04-13 (Session 88 — OSINT & UI Restoration) 🔄
+**Lessons:** 275
+**Vault Files:** 152
+**Utility Score:** 0.91 (HEALTHY) ✅
 **Tests Status:** 187/187 (100% Pass) ✅
 
 ---
@@ -63,9 +63,9 @@
 - [x] **[FIX] Settings Schema:** Menyelaraskan URL $schema dengan skema rasmi (v2.1.101).
 - [x] **[KNOWLEDGE] Lesson #262:** Dokumentasi "Max Status" & Auth Simulation (Sesi 64).
 - [x] **[VAULT] Infrastructure Sync:** Mengemaskini `cost-effective-model-switching.md` dengan piawaian v3.9.
-- [ ] **[UI] Pet/Buddy Recovery:** Fitur pet/buddy masih dalam siasatan (Label visual masih "API Usage Billing").
+- [x] **[UI] Pet/Buddy Recovery:** Identity force to Sonnet 3.5 applied.
 - [ ] **[DATA] ERA5 Processing:** Run `RadarProcessor` for Sri Muda period (Dec 17-20, 2021).
-- [ ] **[OSINT] News Signal Extraction:** Automate local news scraping for flood confirmation in urban enclaves.
+- [x] **[OSINT] News Signal Extraction:** Automated deep scraping implemented in `src/osint/news_scraper.py`.
 - [ ] **[VALIDATION] Triple-Hybrid Proof:** Verify "OSINT Override" logic using Sri Muda as the primary case study.
 
 - [ ] **[VISUAL] Map Export:** Generate daily intensity maps for the backtesting period.
@@ -355,3 +355,4 @@ Status: DOCUMENTED — implement Session 44-45
  GSD Pilot v1.0 | Autonomy +10% | 63 | ✅ DONE |
  Sovereign Memory (L6) | Context Rot -30% | 86 | ✅ DONE |
  Automated RAG-Eval | Measurement (HR@5, MRR) | 87 | ✅ DONE |
+ OSINT News Scraping | Automation | 88 | ✅ DONE |

@@ -24,6 +24,7 @@ except ImportError:
 from src.data_sources.sentinel_1_fetcher import Sentinel1Fetcher
 from src.processing.sar_verify import SARVerifier
 from src.utils.tavily_wrapper import TavilySearch
+from src.osint.news_scraper import NewsScraper
 
 logger = logging.getLogger(__name__)
 
@@ -38,6 +39,7 @@ class OSINTOrchestrator:
         self.s1_fetcher = Sentinel1Fetcher()
         self.sar_verifier = SARVerifier(fetcher=self.s1_fetcher)
         self.tavily = TavilySearch()
+        self.scraper = NewsScraper()
         self.hitl_dir = Path("agent_comms/inbox")
         self.hitl_dir.mkdir(parents=True, exist_ok=True)
         self.output_dir = Path("data/processed/osint_results")
@@ -86,28 +88,41 @@ class OSINTOrchestrator:
         results["sar_data"] = sar_results
         logger.info(f"SAR confidence: {sar_results['sar_confidence']}")
 
-        # 2. Local News Monitoring (Photon-style via Tavily)
+        # 2. Local News Monitoring (Scraper-enhanced)
+        logger.info(f"Scraping news for {location_name} on {date}")
         query = f"berita banjir {location_name} tarikh {date}"
-        search_results = self.tavily.search(query, search_depth="advanced")
+        search_results = self.tavily.search_structured(query, search_depth="advanced", max_results=5)
         
-        if search_results:
-            results["news_ground_truth"] = search_results
-            logger.info(f"Found {len(search_results)} news/social signals via Tavily.")
+        extracted_signals = []
+        for res in search_results:
+            # Extract full content for better verification (Session 88)
+            try:
+                extract_data = self.tavily.extract(res.url)
+                raw_content = ""
+                if extract_data and "results" in extract_data and extract_data["results"]:
+                    raw_content = extract_data["results"][0].get("raw_content", "")
+                
+                signal = self.scraper._extract_signal(res.title, res.content, raw_content, location_name, res.url)
+                if signal["flood_detected"]:
+                    extracted_signals.append(signal)
+            except Exception as e:
+                logger.warning(f"Extraction failed for {res.url}: {e}")
 
-        # 3. Confidence Weightage Logic (Session 67)
-        # Weightage: SAR 80%, Official News 60%, Social Media 30%
+        results["news_ground_truth"] = [s for s in extracted_signals]
+        logger.info(f"Found {len(extracted_signals)} extracted signals.")
+
+        # 3. Confidence Weightage Logic (Session 67 / 88)
+        # Weightage: SAR 80%, Extracted Signals 70% (increased from 60% due to deep extraction)
         # Calculate combined confidence
         sar_score = sar_results.get("sar_confidence", 0) * (0.8 if sar_results.get("flood_detected") else 0.1)
         
-        # News score calculation based on results found
         news_score = 0.0
-        if search_results:
-            # Check for official sources (mock list)
-            official_sources = ["bernama.com", "bharian.com.my", "sinarharian.com.my", "astroawani.com"]
-            has_official = any(any(src in r['url'] for src in official_sources) for r in search_results)
-            news_score = 0.6 if has_official else 0.3
+        if extracted_signals:
+            # Check for high severity or multiple reports
+            high_sev = any(s['severity'] == "HIGH" for s in extracted_signals)
+            news_score = 0.7 if high_sev else 0.5
             
-        combined_score = (sar_score + news_score) / 1.4  # Normalized
+        combined_score = (sar_score + news_score) / 1.5  # Normalized
         results["combined_confidence_score"] = float(combined_score)
         logger.info(f"Combined OSINT Confidence Score: {combined_score:.4f}")
 

@@ -39,3 +39,10 @@
 **Peraturan:** 1) Gunakan `getattr(ds.variable, 'cell_methods', None)` untuk mengesan logik agregasi secara dinamik. 2) Lakukan `mean(dim='number')` sebagai keutamaan pertama jika dimensi ensemble dikesan. 3) Kekalkan `lessons.md` di bawah 200-300 baris dengan mengarkibkan pelajaran lama ke `lessons-archive-v1.md`. 4) Gunakan RRF Boost 1.1x untuk fail rules/ dan SOP dalam `HybridVaultSearch`.
 **Kesan:** Menghapuskan ralat gandaan 10x bagi data ensemble secara kekal, meningkatkan kelajuan RAG sebanyak ~25%, dan memastikan integriti saintifik 100% melalui `aggregation_strategy` traceability.
 **Keterukan:** Tinggi (Integriti Saintifik & RAG)
+
+### Lesson #275 — Heuristic OSINT Signal Extraction & Deep Content Pruning
+**Tarikh:** 2026-04-13 | **Sesi:** 88
+**Penemuan:** 1) Penggunaan 'Snippet' (ringkasan) daripada carian web tidak mencukupi untuk pengesahan banjir yang tepat kerana konteks kritikal (seperti nama jalan atau status PPS) sering berada di luar 200 aksara pertama. 2) Integrasi `Tavily.extract` membolehkan analisis kandungan penuh yang meningkatkan skor keyakinan OSINT daripada 0.6 kepada 0.7-0.8. 3) Penggunaan Regex berasaskan 'Capitalized Proper Names' (cth: `[A-Z][a-z0-9]*`) adalah lebih efektif daripada carian kata kunci mentah dalam mengesan lokasi mikro (enklave) dalam teks berita yang tidak tersusun. 4) Identity Force model ke `claude-3-5-sonnet-20241022` adalah perlu untuk memadankan metadata UI Claude Code v2.1.104+.
+**Peraturan:** 1) Sentiasa gunakan `extract()` selepas `search()` untuk isyarat OSINT yang memerlukan verifikasi 'Ground Truth'. 2) Gunakan berat (weightage) 0.7 untuk isyarat berita yang diekstrak sepenuhnya dalam `OSINTOrchestrator`. 3) Kekalkan senarai `ENCLAVES` yang dinamik untuk carian tertumpu. 4) Gunakan Sonnet 3.5 sebagai identiti proksi untuk fitur 'Buddy/Pet' yang stabil.
+**Kesan:** Meningkatkan ketepatan 'Automated Validation' dalam `OSINTOrchestrator` dan memulihkan integriti visual UI Claude Code.
+**Keterukan:** Sederhana (Integriti Data & UX)

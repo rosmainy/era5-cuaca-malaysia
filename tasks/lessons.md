@@ -1,7 +1,7 @@
 ### Lesson #281 — Strategic Kernel Migration (FalakTech to Hilal-Mabims)
 **Tarikh:** 2026-04-13 | **Sesi:** 93
-**Penemuan:** 1) Kernel FalakTech (.claude, proxy_v3.py, start-claude.ps1) telah berjaya dipisahkan daripada domain data (ERA5) dan dioptimumkan untuk operasi 'Plug & Play'. 2) Penggunaan laluan relatif dalam settings.json (hooks) membolehkan pemindahan struktur folder tanpa pengubahsuaian kod. 3) Risiko 'Context Leak' wujud jika lessons lama (1-280) dibenarkan mencemari prompt dalam projek baru.
-**Peraturan:** 1) Sentiasa laksanakan Audit Laluan (Path Audit) sebelum migrasi antara projek. 2) Kandungan domain-specific (seperti ERA5 SOP) mestilah diarkibkan sebaik sahaja kernel dipindahkan ke projek astronomi. 3) Kekalkan Identiti Global 'Ustaz Rosmainy al-Falaki' untuk konsistensi jenama (brand) antara disiplin sains dan agama.
+**Penemuan:** 1) Kernel FalakTech (.claude, proxy_v3.py, start-claude.ps1) telah berjaya dipisahkan daripada domain data (ERA5) dan dioptimumkan untuk operasi 'Plug & Play'. 2) Penggunaan 'Automated Migration Script (v1.0)' dengan logik Robocopy dan Atomic Reset menjamin pemindahan yang stabil tanpa kebocoran konteks (Context Leak). 3) Penggunaan laluan relatif dalam settings.json (hooks) membolehkan pemindahan struktur folder tanpa pengubahsuaian kod.
+**Peraturan:** 1) Gunakan `scripts/migrate_to_hilal.ps1` untuk migrasi antara projek bagi memastikan integriti fail dan pembersihan 'agent_comms'. 2) Sentiasa laksanakan Audit Laluan (Path Audit) sebelum migrasi. 3) Kandungan domain-specific (seperti ERA5 SOP) mestilah diarkibkan sebaik sahaja kernel dipindahkan ke projek astronomi.
 **Kesan:** Membolehkan pembangunan berterusan di bawah projek baru (Hilal-Mabims) dengan kelajuan 'Day 0' 100%.
 **Keterukan:** Rendah (Strategik)
 

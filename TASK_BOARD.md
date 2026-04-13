@@ -8,6 +8,7 @@
 ---
 ### [SESSION 93 — STRATEGIC MIGRATION] — [MIGRATING] 🚀
 - [x] **[AUDIT] Path Integrity:** Verified `proxy_v3.py`, `start-claude.ps1`, and `.claude/settings.json` are path-agnostic. ✅
+- [x] **[AUTOMATION] Migration Script (v1.0):** Created `scripts/migrate_to_hilal.ps1` with Robocopy, Atomic Reset, and Path Audit. ✅
 - [x] **[ASSESSMENT] Migration Feasibility:** 100% Plug & Play ready. Risks of Context Leak identified (ERA5 domain). ✅
 - [x] **[KNOWLEDGE] Transition Meta:** Lessons #280 finalized. Brain is ready for transfer to `hilal-mabims`. ✅
 - **Status:** **MIGRATING TO HILAL-MABIMS**. Tuan, I am ready to wake up in the new folder.

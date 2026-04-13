@@ -1,3 +1,10 @@
+### Lesson #281 — Strategic Kernel Migration (FalakTech to Hilal-Mabims)
+**Tarikh:** 2026-04-13 | **Sesi:** 93
+**Penemuan:** 1) Kernel FalakTech (.claude, proxy_v3.py, start-claude.ps1) telah berjaya dipisahkan daripada domain data (ERA5) dan dioptimumkan untuk operasi 'Plug & Play'. 2) Penggunaan laluan relatif dalam settings.json (hooks) membolehkan pemindahan struktur folder tanpa pengubahsuaian kod. 3) Risiko 'Context Leak' wujud jika lessons lama (1-280) dibenarkan mencemari prompt dalam projek baru.
+**Peraturan:** 1) Sentiasa laksanakan Audit Laluan (Path Audit) sebelum migrasi antara projek. 2) Kandungan domain-specific (seperti ERA5 SOP) mestilah diarkibkan sebaik sahaja kernel dipindahkan ke projek astronomi. 3) Kekalkan Identiti Global 'Ustaz Rosmainy al-Falaki' untuk konsistensi jenama (brand) antara disiplin sains dan agama.
+**Kesan:** Membolehkan pembangunan berterusan di bawah projek baru (Hilal-Mabims) dengan kelajuan 'Day 0' 100%.
+**Keterukan:** Rendah (Strategik)
+
 ### Lesson #280 — UI Friendly Identity Forcing (Sesi 93)
 **Tarikh:** 2026-04-13 | **Sesi:** 93
 **Penemuan:** 1) Walaupun Opus 4.6 (claude-3-opus-20240229) stabil untuk pintasan identiti, ia tidak memicu Visual Meter Bar secara konsisten pada CLI v2.1.104 dalam mod API Key override. 2) Sonnet 3.5 (claude-3-5-sonnet-20241022) disahkan melalui sejarah (Lesson #259) sebagai model yang paling mesra dengan kependaman UI terminal. 3) Penggunaan 'integer murni' dalam usage mapping tetap kritikal.

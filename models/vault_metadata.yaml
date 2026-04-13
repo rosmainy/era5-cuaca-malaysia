@@ -1,9 +1,19 @@
 - name: README.md
   path: knowledge/README.md
+- name: agent-role-mapping-v6.md
+  path: knowledge/00-inbox/agent-role-mapping-v6.md
 - name: antigravity-discovery.md
   path: knowledge/00-inbox/antigravity-discovery.md
 - name: autoresearch-evaluation.md
   path: knowledge/00-inbox/autoresearch-evaluation.md
+- name: benchmark-nemotron-vs-step35.md
+  path: knowledge/00-inbox/benchmark-nemotron-vs-step35.md
+- name: claude-code-leak-architecture.md
+  path: knowledge/00-inbox/claude-code-leak-architecture.md
+- name: claude-leak-part2.md
+  path: knowledge/00-inbox/claude-leak-part2.md
+- name: distilled_memory_20260408_000532.md
+  path: knowledge/00-inbox/distilled_memory_20260408_000532.md
 - name: ecc-api-skills-audit.md
   path: knowledge/00-inbox/ecc-api-skills-audit.md
 - name: ecc-cicd-skills-audit.md
@@ -14,8 +24,12 @@
   path: knowledge/00-inbox/ecc-quality-skills-audit.md
 - name: ecc-skills-inventory.md
   path: knowledge/00-inbox/ecc-skills-inventory.md
+- name: enterprise-agent-typology-analysis.md
+  path: knowledge/00-inbox/enterprise-agent-typology-analysis.md
 - name: falaktech-ai-os-vision.md
   path: knowledge/00-inbox/falaktech-ai-os-vision.md
+- name: gold-nuggets-agentic-design-patterns.md
+  path: knowledge/00-inbox/gold-nuggets-agentic-design-patterns.md
 - name: headless-ci-readiness.md
   path: knowledge/00-inbox/headless-ci-readiness.md
 - name: jetbrains-invitations.md
@@ -48,6 +62,8 @@
   path: knowledge/00-inbox/opencode-cli-evaluation.md
 - name: openspace-evaluation.md
   path: knowledge/00-inbox/openspace-evaluation.md
+- name: osint-intelligence-brief-logistics-insurance.md
+  path: knowledge/00-inbox/osint-intelligence-brief-logistics-insurance.md
 - name: pattern-api-design-research.md
   path: knowledge/00-inbox/pattern-api-design-research.md
 - name: pattern-error-handling-research.md
@@ -88,18 +104,30 @@
   path: knowledge/00-inbox/tavily-mcp-fix-session-35.md
 - name: torch-wsl-fix.md
   path: knowledge/00-inbox/torch-wsl-fix.md
+- name: trinity-vs-gemini3.1.md
+  path: knowledge/00-inbox/trinity-vs-gemini3.1.md
 - name: vault-audit-session-21.md
   path: knowledge/00-inbox/vault-audit-session-21.md
+- name: wsl-mirrored-obsidian-research.md
+  path: knowledge/00-inbox/wsl-mirrored-obsidian-research.md
 - name: youtube-agent-workflow-tbVtt2.md
   path: knowledge/00-inbox/youtube-agent-workflow-tbVtt2.md
+- name: _dream_report.md
+  path: knowledge/00-inbox/_dream_report.md
 - name: claude-code-builder.md
   path: knowledge/10-agents/claude-code-builder.md
 - name: claude-web-brain.md
   path: knowledge/10-agents/claude-web-brain.md
 - name: gemini-cli-researcher.md
   path: knowledge/10-agents/gemini-cli-researcher.md
+- name: junie-acting-lead-verdict-s62.md
+  path: knowledge/10-agents/junie-acting-lead-verdict-s62.md
+- name: junie-capability-matrix.md
+  path: knowledge/10-agents/junie-capability-matrix.md
 - name: junie-editor.md
   path: knowledge/10-agents/junie-editor.md
+- name: pipeline-v5-roles.md
+  path: knowledge/10-agents/pipeline-v5-roles.md
 - name: folium-choropleth.md
   path: knowledge/20-codex/folium-choropleth.md
 - name: map-generator.md
@@ -112,18 +140,38 @@
   path: knowledge/20-codex/weather-visualization.md
 - name: weather-viz-patterns.md
   path: knowledge/20-codex/weather-viz-patterns.md
+- name: aaak-memory-pattern.md
+  path: knowledge/30-engine/aaak-memory-pattern.md
+- name: abstract-cli-performance-benchmark.md
+  path: knowledge/30-engine/abstract-cli-performance-benchmark.md
+- name: adversarial-agent-traps-defense.md
+  path: knowledge/30-engine/adversarial-agent-traps-defense.md
 - name: agent-auto-approve-setup.md
   path: knowledge/30-engine/agent-auto-approve-setup.md
 - name: agent-session-timekeeping.md
   path: knowledge/30-engine/agent-session-timekeeping.md
+- name: agentic-design-patterns-comparison.md
+  path: knowledge/30-engine/agentic-design-patterns-comparison.md
+- name: ai-os-7-layer-blueprint.md
+  path: knowledge/30-engine/ai-os-7-layer-blueprint.md
 - name: api-design-patterns.md
   path: knowledge/30-engine/api-design-patterns.md
+- name: automated-ideas-board-sync.md
+  path: knowledge/30-engine/automated-ideas-board-sync.md
+- name: autoresearch-composite-scoring.md
+  path: knowledge/30-engine/autoresearch-composite-scoring.md
 - name: cli-orchestration-pattern.md
   path: knowledge/30-engine/cli-orchestration-pattern.md
 - name: coordinate-order-standard.md
   path: knowledge/30-engine/coordinate-order-standard.md
+- name: cost-benefit-research-pattern.md
+  path: knowledge/30-engine/cost-benefit-research-pattern.md
 - name: cost-effective-model-switching.md
   path: knowledge/30-engine/cost-effective-model-switching.md
+- name: cross-os-env-management.md
+  path: knowledge/30-engine/cross-os-env-management.md
+- name: dual-memory-layer-strategy.md
+  path: knowledge/30-engine/dual-memory-layer-strategy.md
 - name: dual-rendering-pattern.md
   path: knowledge/30-engine/dual-rendering-pattern.md
 - name: ecc-selective-install-strategy.md
@@ -136,6 +184,8 @@
   path: knowledge/30-engine/error-handling-patterns.md
 - name: exp-10-gemini-mcp-github.md
   path: knowledge/30-engine/exp-10-gemini-mcp-github.md
+- name: falaktech-ai-os-manifesto.md
+  path: knowledge/30-engine/falaktech-ai-os-manifesto.md
 - name: falaktech-core-philosophy.md
   path: knowledge/30-engine/falaktech-core-philosophy.md
 - name: file-tree-abstraction.md
@@ -144,28 +194,44 @@
   path: knowledge/30-engine/file-tree-monitoring.md
 - name: file-tree-workflow-pattern.md
   path: knowledge/30-engine/file-tree-workflow-pattern.md
+- name: flood-fusion-model-blueprint.md
+  path: knowledge/30-engine/flood-fusion-model-blueprint.md
 - name: gemini-warm-up-optimization.md
   path: knowledge/30-engine/gemini-warm-up-optimization.md
 - name: git-hooks-quality-gate.md
   path: knowledge/30-engine/git-hooks-quality-gate.md
 - name: gsd-context-management.md
   path: knowledge/30-engine/gsd-context-management.md
+- name: human-in-the-loop-osint.md
+  path: knowledge/30-engine/human-in-the-loop-osint.md
 - name: idempotent-directory-setup.md
   path: knowledge/30-engine/idempotent-directory-setup.md
 - name: json-structured-logging.md
   path: knowledge/30-engine/json-structured-logging.md
 - name: junie-backup-builder.md
   path: knowledge/30-engine/junie-backup-builder.md
+- name: junie-cli-ultimate-lead-setup.md
+  path: knowledge/30-engine/junie-cli-ultimate-lead-setup.md
+- name: junie-subagents-slash-commands.md
+  path: knowledge/30-engine/junie-subagents-slash-commands.md
 - name: junie-vault-integration.md
   path: knowledge/30-engine/junie-vault-integration.md
+- name: kairos-v2-abstract-integration.md
+  path: knowledge/30-engine/kairos-v2-abstract-integration.md
 - name: lessons-learned.md
   path: knowledge/30-engine/lessons-learned.md
 - name: logging-patterns.md
   path: knowledge/30-engine/logging-patterns.md
+- name: memory-distillation-system-2.md
+  path: knowledge/30-engine/memory-distillation-system-2.md
+- name: met-malaysia-vs-falaktech-analysis.md
+  path: knowledge/30-engine/met-malaysia-vs-falaktech-analysis.md
 - name: mock-isolation-external-only.md
   path: knowledge/30-engine/mock-isolation-external-only.md
 - name: nemotron-evaluation.md
   path: knowledge/30-engine/nemotron-evaluation.md
+- name: osint-operational-patterns.md
+  path: knowledge/30-engine/osint-operational-patterns.md
 - name: pattern-injection.md
   path: knowledge/30-engine/pattern-injection.md
 - name: pipeline-v2-6.md
@@ -182,12 +248,24 @@
   path: knowledge/30-engine/pydantic-validation-pattern.md
 - name: pytest-parametrize-pattern.md
   path: knowledge/30-engine/pytest-parametrize-pattern.md
+- name: pytest-vision-autofix.md
+  path: knowledge/30-engine/pytest-vision-autofix.md
 - name: rag-integration.md
   path: knowledge/30-engine/rag-integration.md
+- name: rag-vs-cag-comparison.md
+  path: knowledge/30-engine/rag-vs-cag-comparison.md
 - name: retry-pattern.md
   path: knowledge/30-engine/retry-pattern.md
 - name: robust-variable-initialization.md
   path: knowledge/30-engine/robust-variable-initialization.md
+- name: rust-toolchain-dependency.md
+  path: knowledge/30-engine/rust-toolchain-dependency.md
+- name: session-end-sync-protocol.md
+  path: knowledge/30-engine/session-end-sync-protocol.md
+- name: SOP-ERA5.md
+  path: knowledge/30-engine/SOP-ERA5.md
+- name: SOP-GIS.md
+  path: knowledge/30-engine/SOP-GIS.md
 - name: tavily-mcp-configuration-lifecycle.md
   path: knowledge/30-engine/tavily-mcp-configuration-lifecycle.md
 - name: testing-patterns.md
@@ -196,9 +274,29 @@
   path: knowledge/30-engine/vault-reader.md
 - name: vaultbridge-pattern.md
   path: knowledge/30-engine/vaultbridge-pattern.md
+- name: wsl-performance-optimization.md
+  path: knowledge/30-engine/wsl-performance-optimization.md
+- name: yolo-risk-matrix-classification.md
+  path: knowledge/30-engine/yolo-risk-matrix-classification.md
+- name: rules-core.md
+  path: knowledge/30-engine/rules/rules-core.md
+- name: rules-data.md
+  path: knowledge/30-engine/rules/rules-data.md
+- name: rules-processing.md
+  path: knowledge/30-engine/rules/rules-processing.md
+- name: rules-testing.md
+  path: knowledge/30-engine/rules/rules-testing.md
+- name: rules-vault.md
+  path: knowledge/30-engine/rules/rules-vault.md
+- name: rules-visualization.md
+  path: knowledge/30-engine/rules/rules-visualization.md
 - name: autoresearch-mission.md
   path: knowledge/40-projects/autoresearch-mission.md
 - name: era5-cuaca-malaysia.md
   path: knowledge/40-projects/era5-cuaca-malaysia.md
 - name: strategic-pivot.md
   path: knowledge/40-projects/strategic-pivot.md
+- name: lessons-archive-v1.md
+  path: knowledge/archive/lessons-archive-v1.md
+- name: lessons-archive-v2.md
+  path: knowledge/archive/lessons-archive-v2.md

@@ -117,7 +117,7 @@ class HybridVaultSearch:
                     score *= 1.2
                 
                 # [BOOST] Lessons and Rules
-                if "lessons.md" in norm_path.lower() or "rules/" in norm_path.lower():
+                if "lessons.md" in norm_path.lower() or "rules/" in norm_path.lower() or "sop-" in norm_path.lower():
                     score *= 1.1
 
                 combined_scores[norm_path] = combined_scores.get(norm_path, 0.0) + score

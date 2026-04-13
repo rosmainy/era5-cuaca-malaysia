@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-13T01:33:24.147954`
+**Generated At:** `2026-04-13T13:18:01.290137`
 **Vault Health Score:** `96/100`
 
 ## 📊 Orientation Overview
@@ -112,13 +112,13 @@ status: dream-report
 ## 📋 Ranked File Signals (Top 10)
 | File | Score | Words | Days Stale | Actionable |
 | :--- | :---: | :---: | :---: | :---: |
-| claude-code-leak-architecture.md | 0.80 | 387 | 10 | ✅ |
+| claude-code-leak-architecture.md | 0.80 | 387 | 11 | ✅ |
 | enterprise-agent-typology-analysis.md | 0.40 | 501 | 6 | ❌ |
 | osint-intelligence-brief-logistics-insurance.md | 0.40 | 528 | 5 | ❌ |
 | trinity-vs-gemini3.1.md | 0.40 | 549 | 6 | ❌ |
 | agent-role-mapping-v6.md | 0.30 | 254 | 6 | ❌ |
 | benchmark-nemotron-vs-step35.md | 0.30 | 961 | 22 | ❌ |
-| falaktech-ai-os-vision.md | 0.30 | 1210 | 11 | ❌ |
+| falaktech-ai-os-vision.md | 0.30 | 1210 | 12 | ❌ |
 | gold-nuggets-agentic-design-patterns.md | 0.30 | 385 | 4 | ❌ |
 | junie-cli-complete-skill-inventory.md | 0.30 | 2130 | 12 | ❌ |
 | junie-cli-deep-research.md | 0.30 | 1203 | 12 | ❌ |

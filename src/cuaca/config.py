@@ -9,6 +9,8 @@ import requests
 from pathlib import Path
 from typing import Optional, Type, Any
 
+from dotenv import load_dotenv
+
 try:
     import cdsapi
     CDSAPI_AVAILABLE = True
@@ -36,6 +38,7 @@ from .constants import (
 # API CREDENTIALS
 # ═══════════════════════════════════════════════════════════
 
+load_dotenv(PROJECT_ROOT / ".env")
 CDS_API_URL = "https://cds.climate.copernicus.eu/api"
 CDS_API_KEY: Optional[str] = os.getenv("CDS_API_KEY")
 logger = logging.getLogger(__name__)

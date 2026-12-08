@@ -1,124 +1,144 @@
-# 🌧️ ERA5 Cuaca Malaysia
+# 🌧️ FalakTech Cuaca Malaysia
 
-![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)
+Peta rekod ERA5, cuaca semasa, dan ramalan rasmi MET Malaysia untuk Malaysia.
 
-ERA5 Cuaca Malaysia (FalakTech Weather) is a specialized tool for downloading, processing, and visualizing precipitation data for Malaysia using ERA5 climate reanalysis data from the Copernicus Climate Data Store (CDS). It provides a complete pipeline from raw data acquisition to interactive and static map generation, specifically tailored for the Malaysian geographic context.
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 
-### 🚀 Features
+## Apa yang boleh anda buat
 
-The following features have been implemented as part of the Phase 1 MVP:
+| Perintah | Apa yang dijana |
+|---|---|
+| `python app.py --date YYYY-MM-DD` | Peta hujan interaktif (Folium/HTML) dan PNG berdasarkan ERA5 |
+| `python weather_now.py` | Halaman cuaca semasa untuk 6 kota (Open-Meteo) |
+| `python met_forecast.py` | Ramalan 7 hari + amaran MET Malaysia (data.gov.my) |
 
-- **Automated Data Acquisition**: Integrated with Copernicus CDS API to download hourly precipitation data.
-- **Geospatial Processing**: Built-in support for Malaysia's bounding box and state boundaries.
-- **State-by-State Analysis**: Aggregates precipitation data for all 16 Malaysian states and federal territories.
-- **Radar Intensity Classification**: Converts raw precipitation values (mm/hr) into human-readable categories (No Rain, Light, Moderate, Heavy, Very Heavy).
-- **Interactive Map Generation**: Creates web-based (HTML) maps using Folium for detailed exploration.
-- **Static Map Export**: Generates PNG images for easy sharing and reporting.
-- **Multi-State Filtering**: Ability to process and visualize specific states via CLI flags.
-- **Comprehensive Logging**: Detailed execution logs for monitoring and debugging.
-- **Automated Testing Suite**: Robust test coverage for all core components.
+Contoh:
 
-### 📦 Installation
+```powershell
+# Peta rekod ERA5 (data lengkap terakhir: 2 Dis 2026)
+python app.py --date 2026-12-02 --format both
 
-#### 1. Clone the Repository
-```bash
-git clone https://github.com/rosmainyalfalaki/era5-cuaca-malaysia.git
-cd era5-cuaca-malaysia
+# Cuaca semasa
+python weather_now.py
+
+# Ramalan 7 hari untuk Langkawi, tanpa amaran
+python met_forecast.py --location "Langkawi" --days 7 --no-warnings
 ```
 
-#### 2. Create and Activate Virtual Environment
-**Windows:**
+## Keperluan
+
+- Python 3.11+
+- Untuk ERA5: akaun [Copernicus CDS](https://cds.climate.copernicus.eu) dan `.cdsapirc`
+  (`url: https://cds.climate.copernicus.eu/api/v2` dan `key: UID:KEY`) di
+  `C:\Users\<Anda>\.cdsapirc` atau `~/.cdsapirc`.
+- Tiada kunci untuk Open-Meteo dan data.gov.my.
+
+### Persediaan (Windows)
+
 ```powershell
+git clone https://github.com/rosmainy/era5-cuaca-malaysia.git
+cd era5-cuaca-malaysia
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
-**WSL / Linux:**
+### Persediaan (Linux/macOS/WSL)
+
 ```bash
-python -m venv .venv-wsl
-source .venv-wsl/bin/activate
+git clone https://github.com/rosmainy/era5-cuaca-malaysia.git
+cd era5-cuaca-malaysia
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-#### 3. Install Dependencies
-```bash
-python -m pip install -r requirements.txt
-```
+## Output
 
-#### 4. Configure CDS API
-The project requires a Copernicus Climate Data Store (CDS) API key.
-1. Create an account at [CDS Portal](https://cds.climate.copernicus.eu).
-2. Copy your API key and create a `.cdsapirc` file in your home directory:
-   - **Windows:** `C:\Users\<Username>\.cdsapirc`
-   - **WSL/Linux:** `~/.cdsapirc`
+Semua command menulis ke `output/` (tertutup dalam `.gitignore`):
 
-Example `.cdsapirc` content:
-```text
-url: https://cds.climate.copernicus.eu/api/v2
-key: YOUR_UID:YOUR_API_KEY
-```
+- `output/radar_hujan_YYYYMMDD.html` dan `.png` — peta ERA5.
+- `output/weather_now.html` dan `.json` — cuaca semasa.
+- `output/met_forecast.html` dan `.json` — ramalan MET Malaysia.
 
-### 🛠️ Usage
+## Sumber data
 
-#### Basic Command
-Download and process data for a specific date:
-```bash
-python app.py --date 2024-01-15
-```
+| Sumber | Kegunaan | Kesan masa | Lesen |
+|---|---|---|---|
+| **ERA5** (Copernicus CDS) | Peta hujan mengikut negeri | Reanalysis; data lengkap biasanya ~5 hari lewat | Copernicus TERRA |
+| **Open-Meteo** | Cuaca semasa/hourly 6 kota | Near-real-time | Percuma, non-komersial; data CC BY 4.0 |
+| **MET Malaysia via data.gov.my** | Ramalan 7 hari + amaran | Harian/terbit bila perlu | CC BY 4.0 |
+| **MET API V2.1** (pilihan) | Observation, radar, satellite, nowcast | Real-time | Perlu token; semak terma |
 
-#### Advanced Options
-Generate only PNG format for specific states:
-```bash
-python app.py --date 2024-01-15 --format png --states "Selangor" "Johor" "W.P. Kuala Lumpur"
-```
+**Penting:** ERA5 ialah *reanalysis*, bukan ramalan. Ia tidak boleh dipakai untuk
+hari ini; ia merekonstruksi masa lepas. Untuk "hari ini", guna
+`weather_now.py` (cuaca semasa) atau `met_forecast.py` (ramalan rasmi).
+Open-Meteo untuk Malaysia menggunakan model global (~9 km untuk IFS HRES);
+tiada model 1–2 km setempat.
 
-#### CLI Flags
-- `--date YYYY-MM-DD`: (Required) Target date for data download.
-- `--output-dir PATH`: Directory for generated files (default: `output/`).
-- `--format {html,png,both}`: Output format (default: `both`).
-- `--states [STATE1 STATE2 ...]`: Filter specific states (default: all states).
-- `--verbose`: Enable DEBUG logging.
-
-**Supported States & Territories:**
-- Johor, Kedah, Kelantan, Melaka, Negeri Sembilan, Pahang, Pulau Pinang, Perak, Perlis, Sabah, Sarawak, Selangor, Terengganu.
-- Federal Territories: W.P. Kuala Lumpur, W.P. Labuan, W.P. Putrajaya.
-
-### 🏗️ Project Structure
+## Struktur projek
 
 ```text
-src/
-├── config.py           # Centralized configuration & API keys
+app.py                     # Entri ERA5 map (kompatibel)
+weather_now.py             # Entri cuaca semasa
+met_forecast.py            # Entri ramalan MET
+src/cuaca/
+├── cli.py                 # Pipeline ERA5
+├── current.py             # Cuaca semasa
+├── forecast.py            # Ramalan MET + HTML/JSON
+├── config.py
+├── constants.py
+├── log.py
+├── proxy.py
 ├── data_sources/
-│   └── era5_api.py     # ERA5 CDS API client implementation
+│   ├── era5.py
+│   ├── open_meteo.py
+│   └── met_malaysia.py
 ├── processing/
-│   ├── geojson_handler.py  # Geographic boundary management
-│   └── radar_processor.py  # Precipitation processing logic
-├── utils/
-│   ├── constants.py    # Global constants & geographic settings
-│   ├── logger.py       # Centralized logging configuration
-│   └── vault_reader.py # Obsidian vault integration utilities
+│   ├── geojson.py
+│   └── precipitation.py
 └── visualization/
-    ├── map_generator.py # Interactive Folium map generation
-    └── static_exporter.py # Static Matplotlib/PNG export
+    ├── folium_map.py
+    └── static_map.py
+tests/                     # Ujian aktif (95)
+docs/                      # Arsitektur, data sources, operations, migration
+legacy/                    # Kod AI OS/uskubawa lama; tidak dipakai oleh app
+data/geojson/              # Dinding negeri Malaysia
+data/raw/                  # NetCDF ERA5 (file .nc tidak dipigvain)
+output/                    # Output (tidak dipigvain)
 ```
 
-### 🧪 Running Tests
+`legacy/` disimpan untuk sejarah dan boleh dipulihkan; ia **tidak** diimport
+oleh kod aktif. Jika mahu padam sepenuhnya, buang folder itu selepas
+memastikan repo versi di GitHub memadai.
 
-Ensure your virtual environment is activated, then run:
-```bash
-python -m pytest tests/ -v
+## Ujian
+
+```powershell
+python -m pytest tests -q
 ```
 
-### 💻 Tech Stack
+Kondisi semasa: **95 passed**.
 
-- **Core**: Python 3.11+
-- **Data Acquisition**: [CDS API](https://github.com/ecmwf/cdsapi)
-- **Data Analysis**: [xarray](https://xarray.pydata.org/), [NumPy](https://numpy.org/), [Pandas](https://pandas.pydata.org/)
-- **Geospatial**: [Shapely](https://shapely.readthedocs.io/), [GeoJSON](https://geojson.org/)
-- **Visualization**: [Folium](https://python-visualization.github.io/folium/), [Matplotlib](https://matplotlib.org/)
+## Penyelesaian masalah
 
-### 📄 License
+- **ERA5 gagal / tiada data untuk hari ini**: CDS mempunyai kelewatan.
+  Gunakan tarikh yang datanya lengkap (contoh: 2026-12-02). Semak
+  `docs/OPERATIONS.md`.
+- **MET 429**: API had 4 req/min. Kod ini berehat 15 saat antara pemanggilan
+  dan memakai cache. Tolak cache dengan `--refresh` hanya jika perlu.
+- **301/404**: pastikan URL ada trailing slash; kod ini sudah betulkan.
+- **`ModuleNotFoundError: src...`**: jalankan dari root repo dan gunakan
+  `.venv\Scripts\python.exe`.
 
-This project is licensed under the [MIT License](LICENSE) - see the license file for details. (Placeholder)
+## Atribusi
+
+- Ramalan dan amaran: **Jabatan Meteorologi Malaysia (MET Malaysia)** melalui
+  [data.gov.my](https://developer.data.gov.my/realtime-api/weather), licence
+  CC BY 4.0.
+- Cuaca semasa: **Open-Meteo** (data CC BY 4.0).
+- Rekod: **ERA5** via Copernicus Climate Data Store.
 
 ---
-Developed by **FalakTech** | Lead: Tuan Rosmainy al Falaki
+
+Dibangunkan oleh **FalakTech** | Lead: Tuan Rosmainy al Falaki.

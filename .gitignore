@@ -12,6 +12,8 @@ agency/.agency_swarm/
 # Generated outputs
 figures/
 output/
+cache/
+logs/
 
 # Temporary
 *.log

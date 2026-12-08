@@ -1,0 +1,20 @@
+{
+    "timestamp": "2026-12-08T15:29:52.843982",
+    "location": "Sri_Muda_Test",
+    "date": "2021-12-19",
+    "bbox": [
+        101.52,
+        3.01,
+        101.56,
+        3.05
+    ],
+    "sar_data": {
+        "sar_confidence": 0.0,
+        "flood_detected": false,
+        "note": "SAR data unavailable for this date/location."
+    },
+    "news_ground_truth": [],
+    "hitl_required": false,
+    "status": "LOW_CONFIDENCE_SIGNAL",
+    "combined_confidence_score": 0.0
+}

@@ -107,10 +107,17 @@ def run_pipeline(args: argparse.Namespace) -> int:
         netcdf_path = downloader.download(target_date)
         logger.info(f"Downloaded: {netcdf_path}")
 
-        # 4. Process radar data
-        logger.info("Step 2/5: Processing radar data...")
-        processor = RadarProcessor()
-        state_data = processor.process(netcdf_path)
+        # 4. Load GeoJSON boundaries first (RadarProcessor needs it)
+        logger.info("Step 2/5: Loading GeoJSON boundaries...")
+        geo_handler = GeoJSONHandler()
+        available_states = geo_handler.get_state_names()
+        logger.info(f"GeoJSON loaded: {len(available_states)} states")
+
+        # 5. Process radar data
+        logger.info("Step 3/5: Processing radar data...")
+        processor = RadarProcessor(geo_handler)
+        dataset = processor.load_era5_data(netcdf_path)
+        state_data = processor.aggregate_by_state(dataset)
         logger.info(f"Processed data for {len(state_data)} states")
 
         # 5. Filter states if requested
@@ -122,13 +129,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
             state_data = filtered
             logger.info(f"Filtered to {len(state_data)} states")
 
-        # 6. Initialize GeoJSON handler (for state boundaries)
-        logger.info("Step 3/5: Loading GeoJSON boundaries...")
-        geo_handler = GeoJSONHandler()
-        available_states = geo_handler.get_state_names()
-        logger.info(f"GeoJSON loaded: {len(available_states)} states")
-
-        # 7. Generate HTML map if requested
+        # 6. Generate HTML map if requested
         if args.format in ('html', 'both'):
             logger.info("Step 4/5: Generating HTML map...")
             map_gen = MapGenerator(GEOJSON_PATH)
@@ -145,7 +146,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
             exporter = StaticExporter(output_dir=args.output_dir)
             png_path = exporter.export_png(
                 state_data=state_data,
-                timestamp=datetime.now(),
+                timestamp=datetime.combine(target_date, datetime.now().time()),
                 title=f"Radar Hujan Malaysia - {target_date.strftime('%d %B %Y')}"
             )
             logger.info(f"PNG map saved: {png_path}")

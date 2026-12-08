@@ -15,6 +15,27 @@ from typing import Any, Optional
 from . import constants
 
 
+class _SafeRotatingFileHandler(logging.handlers.RotatingFileHandler):
+    """RotatingFileHandler that falls back to append-only if rotation is blocked.
+
+    On Windows the log can be held open by another process (editor, viewer).
+    Renaming then fails; instead of printing a traceback for every record,
+    disable rotation and keep writing to the current file.
+    """
+
+    def doRollover(self) -> None:
+        try:
+            super().doRollover()
+        except OSError:
+            self.maxBytes = 0
+            if self.stream is None:
+                self.stream = self._open()
+            try:
+                self.stream.seek(0, os.SEEK_END)
+            except (ValueError, OSError):
+                pass
+
+
 class JSONFormatter(logging.Formatter):
     """Structured JSON log formatter for production environments.
 
@@ -222,7 +243,7 @@ def setup_logging(verbose: bool = False, json_output: bool = False,
 
     # Rotating file handler: always DEBUG, 5MB max, 3 backups
     log_file = logs_dir / "era5_cuaca.log"
-    file_handler = logging.handlers.RotatingFileHandler(
+    file_handler = _SafeRotatingFileHandler(
         filename=log_file,
         maxBytes=5 * 1024 * 1024,  # 5 MB
         backupCount=3,

@@ -81,7 +81,8 @@ class TestRunPipeline:
             mock_downloader = mock_modules['ERA5Downloader'].return_value
             mock_downloader.download.return_value = Path('data/raw/test.nc')
             mock_processor = mock_modules['RadarProcessor'].return_value
-            mock_processor.process.return_value = {'Selangor': 10.0, 'Johor': 5.0}
+            mock_processor.load_era5_data.return_value = MagicMock()
+            mock_processor.aggregate_by_state.return_value = {'Selangor': 10.0, 'Johor': 5.0}
             mock_geo = mock_modules['GeoJSONHandler'].return_value
             mock_geo.get_state_names.return_value = ['Selangor', 'Johor']
             mock_mapgen = mock_modules['MapGenerator'].return_value
@@ -105,7 +106,7 @@ class TestRunPipeline:
 
             # Verify order of operations
             mock_downloader.download.assert_called_once()
-            mock_processor.process.assert_called_once()
+            mock_processor.aggregate_by_state.assert_called_once()
             mock_geo.get_state_names.assert_called_once()
             mock_mapgen.create_precipitation_map.assert_called_once()
             mock_mapgen.save_html.assert_called_once()
@@ -123,7 +124,8 @@ class TestRunPipeline:
             mock_downloader = mock_modules['ERA5Downloader'].return_value
             mock_downloader.download.return_value = Path('data/raw/test.nc')
             mock_processor = mock_modules['RadarProcessor'].return_value
-            mock_processor.process.return_value = {'Selangor': 10.0}
+            mock_processor.load_era5_data.return_value = MagicMock()
+            mock_processor.aggregate_by_state.return_value = {'Selangor': 10.0}
             mock_geo = mock_modules['GeoJSONHandler'].return_value
             mock_geo.get_state_names.return_value = ['Selangor']
             mock_mapgen = mock_modules['MapGenerator'].return_value
@@ -157,7 +159,8 @@ class TestRunPipeline:
             mock_downloader = mock_modules['ERA5Downloader'].return_value
             mock_downloader.download.return_value = Path('data/raw/test.nc')
             mock_processor = mock_modules['RadarProcessor'].return_value
-            mock_processor.process.return_value = {'Selangor': 10.0}
+            mock_processor.load_era5_data.return_value = MagicMock()
+            mock_processor.aggregate_by_state.return_value = {'Selangor': 10.0}
             mock_geo = mock_modules['GeoJSONHandler'].return_value
             mock_geo.get_state_names.return_value = ['Selangor']
             mock_exporter = mock_modules['StaticExporter'].return_value
@@ -191,7 +194,8 @@ class TestRunPipeline:
             mock_processor = mock_modules['RadarProcessor'].return_value
             # Return data for 3 states
             full_data = {'Selangor': 10.0, 'Johor': 5.0, 'Kedah': 8.0}
-            mock_processor.process.return_value = full_data
+            mock_processor.load_era5_data.return_value = MagicMock()
+            mock_processor.aggregate_by_state.return_value = full_data
             mock_geo = mock_modules['GeoJSONHandler'].return_value
             mock_geo.get_state_names.return_value = ['Selangor', 'Johor', 'Kedah']
             mock_exporter = mock_modules['StaticExporter'].return_value
@@ -239,7 +243,8 @@ class TestRunPipeline:
             mock_downloader = mock_modules['ERA5Downloader'].return_value
             mock_downloader.download.return_value = Path('data/raw/test.nc')
             mock_processor = mock_modules['RadarProcessor'].return_value
-            mock_processor.process.return_value = {'Selangor': 10.0}
+            mock_processor.load_era5_data.return_value = MagicMock()
+            mock_processor.aggregate_by_state.return_value = {'Selangor': 10.0}
             mock_geo = mock_modules['GeoJSONHandler'].return_value
             mock_geo.get_state_names.return_value = ['Selangor']
             mock_exporter = mock_modules['StaticExporter'].return_value

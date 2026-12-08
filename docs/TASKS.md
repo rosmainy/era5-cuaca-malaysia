@@ -60,7 +60,7 @@ workspace.
       `rosmainyalfalaki` URL is broken).
 - [x] Recorded the clean-clone results below.
 - [ ] Add a short `docs/DEMO.md` only if a static demo is wanted later.
-- [ ] Open a PR / merge (after user approval; do not deploy).
+- [x] PR #1 opened and merged to main (merge commit `10de8df`).
 
 Acceptance: a fresh clone can install, run the smoke commands, and pass the
 tests with the documented commands.
@@ -126,7 +126,7 @@ AIFS/OpenIFS/WRF are documented as research, not as the app's forecast source.
 1. Clean-clone verification: DONE (95 passed, fresh venv, smoke exit 0).
 2. Docs/path review: no stale commands found; README and OPERATIONS updated.
 3. Restructure + MET commit `756349f` pushed; this verification commit follows.
-4. PR / merge: pending user approval (do not merge to `main` or deploy).
+4. PR #1 merged to main (`10de8df`); no deploy.
 5. Branch smoke tests: done on a fresh clone; rerun after any merge.
 6. Decide the demo format with the user; build only that.
 7. Add V2.1 radar/nowcast only if the user confirms the need.

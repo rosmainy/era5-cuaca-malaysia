@@ -12,7 +12,6 @@ def calculate_checksum(file_path):
 
 def main():
     files_to_check = [
-        "scripts/agent_bridge.py",
         "agent_comms/bridge.md",
         "src/processing/radar_processor.py",
         "knowledge/30-engine/SOP-GIS.md",

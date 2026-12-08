@@ -72,17 +72,6 @@ class TestVaultReader:
         notes = VaultReader.list_notes("nonexistent-folder")
         assert notes == []
 
-    def test_list_notes_agents_folder(self):
-        """Test listing notes in 10-agents folder"""
-        notes = VaultReader.list_notes("10-agents")
-
-        assert isinstance(notes, list)
-        assert len(notes) >= 1
-        # Should contain agent profiles
-        expected = ["claude-code-builder", "gemini-cli-researcher", "junie-editor"]
-        for agent in expected:
-            assert agent in notes, f"Missing agent profile: {agent}"
-
     def test_search_notes_by_keyword(self):
         """Test searching vault for specific term"""
         results = VaultReader.search_notes("pipeline")

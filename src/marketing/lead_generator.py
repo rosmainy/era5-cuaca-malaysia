@@ -11,7 +11,6 @@ from datetime import datetime
 from typing import List, Dict, Any, Optional
 
 from src.utils.tavily_wrapper import TavilySearch
-from src.processing.osint_orchestrator import OSINTOrchestrator
 from src.utils.hybrid_search import HybridVaultSearch
 
 logger = logging.getLogger(__name__)
@@ -24,7 +23,6 @@ class LeadGenerator:
     def __init__(self):
         """Initialize components."""
         self.tavily = TavilySearch()
-        self.osint = OSINTOrchestrator()
         self.vault = HybridVaultSearch()
         self.output_dir = Path("marketing/leads")
         self.output_dir.mkdir(parents=True, exist_ok=True)
@@ -72,8 +70,8 @@ class LeadGenerator:
                 except Exception:
                     domain = None
 
-        # 2. Get Lead Intelligence (Maigret/Photon pattern via Orchestrator)
-        intel = self.osint.profile_lead_intelligence(domain=domain)
+        # 2. Lead intelligence — OS layer ditarik keluar; kekalkan bingkai data
+        intel = None
 
         # 3. Find Key Personnel (LinkedIn)
         person_query = f"CEO or Manager of {company_name} Malaysia LinkedIn profile"

@@ -2,8 +2,8 @@ import json
 import os
 
 config_path = "/mnt/c/Users/rosma/.claude.json"
-project_key = "C:/Users/rosma/era5-cuaca-malaysia"
-vault_path = "C:\\Users\\rosma\\era5-cuaca-malaysia\\knowledge"
+project_key = "C:/Users/rosma/github/era5-cuaca-malaysia"
+vault_path = "C:\\Users\\rosma\\github\\era5-cuaca-malaysia\\knowledge"
 
 def update_config():
     with open(config_path, 'r') as f:

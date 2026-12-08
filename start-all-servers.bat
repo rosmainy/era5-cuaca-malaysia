@@ -6,13 +6,13 @@ echo ============================================================
 
 echo.
 echo [1/2] Starting Claude Code Proxy (port 4000)...
-start "Claude Code Proxy" powershell -NoExit -Command "cd C:\Users\rosma\era5-cuaca-malaysia; .\.venv\Scripts\Activate.ps1; python proxy_v3.py"
+start "Claude Code Proxy" powershell -NoExit -Command "cd C:\Users\rosma\github\era5-cuaca-malaysia; .\.venv\Scripts\Activate.ps1; python proxy_v3.py"
 
 timeout /t 2 /nobreak >nul
 
 echo.
 echo [2/2] Starting MCP Obsidian Server...
-start "MCP Obsidian" powershell -NoExit -Command "cd C:\Users\rosma\era5-cuaca-malaysia; obsidian-mcp 'C:\Users\rosma\era5-cuaca-malaysia\knowledge'"
+start "MCP Obsidian" powershell -NoExit -Command "cd C:\Users\rosma\github\era5-cuaca-malaysia; obsidian-mcp 'C:\Users\rosma\github\era5-cuaca-malaysia\knowledge'"
 
 echo.
 echo ============================================================

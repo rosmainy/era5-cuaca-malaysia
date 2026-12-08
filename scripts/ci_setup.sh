@@ -13,7 +13,7 @@ export LANG=C.UTF-8
 echo "✅ LANG=C.UTF-8 set."
 
 # 3. Check working directory
-PROJECT_ROOT="/mnt/c/Users/rosma/era5-cuaca-malaysia"
+PROJECT_ROOT="/mnt/c/Users/rosma/github/era5-cuaca-malaysia"
 if [ "$PWD" != "$PROJECT_ROOT" ]; then
     echo "⚠️ Warning: Not in project root. Switching to $PROJECT_ROOT"
     cd "$PROJECT_ROOT" || exit 1

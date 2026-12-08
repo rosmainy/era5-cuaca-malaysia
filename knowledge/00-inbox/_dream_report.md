@@ -6,7 +6,7 @@ status: dream-report
 
 # 🌙 Auto Dream Consolidation Report
 
-**Generated At:** `2026-04-13T14:09:27.531793`
+**Generated At:** `2026-04-13T16:33:33.322113`
 **Vault Health Score:** `96/100`
 
 ## 📊 Orientation Overview
@@ -115,10 +115,10 @@ status: dream-report
 | claude-code-leak-architecture.md | 0.80 | 387 | 11 | ✅ |
 | enterprise-agent-typology-analysis.md | 0.40 | 501 | 6 | ❌ |
 | osint-intelligence-brief-logistics-insurance.md | 0.40 | 528 | 5 | ❌ |
-| trinity-vs-gemini3.1.md | 0.40 | 549 | 6 | ❌ |
 | agent-role-mapping-v6.md | 0.30 | 254 | 6 | ❌ |
 | benchmark-nemotron-vs-step35.md | 0.30 | 961 | 22 | ❌ |
 | falaktech-ai-os-vision.md | 0.30 | 1210 | 12 | ❌ |
 | gold-nuggets-agentic-design-patterns.md | 0.30 | 385 | 4 | ❌ |
 | junie-cli-complete-skill-inventory.md | 0.30 | 2130 | 12 | ❌ |
 | junie-cli-deep-research.md | 0.30 | 1203 | 12 | ❌ |
+| junie-cli-skill-usage-guide.md | 0.30 | 589 | 12 | ❌ |

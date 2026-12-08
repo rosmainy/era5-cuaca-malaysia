@@ -1,17 +1,17 @@
 {
-    "timestamp": "2026-04-13T12:56:32.999806",
+    "timestamp": "2026-12-08T16:25:44.198177",
     "model_version": "1.0.0-v6.0",
-    "aggregation_strategy": "",
+    "aggregation_strategy": "time:sum",
     "summary": {
-        "min": 25.0,
-        "max": 25.0,
-        "mean": 25.0,
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
         "state_count": 1
     },
     "state_data": {
         "Selangor": {
-            "precip": 25.0,
-            "intensity": "Moderate"
+            "precip": 1.0,
+            "intensity": "Light"
         }
     }
 }

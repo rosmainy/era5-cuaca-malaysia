@@ -1,12 +1,12 @@
 # ==================================================================================
 # FALAKTECH AUTOMATED MIGRATION SCRIPT (v1.0) — "OPERATION HILAL-MABIMS"
 # ==================================================================================
-# Author: Junie (Acting Lead 95%)
+# Author: Junie (Acting Lead 95%) & Gemini (Reviewer Fix)
 # Target: C:\Users\rosma\PycharmProjects\hilal-mabims
 # Logic: Robocopy (Stability) + Atomic Reset (Context Protection) + Path Audit (Global Sync)
 # ==================================================================================
 
-$Source = "C:\Users\rosma\era5-cuaca-malaysia"
+$Source = "C:\Users\rosma\github\era5-cuaca-malaysia"
 $Dest = "C:\Users\rosma\PycharmProjects\hilal-mabims"
 
 Write-Host "🚀 MEMULAKAN MIGRASI KERNEL FALAKTECH AI OS v1.0..." -ForegroundColor Cyan
@@ -21,14 +21,13 @@ if (!(Test-Path $Dest)) {
 }
 
 # 2. MIGRASI KERNEL (ROBOCOPY)
-# Meniru multithreading dan retry automatik untuk kestabilan 100%
 $KernelFolders = @(".claude", "agent_comms", "knowledge", "tasks", "scripts")
 $KernelFiles = @("proxy_v3.py", "start-claude.ps1", ".env")
 
 foreach ($Folder in $KernelFolders) {
     if (Test-Path "$Source\$Folder") {
         Write-Host "📦 Migrating Folder: $Folder..." -ForegroundColor Cyan
-        robocopy "$Source\$Folder" "$Dest\$Folder" /E /Z /ZB /R:5 /W:5 /MT:32 /LOG+:migration.log /NP
+        robocopy "$Source\$Folder" "$Dest\$Folder" /E /Z /ZB /R:5 /W:5 /MT:32 /LOG+:"$Dest\migration.log" /NP
     }
 }
 
@@ -42,14 +41,19 @@ foreach ($File in $KernelFiles) {
 # 3. ATOMIC RESET (PENCEGAHAN CONTEXT LEAK)
 Write-Host "🛡️ MELAKUKAN ATOMIC RESET (AGENT COMMS)..." -ForegroundColor Yellow
 $ArchiveFolder = "$Dest\agent_comms\archive\era5-legacy"
-if (!(Test-Path $ArchiveFolder)) { New-Item -ItemType Directory -Path $ArchiveFolder -Force | Out-Null }
+if (!(Test-Path $ArchiveFolder)) { 
+    New-Item -ItemType Directory -Path $ArchiveFolder -Force | Out-Null 
+}
 
 # Pindahkan sejarah cuaca ke arkib
-Get-ChildItem -Path "$Dest\agent_comms" -Exclude "archive" | Move-Item -Destination $ArchiveFolder -Force -ErrorAction SilentlyContinue
+$FilesToArchive = Get-ChildItem -Path "$Dest\agent_comms" -Exclude "archive"
+if ($FilesToArchive) {
+    $FilesToArchive | Move-Item -Destination $ArchiveFolder -Force -ErrorAction SilentlyContinue
+}
 
 # Cipta Lead Directives Baru untuk Hilal-Mabims
 $NewDirectives = @"
-# Lead Directives — Hilal-Mabims (Session 01)
+# Lead Directives — Hilal-Mabims (Session 01) 🌙
 # Project: Hilal-Mabims Astronomy System
 # Owner: Ustaz Rosmainy al-Falaki
 # Status: INITIALIZATION 🚀
@@ -71,7 +75,7 @@ Write-Host "🔍 MENJALANKAN PATH AUDIT (era5-cuaca-malaysia -> hilal-mabims)...
 $FilesToScan = Get-ChildItem -Path $Dest -Recurse -Include *.md, *.json, *.ps1, *.py, *.env -Exclude "*.log", "*.zip"
 foreach ($File in $FilesToScan) {
     $Content = Get-Content -Path $File.FullName -Raw
-    if ($Content -match "era5-cuaca-malaysia") {
+    if ($Content -and ($Content -match "era5-cuaca-malaysia")) {
         Write-Host "✅ Updating: $($File.Name)" -ForegroundColor Green
         $Content = $Content -replace "era5-cuaca-malaysia", "hilal-mabims"
         Set-Content -Path $File.FullName -Value $Content

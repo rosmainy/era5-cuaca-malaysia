@@ -71,7 +71,7 @@
       "Bash(pip show:*)",
       "Bash(pip search:*)",
       "WebFetch(domain:en.wikipedia.org)",
-      "Bash(rm -f \"C:/Users/rosma/era5-cuaca-malaysia/.claude/cache/gsd-update-check.json\")",
+      "Bash(rm -f \"C:/Users/rosma/github/era5-cuaca-malaysia/.claude/cache/gsd-update-check.json\")",
       "Bash(rm -f __TRACKED_VAR__/.claude/cache/gsd-update-check.json)",
       "Bash(rm -f __TRACKED_VAR__/.config/opencode/cache/gsd-update-check.json)",
       "Bash(rm -f __TRACKED_VAR__/.opencode/cache/gsd-update-check.json)",

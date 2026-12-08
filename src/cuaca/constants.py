@@ -75,7 +75,7 @@ STATE_CODES = {
 # ERA5 API SETTINGS
 # ════════════════════════════════════════════════════════════════════════════════
 
-CDS_API_URL = "https://cds.climate.copernicus.eu/api/v2"
+CDS_API_URL = "https://cds.climate.copernicus.eu/api"
 ERA5_VARIABLES = ["total_precipitation"]
 ERA5_TIMEFORMAT = "hourly"
 

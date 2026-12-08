@@ -19,7 +19,7 @@ type: documentation
 
 **Provider:** Copernicus Climate Data Store (CDS)
 **API:** CDS API (cdsapi Python package)
-**Endpoint:** https://cds.climate.copernicus.eu/api/v2
+**Endpoint:** https://cds.climate.copernicus.eu/api
 
 **Variables Used:**
 - `total_precipitation` — Total precipitation (m)
@@ -100,7 +100,7 @@ BOUNDING_BOX = {
 ```python
 # API Credentials
 CDS_API_KEY = "your-api-key-here"
-CDS_API_URL = "https://cds.climate.copernicus.eu/api/v2"
+CDS_API_URL = "https://cds.climate.copernicus.eu/api"
 
 # Geographic Settings
 MALAYSIA_BBOX = {

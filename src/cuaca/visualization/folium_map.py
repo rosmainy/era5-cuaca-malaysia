@@ -90,7 +90,7 @@ class MapGenerator:
         m = folium.Map(
             location=MALAYSIA_CENTER,
             zoom_start=DEFAULT_ZOOM,
-            tiles="CartoDB positron"
+            tiles=None  # CARTO needs a key; OSM refuses file:// pages (no Referer)
         )
 
         def style_function(feature):

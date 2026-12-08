@@ -104,7 +104,7 @@ class ERA5Downloader:
             "format": "netcdf",
             "area": MALAYSIA_BBOX_LIST  # [north, west, south, east]
         }
-        logger.debug(f"Built request for {date.date()}: {request}")
+        logger.debug(f"Built request for {date:%Y-%m-%d}: {request}")
         return request
 
     def _build_output_path(self, date: datetime) -> Path:

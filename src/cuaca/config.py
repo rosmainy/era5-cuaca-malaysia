@@ -36,7 +36,7 @@ from .constants import (
 # API CREDENTIALS
 # ═══════════════════════════════════════════════════════════
 
-CDS_API_URL = "https://cds.climate.copernicus.eu/api/v2"
+CDS_API_URL = "https://cds.climate.copernicus.eu/api"
 CDS_API_KEY: Optional[str] = os.getenv("CDS_API_KEY")
 logger = logging.getLogger(__name__)
 
@@ -84,7 +84,7 @@ def get_cds_client(session: Optional[requests.Session] = None) -> 'cdsapi.Client
     raise FileNotFoundError(
         "CDS API key not found. "
         "Create ~/.cdsapirc file or set CDS_API_KEY environment variable.\n"
-        "See: https://cds.climate.copernicus.eu/api-how-to"
+        "See: https://cds.climate.copernicus.eu/how-to-api"
     )
 
 

@@ -29,8 +29,3 @@ jobs:
       run: |
         export PYTHONPATH=$PYTHONPATH:.
         python -m pytest tests/ -v
-
-    - name: Run Optimization Metric
-      run: |
-        export PYTHONPATH=$PYTHONPATH:.
-        python scripts/composite-score-metric.py

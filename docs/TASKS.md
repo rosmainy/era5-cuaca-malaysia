@@ -1,6 +1,6 @@
 # Task plan: weather app restructure
 
-Status: branch `restructure/weather-app`, local active suite **95 passed**.
+Status: merged to `main` (PR #1, 2026-12-08), active suite **95 passed**.
 The plan is split so each phase is independently reviewable and reversible.
 
 ## Phase 0 — Baseline and guardrails (DONE)
@@ -76,8 +76,7 @@ Verified (clean clone):
   (`output/met_forecast.html`/`.json`);
   `app.py --date 2026-12-02 --format html` exit 0
   (`output/radar_hujan_20261202.html`)
-- Remaining risk: this verifies the branch, not `main`; `main` still has the
-  old tree. No merge or deploy without approval.
+- Merged to `main` afterwards (`10de8df`). Not deployed.
 
 ## Phase 3 — Static demo / sharing (after local success)
 

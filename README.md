@@ -29,7 +29,7 @@ python met_forecast.py --location "Langkawi" --days 7 --no-warnings
 
 - Python 3.11+
 - Untuk ERA5: akaun [Copernicus CDS](https://cds.climate.copernicus.eu) dan `.cdsapirc`
-  (`url: https://cds.climate.copernicus.eu/api/v2` dan `key: UID:KEY`) di
+  (`url: https://cds.climate.copernicus.eu/api` dan `key: <token-akses-peribadi>`) di
   `C:\Users\<Anda>\.cdsapirc` atau `~/.cdsapirc`.
 - Tiada kunci untuk Open-Meteo dan data.gov.my.
 

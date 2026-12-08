@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock, patch
 
-from src.data_sources.open_meteo import describe_weather, fetch_current
+from src.cuaca.data_sources.open_meteo import describe_weather, fetch_current
 
 
 def test_describe_known_codes():
@@ -26,7 +26,7 @@ def test_fetch_current_maps_payload():
     response.json.return_value = payload
     response.raise_for_status.return_value = None
 
-    with patch("src.data_sources.open_meteo.requests.get", return_value=response) as get:
+    with patch("src.cuaca.data_sources.open_meteo.requests.get", return_value=response) as get:
         weather = fetch_current(3.139, 101.6869, city="Kuala Lumpur")
 
     assert weather.city == "Kuala Lumpur"

@@ -47,23 +47,37 @@ Acceptance: `python met_forecast.py --location "Langkawi" --days 2` writes
 `output/met_forecast.html`/`.json`; the page shows the source, the daily
 records, warnings, and the license.
 
-## Phase 2 — Local verification and polish (NEXT)
+## Phase 2 — Local verification and polish (DONE)
 
 Goal: prove the repo works from a clean clone, not just from the current
 workspace.
 
-- [ ] Reinstall the venv from `requirements.txt` in a scratch directory (or
-      use a clean clone) and run the three commands.
-- [ ] Run the full active suite from the clean clone.
-- [ ] Review `README.md` and `docs/OPERATIONS.md` for stale commands or paths.
-- [ ] Confirm the GitHub clone URL is `rosmainy/era5-cuaca-malaysia` (the old
+- [x] Reinstalled the venv from `requirements.txt` in a clean clone and ran
+      the three commands.
+- [x] Ran the full active suite from the clean clone.
+- [x] Reviewed `README.md` and `docs/OPERATIONS.md` for stale commands or paths.
+- [x] Confirmed the GitHub clone URL is `rosmainy/era5-cuaca-malaysia` (the old
       `rosmainyalfalaki` URL is broken).
+- [x] Recorded the clean-clone results below.
 - [ ] Add a short `docs/DEMO.md` only if a static demo is wanted later.
-- [ ] Commit in logical chunks and push the branch to GitHub.
-- [ ] Report the commit hashes and the branch URL.
+- [ ] Open a PR / merge (after user approval; do not deploy).
 
 Acceptance: a fresh clone can install, run the smoke commands, and pass the
 tests with the documented commands.
+
+Verified (clean clone):
+
+- Clone: `git clone --depth 1 --branch restructure/weather-app https://github.com/rosmainy/era5-cuaca-malaysia.git .clean-test`
+- Fresh venv: `.venv-clean` + `pip install -r requirements.txt`
+- Tests: **95 passed, 3 warnings** in 22.88s
+- `--help` for `app.py`, `weather_now.py`, and `met_forecast.py`: exit 0
+- Live smoke: `weather_now.py` exit 0 (`output/weather_now.html`/`.json`);
+  `met_forecast.py --location "Langkawi" --days 2` exit 0
+  (`output/met_forecast.html`/`.json`);
+  `app.py --date 2026-12-02 --format html` exit 0
+  (`output/radar_hujan_20261202.html`)
+- Remaining risk: this verifies the branch, not `main`; `main` still has the
+  old tree. No merge or deploy without approval.
 
 ## Phase 3 — Static demo / sharing (after local success)
 
@@ -109,11 +123,11 @@ AIFS/OpenIFS/WRF are documented as research, not as the app's forecast source.
 
 ## Ordered task list
 
-1. Finish local verification of the current branch (Phase 2).
-2. Fix any docs/path issues found by a clean-clone run.
-3. Commit the restructure and the MET forecast in logical chunks.
-4. Push `restructure/weather-app` and open/mention the PR or branch.
-5. Run the smoke commands on GitHub (fresh clone) and report results.
+1. Clean-clone verification: DONE (95 passed, fresh venv, smoke exit 0).
+2. Docs/path review: no stale commands found; README and OPERATIONS updated.
+3. Restructure + MET commit `756349f` pushed; this verification commit follows.
+4. PR / merge: pending user approval (do not merge to `main` or deploy).
+5. Branch smoke tests: done on a fresh clone; rerun after any merge.
 6. Decide the demo format with the user; build only that.
 7. Add V2.1 radar/nowcast only if the user confirms the need.
 8. Do the AIFS research only if time/GPU allow.

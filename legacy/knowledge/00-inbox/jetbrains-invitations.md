@@ -13,7 +13,7 @@
 **Account Email:** rosmainyenterprise@gmail.com
 **Plan:** Researcher (Monthly plan)
 **Credits:** 1,000 FREE credits/month (pay-as-you-go after limit)
-**API Key:** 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
+**API Key:** (lihat TAVILY_API_KEY dalam .env)
 **Key Type:** Development key (full access)
 **Features:**
 - Real-time web search (LLM-optimized)

@@ -471,6 +471,45 @@ class MapGenerator:
         district_labels_json = json.dumps(district_labels, ensure_ascii=False)
         logger.info("District name labels prepared: %d", len(district_labels))
 
+        # Live radar config: the HTML refreshes the MET radar overlays from
+        # met.gov.my when online (CORS is open: Access-Control-Allow-Origin: *),
+        # georeferencing the raw image in-browser with the same affine used by
+        # met_radar.py. The baked base64 overlays stay as offline fallback.
+        radar_live: Dict[str, Any] = {}
+        try:
+            from ..data_sources.met_radar import (
+                BASEMAP_PALETTE,
+                RADAR_GEOREF,
+                RADAR_SOURCES,
+                RAIN_PALETTE,
+            )
+
+            for it in radar_items:
+                key = it.get("key")
+                if key in RADAR_GEOREF and key in RADAR_SOURCES and it.get("bounds"):
+                    g = RADAR_GEOREF[key]
+                    radar_live[key] = {
+                        "label": it.get("label") or key,
+                        "url": RADAR_SOURCES[key]["url"],
+                        "map_width": g["map_width"],
+                        "lon": list(g["lon"]),
+                        "lat": list(g["lat"]),
+                        "bounds": it.get("bounds"),
+                    }
+            radar_live_cfg = json.dumps(
+                {
+                    "radars": radar_live,
+                    "rain": [list(c) for c in RAIN_PALETTE],
+                    "base": [list(c) for c in BASEMAP_PALETTE],
+                    "ppd": 50.0,
+                },
+                ensure_ascii=False,
+            )
+        except Exception as exc:  # noqa: BLE001 - live refresh is optional
+            logger.warning("Live radar config unavailable: %s", exc)
+            radar_live_cfg = json.dumps({"radars": {}})
+        logger.info("Live radar config prepared for: %s", ", ".join(sorted(radar_live)) or "none")
+
         html = f"""
 <style>
   html, body {{ height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; }}
@@ -546,7 +585,7 @@ class MapGenerator:
     </button>
     <div id="hud-body" class="card-body">
       <div style="font-weight:700;font-size:13px;letter-spacing:.2px;">FalakTech Cuaca — Radar Hujan MET Malaysia</div>
-      <div style="font-size:11px;opacity:.88;margin-top:2px;">{radar_meta}</div>
+      <div id="radar-meta" style="font-size:11px;opacity:.88;margin-top:2px;">{radar_meta}</div>
       <div style="margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;">
         <button id="btn-home" type="button" title="Kembali ke pandangan Malaysia">⌂ Home</button>
       </div>
@@ -555,15 +594,15 @@ class MapGenerator:
 
   <div id="met-card" class="glass bottom-card">
     <button id="met-toggle" class="card-toggle" type="button" data-target="met-body" aria-expanded="false">
-      <span>Amaran &amp; Ramalan MET Terkini {badge}</span>
+      <span>Amaran &amp; Ramalan MET Terkini <span id="met-badge">{badge}</span></span>
       <span class="caret">▸</span>
     </button>
     <div id="met-body" class="card-body">
       <div style="font-weight:700;font-size:12px;margin:2px 0 4px;">Amaran Cuaca</div>
-      {warnings_html}
+      <div id="met-warnings">{warnings_html}</div>
       <div style="font-weight:700;font-size:12px;margin:10px 0 4px;">Ramalan Kebangsaan</div>
-      {forecast_html}
-      <div style="font-size:10px;opacity:.75;margin-top:8px;">Sumber: MET Malaysia (met.gov.my) &amp; api.data.gov.my (CC BY 4.0)</div>
+      <div id="met-forecast">{forecast_html}</div>
+      <div id="met-live-note" style="font-size:10px;opacity:.75;margin-top:8px;">Sumber: MET Malaysia (met.gov.my) &amp; api.data.gov.my (CC BY 4.0)</div>
     </div>
   </div>
 </div>
@@ -627,6 +666,256 @@ class MapGenerator:
           if (caret) caret.textContent = '▾';
         }}
       }});
+    }});
+
+    // ---- Live MET radar (online refresh; baked snapshot = offline fallback) ----
+    var RADAR_LIVE = {radar_live_cfg};
+    var radarMetaEl = document.getElementById('radar-meta');
+    var radarSnapshotText = radarMetaEl ? radarMetaEl.textContent : '';
+    var radarLayers = [];
+    map.eachLayer(function (layer) {{
+      if (layer instanceof L.ImageOverlay) radarLayers.push(layer);
+    }});
+    var radarItems = [];
+    (function () {{
+      if (!RADAR_LIVE || !RADAR_LIVE.radars) return;
+      Object.keys(RADAR_LIVE.radars).forEach(function (key) {{
+        var rc = RADAR_LIVE.radars[key];
+        var rb = rc.bounds;
+        if (!rb) return;
+        radarLayers.forEach(function (layer) {{
+          if (!layer.getBounds) return;
+          var lb = layer.getBounds();
+          if (Math.abs(lb.getSouth() - rb[0][0]) < 2e-3 && Math.abs(lb.getWest() - rb[0][1]) < 2e-3 &&
+              Math.abs(lb.getNorth() - rb[1][0]) < 2e-3 && Math.abs(lb.getEast() - rb[1][1]) < 2e-3) {{
+            radarItems.push({{ key: key, cfg: rc, layer: layer }});
+          }}
+        }});
+      }});
+    }})();
+
+    function mytNow() {{
+      var d = new Date(Date.now() + 8 * 3600 * 1000);
+      var months = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+      function p(n) {{ return (n < 10 ? '0' : '') + n; }}
+      return d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ' ' +
+        p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ' MYT';
+    }}
+
+    function blobToImage(blob) {{
+      return new Promise(function (resolve, reject) {{
+        var u = URL.createObjectURL(blob);
+        var im = new Image();
+        im.onload = function () {{ URL.revokeObjectURL(u); resolve(im); }};
+        im.onerror = function () {{ URL.revokeObjectURL(u); reject(new Error('decode gagal')); }};
+        im.src = u;
+      }});
+    }}
+
+    // Georeference the raw MET composite image in the browser: inverse affine
+    // maps each output (lon/lat) pixel to a source pixel, then pixels closer to
+    // the rain palette than the baked basemap palette are kept (rest transparent).
+    function warpRadarImage(srcImage, rc) {{
+      var w = srcImage.naturalWidth || srcImage.width;
+      var h = srcImage.naturalHeight || srcImage.height;
+      var sc = document.createElement('canvas');
+      sc.width = w; sc.height = h;
+      var sctx = sc.getContext('2d', {{ willReadFrequently: true }});
+      sctx.drawImage(srcImage, 0, 0);
+      var sdata = sctx.getImageData(0, 0, w, h).data;
+      var mw = Math.min(rc.map_width, w);
+      var south = rc.bounds[0][0], west = rc.bounds[0][1], north = rc.bounds[1][0], east = rc.bounds[1][1];
+      var dlon = east - west, dlat = north - south;
+      var ppd = RADAR_LIVE.ppd || 50;
+      var ow = Math.max(1, Math.round(dlon * ppd));
+      var oh = Math.max(1, Math.round(dlat * ppd));
+      var sx = dlon / ow, sy = dlat / oh;
+      var c0 = rc.lon[0], c1 = rc.lon[1], c2 = rc.lon[2];
+      var d0 = rc.lat[0], d1 = rc.lat[1], d2 = rc.lat[2];
+      var det = c1 * d2 - c2 * d1;
+      var mi00 = d2 / det, mi01 = -c2 / det, mi10 = -d1 / det, mi11 = c1 / det;
+      var rain = RADAR_LIVE.rain, base = RADAR_LIVE.base;
+      var out = document.createElement('canvas');
+      out.width = ow; out.height = oh;
+      var octx = out.getContext('2d');
+      var img = octx.createImageData(ow, oh);
+      var od = img.data;
+      var r, g, b, dr, db, i, t, dd, x, y, lon, lat, lond, latd, si, oi;
+      for (var Y = 0; Y < oh; Y++) {{
+        lat = north - (Y + 0.5) * sy;
+        latd = lat - d0;
+        for (var X = 0; X < ow; X++) {{
+          lon = west + (X + 0.5) * sx;
+          lond = lon - c0;
+          x = Math.round(mi00 * lond + mi01 * latd);
+          y = Math.round(mi10 * lond + mi11 * latd);
+          if (x < 0 || y < 0 || x >= mw || y >= h) continue;
+          si = (y * w + x) * 4;
+          r = sdata[si]; g = sdata[si + 1]; b = sdata[si + 2];
+          dr = 1e12;
+          for (i = 0; i < rain.length; i++) {{
+            t = rain[i];
+            dd = (r - t[0]) * (r - t[0]) + (g - t[1]) * (g - t[1]) + (b - t[2]) * (b - t[2]);
+            if (dd < dr) dr = dd;
+          }}
+          db = 1e12;
+          for (i = 0; i < base.length; i++) {{
+            t = base[i];
+            dd = (r - t[0]) * (r - t[0]) + (g - t[1]) * (g - t[1]) + (b - t[2]) * (b - t[2]);
+            if (dd < db) db = dd;
+          }}
+          if (dr < db) {{
+            oi = (Y * ow + X) * 4;
+            od[oi] = r; od[oi + 1] = g; od[oi + 2] = b; od[oi + 3] = 255;
+          }}
+        }}
+      }}
+      octx.putImageData(img, 0, 0);
+      return out;
+    }}
+
+    var radarBusy = false;
+    var radarLastAttempt = 0;
+
+    function refreshRadar() {{
+      if (radarBusy || !radarItems.length) return;
+      radarBusy = true;
+      radarLastAttempt = Date.now();
+      var okLabels = [], failLabels = [];
+      Promise.all(radarItems.map(function (it) {{
+        var url = it.cfg.url + (it.cfg.url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+        return fetch(url, {{ cache: 'no-store', mode: 'cors' }})
+          .then(function (resp) {{
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.blob();
+          }})
+          .then(blobToImage)
+          .then(function (im) {{
+            var out = warpRadarImage(im, it.cfg);
+            it.layer.setUrl(out.toDataURL('image/png'));
+            okLabels.push(it.cfg.label);
+          }})
+          .catch(function () {{ failLabels.push(it.cfg.label); }});
+      }})).then(function () {{
+        radarBusy = false;
+        if (!radarMetaEl) return;
+        if (okLabels.length) {{
+          radarMetaEl.textContent = 'Radar MET langsung (online) — ' + okLabels.join(' · ') +
+            ' dikemas kini ' + mytNow() +
+            (failLabels.length ? ' · guna snapshot: ' + failLabels.join(', ') : '');
+        }} else {{
+          radarMetaEl.textContent = 'Radar MET offline — guna imej snapshot terbakar. ' + radarSnapshotText;
+        }}
+      }});
+    }}
+    refreshRadar();
+    setInterval(refreshRadar, 15 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () {{
+      if (!document.hidden && Date.now() - radarLastAttempt > 5 * 60 * 1000) {{
+        refreshRadar();
+      }}
+    }});
+
+    // ---- Live MET warnings + national forecast (api.data.gov.my, CORS *) ----
+    var MET_WARN_URL = 'https://api.data.gov.my/weather/warning/?limit=20';
+    var MET_FORECAST_URL = 'https://api.data.gov.my/weather/forecast/';
+    function escHtml(s) {{
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {{
+        return {{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}}[c];
+      }});
+    }}
+    function renderWarnings(rows) {{
+      var active = (rows || []).filter(function (w) {{
+        var issue = w.warning_issue || {{}};
+        var tb = issue.title_bm || '', te = issue.title_en || '';
+        return (tb || te) && tb.toLowerCase() !== 'tiada nasihat';
+      }});
+      var whtml = '';
+      if (!active.length) {{
+        whtml = '<div style="font-size:12px;opacity:.8;">Tiada amaran aktif.</div>';
+      }}
+      active.forEach(function (w) {{
+        var issue = w.warning_issue || {{}};
+        var title = escHtml(issue.title_bm || issue.title_en || 'Amaran');
+        var valid = escHtml((w.valid_from || '—') + ' → ' + (w.valid_to || '—'));
+        var text = String(w.text_bm || w.text_en || '');
+        if (text.length > 320) text = text.slice(0, 320).replace(/\s+$/, '') + '…';
+        whtml += '<div class="met-warning"><div style="font-weight:700;font-size:12px;">' + title + '</div>' +
+          '<div style="font-size:10px;opacity:.75;">Sah: ' + valid + '</div>' +
+          '<div style="font-size:11px;margin-top:2px;">' + escHtml(text) + '</div></div>';
+      }});
+      var wEl = document.getElementById('met-warnings');
+      if (wEl) wEl.innerHTML = whtml;
+      var bEl = document.getElementById('met-badge');
+      if (bEl) {{
+        bEl.innerHTML = active.length
+          ? '<span style="background:#ef4444;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;margin-left:6px;">' + active.length + ' amaran</span>'
+          : '<span style="opacity:.75;font-size:10px;margin-left:6px;">tiada amaran</span>';
+      }}
+    }}
+    function renderForecast(rows) {{
+      if (!rows || !rows.length) return false;
+      var counts = {{}}, order = [], total = 0;
+      rows.forEach(function (r) {{
+        var k = String(r.summary_forecast || '').trim();
+        if (!k) return;
+        total++;
+        if (!counts[k]) {{ counts[k] = 0; order.push(k); }}
+        counts[k]++;
+      }});
+      order.sort(function (a, b) {{ return counts[b] - counts[a]; }});
+      var items = order.slice(0, 4).map(function (k) {{
+        return '<li style="margin:1px 0;">' + escHtml(k) + ' — ' + counts[k] + ' lokasi</li>';
+      }}).join('');
+      var fEl = document.getElementById('met-forecast');
+      if (fEl) {{
+        fEl.innerHTML = '<div style="font-size:11px;opacity:.9;">Ringkasan kebangsaan ' +
+          escHtml(rows[0].date || '') + ' (' + total + ' lokasi):</div>' +
+          '<ul style="margin:4px 0 0 16px;padding:0;font-size:11px;">' + items + '</ul>';
+      }}
+      return true;
+    }}
+    function mytDate(offsetDays) {{
+      var d = new Date(Date.now() + 8 * 3600 * 1000 - (offsetDays || 0) * 86400000);
+      function p(n) {{ return (n < 10 ? '0' : '') + n; }}
+      return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+    }}
+    var metBusy = false;
+    var metNoteBase = 'Sumber: MET Malaysia (met.gov.my) & api.data.gov.my (CC BY 4.0)';
+    function refreshMetInfo() {{
+      if (metBusy) return;
+      metBusy = true;
+      var warnP = fetch(MET_WARN_URL, {{ cache: 'no-store', mode: 'cors' }})
+        .then(function (r) {{ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }})
+        .then(function (rows) {{ renderWarnings(rows); return true; }})
+        .catch(function () {{ return false; }});
+      var fcP = fetch(MET_FORECAST_URL + '?filter=' + mytDate(0) + '@date', {{ cache: 'no-store', mode: 'cors' }})
+        .then(function (r) {{ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }})
+        .then(function (rows) {{
+          if (rows && rows.length) return rows;
+          return fetch(MET_FORECAST_URL + '?filter=' + mytDate(1) + '@date', {{ cache: 'no-store', mode: 'cors' }})
+            .then(function (r2) {{ return r2.ok ? r2.json() : []; }});
+        }})
+        .then(function (rows) {{ return renderForecast(rows); }})
+        .catch(function () {{ return false; }});
+      Promise.all([warnP, fcP]).then(function (res) {{
+        metBusy = false;
+        var note = document.getElementById('met-live-note');
+        if (!note) return;
+        var stamp = mytNow();
+        if (res[0] && res[1]) {{
+          note.textContent = metNoteBase + ' · dikemas kini langsung ' + stamp;
+        }} else if (res[0] || res[1]) {{
+          note.textContent = metNoteBase + ' · sebahagian langsung ' + stamp + ', sebahagian snapshot';
+        }} else {{
+          note.textContent = metNoteBase + ' · offline — guna snapshot terbakar';
+        }}
+      }});
+    }}
+    refreshMetInfo();
+    setInterval(refreshMetInfo, 15 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () {{
+      if (!document.hidden) refreshMetInfo();
     }});
   }}
   if (document.readyState === 'loading') {{

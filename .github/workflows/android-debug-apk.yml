@@ -1,0 +1,58 @@
+name: Build Debug APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-debug-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: falaktech-cuaca-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-debug
+          name: FalakTech Cuaca — Debug APK (peta radar)
+          body: |
+            APK debug untuk memaparkan peta radar FalakTech Cuaca (paparan HTML penuh skrin dalam WebView).
+
+            - Pakej: `my.falaktech.cuaca` (versi 1.0-debug)
+            - Muat turun `app-debug.apk`, benarkan "pasang aplikasi daripada sumber tidak dikenali", kemudian pasang.
+            - Perlukan internet: jubin satelit Esri, imej radar MET (terbakar dalam HTML) dan CDN Leaflet.
+            - Ini build debug yang ditandatangani dengan debug keystore; sesuai untuk ujian visual, bukan Play Store.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
